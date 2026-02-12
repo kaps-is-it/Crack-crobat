@@ -1,0 +1,8 @@
+stage,stage_label,picked_count
+01_init_api,Init/API,35
+02_preprocess,Preprocess,55
+03_orientation_script,Orientation/Script,30
+04_recognition,Recognition,105
+05_postprocess,Postprocess,45
+06_output_structures,Output/Structures,20
+07_support_codecs,Support/Codecs,10

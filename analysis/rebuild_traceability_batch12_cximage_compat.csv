@@ -1,0 +1,37 @@
+decompiled_file,decompiled_function,new_file,new_symbol,coverage_status,notes
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::CxImage(unsigned int),rebuild/core/include/ocr/core/image/cximage_compat.h,CxImageCompat::CxImageCompat(uint32_t),implemented,Constructor-style image-type initialization path.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::~CxImage(),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::Destroy,implemented,Destruction/reset semantics via explicit destroy routine.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::Create(unsigned int,unsigned int,unsigned int,unsigned int),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::Create,implemented,DIB-style allocation metadata initialization and palette setup for indexed images.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::Destroy(),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::Destroy,implemented,Releases image alpha and palette state and resets dimensions/flags.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::Clear(unsigned char),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::Clear,implemented,Fills image bits with caller-provided byte value.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::GetBits(unsigned int),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::GetBits,implemented,Row-pointer access using effective byte-width stride.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::GetSize(),rebuild/core/include/ocr/core/image/cximage_compat.h,CxImageCompat::GetSize,implemented,Returns byte size of image bit buffer.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::GetPalette() const,rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::GetPalette,implemented,Palette pointer access for indexed modes.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::GetPaletteSize(),rebuild/core/include/ocr/core/image/cximage_compat.h,CxImageCompat::GetPaletteSize,implemented,Palette-byte-size query for indexed modes.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::GetNumColors() const,rebuild/core/include/ocr/core/image/cximage_compat.h,CxImageCompat::GetNumColors,implemented,Palette-entry count query.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::SetXDPI(long),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::SetXDpi,implemented,DPI-X metadata setter.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::SetYDPI(long),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::SetYDpi,implemented,DPI-Y metadata setter.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::GetXDPI() const,rebuild/core/include/ocr/core/image/cximage_compat.h,CxImageCompat::GetXDpi,implemented,DPI-X metadata getter.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::GetType() const,rebuild/core/include/ocr/core/image/cximage_compat.h,CxImageCompat::GetType,implemented,Image-type getter.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::GetBpp() const,rebuild/core/include/ocr/core/image/cximage_compat.h,CxImageCompat::GetBpp,implemented,Bits-per-pixel getter.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::GetEffWidth() const,rebuild/core/include/ocr/core/image/cximage_compat.h,CxImageCompat::GetEffWidth,implemented,Effective row-byte-width getter.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::GetDIB() const,rebuild/core/include/ocr/core/image/cximage_compat.h,CxImageCompat::GetDib,implemented,Raw DIB pointer getter for image bits.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::GetWidth() const,rebuild/core/include/ocr/core/image/cximage_compat.h,CxImageCompat::GetWidth,implemented,Image width getter.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::GetHeight() const,rebuild/core/include/ocr/core/image/cximage_compat.h,CxImageCompat::GetHeight,implemented,Image height getter.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::IsValid() const,rebuild/core/include/ocr/core/image/cximage_compat.h,CxImageCompat::IsValid,implemented,Validity-state getter.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::AlphaCreate(),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::AlphaCreate,implemented,Allocates full alpha plane and initializes opaque values.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::AlphaDelete(),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::AlphaDelete,implemented,Deletes alpha plane.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::AlphaIsValid(),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::AlphaIsValid,implemented,Alpha-plane validity query.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::AlphaGetPointer(long,long),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::AlphaGetPointer,implemented,Alpha pointer access at coordinate location.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::AlphaSet(unsigned char),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::AlphaSet,implemented,Uniform alpha fill with implicit alpha-plane creation.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::GetPixelColor(long,long,bool),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::GetPixelColor,implemented,Pixel read path for alpha indexed and 24bpp storage.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::SetPixelColor(long,long,tagRGBQUAD,bool),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::SetPixelColor(long,long,RgbQuad,bool),implemented,Pixel write path supporting optional alpha write.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::SetPixelColor(long,long,unsigned int),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::SetPixelColor(long,long,unsigned int),implemented,RGB-packed overload mapped to BGR in-memory representation.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::SetTransIndex(long),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::SetTransIndex,implemented,Transparent-index metadata setter.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::GetTransIndex() const,rebuild/core/include/ocr/core/image/cximage_compat.h,CxImageCompat::GetTransIndex,implemented,Transparent-index metadata getter.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::SetClrImportant(unsigned int),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::SetClrImportant,implemented,Important-color-count metadata setter.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::Flip(),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::Flip,implemented,Vertical row inversion for bits and alpha planes.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::Rotate180(CxImage*),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::Rotate180,implemented,180-degree rotation into destination image object.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::DrawLine(int,int,int,int,tagRGBQUAD,bool),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::DrawLine,implemented,Bresenham raster line draw into image storage.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::Copy(CxImage const&,bool,bool,bool),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::Copy,implemented,Structured metadata copy with caller-controlled pixel/alpha payload transfer.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CxImage::CreateFromArray(unsigned char*,unsigned int,unsigned int,unsigned int,unsigned int,bool),rebuild/core/src/image/cximage_compat.cpp,CxImageCompat::CreateFromArray,implemented,Import path from external row-stride array with optional vertical flip.

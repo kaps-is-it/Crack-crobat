@@ -1,0 +1,13 @@
+scope,metric,value
+global,total_call_edges_rows,1240695
+global,callee_unknown_rows,177623
+global,callee_non_unique_rows,395070
+global,unique_resolved_rows,668002
+global,file_pair_rows,68
+global,imports_core_pair_rows,3
+ocr_core,total_call_edges_rows,186126
+ocr_core,callee_unknown_rows,91073
+ocr_core,callee_non_unique_rows,61818
+ocr_core,unique_resolved_rows,33235
+ocr_core,file_pair_rows,40
+ocr_core,imports_core_pair_rows,3

@@ -1,0 +1,4 @@
+Acrobat.c filter=lfs diff=lfs merge=lfs -text
+analysis/call_edges.csv filter=lfs diff=lfs merge=lfs -text
+analysis/functions_map.csv filter=lfs diff=lfs merge=lfs -text
+PaperCapture(4).acroplugin/DRS15.c filter=lfs diff=lfs merge=lfs -text

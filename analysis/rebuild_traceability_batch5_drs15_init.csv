@@ -1,0 +1,9 @@
+decompiled_file,decompiled_function,new_file,new_symbol,coverage_status,notes
+PaperCapture(4).acroplugin/DRS15.c,init_drs,rebuild/core/src/init/drs15_init.cpp,Drs15EngineSession::InitDrs,implemented,Session-level resource/environment initialization wrapper for rebuilt OCR core.
+PaperCapture(4).acroplugin/DRS15.c,drs_set_param_segmentation,rebuild/core/src/init/drs15_init.cpp,Drs15EngineSession::SetSegmentationFromProfile,implemented,DPI/script-hint segmentation scaling path aligned with DRS15 parameter derivation intent.
+PaperCapture(4).acroplugin/DRS15.c,drs_set_param_segmentation,rebuild/core/src/init/drs15_init.cpp,Drs15EngineSession::SetSegmentationParams,implemented,Explicit segmentation parameter override path for deterministic runtime tuning.
+PaperCapture(4).acroplugin/DRS15.c,drs_rnnocr_set_languages,rebuild/core/src/init/drs15_init.cpp,Drs15EngineSession::SetLanguages,implemented,Language list setup retained as dedicated session API.
+PaperCapture(4).acroplugin/DRS15.c,drs_rnnocr_is_this_language_set,rebuild/core/src/init/drs15_init.cpp,Drs15EngineSession::IsLanguageSet,implemented,Language membership check utility for dispatch logic and validation.
+PaperCapture(4).acroplugin/DRS15.c,do_ocr,rebuild/core/src/pipeline/drs15_pipeline.cpp,Drs15Pipeline::Run (engine session apply/reset),implemented,Run-time application of init/session segmentation+language state before recognition.
+PaperCapture(4).acroplugin/DRS15.c,drs_reset_entries,rebuild/core/src/init/drs15_init.cpp,Drs15EngineSession::ResetEntries,implemented,Per-run clearing of retained runtime entries and generation tracking.
+PaperCapture(4).acroplugin/DRS15.c,drs_reset_entries,rebuild/core/src/pipeline/drs15_pipeline.cpp,Drs15Pipeline::Run (session reset hook),implemented,Pipeline-level call site that enforces reset-before-run behavior when session is enabled.

@@ -1,0 +1,4 @@
+caller_file,callee_file,is_cross_file,call_count_total,unique_caller_functions,unique_callee_functions,confidence_basis
+PaperCapture(2).acroplugin/OCRLibrary.c,imports/support_c_from_pdf_app_build/AdobePDF417.c,yes,12,5,1,callee function name resolves to exactly one file in functions_map.csv
+imports/support_c_from_pdf_app_build/ImageTool.dylib.c,PaperCapture(1).acroplugin/drsasian2.framework/Versions/A/drsasian2.c,yes,2,1,1,callee function name resolves to exactly one file in functions_map.csv
+imports/support_c_from_pdf_app_build/ImageTool.dylib.c,PaperCapture(3).acroplugin/idrsbarcodeext15.c,yes,1,1,1,callee function name resolves to exactly one file in functions_map.csv

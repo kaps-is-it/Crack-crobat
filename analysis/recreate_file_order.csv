@@ -1,0 +1,43 @@
+work_order,priority_tier,file,ocr_core_need,start_now,rationale
+1,A,PaperCapture(4).acroplugin/DRS15.c,required,yes,"Core OCR pipeline orchestration, recognition, postprocess."
+2,A,PaperCapture(2).acroplugin/OCRLibrary.c,required,yes,OCR core library surface and low-level routines.
+3,A,SaveAsRTF(4).acroplugin/ocr.dylib.c,required,yes,OCR session/API entry points (init/language/engine selection).
+4,A,iDRS15.c,required,yes,Primary DRS runtime with preprocess + recognition support.
+5,A,PaperCapture(1).acroplugin/prepro.framework/Versions/A/prepro.c,required,yes,Dedicated preprocessing framework (binarize/despeckle/etc).
+6,A,PaperCapture(1).acroplugin/drsasian2.framework/Versions/A/drsasian2.c,required,yes,Asian OCR path and language-specific engine behavior.
+7,A,imports/raw_arm64_binaries_from_pdf_extras/DRS15.bin,required,yes,Raw binary oracle for validating reconstructed DRS15 behavior.
+8,A,imports/raw_arm64_binaries_from_pdf_extras/OCRLibrary.bin,required,yes,Raw binary oracle for OCRLibrary ABI/flow validation.
+9,A,imports/raw_arm64_binaries_from_pdf_extras/iDRS15.bin,required,yes,Raw binary oracle for iDRS15 support-path validation.
+10,A,imports/raw_arm64_binaries_from_pdf_extras/ocr.dylib,required,yes,Raw binary oracle for OCR session bridge validation.
+11,A,PaperCapture(3).acroplugin/irisimp.c,important,no,Iris implementation layer used in OCR processing paths.
+12,A,spal.dylib.c,important,no,Platform abstraction/runtime loading used by OCR bridge layer.
+13,A,Scan.c,important,no,Scan-to-OCR ingestion path and OCR-adjacent image flow.
+14,A,ImageConversion.c,important,no,Image transformation/conversion routines used before OCR.
+15,B,imports/support_c_from_pdf_app_build/ImageTool.dylib.c,important,no,Imported image operations module (decode/encode/color transforms/threshold).
+16,B,imports/support_c_from_pdf_app_build/MDKitAdapter.c,important,no,"Imported metadata/image adapter, useful for conversion interoperability."
+17,B,imports/support_c_from_pdf_app_build/ICAScanner.dylib.c,important,no,Imported scanner ingestion/control module for scan-driven OCR flows.
+18,B,idrstiff15.c,important,no,TIFF decode/encode path for OCR input/output.
+19,B,PaperCapture(4).acroplugin/idrsjpeg15.c,important,no,JPEG support for OCR input images.
+20,B,PaperCapture(1).acroplugin/idrspng15.framework/Versions/A/idrspng15.c,important,no,PNG support for OCR input images.
+21,B,PaperCapture(3).acroplugin/idrsjbig215.c,important,no,JBIG2 support for scanned-image OCR inputs.
+22,B,PaperCapture(4).acroplugin/irisjp2k.c,important,no,JPEG2000 support for OCR input images.
+23,B,PaperCapture(2).acroplugin/idrszlib15.c,important,no,Compression utility dependency used by OCR-related modules.
+24,B,imports/support_c_from_pdf_app_build/DataMatrix.c,optional,no,Imported DataMatrix/PMP module; optional unless barcode generation is required.
+25,B,imports/support_c_from_pdf_app_build/QRCode.c,optional,no,Imported QRCode/PMP module; optional unless barcode generation is required.
+26,B,imports/support_c_from_pdf_app_build/AdobePDF417.c,optional,no,Imported PDF417/PMP module; optional unless barcode generation is required.
+27,B,idrsdmtx15.c,optional,no,DataMatrix/barcode support; optional unless barcode OCR is in scope.
+28,B,PaperCapture(2).acroplugin/idrsdmtxbarcodewrapper15.c,optional,no,DataMatrix wrapper glue.
+29,B,PaperCapture(2).acroplugin/ibcode.c,optional,no,Barcode helper module.
+30,B,PaperCapture(1).acroplugin/idrsbarcodewrapper15.framework/Versions/A/idrsbarcodewrapper15.c,optional,no,Barcode wrapper integration.
+31,B,PaperCapture(4).acroplugin/idrsbarcodeextwrapper15.c,optional,no,Barcode extension wrapper integration.
+32,B,PaperCapture(3).acroplugin/idrsbarcodeext15.c,optional,no,Extended barcode module.
+33,C,SaveAsRTF(4).acroplugin/PDFLIB.dylib.c,optional,no,PDF bridge/export utility; not core OCR recognition.
+34,C,SaveAsRTF(2).acroplugin/PdfFlt.flt.c,optional,no,"PDF filter/export stack, outside OCR core."
+35,C,SaveAsRTF(4).acroplugin/SCPdfBridge.c,optional,no,"PDF bridge integration, not required for OCR core model."
+36,C,SaveAsRTF(1).acroplugin/securepdfsdk.dylib.c,optional,no,"Secure PDF SDK integration, outside OCR core."
+37,C,SaveAsRTF(3).acroplugin/SolidConverterSDK_A.c,optional,no,"Converter SDK integration, outside OCR core."
+38,C,SaveAsRTF(4).acroplugin/SolidLanguage.dylib.c,optional,no,Language helper outside direct OCR engine core.
+39,D,format6.c,not_needed_now,no,"General app/runtime decompilation, low OCR-core value."
+40,D,HtmlFlt.flt.c,not_needed_now,no,"HTML export/filter logic, unrelated to OCR core reconstruction."
+41,D,TouchUp.c,not_needed_now,no,"PDF editing/touch-up domain, outside OCR core target."
+42,D,Acrobat.c,not_needed_now,no,Main Acrobat app decompilation; not required for standalone OCR core.

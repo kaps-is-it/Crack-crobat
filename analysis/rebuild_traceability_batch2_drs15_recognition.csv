@@ -1,0 +1,13 @@
+decompiled_file,decompiled_function,new_file,new_symbol,coverage_status,notes
+PaperCapture(4).acroplugin/DRS15.c,do_ocr,rebuild/core/src/recognition/drs15_recognition.cpp,Drs15Recognizer::Run,implemented,Clean top-level orchestration entrypoint for recognition flow.
+PaperCapture(4).acroplugin/DRS15.c,do_ocr,rebuild/core/src/recognition/drs15_recognition.cpp,Drs15Recognizer::Recognize,implemented,Core recognition pipeline on preprocessed data.
+PaperCapture(4).acroplugin/DRS15.c,do_zones_rect,rebuild/core/src/recognition/drs15_recognition.cpp,Drs15Recognizer::RecognizeInRect,implemented,Rectangle-constrained analysis equivalent.
+PaperCapture(4).acroplugin/DRS15.c,drs_sg_ocr,rebuild/core/src/recognition/drs15_recognition.cpp,ExtractComponents + BuildLinesFromBlobs,implemented,Primary segmentation and object-graph build (blob->line->word->zone).
+PaperCapture(4).acroplugin/DRS15.c,drs_dtw_lines,rebuild/core/src/recognition/drs15_recognition.cpp,RunBestAccuracyPath,implemented,Best-accuracy stage with dedicated mode + hook integration.
+PaperCapture(4).acroplugin/DRS15.c,drs_hqocr_lines,rebuild/core/src/recognition/drs15_recognition.cpp,RunHqOcrPostprocessPath,implemented,HQOCR postprocess stage with dedicated mode + hook integration.
+PaperCapture(4).acroplugin/DRS15.c,drs_set_param_segmentation,rebuild/core/include/ocr/core/recognition/drs15_recognition.h,RecognitionOptions,implemented,Segmentation knobs represented in typed options.
+PaperCapture(4).acroplugin/DRS15.c,drs_zn_texts,rebuild/core/src/recognition/drs15_recognition.cpp,BuildLinesFromBlobs,implemented,Page object extraction and zone text grouping.
+PaperCapture(4).acroplugin/DRS15.c,drs_zn_texts_order,rebuild/core/src/recognition/drs15_recognition.cpp,BuildResultText,implemented,Ordered UTF-8 output assembly from line sequence.
+PaperCapture(4).acroplugin/DRS15.c,drs_divide,rebuild/core/src/recognition/drs15_recognition.cpp,RunBestAccuracyPath,partial,Represented as cleanup/merge pass; advanced split logic pending future batch.
+PaperCapture(4).acroplugin/DRS15.c,drs_separ,rebuild/core/src/recognition/drs15_recognition.cpp,RunBestAccuracyPath,partial,Represented as cleanup/merge pass; advanced split logic pending future batch.
+PaperCapture(4).acroplugin/DRS15.c,drs_cleanup,rebuild/core/src/recognition/drs15_recognition.cpp,RunBestAccuracyPath,partial,Represented as cleanup/merge pass; advanced cleanup heuristics pending future batch.

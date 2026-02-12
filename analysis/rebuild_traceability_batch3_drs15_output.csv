@@ -1,0 +1,8 @@
+decompiled_file,decompiled_function,new_file,new_symbol,coverage_status,notes
+PaperCapture(4).acroplugin/DRS15.c,update_drs_result,rebuild/core/src/output/drs15_output.cpp,Drs15OutputBuilder::UpdateResult,implemented,Canonical result update entry for rebuilt pipeline.
+PaperCapture(4).acroplugin/DRS15.c,print_zone,rebuild/core/src/output/drs15_output.cpp,Drs15OutputBuilder::ToJson,implemented,Zone-level structured output serialization.
+PaperCapture(4).acroplugin/DRS15.c,WriteZone,rebuild/core/src/output/drs15_output.cpp,Drs15OutputBuilder::ToJson,implemented,Zone emission path represented as JSON writer.
+PaperCapture(4).acroplugin/DRS15.c,WriteZoneSides,rebuild/core/src/output/drs15_output.cpp,Drs15OutputBuilder::ToJson,partial,Side-level geometry not yet separately emitted; can be added next batch.
+PaperCapture(4).acroplugin/DRS15.c,WriteAltsZone,rebuild/core/src/output/drs15_output.cpp,Drs15OutputBuilder::ToJson,partial,Alternate hypotheses not yet emitted; next output batch target.
+PaperCapture(4).acroplugin/DRS15.c,print_line_and_alternates,rebuild/core/src/output/drs15_output.cpp,Drs15OutputBuilder::ToPlainText,implemented,Line-level text output path.
+PaperCapture(4).acroplugin/DRS15.c,print_word_and_alternates,rebuild/core/src/output/drs15_output.cpp,Drs15OutputBuilder::ToJson,partial,Word text/confidence emitted; alternates pending next batch.

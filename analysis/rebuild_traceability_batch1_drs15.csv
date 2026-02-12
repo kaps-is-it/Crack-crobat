@@ -1,0 +1,13 @@
+decompiled_file,decompiled_function,new_file,new_symbol,coverage_status,notes
+PaperCapture(4).acroplugin/DRS15.c,do_binarize,rebuild/core/src/preprocess/drs15_preprocess.cpp,Drs15Preprocessor::Binarize,implemented,Top-level preprocess orchestration for first clean batch.
+PaperCapture(4).acroplugin/DRS15.c,drs_bi_color2grey,rebuild/core/src/preprocess/drs15_preprocess.cpp,ConvertToGray,implemented,Supports Gray/RGB/BGR input conversion.
+PaperCapture(4).acroplugin/DRS15.c,binarweb,rebuild/core/src/preprocess/drs15_preprocess.cpp,"BuildLocalThresholdMap + ComputeOtsuThreshold + ThresholdByMap",implemented,Adaptive threshold path with local tiles and Otsu fallback.
+PaperCapture(4).acroplugin/DRS15.c,drs_bi_thresh,rebuild/core/src/preprocess/drs15_preprocess.cpp,Drs15Preprocessor::Binarize (global mode),implemented,Global threshold path exposed via options.
+PaperCapture(4).acroplugin/DRS15.c,drs_bi_thresh_do,rebuild/core/src/preprocess/drs15_preprocess.cpp,ThresholdGlobal,implemented,Core global threshold execution.
+PaperCapture(4).acroplugin/DRS15.c,bi_fill_thresh,rebuild/core/src/preprocess/drs15_preprocess.cpp,Drs15Preprocessor::FillUnknownThresholdMap,implemented,Unknown-threshold propagation and directional smoothing.
+PaperCapture(4).acroplugin/DRS15.c,bi_fill_all_unknown_thresh,rebuild/core/src/preprocess/drs15_preprocess.cpp,Drs15Preprocessor::FillUnknownThresholdMap,implemented,Folded into unified threshold-map fill implementation.
+PaperCapture(4).acroplugin/DRS15.c,bi_fill_iterate_near_known_thresh_3x3,rebuild/core/src/preprocess/drs15_preprocess.cpp,Drs15Preprocessor::FillUnknownThresholdMap,implemented,3x3 neighbor propagation logic preserved conceptually.
+PaperCapture(4).acroplugin/DRS15.c,bi_fill_near_known_thresh_min_3x3,rebuild/core/src/preprocess/drs15_preprocess.cpp,Drs15Preprocessor::FillUnknownThresholdMap,implemented,Conservative neighbor-min smoothing preserved conceptually.
+PaperCapture(4).acroplugin/DRS15.c,bi_dropout,rebuild/core/src/preprocess/drs15_preprocess.cpp,ApplyDropout,implemented,Callback-based foreground pixel rejection.
+PaperCapture(4).acroplugin/DRS15.c,drs_bi_setup,rebuild/core/include/ocr/core/preprocess/drs15_preprocess.h,BinarizeOptions,implemented,Parameter object replaces mutable setup struct.
+PaperCapture(4).acroplugin/DRS15.c,drs_bi_set_*,rebuild/core/include/ocr/core/preprocess/drs15_preprocess.h,BinarizeOptions fields,implemented,Setter-family replaced with typed options.

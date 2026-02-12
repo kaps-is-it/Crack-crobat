@@ -1,0 +1,5 @@
+file,size_bytes,file_type,sha256,role,summary
+imports/raw_arm64_binaries_from_pdf_extras/OCRLibrary.bin,1923024,Mach-O 64-bit dynamically linked shared library arm64,82be22ec22bb1d0207ce279f2d9b84290fab58c43378684ce16de5bf88f070c5,ocr_api_runtime_binary,Raw OCRLibrary binary reference for ABI/symbol/runtime validation.
+imports/raw_arm64_binaries_from_pdf_extras/iDRS15.bin,3000672,Mach-O 64-bit dynamically linked shared library arm64,92887927a75334f06075f3eb4a10231c8461c89859c9aeb973c72d2b99594804,drs_support_runtime_binary,Raw iDRS runtime binary reference for support-path validation.
+imports/raw_arm64_binaries_from_pdf_extras/DRS15.bin,16031136,Mach-O 64-bit dynamically linked shared library arm64,154c53df8ca40a25f8d4429900f4b8ab891000f7dd554889021bf841a1547d1c,core_ocr_runtime_binary,Raw runtime binary reference for validating DRS15 behavior vs decompiled code.
+imports/raw_arm64_binaries_from_pdf_extras/ocr.dylib,219392,Mach-O 64-bit dynamically linked shared library arm64,607009bed4e49e660f9e5fcd525ecc036664063ac67d2aea1f68ddcbd6800779,ocr_session_bridge_binary,Raw OCR session bridge binary reference.

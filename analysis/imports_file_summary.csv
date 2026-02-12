@@ -1,0 +1,7 @@
+file,line_count,function_count,named_functions,fun_style_functions,dominant_subsystems,summary
+imports/support_c_from_pdf_app_build/ICAScanner.dylib.c,7232,326,187,139,scan_ingestion_control(326),Scan ingestion/control module; useful for scan-to-OCR pipeline integration.
+imports/support_c_from_pdf_app_build/MDKitAdapter.c,13760,267,85,182,image_metadata_adapter(267),Image/metadata adapter; useful for image import/preprocessing interoperability.
+imports/support_c_from_pdf_app_build/ImageTool.dylib.c,190886,2923,2920,3,image_processing_conversion(2923),"Large image processing utility; useful for conversion, thresholding, and transforms."
+imports/support_c_from_pdf_app_build/DataMatrix.c,16043,402,401,1,barcode_pmp_generator(402),Barcode generation module; optional for OCR-core unless barcode output/interop is required.
+imports/support_c_from_pdf_app_build/QRCode.c,13379,364,363,1,barcode_pmp_generator(364),Barcode generation module; optional for OCR-core unless barcode output/interop is required.
+imports/support_c_from_pdf_app_build/AdobePDF417.c,16052,453,451,2,barcode_pmp_generator(453),Barcode generation module; optional for OCR-core unless barcode output/interop is required.

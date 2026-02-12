@@ -1,0 +1,5 @@
+decompiled_file,decompiled_function,new_file,new_symbol,coverage_status,notes
+PaperCapture(4).acroplugin/DRS15.c,drs_gr_prepro_bar_v,rebuild/core/src/preprocess/drs15_preprocess.cpp,Drs15Preprocessor::GrPreproBarV,implemented,Added vertical bar-preprocess pass with configurable window/lift controls to mirror bar-v cleanup flow.
+PaperCapture(4).acroplugin/DRS15.c,drs_gr_prepro_zone,rebuild/core/src/preprocess/drs15_preprocess.cpp,Drs15Preprocessor::GrPreproZone,implemented,Added zone/tile-level grayscale preprocessing for low-contrast normalization before binarization.
+PaperCapture(4).acroplugin/DRS15.c,drs_gr_prepro,rebuild/core/src/preprocess/drs15_preprocess.cpp,Drs15Preprocessor::GrPrepro,implemented,Added orchestrated preprocess chain (bar-h/bar-v/zone) matching decompiled prepro pipeline structure.
+PaperCapture(4).acroplugin/DRS15.c,drs_binarize,rebuild/core/src/preprocess/drs15_preprocess.cpp,Drs15Preprocessor::Binarize (GrPrepro integration),implemented-integration,Integrated new gr-prepro orchestration into binarization flow with explicit options for bar-v and zone preprocessing.

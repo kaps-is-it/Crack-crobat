@@ -1,0 +1,7 @@
+decompiled_file,decompiled_function,new_file,new_symbol,coverage_status,notes
+SaveAsRTF(4).acroplugin/ocr.dylib.c,InitializeOCREngine,rebuild/core/src/api/ocr_runtime.cpp,OcrRuntime::Initialize,implemented-integration,Runtime facade now orchestrates OCR engine bootstrap and language checks before pipeline execution.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,CloseOCRSession,rebuild/core/src/api/ocr_runtime.cpp,OcrRuntime::Close,implemented-integration,Runtime facade now exposes deterministic session close/reset lifecycle entry.
+SaveAsRTF(4).acroplugin/ocr.dylib.c,GetOCRLangs,rebuild/core/src/api/ocr_runtime.cpp,OcrRuntime::ProcessImage (available_languages),implemented-integration,Runtime result surface now carries active language list from OCR session bridge.
+PaperCapture(4).acroplugin/DRS15.c,do_autolang,rebuild/core/src/api/ocr_runtime.cpp,OcrRuntime::ProcessImage -> Drs15Pipeline::Run,implemented-integration,Runtime facade now executes orientation/script-driven auto-dispatch path end-to-end through pipeline.
+PaperCapture(4).acroplugin/DRS15.c,do_ocr,rebuild/core/src/api/ocr_runtime.cpp,OcrRuntime::ProcessImage -> Drs15Pipeline::Run,implemented-integration,Runtime facade provides single-call OCR processing entry over preprocess/recognize/postprocess/output stages.
+PaperCapture(4).acroplugin/DRS15.c,init_drs,rebuild/core/src/api/ocr_runtime.cpp,OcrRuntime::Initialize (engine_session_.InitDrs),implemented-integration,Runtime initialization can preload resource/session environment for production-like repeated processing.

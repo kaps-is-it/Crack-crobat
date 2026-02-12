@@ -1,0 +1,35 @@
+stage,stage_label,entry_role,file,function_name,start_line,end_line,line_count,subsystem,confidence,confidence_tier,shortlist_score,rationale
+01_init_api,Init/API,engine_loader,SaveAsRTF(4).acroplugin/ocr.dylib.c,safelyInitOcrEngine,3285,3332,48,ocr_api_session,0.95,high,73.8110,Loads OCR dynamic interface safely
+01_init_api,Init/API,api_bootstrap,SaveAsRTF(4).acroplugin/ocr.dylib.c,InitializeOCREngine,141,279,139,ocr_api_session,0.95,high,71.5560,Public OCR engine initialization entry
+01_init_api,Init/API,language_config,PaperCapture(4).acroplugin/DRS15.c,drs_rnnocr_set_languages,506539,506552,14,recognition_postprocess,0.95,high,68.9881,Language selection for RNN OCR
+01_init_api,Init/API,state_reset,PaperCapture(4).acroplugin/DRS15.c,drs_reset_entries,52718,52941,224,general_runtime_or_bridge,0.80,medium-high,76.6221,Global OCR state reset before runs
+01_init_api,Init/API,resource_init,PaperCapture(4).acroplugin/DRS15.c,init_drs,1293091,1293212,122,general_runtime_or_bridge,0.80,medium-high,71.3381,DRS engine resource init
+01_init_api,Init/API,segmentation_config,PaperCapture(4).acroplugin/DRS15.c,drs_set_param_segmentation,34501,34670,170,general_runtime_or_bridge,0.80,medium-high,70.0418,Core segmentation parameter setup
+02_preprocess,Preprocess,preprocess_orchestrator,PaperCapture(4).acroplugin/DRS15.c,do_binarize,36192,36464,273,preprocess_binarization,0.95,high,82.3079,Main OCR preprocessing/binzarization entry
+02_preprocess,Preprocess,noise_reduction,PaperCapture(4).acroplugin/DRS15.c,drs_gr_smooth2,173336,174456,1121,preprocess_binarization,0.95,high,78.7362,Smoothing/denoise pass
+02_preprocess,Preprocess,deskew,PaperCapture(4).acroplugin/DRS15.c,drs_gr_deskew,177319,177600,282,preprocess_binarization,0.95,high,75.3300,Image deskew preprocessing stage
+02_preprocess,Preprocess,threshold_solver,PaperCapture(4).acroplugin/DRS15.c,bi_fill_all_unknown_thresh,63212,63522,311,preprocess_binarization,0.90,high,79.1997,Threshold propagation stage
+02_preprocess,Preprocess,binarization_api,PaperCapture(4).acroplugin/DRS15.c,drs_binarize,11,99,89,preprocess_binarization,0.90,high,73.5663,Binarization API wrapper
+02_preprocess,Preprocess,grayscale_transform,PaperCapture(4).acroplugin/DRS15.c,drs_bi_color2grey,72219,72593,375,general_runtime_or_bridge,0.80,medium-high,78.9302,Color-to-grey conversion for OCR
+03_orientation_script,Orientation/Script,orientation_entry,PaperCapture(4).acroplugin/DRS15.c,recognize_alphabet_and_orientation,100,298,199,orientation_script_detection,0.95,high,75.0809,Pre-recognition alphabet/orientation decision
+03_orientation_script,Orientation/Script,latin_detector,PaperCapture(4).acroplugin/DRS15.c,get_latin_alphabet,745660,745755,96,orientation_script_detection,0.90,high,79.1160,Latin alphabet branch
+03_orientation_script,Orientation/Script,alphabet_selector,PaperCapture(4).acroplugin/DRS15.c,get_alphabet,746591,746835,245,orientation_script_detection,0.90,high,77.9031,Alphabet selection dispatch
+03_orientation_script,Orientation/Script,alphabet_env_init,iDRS15.c,LoadAlphabetEnvironment,176593,177429,837,orientation_script_detection,0.90,high,73.9198,Loads alphabet resources
+04_recognition,Recognition,recognition_master,PaperCapture(4).acroplugin/DRS15.c,do_ocr,32517,33434,918,recognition_postprocess,0.95,high,81.3908,Main OCR orchestrator
+04_recognition,Recognition,recognition_arabic,PaperCapture(4).acroplugin/DRS15.c,do_arabicocr_rnn,35425,36138,714,recognition_postprocess,0.95,high,80.6968,Arabic/Farsi RNN OCR branch
+04_recognition,Recognition,recognition_asian,PaperCapture(4).acroplugin/DRS15.c,do_asianocr,28258,28945,688,recognition_postprocess,0.95,high,80.6225,Asian OCR branch
+04_recognition,Recognition,line_recognizer,PaperCapture(4).acroplugin/DRS15.c,drs_dtw_lines,337800,338670,871,recognition_postprocess,0.95,high,80.5346,Line-level OCR decoding
+04_recognition,Recognition,hqocr_handoff,PaperCapture(4).acroplugin/DRS15.c,drs_hqocr_lines,817,849,33,recognition_postprocess,0.80,medium-high,0.0000,HQOCR post-read handoff
+05_postprocess,Postprocess,latin_reprocess,PaperCapture(4).acroplugin/DRS15.c,reprocess_latin_zones,1307758,1308242,485,recognition_postprocess,0.95,high,78.0303,Latin cleanup and substitution
+05_postprocess,Postprocess,word_reprocess,PaperCapture(4).acroplugin/DRS15.c,reprocess_words_with_low_confidence_level,1933,2429,497,recognition_postprocess,0.80,medium-high,71.8497,Word-level confidence reprocessing
+05_postprocess,Postprocess,line_update,PaperCapture(4).acroplugin/DRS15.c,reprocess_one_line_and_update_results,4307,4482,176,recognition_postprocess,0.80,medium-high,69.2836,Single-line replacement + result update
+05_postprocess,Postprocess,word_update,PaperCapture(4).acroplugin/DRS15.c,reprocess_words_and_update_results,6769,6946,178,recognition_postprocess,0.80,medium-high,69.1750,Word replacement + result update
+05_postprocess,Postprocess,line_reprocess,PaperCapture(4).acroplugin/DRS15.c,reprocess_full_lines_with_low_confidence_level,1709,1932,224,recognition_postprocess,0.80,medium-high,0.0000,Full-line confidence reprocessing
+05_postprocess,Postprocess,hqocr_postprocess_run,PaperCapture(4).acroplugin/DRS15.c,run,871,980,110,general_runtime_or_bridge,0.70,medium,0.0000,HQOCR postprocess execution
+06_output_structures,Output,ocr_result_release,PaperCapture(4).acroplugin/DRS15.c,drs_asianocr_delete_ocr_result,505118,505133,16,recognition_postprocess,0.95,high,72.3155,OCR result object release
+06_output_structures,Output,ocr_result_create,PaperCapture(4).acroplugin/DRS15.c,drs_asianocr_create_ocr_result,505102,505117,16,recognition_postprocess,0.95,high,69.6815,OCR result object creation
+06_output_structures,Output,result_builder,PaperCapture(4).acroplugin/DRS15.c,build_ocr_result_from_activations_and_computed_blobs,736136,736836,701,recognition_postprocess,0.80,medium-high,70.7836,Builds OCR result from activations + blobs
+06_output_structures,Output,line_result_push,PaperCapture(4).acroplugin/DRS15.c,push_line_result_in_ocr_result_only_one_blob,737506,737682,177,recognition_postprocess,0.80,medium-high,67.8175,Pushes line result into OCR output structure
+06_output_structures,Output,word_image_export,PaperCapture(4).acroplugin/DRS15.c,create_image_of_words_from_blobs,3215,3628,414,recognition_postprocess,0.80,medium-high,63.7280,Creates word image snippets from blob set
+06_output_structures,Output,blob_export,PaperCapture(4).acroplugin/DRS15.c,push_all_drs_blobs_with_properties_all_lines,1640,1708,69,recognition_postprocess,0.80,medium-high,62.2935,Exports all blob properties
+06_output_structures,Output,result_update,PaperCapture(4).acroplugin/DRS15.c,update_drs_result,4550,4605,56,general_runtime_or_bridge,0.60,medium,0.0000,Commit reprocessed text into result
