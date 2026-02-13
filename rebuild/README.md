@@ -8,9 +8,11 @@ The rebuilt OCR core is now integrated end-to-end with:
 - init/session lifecycle
 - preprocess (`binarize`, `smooth2`, `deskew`)
 - orientation/script detection + dispatch
-- recognition branches (standard, arabic-rnn path, asian path) + layout-aware multi-zone ordering path
-- postprocess (line/word/latin-zone reprocess)
-- output/result lifecycle + JSON/plain text emitters + blob/word bbox export APIs
+- recognition branches (standard, arabic-rnn path, asian path) + layout-aware multi-zone ordering + delimiter split + column-major reorder path + cross-zone line stitch + advanced divide/separ/cleanup path
+- postprocess (line/word/latin-zone reprocess + structural line/zone merge + lexical fragment merge/repair + bucketed dictionary-like line rescore + alternate ranking merge)
+- recognition fallback/rescore (TUV-like word fallback + DTW-like line/word rebuild + script-aware nn-style refine + language-coherence guard/refine)
+- pipeline script-branch fallback compare (Arabic/Asian primary branch vs refined standard fallback) + zone-aware line-vote reconciliation
+- output/result lifecycle + JSON/plain text emitters + blob/word bbox export APIs + debug/root/trace reports
 - image bridge + `CxImage`/`CxDrawImage` compatibility layers
 - runtime facade API (`OcrRuntime`) for production-style single-call execution
 
@@ -633,3 +635,501 @@ Current clean behavior:
 - Added per-word blob JSON payload emission (`text`, `bbox`, optional `confidence`, optional `alternatives`) when blob details are enabled
 - Added per-line `word_image_boxes` emission for downstream image/draw bridge consumers
 - Extended output tests for blob-detail JSON emission and word/blob bbox export APIs (including invalid-index guards)
+
+
+## Batch 25 (postprocess structural merge parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/postprocess/drs15_postprocess.h`
+- `core/src/postprocess/drs15_postprocess.cpp`
+- `tests/test_drs15_postprocess.cpp`
+
+This batch extends postprocess structural parity coverage around:
+- `drs_zn_lines_merge`
+- `merge_lines`
+- `merge_lines_of_accents`
+- `drs_zn_merge_text_zones`
+- `merge_vertical_zones_delimiter`
+- `merge_horizontal_zones_delimiter`
+- `merge_sort_alternates<ocr::Word>`
+- `merge_sort_alternates<ocr::Blob>`
+
+Current clean behavior:
+- Added configurable adjacent-line merge pass (`MergeAdjacentLines`) with vertical-gap/x-alignment guards and accent-like line folding
+- Added line payload merge semantics (`MergeLinePayload`) that preserve/rebuild word streams, geometry, confidence, and update-source metadata
+- Added neighboring text-zone merge pass (`MergeTextZones`) for horizontal/vertical delimiter-like adjacency
+- Added alternate dedupe/sort/trim pass (`MergeSortAlternates`) for line/word/blob alternatives with confidence-priority ordering
+- Added postprocess stats for structural/alternate merges (`lines_merged`, `zones_merged`, `alternatives_merged`)
+- Added counter/id recomputation after structural merges to keep output metadata consistent
+- Extended postprocess tests for line+zone merge behavior and alternate merge-sort behavior
+
+
+## Batch 26 (output debug/root parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/output/drs15_output.h`
+- `core/src/output/drs15_output.cpp`
+- `tests/test_drs15_output.cpp`
+
+This batch extends output/debug parity coverage around:
+- `print_replaced_lines`
+- `print_drs_solution_in_current_debug_dir`
+- `getRootsOutput`
+
+Current clean behavior:
+- Added replacement-log report API (`PrintReplacedLines`) over applied update records with old/new text and confidence/source details
+- Added structured debug dump API (`PrintDrsSolutionInCurrentDebugDir`) containing zone/line/word summaries and replacement section
+- Added roots export API (`GetRootsOutput`) returning per-word canonical root text with distinct alternative/fallback roots
+- Extended output tests for replacement report emission, debug solution dump structure, and roots-output API behavior (including invalid-argument path)
+
+
+## Batch 27 (recognition TUV/DTW fallback parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch extends recognition fallback parity coverage around:
+- `drs_tuv_ocr_find`
+- `drs_tuv_find_line1`
+- `drs_dtw_word`
+- fallback integration in `do_ocr` flow
+
+Current clean behavior:
+- Added configurable TUV-style word fallback controls:
+  - `enable_tuv_word_fallback`
+  - `tuv_word_confidence_threshold`
+  - `max_tuv_words_per_line`
+  - `min_fallback_confidence_gain`
+  - `recognizer_expansion_px`
+- Added bounded recognizer re-query path for weak words/blobs (expanded bbox probes clamped to image bounds), with token normalization and confidence/quality scoring
+- Added DTW-style line/word fallback controls:
+  - `enable_dtw_word_rebuild`
+  - `enable_dtw_line_recovery`
+  - `tuv_line_confidence_threshold`
+  - `dtw_word_gap_px`
+- Added dense-line word-boundary rebuild pass from line blobs (`RunDtwWordAndLineFallback`) and weak-text recovery path
+- Integrated fallback orchestration in `RecognizeInRect` after mode-specific recognition passes and before zone ordering/counter+metadata rebuild
+- Extended recognition tests for:
+  - placeholder-word rescue via TUV fallback
+  - dense tall-line word splitting via DTW word rebuild
+
+
+## Batch 28 (recognition script-aware nn refine parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch extends recognition parity coverage around:
+- `nnrecogn`
+- `drs_sg_asianocr`
+- script-coherence candidate scoring paths
+
+Current clean behavior:
+- Added script hint model (`RecognitionScriptHint`) carried in recognition options
+- Added nn-style low-confidence word refinement pass (`RunNnWordRefinement`) that evaluates candidate texts from word/blob alternatives plus normalization candidates
+- Added script-sensitive candidate scoring (`ScriptTextScore`, `CandidateRefineScore`) with per-script heuristics for Latin/Arabic/Asian hints
+- Added script-sensitive line shaping pass (`RunScriptSensitiveLineRefine`) including Asian dense single-char word merge behavior
+- Integrated script-aware refine orchestration (`RunScriptAwareRefine`) after dtw/tuv fallback and before final zone ordering
+- Extended recognition tests for:
+  - Latin confusion normalization via nn refine
+  - script-sensitive Asian line merge behavior
+
+
+## Batch 29 (pipeline script-branch fallback compare expansion)
+
+Implemented modules:
+- `core/include/ocr/core/pipeline/drs15_pipeline.h`
+- `core/src/pipeline/drs15_pipeline.cpp`
+- `tests/test_drs15_pipeline.cpp`
+
+This batch extends pipeline orchestration parity around:
+- arabic/asian branch fallback strategy in `do_ocr`-style dispatch
+- orientation-to-recognition script propagation
+
+Current clean behavior:
+- Added orientation family to recognition script-hint propagation (`ScriptHintFromFamily`)
+- Added branch quality scoring (`ComputeResultQuality`) and fallback decision policy (`ShouldUseFallbackResult`)
+- Added configurable script-branch fallback controls:
+  - `enable_script_branch_fallback_compare`
+  - `branch_fallback_min_quality_gain`
+  - `branch_fallback_prefer_longer_text_on_tie`
+- Added Arabic and Asian branch compare flow: run primary script branch, run refined standard fallback, then select by quality/tie policy
+- Added pipeline telemetry fields:
+  - `used_script_branch_fallback`
+  - `primary_branch_quality`
+  - `fallback_branch_quality`
+- Extended pipeline tests for branch-quality telemetry and fallback-toggle behavior
+
+
+## Batch 30 (recognition language-coherence parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch extends recognition parity coverage around:
+- `get_alphabet`
+- `get_latin_alphabet`
+- `drs_dec_check_alphabet`
+
+Current clean behavior:
+- Added line-level alphabet scorecard model (`BuildAlphabetScorecard`) with dominant/secondary script scoring and mixed-ratio detection.
+- Added coherence scoring/guard path (`LineContextCandidateScore`, `ComputeLineCoherenceScore`) for candidate selection stability.
+- Added line-level language-coherence refine pass (`RunLanguageCoherenceRefine`) with:
+  - mixed-script conflict gating (`line_mixed_script_ratio_threshold`)
+  - confidence guard (`line_redecode_confidence_threshold`)
+  - bounded weak-word re-decode (`max_line_redecode_words`, `enable_line_redecode_guard`)
+  - per-line improvement gate (`line_coherence_min_gain`)
+- Integrated coherence pass in `RecognizeInRect` after dtw/tuv/script-aware refine and before zone ordering.
+- Added recognition tests for:
+  - Latin mixed-alphabet line repair (`TestLanguageCoherenceLatinLineRepair`)
+  - line re-decode guard (`TestLanguageCoherenceLineRedecodeGuard`)
+
+
+## Batch 31 (postprocess lexical merge/repair parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/postprocess/drs15_postprocess.h`
+- `core/src/postprocess/drs15_postprocess.cpp`
+- `tests/test_drs15_postprocess.cpp`
+
+This batch extends postprocess parity coverage around:
+- `drs_dec_merge_word`
+- `drs_al_part_merge`
+- confidence-aware lexical fix-up paths
+
+Current clean behavior:
+- Added word-fragment adjacency merge pass (`MergeWordFragments`) with geometry/text guards and merged-word alternative propagation.
+- Added fragment text fusion helpers (`MergeFragmentWordText`, `MergeWordPayload`) for hyphenated and short lexical piece reconstruction.
+- Added confidence-aware lexical repair pass (`RepairLexicalConfusions`) with bounded budget (`max_lexical_repairs`) and gain threshold (`lexical_repair_min_gain`).
+- Added lexical candidate ranking (`LexicalCandidateScore`) and candidate dedupe path for repair decisions.
+- Extended postprocess stats with:
+  - `word_fragments_merged`
+  - `lexical_repairs_applied`
+- Added postprocess tests for:
+  - fragment merge behavior (`TestMergeWordFragments`)
+  - lexical confusion repair behavior (`TestLexicalConfidenceRepair`)
+
+
+## Batch 32 (pipeline branch-vote reconciliation parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/pipeline/drs15_pipeline.h`
+- `core/src/pipeline/drs15_pipeline.cpp`
+- `tests/test_drs15_pipeline.cpp`
+
+This batch extends pipeline parity coverage around:
+- branch-level reconcile behavior in `do_ocr` style dispatch
+- Arabic/Asian fallback branch compare enrichment
+
+Current clean behavior:
+- Added optional line-vote reconciliation controls:
+  - `enable_branch_line_vote_reconcile`
+  - `branch_line_vote_min_confidence_gain`
+  - `branch_line_vote_min_quality_gain`
+  - `branch_line_vote_max_lines`
+- Added line-level reconcile helpers (`GetLineByGlobalIndex`, `GetMutableLineByGlobalIndex`) and reconcile engine (`ReconcileBranchLines`)
+- Added recognition metadata rebuild helper (`RebuildRecognitionResultMetadata`) for post-reconcile consistency
+- Integrated reconcile path when full fallback is not selected, with quality gate and telemetry
+- Added pipeline telemetry fields:
+  - `used_branch_line_reconcile`
+  - `reconciled_line_count`
+  - `reconciled_branch_quality`
+- Extended pipeline tests for explicit branch line-vote reconcile path behavior
+
+
+## Batch 33 (postprocess dictionary-rescore parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/postprocess/drs15_postprocess.h`
+- `core/src/postprocess/drs15_postprocess.cpp`
+- `tests/test_drs15_postprocess.cpp`
+
+This batch extends postprocess parity coverage around:
+- low-confidence line lexical rescoring in HQ-style passes
+- in-document lexicon-guided candidate recovery
+
+Current clean behavior:
+- Added dictionary-rescore controls:
+  - `enable_line_dictionary_rescore`
+  - `max_dictionary_rescore_lines`
+  - `dictionary_rescore_min_line_confidence`
+  - `dictionary_rescore_min_gain`
+- Added in-document lexicon builder (`BuildDictionaryLexicon`) from high-confidence words and alternatives
+- Added bounded neighbor search (`IsEditDistanceAtMostOne`, `FindDictionaryNeighbor`) for weak token recovery
+- Added line-level dictionary rescore stage (`RescoreLinesWithDictionary`) with updater-backed word replacements
+- Extended postprocess stats with:
+  - `dictionary_lines_rescored`
+  - `dictionary_word_repairs`
+- Extended postprocess tests for dictionary-rescore behavior on low-confidence mixed-alnum tokens
+
+
+## Batch 34 (recognition advanced divide/separ/cleanup parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+
+This batch extends recognition parity coverage around:
+- `drs_divide`
+- `drs_separ`
+- `drs_cleanup`
+- `drs_dec_check_in_same_alphabet`
+
+Current clean behavior:
+- Added advanced divide controls (`divide_max_parts`, `divide_min_blob_width`) and text-aware multi-part split heuristics in `DivideWideBlobsInWord`
+- Added stronger overlap separation controls (`separ_min_overlap_px`, `separ_max_shift_px`) and residual-overlap split handling in `SeparateTouchingBlobsInWord`
+- Added richer cleanup controls:
+  - `cleanup_merge_diacritics`
+  - `cleanup_diacritic_max_area`
+  - `cleanup_diacritic_max_distance_px`
+  - `cleanup_preserve_terminal_punctuation`
+- Added diacritic-to-base merge and stronger tiny-noise filtering in `CleanupWordBlobs`
+- Added explicit same-alphabet ratio scoring (`SameAlphabetRatio`) and gating in nn/coherence candidate selection paths via `same_alphabet_min_ratio`
+
+
+## Batch 35 (recognition zone-delimiter split parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch extends recognition layout parity coverage around:
+- `drs_fo_zones_div_xm`
+- delimiter-driven zone division in layout mode
+
+Current clean behavior:
+- Added delimiter-split controls:
+  - `enable_zone_delimiter_split`
+  - `zone_delimiter_split_min_gap_px`
+  - `zone_delimiter_split_min_lines`
+  - `zone_delimiter_split_max_children`
+- Added delimiter split engine (`SplitZoneByDelimiterGap`) with vertical-first and horizontal fallback cut strategy.
+- Integrated split pass into `BuildZonesWithLayoutFromBlobs` so a merged layout zone can be divided again by strong delimiter gaps before zone-count limiting.
+- Added zone-geometry rebuild helper (`ComputeZoneBBoxFromLines`) to keep split-child bbox consistency.
+- Extended recognition tests with `TestZoneDelimiterSplit` for high-padding merge + delimiter re-split behavior.
+
+
+## Batch 36 (output alternative hierarchy parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/output/drs15_output.h`
+- `core/src/output/drs15_output.cpp`
+- `tests/test_drs15_output.cpp`
+
+This batch extends output parity coverage around:
+- `WriteAltsZone`
+- `print_line_and_alternates`
+- `print_word_and_alternates`
+
+Current clean behavior:
+- Added alternate hierarchy controls:
+  - `max_alternates_per_node`
+  - `sort_alternates_by_source_weight`
+  - `include_alternate_provenance`
+- Added source-weighted alternative ranking/dedupe pipeline (`BuildRankedAlternatives`) with node-level cap enforcement.
+- Extended alternatives JSON emission to include optional provenance fields:
+  - `score`
+  - `source_weight`
+- Applied ranking/provenance emission consistently for line, word, and blob alternatives.
+- Extended output tests with `TestAlternativeProvenanceAndLimit`.
+
+
+## Batch 37 (pipeline zone-aware branch reconcile parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/pipeline/drs15_pipeline.h`
+- `core/src/pipeline/drs15_pipeline.cpp`
+- `tests/test_drs15_pipeline.cpp`
+
+This batch extends pipeline branch reconcile parity around:
+- zone-aligned reconciliation in `do_ocr`-style branch compare
+- ambiguity/conflict telemetry during branch-line adoption
+
+Current clean behavior:
+- Added zone-aware reconcile controls:
+  - `enable_zone_aware_line_reconcile`
+  - `zone_reconcile_min_zone_iou`
+  - `zone_reconcile_min_zone_vertical_overlap`
+  - `zone_reconcile_min_line_iou`
+  - `zone_reconcile_min_line_vertical_overlap`
+  - `zone_reconcile_allow_global_fallback`
+  - `zone_reconcile_max_zone_pairs`
+- Added geometric zone pairing (`BuildZonePairMapping`) and per-zone line matching (`ReconcileBranchLinesZoneAware`) with IoU/overlap/center-alignment gates.
+- Added global fallback reconcile helper (`ReconcileBranchLinesByGlobalIndex`) to preserve deterministic behavior when zone matching is unavailable.
+- Extended reconcile telemetry in pipeline result:
+  - `used_zone_aware_reconcile`
+  - `reconciled_zone_pairs`
+  - `reconcile_conflict_count`
+- Extended pipeline tests for:
+  - zone-aware reconcile telemetry path
+  - explicit global-only reconcile mode (`enable_zone_aware_line_reconcile=false`)
+
+
+## Batch 38 (postprocess bucketed dictionary parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/postprocess/drs15_postprocess.h`
+- `core/src/postprocess/drs15_postprocess.cpp`
+- `tests/test_drs15_postprocess.cpp`
+
+This batch extends postprocess dictionary parity around:
+- script/class-routed dictionary rescoring
+- bounded neighbor recovery with fallback-bucket tracing
+
+Current clean behavior:
+- Added bucketed dictionary controls:
+  - `enable_dictionary_bucket_routing`
+  - `dictionary_allow_cross_bucket_fallback`
+  - `dictionary_bucket_min_entries`
+  - `dictionary_rescore_max_edit_distance`
+  - `dictionary_bucket_bonus`
+  - `dictionary_neighbor_bonus`
+  - `dictionary_neighbor_confidence_bonus`
+- Added UTF-8 aware token classification and bucket routing:
+  - latin / numeric / arabic / asian / mixed / other
+  - primary-bucket lookup with optional cross-bucket fallback expansion
+- Replaced fixed one-edit neighbor lookup with bounded edit-distance matcher (`IsEditDistanceWithin`) and bucket-local neighbor search (`FindDictionaryNeighbor`).
+- Extended dictionary rescore with candidate metadata for dictionary/bucket/fallback provenance and improved candidate expansion behavior.
+- Extended postprocess stats:
+  - `dictionary_bucket_repairs`
+  - `dictionary_fallback_repairs`
+- Extended postprocess tests for:
+  - bucket-routed dictionary repair counters
+  - strict-vs-fallback bucket toggle behavior
+
+
+## Batch 39 (recognition multi-column ordering parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch extends recognition ordering parity around:
+- `drs_zn_zones_sort_order`
+- column-oriented zone sequencing for dense layout pages
+
+Current clean behavior:
+- Added column-order controls:
+  - `enable_column_major_zone_order`
+  - `column_order_x_gap_px`
+  - `column_order_min_zones`
+  - `column_order_min_columns`
+  - `column_order_min_zones_per_column`
+  - `column_order_max_columns`
+  - `column_order_require_balanced_columns`
+- Added column clustering/reliability pipeline:
+  - `TrySortZonesByColumnLayout`
+  - `IsColumnOrderingReliable`
+  - confidence-gated fallback to existing row-aware ordering when layout is ambiguous
+- Integrated ordering into recognition run path (`RecognizeInRect`) with options-aware sorting.
+- Updated API ordering (`ZoneOrdering`) to route through unified ordering engine using default options.
+- Extended recognition tests for:
+  - explicit column-major zone ordering API behavior
+  - runtime toggle parity (`enable_column_major_zone_order=true/false`) with expected text-order differences
+
+
+## Batch 40 (output debug trace export parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/output/drs15_output.h`
+- `core/src/output/drs15_output.cpp`
+- `tests/test_drs15_output.cpp`
+
+This batch extends output/debug parity around:
+- debug solution/replace trace visibility
+- structured JSON trace exports
+
+Current clean behavior:
+- Added trace output controls:
+  - `include_debug_trace`
+  - `include_trace_zone_metrics`
+  - `include_trace_update_source_summary`
+  - `include_trace_update_records`
+  - `max_trace_update_records`
+  - `max_trace_zone_words`
+- Added JSON `trace` payload emission (`AppendTraceJson`) with:
+  - summary counters (zones/lines/words/blobs/update totals)
+  - optional per-zone metrics (counts, avg confidence, sampled words)
+  - optional update-source aggregation by source class
+  - optional bounded update-trace records with truncation count
+- Kept default JSON shape stable when trace output is disabled.
+- Extended output tests for:
+  - trace payload presence and key fields
+  - trace subsection toggles and absence checks
+
+
+## Batch 41 (recognition cross-zone line stitching parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch extends recognition structural parity around:
+- cross-zone split-line recovery in dense layouts
+- zone-adjacent line merge behavior (`drs_zn_lines_merge` style)
+
+Current clean behavior:
+- Added cross-zone stitch controls:
+  - `enable_cross_zone_line_stitch`
+  - `cross_zone_stitch_max_vertical_gap_px`
+  - `cross_zone_stitch_max_horizontal_gap_px`
+  - `cross_zone_stitch_min_vertical_overlap`
+  - `cross_zone_stitch_max_merges`
+- Added line-pair gating and merge path:
+  - `IsLikelyCrossZoneLinePair`
+  - `StitchCrossZoneLines`
+  - left-to-right word merge + geometry/text recompute
+- Integrated stitch pass into recognition flow after zone ordering with post-merge re-sort stability.
+- Extended recognition tests for:
+  - cross-zone stitch toggle behavior (`enable_cross_zone_line_stitch=true/false`)
+  - merged text parity (`"hel lo"`) and zone-count contraction after stitch
+
+
+## Batch 42 (output rooted-hypothesis and alt-graph parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/output/drs15_output.h`
+- `core/src/output/drs15_output.cpp`
+- `tests/test_drs15_output.cpp`
+
+This batch extends output hypothesis parity around:
+- root candidate export (`getRootsOutput` family)
+- line/word alternate graph surfaces
+
+Current clean behavior:
+- Added root/alt graph controls:
+  - `include_root_hypothesis_graph`
+  - `include_line_alt_graph`
+  - `max_root_hypotheses_per_word`
+  - `max_line_alt_candidates`
+- Added ranked root hypothesis graph payload (`root_graph`) with per-word candidates from:
+  - word base text
+  - word alternates
+  - blob text + blob alternates
+- Added line-level alternative graph payload (`line_alt_graph`) combining:
+  - line alternatives
+  - bounded word-replacement candidates from top word alternates
+- Kept both payloads default-off to preserve existing JSON shape unless explicitly enabled.
+- Extended output tests for:
+  - root graph serialization presence/fields
+  - line alt graph serialization and candidate inclusion checks
+
+
+## Next queued long-run batches
+
+- **Batch 43 (planned): pipeline/page-level trace propagation parity deepening**
+  - Target: propagate recognition/output trace metadata through pipeline/session layers.
+  - Scope: stage trace carry-through fields, branch trace merge policy, and runtime-facing trace surfaces.
+
+- **Batch 44 (planned): postprocess graph-aware correction parity deepening**
+  - Target: consume root/alt graph signals in lexical and dictionary repair passes.
+  - Scope: graph-informed candidate ranking hooks, bounded correction budgets, and parity tests.

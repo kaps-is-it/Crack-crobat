@@ -201,6 +201,369 @@ bool TestLatinZoneReprocess() {
   return true;
 }
 
+bool TestMergeAdjacentLinesAndZones() {
+  RecognitionResult result;
+
+  Zone zone_left;
+  zone_left.bbox = {0, 0, 70, 50};
+  Line l1;
+  l1.bbox = {4, 6, 30, 10};
+  l1.confidence = 0.81f;
+  Word l1w;
+  l1w.bbox = {4, 6, 30, 10};
+  l1w.text = "line";
+  l1w.confidence = 0.81f;
+  l1.words.push_back(l1w);
+  l1.text = "line";
+
+  Line l2;
+  l2.bbox = {6, 18, 26, 8};
+  l2.confidence = 0.75f;
+  Word l2w;
+  l2w.bbox = {6, 18, 26, 8};
+  l2w.text = "merge";
+  l2w.confidence = 0.75f;
+  l2.words.push_back(l2w);
+  l2.text = "merge";
+  zone_left.lines.push_back(l1);
+  zone_left.lines.push_back(l2);
+
+  Zone zone_right;
+  zone_right.bbox = {44, 4, 34, 24};
+  Line r1;
+  r1.bbox = {44, 8, 30, 10};
+  r1.confidence = 0.84f;
+  Word r1w;
+  r1w.bbox = {44, 8, 30, 10};
+  r1w.text = "zone";
+  r1w.confidence = 0.84f;
+  r1.words.push_back(r1w);
+  r1.text = "zone";
+  zone_right.lines.push_back(r1);
+
+  result.zones.push_back(zone_left);
+  result.zones.push_back(zone_right);
+
+  PostprocessOptions options;
+  options.enable_latin_zone_reprocess = false;
+  options.enable_full_line_reprocess = false;
+  options.enable_word_reprocess = false;
+  options.enable_line_merge = true;
+  options.enable_text_zone_merge = true;
+  options.enable_alternative_merge_sort = false;
+  options.max_line_merge_gap_px = 6;
+  options.max_zone_merge_gap_px = 10;
+
+  PostprocessStats stats;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&result, options, &stats)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(result.zones.size(), 1u);
+  EXPECT_EQ(result.zones[0].lines.size(), 2u);
+  EXPECT_TRUE(result.utf8_text.find("line merge") != std::string::npos);
+  EXPECT_TRUE(result.utf8_text.find("zone") != std::string::npos);
+  EXPECT_TRUE(stats.lines_merged > 0);
+  EXPECT_TRUE(stats.zones_merged > 0);
+  return true;
+}
+
+bool TestMergeSortAlternates() {
+  RecognitionResult result;
+  Zone zone;
+  Line line;
+  line.bbox = {0, 0, 40, 10};
+  line.text = "base";
+  line.confidence = 0.80f;
+  line.alternatives.push_back({"baze", 0.40f, ocr::core::recognition::UpdateSource::kRecognizer});
+  line.alternatives.push_back({"base", 0.20f, ocr::core::recognition::UpdateSource::kRecognizer});
+  line.alternatives.push_back({"baze", 0.65f, ocr::core::recognition::UpdateSource::kPostprocessLine});
+
+  Word word;
+  word.bbox = {0, 0, 18, 10};
+  word.text = "base";
+  word.confidence = 0.82f;
+  word.alternatives.push_back({"baze", 0.51f, ocr::core::recognition::UpdateSource::kPostprocessWord});
+
+  Blob blob;
+  blob.bbox = {0, 0, 8, 10};
+  blob.text = "ba";
+  blob.confidence = 0.70f;
+  blob.alternatives.push_back({"ba", 0.30f, ocr::core::recognition::UpdateSource::kRecognizer});
+  blob.alternatives.push_back({"ba", 0.60f, ocr::core::recognition::UpdateSource::kRecognizer});
+  word.blobs.push_back(blob);
+
+  line.words.push_back(word);
+  zone.lines.push_back(line);
+  result.zones.push_back(zone);
+
+  PostprocessOptions options;
+  options.enable_latin_zone_reprocess = false;
+  options.enable_full_line_reprocess = false;
+  options.enable_word_reprocess = false;
+  options.enable_line_merge = false;
+  options.enable_text_zone_merge = false;
+  options.enable_alternative_merge_sort = true;
+  options.max_alternatives_per_node = 2;
+
+  PostprocessStats stats;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&result, options, &stats)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(result.zones[0].lines[0].alternatives.size() <= 2u);
+  EXPECT_TRUE(!result.zones[0].lines[0].alternatives.empty());
+  EXPECT_TRUE(result.zones[0].lines[0].alternatives[0].text == "base");
+  EXPECT_TRUE(result.zones[0].lines[0].words[0].alternatives.size() <= 2u);
+  EXPECT_TRUE(result.zones[0].lines[0].words[0].blobs[0].alternatives.size() <= 2u);
+  EXPECT_TRUE(stats.alternatives_merged > 0);
+  return true;
+}
+
+bool TestMergeWordFragments() {
+  RecognitionResult result;
+  Zone zone;
+  zone.bbox = {0, 0, 80, 24};
+  Line line;
+  line.bbox = {4, 6, 44, 10};
+  line.confidence = 0.58f;
+
+  Word left;
+  left.bbox = {6, 6, 16, 10};
+  left.text = "hy-";
+  left.confidence = 0.56f;
+  left.blobs.push_back(Blob{{6, 6, 8, 10}, 80, "hy", 0.56f, {}});
+
+  Word right;
+  right.bbox = {24, 6, 22, 10};
+  right.text = "phen";
+  right.confidence = 0.60f;
+  right.blobs.push_back(Blob{{24, 6, 10, 10}, 95, "phen", 0.60f, {}});
+
+  line.words.push_back(left);
+  line.words.push_back(right);
+  line.text = "hy- phen";
+  zone.lines.push_back(line);
+  result.zones.push_back(zone);
+  result.total_lines = 1;
+  result.total_words = 2;
+
+  PostprocessOptions options;
+  options.enable_latin_zone_reprocess = false;
+  options.enable_full_line_reprocess = false;
+  options.enable_word_reprocess = false;
+  options.enable_line_merge = false;
+  options.enable_text_zone_merge = false;
+  options.enable_lexical_fragment_merge = true;
+  options.enable_lexical_confidence_repair = false;
+  options.enable_alternative_merge_sort = false;
+  options.max_fragment_gap_px = 4;
+
+  PostprocessStats stats;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&result, options, &stats)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(result.zones[0].lines[0].words.size(), 1u);
+  EXPECT_TRUE(result.zones[0].lines[0].words[0].text == "hyphen");
+  EXPECT_TRUE(result.utf8_text == "hyphen");
+  EXPECT_TRUE(stats.word_fragments_merged > 0);
+  return true;
+}
+
+bool TestLexicalConfidenceRepair() {
+  RecognitionResult result;
+  Zone zone;
+  zone.bbox = {0, 0, 110, 24};
+  Line line;
+  line.bbox = {4, 6, 84, 10};
+  line.confidence = 0.50f;
+
+  Word w1;
+  w1.bbox = {6, 6, 24, 10};
+  w1.text = "t0tal";
+  w1.confidence = 0.42f;
+  w1.alternatives.push_back({"tOtal", 0.70f, ocr::core::recognition::UpdateSource::kRecognizer});
+  w1.blobs.push_back(Blob{{6, 6, 8, 10}, 80, "t0", 0.42f, {}});
+  w1.blobs.push_back(Blob{{16, 6, 10, 10}, 90, "tal", 0.45f, {}});
+
+  Word w2;
+  w2.bbox = {38, 6, 28, 10};
+  w2.text = "value";
+  w2.confidence = 0.92f;
+  w2.blobs.push_back(Blob{{38, 6, 10, 10}, 90, "value", 0.92f, {}});
+
+  line.words.push_back(w1);
+  line.words.push_back(w2);
+  line.text = "t0tal value";
+  zone.lines.push_back(line);
+  result.zones.push_back(zone);
+  result.total_lines = 1;
+  result.total_words = 2;
+
+  PostprocessOptions options;
+  options.enable_latin_zone_reprocess = false;
+  options.enable_full_line_reprocess = false;
+  options.enable_word_reprocess = false;
+  options.enable_line_merge = false;
+  options.enable_text_zone_merge = false;
+  options.enable_lexical_fragment_merge = false;
+  options.enable_lexical_confidence_repair = true;
+  options.enable_alternative_merge_sort = false;
+  options.lexical_repair_min_gain = 0.0f;
+  options.max_lexical_repairs = 8;
+
+  PostprocessStats stats;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&result, options, &stats)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(result.zones[0].lines[0].words[0].text.find('0') == std::string::npos);
+  EXPECT_TRUE(result.zones[0].lines[0].words[1].text == "value");
+  EXPECT_TRUE(stats.lexical_repairs_applied > 0);
+  return true;
+}
+
+bool TestDictionaryLineRescore() {
+  RecognitionResult result;
+  Zone zone;
+  zone.bbox = {0, 0, 160, 42};
+
+  Line dict_line;
+  dict_line.bbox = {6, 6, 84, 10};
+  dict_line.confidence = 0.95f;
+  Word d1;
+  d1.bbox = {6, 6, 28, 10};
+  d1.text = "total";
+  d1.confidence = 0.95f;
+  Word d2;
+  d2.bbox = {38, 6, 30, 10};
+  d2.text = "value";
+  d2.confidence = 0.94f;
+  dict_line.words.push_back(d1);
+  dict_line.words.push_back(d2);
+  dict_line.text = "total value";
+
+  Line weak_line;
+  weak_line.bbox = {6, 22, 84, 10};
+  weak_line.confidence = 0.42f;
+  Word w1;
+  w1.bbox = {6, 22, 28, 10};
+  w1.text = "t0tal";
+  w1.confidence = 0.41f;
+  w1.alternatives.push_back({"total", 0.70f, ocr::core::recognition::UpdateSource::kPostprocessWord});
+  Word w2;
+  w2.bbox = {38, 22, 30, 10};
+  w2.text = "va1ue";
+  w2.confidence = 0.39f;
+  w2.alternatives.push_back({"value", 0.68f, ocr::core::recognition::UpdateSource::kPostprocessWord});
+  weak_line.words.push_back(w1);
+  weak_line.words.push_back(w2);
+  weak_line.text = "t0tal va1ue";
+
+  zone.lines.push_back(dict_line);
+  zone.lines.push_back(weak_line);
+  result.zones.push_back(zone);
+  result.total_lines = 2;
+  result.total_words = 4;
+
+  PostprocessOptions options;
+  options.enable_latin_zone_reprocess = false;
+  options.enable_full_line_reprocess = false;
+  options.enable_word_reprocess = false;
+  options.enable_line_merge = false;
+  options.enable_text_zone_merge = false;
+  options.enable_lexical_fragment_merge = false;
+  options.enable_lexical_confidence_repair = false;
+  options.enable_line_dictionary_rescore = true;
+  options.enable_alternative_merge_sort = false;
+  options.dictionary_rescore_min_line_confidence = 0.72f;
+  options.dictionary_rescore_min_gain = 0.0f;
+  options.max_dictionary_rescore_lines = 8;
+
+  PostprocessStats stats;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&result, options, &stats)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(result.zones[0].lines[1].words[0].text, std::string("total"));
+  EXPECT_EQ(result.zones[0].lines[1].words[1].text, std::string("value"));
+  EXPECT_TRUE(stats.dictionary_lines_rescored > 0);
+  EXPECT_TRUE(stats.dictionary_word_repairs > 0);
+  EXPECT_TRUE(stats.dictionary_bucket_repairs > 0);
+  return true;
+}
+
+bool TestDictionaryBucketFallbackToggle() {
+  auto build_result = []() {
+    RecognitionResult result;
+    Zone zone;
+    zone.bbox = {0, 0, 180, 42};
+
+    Line dict_line;
+    dict_line.bbox = {6, 6, 80, 10};
+    dict_line.confidence = 0.96f;
+    Word d1;
+    d1.bbox = {6, 6, 32, 10};
+    d1.text = "value";
+    d1.confidence = 0.95f;
+    Word d2;
+    d2.bbox = {42, 6, 32, 10};
+    d2.text = "total";
+    d2.confidence = 0.94f;
+    dict_line.words.push_back(d1);
+    dict_line.words.push_back(d2);
+    dict_line.text = "value total";
+
+    Line weak_line;
+    weak_line.bbox = {6, 22, 80, 10};
+    weak_line.confidence = 0.35f;
+    Word w1;
+    w1.bbox = {6, 22, 32, 10};
+    w1.text = "va2ue";
+    w1.confidence = 0.34f;
+    weak_line.words.push_back(w1);
+    weak_line.text = "va2ue";
+
+    zone.lines.push_back(dict_line);
+    zone.lines.push_back(weak_line);
+    result.zones.push_back(zone);
+    result.total_lines = 2;
+    result.total_words = 3;
+    return result;
+  };
+
+  PostprocessOptions options;
+  options.enable_latin_zone_reprocess = false;
+  options.enable_full_line_reprocess = false;
+  options.enable_word_reprocess = false;
+  options.enable_line_merge = false;
+  options.enable_text_zone_merge = false;
+  options.enable_lexical_fragment_merge = false;
+  options.enable_lexical_confidence_repair = false;
+  options.enable_line_dictionary_rescore = true;
+  options.enable_alternative_merge_sort = false;
+  options.dictionary_rescore_min_line_confidence = 0.72f;
+  options.dictionary_rescore_min_gain = 0.0f;
+  options.dictionary_bucket_min_entries = 1;
+  options.dictionary_rescore_max_edit_distance = 1;
+
+  RecognitionResult strict_result = build_result();
+  PostprocessStats strict_stats;
+  options.dictionary_allow_cross_bucket_fallback = false;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&strict_result, options, &strict_stats)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(strict_result.zones[0].lines[1].words[0].text == "va2ue");
+  EXPECT_EQ(strict_stats.dictionary_fallback_repairs, 0);
+
+  RecognitionResult fallback_result = build_result();
+  PostprocessStats fallback_stats;
+  options.dictionary_allow_cross_bucket_fallback = true;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&fallback_result, options, &fallback_stats)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(fallback_result.zones[0].lines[1].words[0].text == "value");
+  EXPECT_TRUE(fallback_stats.dictionary_bucket_repairs > 0);
+  EXPECT_TRUE(fallback_stats.dictionary_fallback_repairs > 0);
+  return true;
+}
+
 }  // namespace
 
 int main() {
@@ -214,6 +577,24 @@ int main() {
     return 1;
   }
   if (!TestLatinZoneReprocess()) {
+    return 1;
+  }
+  if (!TestMergeAdjacentLinesAndZones()) {
+    return 1;
+  }
+  if (!TestMergeSortAlternates()) {
+    return 1;
+  }
+  if (!TestMergeWordFragments()) {
+    return 1;
+  }
+  if (!TestLexicalConfidenceRepair()) {
+    return 1;
+  }
+  if (!TestDictionaryLineRescore()) {
+    return 1;
+  }
+  if (!TestDictionaryBucketFallbackToggle()) {
     return 1;
   }
   std::cout << "All DRS15 postprocess tests passed.\n";

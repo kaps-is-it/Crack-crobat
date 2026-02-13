@@ -114,6 +114,7 @@ bool TestPipelineDispatchArabic() {
   EXPECT_EQ(static_cast<int>(out.orientation.script), 2);
   EXPECT_TRUE(!out.has_postprocess_stats);
   EXPECT_EQ(static_cast<int>(out.effective_recognition_mode), static_cast<int>(RecognitionMode::kBestAccuracy));
+  EXPECT_TRUE(out.primary_branch_quality > 0.0f);
   return true;
 }
 
@@ -147,6 +148,141 @@ bool TestPipelineDispatchAsian() {
   EXPECT_EQ(static_cast<int>(out.effective_recognition_mode), static_cast<int>(RecognitionMode::kHqOcrPostprocess));
   EXPECT_TRUE(out.has_postprocess_stats);
   EXPECT_TRUE(out.postprocess_stats.total_lines_scanned > 0);
+  EXPECT_TRUE(out.primary_branch_quality > 0.0f);
+  return true;
+}
+
+bool TestPipelineBranchFallbackToggle() {
+  const int w = 96;
+  const int h = 40;
+  std::vector<uint8_t> px(w * h, 250);
+  for (int y = 10; y < 16; ++y) {
+    for (int x = 8; x < 40; ++x) {
+      px[static_cast<size_t>(y) * w + x] = 0;
+    }
+  }
+  for (int y = 18; y < 24; ++y) {
+    for (int x = 24; x < 62; ++x) {
+      px[static_cast<size_t>(y) * w + x] = 0;
+    }
+  }
+  for (int y = 26; y < 32; ++y) {
+    for (int x = 44; x < 88; ++x) {
+      px[static_cast<size_t>(y) * w + x] = 0;
+    }
+  }
+
+  PipelineOptions options = BaseOptions();
+  options.run_orientation_and_script = true;
+  options.auto_dispatch_recognition_mode = true;
+  options.enable_script_branch_fallback_compare = false;
+
+  PipelineResult out;
+  const StatusCode st = Drs15Pipeline::Run(MakeView(px, w, h), options, &out);
+  EXPECT_EQ(static_cast<int>(st), static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(out.has_orientation);
+  EXPECT_EQ(static_cast<int>(out.orientation.script), 2);
+  EXPECT_TRUE(!out.used_script_branch_fallback);
+  EXPECT_TRUE(!out.used_branch_line_reconcile);
+  EXPECT_TRUE(!out.used_zone_aware_reconcile);
+  EXPECT_EQ(out.reconciled_line_count, 0);
+  EXPECT_EQ(out.reconciled_zone_pairs, 0);
+  EXPECT_EQ(out.reconcile_conflict_count, 0);
+  EXPECT_EQ(out.fallback_branch_quality, 0.0f);
+  EXPECT_EQ(out.reconciled_branch_quality, 0.0f);
+  return true;
+}
+
+bool TestPipelineBranchLineVoteReconcile() {
+  const int w = 96;
+  const int h = 40;
+  std::vector<uint8_t> px(w * h, 250);
+  for (int y = 10; y < 16; ++y) {
+    for (int x = 8; x < 40; ++x) {
+      px[static_cast<size_t>(y) * w + x] = 0;
+    }
+  }
+  for (int y = 18; y < 24; ++y) {
+    for (int x = 24; x < 62; ++x) {
+      px[static_cast<size_t>(y) * w + x] = 0;
+    }
+  }
+  for (int y = 26; y < 32; ++y) {
+    for (int x = 44; x < 88; ++x) {
+      px[static_cast<size_t>(y) * w + x] = 0;
+    }
+  }
+
+  PipelineOptions options = BaseOptions();
+  options.run_orientation_and_script = true;
+  options.auto_dispatch_recognition_mode = true;
+  options.enable_script_branch_fallback_compare = true;
+  options.branch_fallback_min_quality_gain = 0.99f;
+  options.branch_fallback_prefer_longer_text_on_tie = false;
+  options.enable_branch_line_vote_reconcile = true;
+  options.branch_line_vote_min_confidence_gain = -1.0f;
+  options.branch_line_vote_min_quality_gain = -1.0f;
+  options.branch_line_vote_max_lines = 64;
+
+  PipelineResult out;
+  const StatusCode st = Drs15Pipeline::Run(MakeView(px, w, h), options, &out);
+  EXPECT_EQ(static_cast<int>(st), static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(out.has_orientation);
+  EXPECT_EQ(static_cast<int>(out.orientation.script), 2);
+  EXPECT_TRUE(!out.used_script_branch_fallback);
+  EXPECT_TRUE(out.used_branch_line_reconcile);
+  EXPECT_TRUE(out.used_zone_aware_reconcile);
+  EXPECT_TRUE(out.reconciled_line_count > 0);
+  EXPECT_TRUE(out.reconciled_zone_pairs > 0);
+  EXPECT_TRUE(out.reconcile_conflict_count >= 0);
+  EXPECT_TRUE(out.reconciled_branch_quality > 0.0f);
+  return true;
+}
+
+bool TestPipelineBranchLineVoteReconcileGlobalFallbackMode() {
+  const int w = 96;
+  const int h = 40;
+  std::vector<uint8_t> px(w * h, 250);
+  for (int y = 10; y < 16; ++y) {
+    for (int x = 8; x < 40; ++x) {
+      px[static_cast<size_t>(y) * w + x] = 0;
+    }
+  }
+  for (int y = 18; y < 24; ++y) {
+    for (int x = 24; x < 62; ++x) {
+      px[static_cast<size_t>(y) * w + x] = 0;
+    }
+  }
+  for (int y = 26; y < 32; ++y) {
+    for (int x = 44; x < 88; ++x) {
+      px[static_cast<size_t>(y) * w + x] = 0;
+    }
+  }
+
+  PipelineOptions options = BaseOptions();
+  options.run_orientation_and_script = true;
+  options.auto_dispatch_recognition_mode = true;
+  options.enable_script_branch_fallback_compare = true;
+  options.branch_fallback_min_quality_gain = 0.99f;
+  options.branch_fallback_prefer_longer_text_on_tie = false;
+  options.enable_branch_line_vote_reconcile = true;
+  options.branch_line_vote_min_confidence_gain = -1.0f;
+  options.branch_line_vote_min_quality_gain = -1.0f;
+  options.branch_line_vote_max_lines = 64;
+  options.enable_zone_aware_line_reconcile = false;
+
+  PipelineResult out;
+  const StatusCode st = Drs15Pipeline::Run(MakeView(px, w, h), options, &out);
+  EXPECT_EQ(static_cast<int>(st), static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(out.has_orientation);
+  EXPECT_EQ(static_cast<int>(out.orientation.script), 2);
+  EXPECT_TRUE(!out.used_script_branch_fallback);
+  EXPECT_TRUE(out.used_branch_line_reconcile);
+  EXPECT_TRUE(!out.used_zone_aware_reconcile);
+  EXPECT_TRUE(out.reconciled_line_count > 0);
+  EXPECT_EQ(out.reconciled_zone_pairs, 0);
+  EXPECT_TRUE(out.reconcile_conflict_count >= 0);
+  EXPECT_TRUE(out.reconciled_branch_quality > 0.0f);
   return true;
 }
 
@@ -251,6 +387,15 @@ int main() {
     return 1;
   }
   if (!TestPipelineAutolangPartialOcrPath()) {
+    return 1;
+  }
+  if (!TestPipelineBranchFallbackToggle()) {
+    return 1;
+  }
+  if (!TestPipelineBranchLineVoteReconcile()) {
+    return 1;
+  }
+  if (!TestPipelineBranchLineVoteReconcileGlobalFallbackMode()) {
     return 1;
   }
   std::cout << "All DRS15 pipeline tests passed.\n";

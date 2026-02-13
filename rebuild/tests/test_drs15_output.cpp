@@ -8,6 +8,7 @@ namespace {
 
 using ocr::core::output::Drs15OutputBuilder;
 using ocr::core::output::OutputOptions;
+using ocr::core::output::WordRootsOutput;
 using ocr::core::preprocess::StatusCode;
 using ocr::core::recognition::Blob;
 using ocr::core::recognition::Line;
@@ -161,6 +162,27 @@ bool TestWordAlternatesWithoutUpdateMetadata() {
   return true;
 }
 
+bool TestAlternativeProvenanceAndLimit() {
+  RecognitionResult result = BuildSampleResult();
+  result.zones[0].lines[0].words[0].alternatives.push_back(
+      {"hello", 0.40f, UpdateSource::kRecognizer});
+  result.zones[0].lines[0].words[0].alternatives.push_back(
+      {"hello", 0.81f, UpdateSource::kPostprocessWord});
+  result.zones[0].lines[0].words[0].alternatives.push_back(
+      {"hullo", 0.60f, UpdateSource::kExternal});
+
+  OutputOptions opts;
+  opts.pretty_json = false;
+  opts.include_update_metadata = false;
+  opts.include_alternate_provenance = true;
+  opts.max_alternates_per_node = 2;
+  const std::string json = Drs15OutputBuilder::ToJson(result, opts);
+  EXPECT_TRUE(json.find("\"score\":") != std::string::npos);
+  EXPECT_TRUE(json.find("\"source_weight\":") != std::string::npos);
+  EXPECT_TRUE(json.find("\"text\":\"hello\"") != std::string::npos);
+  return true;
+}
+
 bool TestJsonBlobDetailsAndWordImageBoxes() {
   const RecognitionResult result = BuildSampleResult();
   OutputOptions opts;
@@ -199,6 +221,98 @@ bool TestExportWordAndBlobImageBoxes() {
   return true;
 }
 
+bool TestPrintReplacedLinesAndDebugSolution() {
+  const RecognitionResult result = BuildSampleResult();
+  const std::string replaced = Drs15OutputBuilder::PrintReplacedLines(result);
+  EXPECT_TRUE(replaced.find("line 0 word 0") != std::string::npos);
+  EXPECT_TRUE(replaced.find("\"helo\" -> \"hello\"") != std::string::npos);
+
+  const std::string debug = Drs15OutputBuilder::PrintDrsSolutionInCurrentDebugDir(result);
+  EXPECT_TRUE(debug.find("OCR DRS solution") != std::string::npos);
+  EXPECT_TRUE(debug.find("[zone 0]") != std::string::npos);
+  EXPECT_TRUE(debug.find("replacements:") != std::string::npos);
+  return true;
+}
+
+bool TestGetRootsOutput() {
+  RecognitionResult result = BuildSampleResult();
+  result.zones[0].lines[0].words[0].alternatives.push_back(
+      {"hullo", 0.50f, UpdateSource::kPostprocessWord});
+  result.zones[0].lines[0].words[0].alternatives.push_back(
+      {"hello", 0.45f, UpdateSource::kPostprocessWord});
+
+  std::vector<WordRootsOutput> roots;
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::GetRootsOutput(result, &roots)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(roots.size(), 4u);
+  EXPECT_EQ(roots[0].line_index, 0);
+  EXPECT_EQ(roots[0].word_index, 0);
+  EXPECT_TRUE(!roots[0].roots.empty());
+  EXPECT_TRUE(roots[0].roots[0] == "hello");
+  EXPECT_TRUE(roots[0].roots.size() >= 2u);
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::GetRootsOutput(result, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestJsonDebugTracePayload() {
+  const RecognitionResult result = BuildSampleResult();
+
+  OutputOptions with_trace;
+  with_trace.pretty_json = false;
+  with_trace.include_debug_trace = true;
+  with_trace.max_trace_update_records = 1;
+  with_trace.max_trace_zone_words = 2;
+  const std::string trace_json = Drs15OutputBuilder::ToJson(result, with_trace);
+  EXPECT_TRUE(trace_json.find("\"trace\":{") != std::string::npos);
+  EXPECT_TRUE(trace_json.find("\"summary\":{\"zone_count\":1") != std::string::npos);
+  EXPECT_TRUE(trace_json.find("\"zone_metrics\":[") != std::string::npos);
+  EXPECT_TRUE(trace_json.find("\"sample_words\":[\"hello\",\"world\"]") != std::string::npos);
+  EXPECT_TRUE(trace_json.find("\"update_source_summary\":{") != std::string::npos);
+  EXPECT_TRUE(trace_json.find("\"postprocess_word\":{\"total\":1,\"applied\":1}") != std::string::npos);
+  EXPECT_TRUE(trace_json.find("\"update_trace\":[{\"line_index\":0") != std::string::npos);
+
+  OutputOptions minimal_trace = with_trace;
+  minimal_trace.include_trace_zone_metrics = false;
+  minimal_trace.include_trace_update_source_summary = false;
+  minimal_trace.include_trace_update_records = false;
+  const std::string minimal_json = Drs15OutputBuilder::ToJson(result, minimal_trace);
+  EXPECT_TRUE(minimal_json.find("\"trace\":{") != std::string::npos);
+  EXPECT_TRUE(minimal_json.find("\"zone_metrics\"") == std::string::npos);
+  EXPECT_TRUE(minimal_json.find("\"update_source_summary\"") == std::string::npos);
+  EXPECT_TRUE(minimal_json.find("\"update_trace\"") == std::string::npos);
+  return true;
+}
+
+bool TestRootAndLineAltGraphJson() {
+  RecognitionResult result = BuildSampleResult();
+  result.zones[0].lines[0].words[0].alternatives.push_back(
+      {"hullo", 0.58f, UpdateSource::kPostprocessWord});
+  result.zones[0].lines[0].words[1].alternatives.push_back(
+      {"world!", 0.51f, UpdateSource::kExternal});
+
+  OutputOptions opts;
+  opts.pretty_json = false;
+  opts.include_update_metadata = false;
+  opts.include_alternates = false;
+  opts.include_root_hypothesis_graph = true;
+  opts.include_line_alt_graph = true;
+  opts.max_root_hypotheses_per_word = 3;
+  opts.max_line_alt_candidates = 4;
+
+  const std::string json = Drs15OutputBuilder::ToJson(result, opts);
+  EXPECT_TRUE(json.find("\"root_graph\":[") != std::string::npos);
+  EXPECT_TRUE(json.find("\"base\":\"hello\"") != std::string::npos);
+  EXPECT_TRUE(json.find("\"hypotheses\":[") != std::string::npos);
+  EXPECT_TRUE(json.find("\"source\":\"recognizer\"") != std::string::npos);
+  EXPECT_TRUE(json.find("\"line_alt_graph\":[") != std::string::npos);
+  EXPECT_TRUE(json.find("\"base\":\"hello world\"") != std::string::npos);
+  EXPECT_TRUE(json.find("\"text\":\"helo world\"") != std::string::npos);
+  return true;
+}
+
 bool TestCreateDeleteOcrResult() {
   RecognitionResult* created = Drs15OutputBuilder::CreateOcrResult();
   EXPECT_TRUE(created != nullptr);
@@ -229,10 +343,25 @@ int main() {
   if (!TestWordAlternatesWithoutUpdateMetadata()) {
     return 1;
   }
+  if (!TestAlternativeProvenanceAndLimit()) {
+    return 1;
+  }
   if (!TestJsonBlobDetailsAndWordImageBoxes()) {
     return 1;
   }
   if (!TestExportWordAndBlobImageBoxes()) {
+    return 1;
+  }
+  if (!TestPrintReplacedLinesAndDebugSolution()) {
+    return 1;
+  }
+  if (!TestGetRootsOutput()) {
+    return 1;
+  }
+  if (!TestJsonDebugTracePayload()) {
+    return 1;
+  }
+  if (!TestRootAndLineAltGraphJson()) {
     return 1;
   }
   std::cout << "All DRS15 output tests passed.\n";
