@@ -7,6 +7,7 @@
 #include <cmath>
 #include <cstddef>
 #include <set>
+#include <sstream>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
@@ -293,6 +294,22 @@ Line* GetLineByGlobalIndex(RecognitionResult* result, int target_index) {
   return nullptr;
 }
 
+const Line* GetLineByGlobalIndex(const RecognitionResult& result, int target_index) {
+  if (target_index < 0) {
+    return nullptr;
+  }
+  int current = 0;
+  for (const Zone& zone : result.zones) {
+    for (const Line& line : zone.lines) {
+      if (current == target_index) {
+        return &line;
+      }
+      ++current;
+    }
+  }
+  return nullptr;
+}
+
 void RebuildResultText(RecognitionResult* result) {
   if (result == nullptr) {
     return;
@@ -386,6 +403,89 @@ void ReassignResultIds(RecognitionResult* result) {
       ++line_id;
     }
   }
+}
+
+struct LineReprocessSignal {
+  int total_words = 0;
+  int low_conf_words = 0;
+  float low_conf_ratio = 0.0f;
+  bool has_empty_text = false;
+};
+
+LineReprocessSignal ComputeLineReprocessSignal(
+    const Line& line,
+    const PostprocessOptions& options) {
+  LineReprocessSignal signal;
+  signal.total_words = static_cast<int>(line.words.size());
+  if (line.text.empty()) {
+    signal.has_empty_text = true;
+  }
+  for (const Word& word : line.words) {
+    if (word.text.empty()) {
+      signal.has_empty_text = true;
+    }
+    const float conf = (word.confidence > 0.0f) ? word.confidence : EstimateWordConfidence(word);
+    if (conf < options.word_confidence_level) {
+      ++signal.low_conf_words;
+    }
+  }
+  if (signal.total_words > 0) {
+    signal.low_conf_ratio =
+        static_cast<float>(signal.low_conf_words) / static_cast<float>(signal.total_words);
+  } else if (signal.has_empty_text) {
+    signal.low_conf_ratio = 1.0f;
+  }
+  return signal;
+}
+
+bool ShouldSelectLineForReprocess(
+    float line_confidence,
+    const PostprocessOptions& options,
+    const LineReprocessSignal& signal) {
+  if (line_confidence >= options.low_confidence_level) {
+    return false;
+  }
+  if (!options.enable_line_reprocess_word_ratio_gate) {
+    return true;
+  }
+  if (options.force_line_reprocess_when_text_empty && signal.has_empty_text) {
+    return true;
+  }
+  if (signal.total_words <= 0) {
+    return false;
+  }
+  if (signal.low_conf_words < std::max(1, options.min_low_conf_words_for_line_reprocess)) {
+    return false;
+  }
+  return signal.low_conf_ratio >= Clamp01(options.min_low_conf_word_ratio_for_line_reprocess);
+}
+
+bool ShouldApplyLineUpdate(
+    const std::string& old_text,
+    float old_confidence,
+    const std::string& candidate_text,
+    float candidate_confidence,
+    const PostprocessOptions& options,
+    bool was_forced_empty_line) {
+  if (candidate_text.empty()) {
+    return false;
+  }
+  if (candidate_text == old_text) {
+    return false;
+  }
+  if (was_forced_empty_line && options.force_line_reprocess_when_text_empty) {
+    return true;
+  }
+  const float min_gain = std::max(0.0f, options.min_line_confidence_improvement);
+  if (candidate_confidence >= old_confidence + min_gain) {
+    return true;
+  }
+  if (options.line_reprocess_allow_same_confidence_if_text_longer &&
+      candidate_confidence + 1e-6f >= old_confidence &&
+      candidate_text.size() > old_text.size()) {
+    return true;
+  }
+  return false;
 }
 
 void MergeLinePayload(Line* dst, Line* src) {
@@ -735,6 +835,67 @@ std::string NormalizeLexiconToken(const std::string& text) {
   token = token.substr(left, right - left);
   token = LowerAscii(token);
   return token;
+}
+
+std::vector<std::string> SplitWordsBySpace(const std::string& text) {
+  std::vector<std::string> tokens;
+  const std::string normalized = NormalizeSpaces(text);
+  if (normalized.empty()) {
+    return tokens;
+  }
+  std::string current;
+  current.reserve(normalized.size());
+  for (unsigned char c : normalized) {
+    if (std::isspace(c) != 0) {
+      if (!current.empty()) {
+        tokens.push_back(current);
+        current.clear();
+      }
+      continue;
+    }
+    current.push_back(static_cast<char>(c));
+  }
+  if (!current.empty()) {
+    tokens.push_back(std::move(current));
+  }
+  return tokens;
+}
+
+std::unordered_set<std::string> BuildNeighborLineTokenSet(
+    const RecognitionResult& result,
+    int center_line_index,
+    int window) {
+  std::unordered_set<std::string> tokens;
+  if (center_line_index < 0 || window <= 0) {
+    return tokens;
+  }
+
+  const int begin = std::max(0, center_line_index - window);
+  const int end = center_line_index + window;
+  for (int li = begin; li <= end; ++li) {
+    if (li == center_line_index) {
+      continue;
+    }
+    const Line* line = GetLineByGlobalIndex(result, li);
+    if (line == nullptr) {
+      continue;
+    }
+    for (const Word& word : line->words) {
+      const std::string token = NormalizeLexiconToken(word.text);
+      if (!token.empty()) {
+        tokens.insert(token);
+      }
+    }
+    for (const recognition::TextAlternative& alt : line->alternatives) {
+      for (const std::string& piece : SplitWordsBySpace(alt.text)) {
+        const std::string token = NormalizeLexiconToken(piece);
+        if (!token.empty()) {
+          tokens.insert(token);
+        }
+      }
+    }
+  }
+  return tokens;
 }
 
 constexpr size_t kDictionaryBucketCount = 6;
@@ -1139,6 +1300,9 @@ preprocess::StatusCode Drs15PostprocessWithHqOcr::Run(
   if (options.enable_line_dictionary_rescore) {
     RescoreLinesWithDictionary(result, options, &stats);
   }
+  if (options.enable_graph_aware_correction) {
+    RepairFromGraphCandidates(result, options, &stats);
+  }
   if (options.enable_alternative_merge_sort) {
     MergeSortAlternates(result, options, &stats);
   }
@@ -1180,6 +1344,41 @@ void Drs15PostprocessWithHqOcr::PushAllDrsBlobsWithPropertiesAllLines(
         }
       }
       ++line_index;
+    }
+  }
+}
+
+void Drs15PostprocessWithHqOcr::PushAllDrsBlobsWithPropertiesLineAndNextLines(
+    const RecognitionResult& result,
+    int line_index,
+    int line_span,
+    std::vector<BlobProperties>* out_blobs) {
+  if (out_blobs == nullptr || line_index < 0) {
+    return;
+  }
+  out_blobs->clear();
+  const int span = std::max(0, line_span);
+  const int begin = line_index;
+  const int end = line_index + span;
+  for (int li = begin; li <= end; ++li) {
+    const Line* line = GetLineByGlobalIndex(result, li);
+    if (line == nullptr) {
+      break;
+    }
+    for (size_t word_index = 0; word_index < line->words.size(); ++word_index) {
+      const Word& word = line->words[word_index];
+      for (size_t blob_index = 0; blob_index < word.blobs.size(); ++blob_index) {
+        const Blob& blob = word.blobs[blob_index];
+        BlobProperties properties;
+        properties.bbox = blob.bbox;
+        properties.text = blob.text;
+        properties.confidence = blob.confidence;
+        properties.area = blob.area;
+        properties.line_index = li;
+        properties.word_index = static_cast<int>(word_index);
+        properties.blob_index = static_cast<int>(blob_index);
+        out_blobs->push_back(std::move(properties));
+      }
     }
   }
 }
@@ -1282,14 +1481,20 @@ void Drs15PostprocessWithHqOcr::ReprocessFullLinesWithLowConfidenceLevel(
   for (const Zone& zone : result->zones) {
     for (const Line& line : zone.lines) {
       const float confidence = (line.confidence > 0.0f) ? line.confidence : EstimateLineConfidence(line);
+      const LineReprocessSignal signal = ComputeLineReprocessSignal(line, options);
       if (io_stats != nullptr) {
         ++io_stats->total_lines_scanned;
       }
-      if (confidence < options.low_confidence_level) {
+      if (ShouldSelectLineForReprocess(confidence, options, signal)) {
         if (io_stats != nullptr) {
           ++io_stats->low_confidence_lines;
+          if (options.force_line_reprocess_when_text_empty && signal.has_empty_text) {
+            ++io_stats->line_reprocess_forced;
+          }
         }
         candidates.push_back(LineCandidate{line_index, confidence});
+      } else if (confidence < options.low_confidence_level && io_stats != nullptr) {
+        ++io_stats->line_reprocess_skipped;
       }
       ++line_index;
     }
@@ -1378,6 +1583,7 @@ void Drs15PostprocessWithHqOcr::ReprocessOneLineAndUpdateResults(
 
   const std::string old_text = line->text;
   const float old_confidence = line->confidence;
+  const LineReprocessSignal pre_signal = ComputeLineReprocessSignal(*line, options);
 
   if (options.line_hook) {
     options.line_hook(line, line_index);
@@ -1390,6 +1596,12 @@ void Drs15PostprocessWithHqOcr::ReprocessOneLineAndUpdateResults(
   if (candidate_text.empty()) {
     candidate_text = TextFromBlobProperties(GetLineBlobProperties(line_index, line_to_blobs));
   }
+  if (candidate_text.empty() && options.enable_line_next_blob_context && result != nullptr) {
+    std::vector<BlobProperties> context_blobs;
+    PushAllDrsBlobsWithPropertiesLineAndNextLines(
+        *result, line_index, options.line_next_blob_context_span, &context_blobs);
+    candidate_text = TextFromBlobProperties(std::move(context_blobs));
+  }
 
   for (Word& word : line->words) {
     if (!word.text.empty()) {
@@ -1399,6 +1611,12 @@ void Drs15PostprocessWithHqOcr::ReprocessOneLineAndUpdateResults(
     if (word_candidate.empty()) {
       const std::vector<BlobProperties> line_blobs = GetLineBlobProperties(line_index, line_to_blobs);
       word_candidate = TextFromBlobProperties(BlobsIntersectingWord(word, line_blobs));
+    }
+    if (word_candidate.empty() && options.enable_line_next_blob_context && result != nullptr) {
+      std::vector<BlobProperties> context_blobs;
+      PushAllDrsBlobsWithPropertiesLineAndNextLines(
+          *result, line_index, options.line_next_blob_context_span, &context_blobs);
+      word_candidate = TextFromBlobProperties(BlobsIntersectingWord(word, context_blobs));
     }
     if (!word_candidate.empty()) {
       word.text = word_candidate;
@@ -1411,16 +1629,35 @@ void Drs15PostprocessWithHqOcr::ReprocessOneLineAndUpdateResults(
     candidate_text = word_joined;
   }
 
+  const float candidate_confidence =
+      std::max(old_confidence, EstimateLineConfidence(*line));
+  const bool allow_line_update = ShouldApplyLineUpdate(
+      old_text,
+      old_confidence,
+      candidate_text,
+      candidate_confidence,
+      options,
+      pre_signal.has_empty_text);
+
   if (!candidate_text.empty()) {
-    output::UpdateCandidate candidate;
-    candidate.line_index = line_index;
-    candidate.word_index = -1;
-    candidate.candidate_text = candidate_text;
-    candidate.candidate_confidence = std::max(old_confidence, EstimateLineConfidence(*line));
-    candidate.source = recognition::UpdateSource::kPostprocessLine;
-    candidate.force = !options.preserve_existing_text_on_failure;
-    const preprocess::StatusCode update_status = output::Drs15ResultUpdater::UpdateDrsResult(result, candidate);
-    if (update_status != preprocess::StatusCode::kOk && options.preserve_existing_text_on_failure) {
+    if (allow_line_update) {
+      output::UpdateCandidate candidate;
+      candidate.line_index = line_index;
+      candidate.word_index = -1;
+      candidate.candidate_text = candidate_text;
+      candidate.candidate_confidence = candidate_confidence;
+      candidate.source = recognition::UpdateSource::kPostprocessLine;
+      candidate.force = !options.preserve_existing_text_on_failure;
+      const preprocess::StatusCode update_status = output::Drs15ResultUpdater::UpdateDrsResult(result, candidate);
+      if (update_status != preprocess::StatusCode::kOk && options.preserve_existing_text_on_failure) {
+        line = GetLineByGlobalIndex(result, line_index);
+        if (line != nullptr) {
+          line->text = old_text;
+          line->confidence = old_confidence;
+        }
+      }
+    } else if (io_stats != nullptr) {
+      ++io_stats->line_reprocess_skipped;
       line = GetLineByGlobalIndex(result, line_index);
       if (line != nullptr) {
         line->text = old_text;
@@ -1483,6 +1720,12 @@ void Drs15PostprocessWithHqOcr::ReprocessWordsAndUpdateResults(
     std::string candidate_text = WordTextFromBlobs(word);
     if (candidate_text.empty()) {
       candidate_text = TextFromBlobProperties(BlobsIntersectingWord(word, line_blobs));
+    }
+    if (candidate_text.empty() && options.enable_line_next_blob_context && result != nullptr) {
+      std::vector<BlobProperties> context_blobs;
+      PushAllDrsBlobsWithPropertiesLineAndNextLines(
+          *result, line_index, options.line_next_blob_context_span, &context_blobs);
+      candidate_text = TextFromBlobProperties(BlobsIntersectingWord(word, context_blobs));
     }
     candidate_text = NormalizeSpaces(candidate_text);
 
@@ -2003,6 +2246,170 @@ void Drs15PostprocessWithHqOcr::RescoreLinesWithDictionary(
   }
 }
 
+void Drs15PostprocessWithHqOcr::RepairFromGraphCandidates(
+    RecognitionResult* result,
+    const PostprocessOptions& options,
+    PostprocessStats* io_stats) {
+  if (result == nullptr) {
+    return;
+  }
+
+  const int max_repairs = std::max(1, options.max_graph_repairs);
+  const float min_gain = Clamp01(options.graph_min_gain);
+  const float alt_bonus = Clamp01(options.graph_alt_bonus);
+  const float context_bonus = Clamp01(options.graph_context_bonus);
+  const int context_window = std::max(0, options.graph_line_context_window);
+
+  int line_index = 0;
+  int repairs = 0;
+  for (const Zone& zone : result->zones) {
+    for (size_t line_slot = 0; line_slot < zone.lines.size(); ++line_slot) {
+      if (repairs >= max_repairs) {
+        return;
+      }
+
+      Line* line = GetLineByGlobalIndex(result, line_index);
+      if (line == nullptr) {
+        ++line_index;
+        continue;
+      }
+
+      std::unordered_set<std::string> neighbor_tokens;
+      if (options.graph_use_neighbor_line_context && context_window > 0) {
+        neighbor_tokens = BuildNeighborLineTokenSet(*result, line_index, context_window);
+      }
+
+      for (size_t wi = 0; wi < line->words.size(); ++wi) {
+        if (repairs >= max_repairs) {
+          break;
+        }
+        line = GetLineByGlobalIndex(result, line_index);
+        if (line == nullptr || wi >= line->words.size()) {
+          break;
+        }
+
+        Word& word = line->words[wi];
+        const std::string old_text = NormalizeSpaces(word.text);
+        if (old_text.empty()) {
+          continue;
+        }
+
+        const float old_conf = std::max(word.confidence, EstimateWordConfidence(word));
+        if (old_conf >= options.word_confidence_level &&
+            !HasPlaceholderLikeChars(old_text) &&
+            word.alternatives.empty()) {
+          continue;
+        }
+
+        struct GraphCandidate {
+          std::string text;
+          float confidence = 0.0f;
+          float bonus = 0.0f;
+          bool from_line_context = false;
+        };
+        std::vector<GraphCandidate> candidates;
+        auto push_candidate = [&](const std::string& text,
+                                  float confidence,
+                                  float bonus,
+                                  bool from_line_context) {
+          const std::string normalized = NormalizeSpaces(text);
+          if (normalized.empty()) {
+            return;
+          }
+          const float clamped_conf = Clamp01(confidence);
+          const float clamped_bonus = Clamp01(bonus);
+          for (GraphCandidate& existing : candidates) {
+            if (existing.text != normalized) {
+              continue;
+            }
+            existing.confidence = std::max(existing.confidence, clamped_conf);
+            existing.bonus = std::max(existing.bonus, clamped_bonus);
+            existing.from_line_context =
+                existing.from_line_context || from_line_context;
+            return;
+          }
+          candidates.push_back(
+              GraphCandidate{normalized, clamped_conf, clamped_bonus, from_line_context});
+        };
+
+        push_candidate(old_text, old_conf, 0.0f, false);
+        push_candidate(CanonicalizeLatinConfusions(old_text), old_conf + 0.02f, alt_bonus * 0.40f, false);
+        push_candidate(WordTextFromBlobs(word), old_conf + 0.03f, alt_bonus * 0.35f, false);
+        for (const recognition::TextAlternative& alt : word.alternatives) {
+          push_candidate(alt.text, alt.confidence, alt_bonus, false);
+        }
+        for (const Blob& blob : word.blobs) {
+          for (const recognition::TextAlternative& alt : blob.alternatives) {
+            push_candidate(alt.text, alt.confidence, alt_bonus * 0.70f, false);
+          }
+        }
+        int line_alt_budget = 0;
+        for (const recognition::TextAlternative& line_alt : line->alternatives) {
+          const std::vector<std::string> line_words = SplitWordsBySpace(line_alt.text);
+          if (wi < line_words.size()) {
+            push_candidate(
+                line_words[wi], line_alt.confidence, alt_bonus * 0.85f, true);
+          }
+          ++line_alt_budget;
+          if (line_alt_budget >= 3) {
+            break;
+          }
+        }
+
+        std::string best_text = old_text;
+        float best_conf = old_conf;
+        float best_score = LexicalCandidateScore(old_text, old_conf);
+        bool best_context_hit = false;
+        for (const GraphCandidate& candidate : candidates) {
+          std::string token = NormalizeLexiconToken(candidate.text);
+          bool context_hit = false;
+          float bonus = candidate.bonus;
+          if (!token.empty() &&
+              !neighbor_tokens.empty() &&
+              neighbor_tokens.find(token) != neighbor_tokens.end()) {
+            bonus = Clamp01(bonus + context_bonus);
+            context_hit = true;
+          }
+          const float score =
+              Clamp01(LexicalCandidateScore(candidate.text, candidate.confidence) + bonus);
+          if (score > best_score + min_gain) {
+            best_score = score;
+            best_text = candidate.text;
+            best_conf = std::max(best_conf, candidate.confidence);
+            best_context_hit = context_hit || candidate.from_line_context;
+          }
+        }
+
+        if (best_text.empty() || best_text == old_text) {
+          continue;
+        }
+
+        output::UpdateCandidate candidate;
+        candidate.line_index = line_index;
+        candidate.word_index = static_cast<int>(wi);
+        candidate.candidate_text = best_text;
+        candidate.candidate_confidence = Clamp01(best_conf + alt_bonus * 0.18f);
+        candidate.source = recognition::UpdateSource::kPostprocessWord;
+        candidate.force = false;
+        if (output::Drs15ResultUpdater::UpdateDrsResult(result, candidate) ==
+            preprocess::StatusCode::kOk) {
+          ++repairs;
+          if (io_stats != nullptr) {
+            ++io_stats->graph_repairs_applied;
+            if (best_context_hit) {
+              ++io_stats->graph_line_context_repairs;
+            }
+          }
+        }
+      }
+
+      line = GetLineByGlobalIndex(result, line_index);
+      RecomputeLineTextAndConfidence(line);
+      ++line_index;
+    }
+  }
+}
+
 void Drs15PostprocessWithHqOcr::MergeSortAlternates(
     RecognitionResult* result,
     const PostprocessOptions& options,
@@ -2044,6 +2451,156 @@ void Drs15PostprocessWithHqOcr::MergeSortAlternates(
   if (io_stats != nullptr) {
     io_stats->alternatives_merged += merged_count;
   }
+}
+
+preprocess::StatusCode Drs15PostprocessWithHqOcr::BuildProvenanceDigest(
+    const recognition::RecognitionResult& result,
+    const PostprocessStats& stats,
+    PostprocessProvenanceDigest* out_digest) {
+  if (out_digest == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+
+  PostprocessProvenanceDigest digest;
+  auto accumulate_source = [&digest](recognition::UpdateSource source, bool is_update) {
+    if (is_update) {
+      switch (source) {
+        case recognition::UpdateSource::kRecognizer:
+          ++digest.updates_from_recognizer;
+          break;
+        case recognition::UpdateSource::kPostprocessLine:
+          ++digest.updates_from_postprocess_line;
+          break;
+        case recognition::UpdateSource::kPostprocessWord:
+          ++digest.updates_from_postprocess_word;
+          break;
+        case recognition::UpdateSource::kExternal:
+          ++digest.updates_from_external;
+          break;
+      }
+      return;
+    }
+
+    switch (source) {
+      case recognition::UpdateSource::kRecognizer:
+        ++digest.alternatives_from_recognizer;
+        break;
+      case recognition::UpdateSource::kPostprocessLine:
+        ++digest.alternatives_from_postprocess_line;
+        break;
+      case recognition::UpdateSource::kPostprocessWord:
+        ++digest.alternatives_from_postprocess_word;
+        break;
+      case recognition::UpdateSource::kExternal:
+        ++digest.alternatives_from_external;
+        break;
+    }
+  };
+
+  std::set<int> touched_lines;
+  std::set<std::pair<int, int>> touched_words;
+
+  for (const recognition::UpdateRecord& rec : result.update_records) {
+    ++digest.total_updates;
+    if (rec.applied) {
+      ++digest.applied_updates;
+    } else {
+      ++digest.pending_updates;
+    }
+    if (rec.word_index >= 0) {
+      ++digest.word_level_updates;
+    } else {
+      ++digest.line_level_updates;
+    }
+    accumulate_source(rec.source, true);
+    if (rec.line_index >= 0) {
+      touched_lines.insert(rec.line_index);
+      if (rec.word_index >= 0) {
+        touched_words.insert({rec.line_index, rec.word_index});
+      }
+    }
+  }
+
+  for (const recognition::Zone& zone : result.zones) {
+    for (const recognition::Line& line : zone.lines) {
+      for (const recognition::TextAlternative& alt : line.alternatives) {
+        if (alt.text.empty()) {
+          continue;
+        }
+        ++digest.alternatives_total;
+        accumulate_source(alt.source, false);
+      }
+      for (const recognition::Word& word : line.words) {
+        for (const recognition::TextAlternative& alt : word.alternatives) {
+          if (alt.text.empty()) {
+            continue;
+          }
+          ++digest.alternatives_total;
+          accumulate_source(alt.source, false);
+        }
+        for (const recognition::Blob& blob : word.blobs) {
+          for (const recognition::TextAlternative& alt : blob.alternatives) {
+            if (alt.text.empty()) {
+              continue;
+            }
+            ++digest.alternatives_total;
+            accumulate_source(alt.source, false);
+          }
+        }
+      }
+    }
+  }
+
+  digest.lines_touched = std::max(
+      static_cast<int>(touched_lines.size()),
+      std::max(0, stats.lines_reprocessed));
+  digest.words_touched = std::max(
+      static_cast<int>(touched_words.size()),
+      std::max(0, stats.words_reprocessed));
+
+  if (digest.total_updates > 0) {
+    digest.applied_update_ratio = Clamp01(
+        static_cast<float>(digest.applied_updates) /
+        static_cast<float>(digest.total_updates));
+    const int postprocess_total =
+        digest.updates_from_postprocess_line + digest.updates_from_postprocess_word;
+    digest.postprocess_source_ratio = Clamp01(
+        static_cast<float>(postprocess_total) /
+        static_cast<float>(digest.total_updates));
+  }
+
+  *out_digest = digest;
+  return preprocess::StatusCode::kOk;
+}
+
+std::string Drs15PostprocessWithHqOcr::ProvenanceDigestToJson(
+    const PostprocessProvenanceDigest& digest) {
+  std::ostringstream ss;
+  ss << "{";
+  ss << "\"total_updates\":" << digest.total_updates;
+  ss << ",\"applied_updates\":" << digest.applied_updates;
+  ss << ",\"pending_updates\":" << digest.pending_updates;
+  ss << ",\"line_level_updates\":" << digest.line_level_updates;
+  ss << ",\"word_level_updates\":" << digest.word_level_updates;
+  ss << ",\"updates_by_source\":{";
+  ss << "\"recognizer\":" << digest.updates_from_recognizer;
+  ss << ",\"postprocess_line\":" << digest.updates_from_postprocess_line;
+  ss << ",\"postprocess_word\":" << digest.updates_from_postprocess_word;
+  ss << ",\"external\":" << digest.updates_from_external;
+  ss << "}";
+  ss << ",\"alternatives_total\":" << digest.alternatives_total;
+  ss << ",\"alternatives_by_source\":{";
+  ss << "\"recognizer\":" << digest.alternatives_from_recognizer;
+  ss << ",\"postprocess_line\":" << digest.alternatives_from_postprocess_line;
+  ss << ",\"postprocess_word\":" << digest.alternatives_from_postprocess_word;
+  ss << ",\"external\":" << digest.alternatives_from_external;
+  ss << "}";
+  ss << ",\"lines_touched\":" << digest.lines_touched;
+  ss << ",\"words_touched\":" << digest.words_touched;
+  ss << ",\"applied_update_ratio\":" << digest.applied_update_ratio;
+  ss << ",\"postprocess_source_ratio\":" << digest.postprocess_source_ratio;
+  ss << "}";
+  return ss.str();
 }
 
 }  // namespace ocr::core::postprocess

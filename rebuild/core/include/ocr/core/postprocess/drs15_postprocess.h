@@ -37,6 +37,31 @@ struct PostprocessStats {
   int dictionary_word_repairs = 0;
   int dictionary_bucket_repairs = 0;
   int dictionary_fallback_repairs = 0;
+  int graph_repairs_applied = 0;
+  int graph_line_context_repairs = 0;
+  int line_reprocess_skipped = 0;
+  int line_reprocess_forced = 0;
+};
+
+struct PostprocessProvenanceDigest {
+  int total_updates = 0;
+  int applied_updates = 0;
+  int pending_updates = 0;
+  int line_level_updates = 0;
+  int word_level_updates = 0;
+  int updates_from_recognizer = 0;
+  int updates_from_postprocess_line = 0;
+  int updates_from_postprocess_word = 0;
+  int updates_from_external = 0;
+  int alternatives_total = 0;
+  int alternatives_from_recognizer = 0;
+  int alternatives_from_postprocess_line = 0;
+  int alternatives_from_postprocess_word = 0;
+  int alternatives_from_external = 0;
+  int lines_touched = 0;
+  int words_touched = 0;
+  float applied_update_ratio = 0.0f;
+  float postprocess_source_ratio = 0.0f;
 };
 
 using LineReprocessHook = std::function<void(recognition::Line* line, int line_index)>;
@@ -52,12 +77,16 @@ struct PostprocessOptions {
   bool enable_lexical_fragment_merge = true;
   bool enable_lexical_confidence_repair = true;
   bool enable_line_dictionary_rescore = true;
+  bool enable_graph_aware_correction = true;
   bool enable_alternative_merge_sort = true;
   bool skip_symbolic_lines = true;
+  bool enable_line_next_blob_context = true;
 
   float low_confidence_level = 0.70f;
   float word_confidence_level = 0.75f;
   float min_word_improvement = 0.02f;
+  float min_line_confidence_improvement = 0.01f;
+  float min_low_conf_word_ratio_for_line_reprocess = 0.25f;
 
   int max_lines_to_reprocess = 64;
   int max_words_to_reprocess = 256;
@@ -68,17 +97,28 @@ struct PostprocessOptions {
   int max_fragment_height_delta_px = 6;
   int max_lexical_repairs = 128;
   int max_dictionary_rescore_lines = 64;
+  int max_graph_repairs = 128;
   int max_alternatives_per_node = 8;
+  int line_next_blob_context_span = 1;
+  int min_low_conf_words_for_line_reprocess = 1;
   int dictionary_bucket_min_entries = 2;
   int dictionary_rescore_max_edit_distance = 1;
   float lexical_repair_min_gain = 0.04f;
   float dictionary_rescore_min_line_confidence = 0.72f;
   float dictionary_rescore_min_gain = 0.03f;
+  float graph_min_gain = 0.03f;
+  float graph_alt_bonus = 0.05f;
+  float graph_context_bonus = 0.04f;
   float dictionary_bucket_bonus = 0.14f;
   float dictionary_neighbor_bonus = 0.08f;
   float dictionary_neighbor_confidence_bonus = 0.03f;
   bool enable_dictionary_bucket_routing = true;
   bool dictionary_allow_cross_bucket_fallback = true;
+  bool graph_use_neighbor_line_context = true;
+  int graph_line_context_window = 1;
+  bool enable_line_reprocess_word_ratio_gate = true;
+  bool force_line_reprocess_when_text_empty = true;
+  bool line_reprocess_allow_same_confidence_if_text_longer = true;
 
   bool preserve_existing_text_on_failure = true;
 
@@ -96,6 +136,12 @@ class Drs15PostprocessWithHqOcr {
   static void PushAllDrsBlobsWithPropertiesAllLines(
       const recognition::RecognitionResult& result,
       std::unordered_map<int, std::vector<BlobProperties>>* line_to_blobs);
+
+  static void PushAllDrsBlobsWithPropertiesLineAndNextLines(
+      const recognition::RecognitionResult& result,
+      int line_index,
+      int line_span,
+      std::vector<BlobProperties>* out_blobs);
 
   static void ReprocessLatinZones(
       recognition::RecognitionResult* result,
@@ -155,10 +201,23 @@ class Drs15PostprocessWithHqOcr {
       const PostprocessOptions& options,
       PostprocessStats* io_stats);
 
+  static void RepairFromGraphCandidates(
+      recognition::RecognitionResult* result,
+      const PostprocessOptions& options,
+      PostprocessStats* io_stats);
+
   static void MergeSortAlternates(
       recognition::RecognitionResult* result,
       const PostprocessOptions& options,
       PostprocessStats* io_stats);
+
+  static preprocess::StatusCode BuildProvenanceDigest(
+      const recognition::RecognitionResult& result,
+      const PostprocessStats& stats,
+      PostprocessProvenanceDigest* out_digest);
+
+  static std::string ProvenanceDigestToJson(
+      const PostprocessProvenanceDigest& digest);
 };
 
 }  // namespace ocr::core::postprocess

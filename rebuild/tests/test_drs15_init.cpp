@@ -249,6 +249,58 @@ bool TestDetectLanguageSummaryV2() {
   return true;
 }
 
+bool TestFontIndexesAndResourcePaths() {
+  const std::string root = MakeTempDir();
+  EXPECT_TRUE(!root.empty());
+  WriteFile(root, "libidrsocr15.dylib");
+  WriteFile(root, "autolang.ocr");
+  WriteFile(root, "latin.ocr");
+  WriteFile(root, "alphabet_orientation_engine.bin");
+  WriteFile(root, "hqocr.engine");
+  WriteFile(root, "asian.ocr");
+
+  Drs15EngineSession session;
+  ResourceInitOptions init_options;
+  init_options.resource_root = root;
+  EXPECT_EQ(static_cast<int>(session.InitDrs(init_options)), static_cast<int>(StatusCode::kOk));
+
+  const std::vector<int> latin_fonts = session.FontIndexesForLanguage("en-us");
+  EXPECT_TRUE(latin_fonts.size() >= 4u);
+  EXPECT_EQ(latin_fonts[0], 0);
+
+  const std::vector<int> arabic_fonts = session.FontIndexesForLanguage("arabic");
+  EXPECT_EQ(arabic_fonts.size(), 3u);
+  EXPECT_EQ(arabic_fonts[0], 20);
+
+  const std::vector<int> asian_fonts = session.FontIndexesForLanguage("zh_cn");
+  EXPECT_EQ(asian_fonts.size(), 4u);
+  EXPECT_EQ(asian_fonts[0], 30);
+
+  const std::vector<int> hebrew_fonts = session.FontIndexesForLanguage("he");
+  EXPECT_EQ(hebrew_fonts.size(), 2u);
+  EXPECT_EQ(hebrew_fonts[0], 23);
+
+  const std::vector<int> unknown_fonts = session.FontIndexesForLanguage("unknown");
+  EXPECT_EQ(unknown_fonts.size(), 2u);
+  EXPECT_EQ(unknown_fonts[0], 0);
+
+  EXPECT_TRUE(
+      session.GetOcrResourcePath("autolang").find("autolang.ocr") != std::string::npos);
+  EXPECT_TRUE(
+      session.GetOcrResourcePath("latin").find("latin.ocr") != std::string::npos);
+  EXPECT_TRUE(
+      session.GetOcrResourcePath("orientation").find("alphabet_orientation_engine.bin") != std::string::npos);
+  EXPECT_TRUE(
+      session.GetOcrResourcePath("hqocr").find("hqocr.engine") != std::string::npos);
+  EXPECT_TRUE(
+      session.GetOcrResourcePath("asian").find("asian.ocr") != std::string::npos);
+  EXPECT_TRUE(
+      session.GetOcrResourcePath("engine").find("libidrsocr15.dylib") != std::string::npos);
+
+  std::filesystem::remove_all(root);
+  return true;
+}
+
 }  // namespace
 
 int main() {
@@ -271,6 +323,9 @@ int main() {
     return 1;
   }
   if (!TestDetectLanguageSummaryV2()) {
+    return 1;
+  }
+  if (!TestFontIndexesAndResourcePaths()) {
     return 1;
   }
   std::cout << "All DRS15 init tests passed.\n";

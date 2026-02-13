@@ -67,7 +67,7 @@ bool TestInitializeOrderAndChoice() {
 
   session.SetIrisBinaryDirectory(L"/tmp/iris");
   EXPECT_EQ(
-      static_cast<int>(session.InitializeOcrEngine("ja", OcrEngineMask::kAll)),
+      static_cast<int>(session.InitializeOcrEngine("JA_JP", OcrEngineMask::kAll)),
       static_cast<int>(StatusCode::kOk));
   EXPECT_EQ(static_cast<int>(session.GetActiveOcrEngine()), static_cast<int>(OcrEngineKind::kIris));
 
@@ -110,7 +110,9 @@ bool TestDefaultEngineAndLanguageQueries() {
   EXPECT_EQ(session.GetOcrLangs(&languages), 3);
   EXPECT_TRUE(!languages.empty());
   EXPECT_TRUE(session.IsOcrLanguageSupported("en"));
-  EXPECT_TRUE(!session.IsOcrLanguageSupported("EN"));
+  EXPECT_TRUE(session.IsOcrLanguageSupported("EN"));
+  EXPECT_TRUE(session.IsOcrLanguageSupported("en_US"));
+  EXPECT_TRUE(session.IsOcrLanguageSupported("en-CA"));
   EXPECT_TRUE(!session.IsOcrLanguageSupported("es"));
 
   const std::string* current = session.GetOcrLanguage();
@@ -166,6 +168,12 @@ bool TestLanguageNameAndLogFontMapping() {
   const std::wstring* en_us = session.GetOcrLanguageName("en-us");
   EXPECT_TRUE(en_us != nullptr);
   EXPECT_EQ(*en_us, std::wstring(L"English (United States)"));
+  const std::wstring* en_us_upper = session.GetOcrLanguageName("EN_US");
+  EXPECT_TRUE(en_us_upper != nullptr);
+  EXPECT_EQ(*en_us_upper, std::wstring(L"English (United States)"));
+  const std::wstring* fr_fr = session.GetOcrLanguageName("fr-FR");
+  EXPECT_TRUE(fr_fr != nullptr);
+  EXPECT_EQ(*fr_fr, std::wstring(L"French"));
   EXPECT_TRUE(session.GetOcrLanguageName("zz") == nullptr);
 
   const std::wstring courier = L"Courier";

@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <filesystem>
 #include <limits>
 #include <unordered_map>
 #include <unordered_set>
@@ -272,6 +273,53 @@ int Drs15EngineSession::GetLanguageFromName(const std::string& language_name_or_
     return it->second;
   }
   return 0;
+}
+
+std::vector<int> Drs15EngineSession::FontIndexesForLanguage(
+    const std::string& language_name_or_code) const {
+  const int language_id = GetLanguageFromName(language_name_or_code);
+  if (language_id <= 0) {
+    return {0, 1};
+  }
+  if (IsAsianLanguageId(language_id)) {
+    return {30, 31, 32, 33};
+  }
+  if (IsArabicLanguageId(language_id)) {
+    return {20, 21, 22};
+  }
+  if (language_id == 24) {  // Hebrew.
+    return {23, 24};
+  }
+  return {0, 1, 2, 3};
+}
+
+std::string Drs15EngineSession::GetOcrResourcePath(const std::string& resource_name) const {
+  namespace fs = std::filesystem;
+  const fs::path root =
+      resource_options_.resource_root.empty() ? fs::path(resource_state_.resource_root)
+                                              : fs::path(resource_options_.resource_root);
+  if (root.empty()) {
+    return {};
+  }
+
+  const std::string key = NormalizeLanguageKey(resource_name);
+  std::string filename = "libidrsocr15.dylib";
+  if (key == "autolang") {
+    filename = "autolang.ocr";
+  } else if (key == "latin") {
+    filename = "latin.ocr";
+  } else if (key == "alphabet" || key == "orientation") {
+    filename = "alphabet_orientation_engine.bin";
+  } else if (key == "hqocr") {
+    filename = "hqocr.engine";
+  } else if (key == "asian") {
+    filename = "asian.ocr";
+  } else if (key == "ocr" || key == "engine" || key.empty()) {
+    filename = "libidrsocr15.dylib";
+  } else {
+    filename = key;
+  }
+  return (root / filename).string();
 }
 
 int Drs15EngineSession::AsianOcrNbLanguages() const {

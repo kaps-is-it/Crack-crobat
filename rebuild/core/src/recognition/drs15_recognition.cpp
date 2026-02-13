@@ -7,6 +7,7 @@
 #include <iterator>
 #include <limits>
 #include <numeric>
+#include <sstream>
 #include <string>
 #include <utility>
 #include <vector>
@@ -129,6 +130,40 @@ std::string NormalizeSpaces(const std::string& text) {
     out.pop_back();
   }
   return out;
+}
+
+Rect NormalizeRect(Rect rect) {
+  if (rect.width < 0) {
+    rect.x += rect.width;
+    rect.width = -rect.width;
+  }
+  if (rect.height < 0) {
+    rect.y += rect.height;
+    rect.height = -rect.height;
+  }
+  return rect;
+}
+
+std::string BuildWordTextFromBlobs(const std::vector<Blob>& blobs) {
+  std::string text;
+  for (const Blob& blob : blobs) {
+    const std::string token = NormalizeSpaces(blob.text);
+    if (!token.empty()) {
+      text += token;
+    }
+  }
+  return NormalizeSpaces(text);
+}
+
+std::string BuildBridgeWordTextFromBlobs(const std::vector<BridgeBlobRecord>& blobs) {
+  std::string text;
+  for (const BridgeBlobRecord& blob : blobs) {
+    const std::string token = NormalizeSpaces(blob.text);
+    if (!token.empty()) {
+      text += token;
+    }
+  }
+  return NormalizeSpaces(text);
 }
 
 void AddInitialAlternative(
@@ -1057,6 +1092,238 @@ void RecomputeCounters(RecognitionResult* result) {
         result->total_blobs += static_cast<int>(word.blobs.size());
       }
     }
+  }
+}
+
+int CountDigits(const std::string& text) {
+  int count = 0;
+  for (unsigned char c : text) {
+    if (std::isdigit(c) != 0) {
+      ++count;
+    }
+  }
+  return count;
+}
+
+int CountAlnum(const std::string& text) {
+  int count = 0;
+  for (unsigned char c : text) {
+    if (std::isalnum(c) != 0) {
+      ++count;
+    }
+  }
+  return count;
+}
+
+std::string BuildLineText(const Line& line) {
+  if (!line.words.empty()) {
+    std::string rebuilt;
+    for (size_t wi = 0; wi < line.words.size(); ++wi) {
+      const std::string word_text = NormalizeSpaces(line.words[wi].text);
+      if (word_text.empty()) {
+        continue;
+      }
+      if (!rebuilt.empty()) {
+        rebuilt.push_back(' ');
+      }
+      rebuilt += word_text;
+    }
+    if (!rebuilt.empty()) {
+      return rebuilt;
+    }
+  }
+  return NormalizeSpaces(line.text);
+}
+
+std::string BuildZoneText(const Zone& zone) {
+  std::string text;
+  for (size_t li = 0; li < zone.lines.size(); ++li) {
+    const std::string line_text = BuildLineText(zone.lines[li]);
+    if (line_text.empty()) {
+      continue;
+    }
+    if (!text.empty()) {
+      text.push_back('\n');
+    }
+    text += line_text;
+  }
+  return text;
+}
+
+float ZoneNumericWordRatio(const Zone& zone) {
+  int digit_words = 0;
+  int total_words = 0;
+  for (const Line& line : zone.lines) {
+    for (const Word& word : line.words) {
+      const std::string text = NormalizeSpaces(word.text);
+      if (text.empty()) {
+        continue;
+      }
+      const int digits = CountDigits(text);
+      const int alnum = CountAlnum(text);
+      if (digits > 0 && (alnum == 0 || digits * 2 >= alnum)) {
+        ++digit_words;
+      }
+      ++total_words;
+    }
+  }
+  if (total_words <= 0) {
+    return 0.0f;
+  }
+  return static_cast<float>(digit_words) / static_cast<float>(total_words);
+}
+
+int EstimateTableColumns(const Zone& zone) {
+  std::vector<int> centers;
+  std::vector<int> widths;
+  for (const Line& line : zone.lines) {
+    for (const Word& word : line.words) {
+      if (!IsValidRect(word.bbox)) {
+        continue;
+      }
+      centers.push_back(RectCenterX(word.bbox));
+      widths.push_back(std::max(1, word.bbox.width));
+    }
+  }
+  if (centers.empty()) {
+    return 0;
+  }
+  std::sort(centers.begin(), centers.end());
+  std::sort(widths.begin(), widths.end());
+  const int median_width = widths[widths.size() / 2];
+  const int tolerance = std::max(6, median_width / 2);
+
+  int columns = 1;
+  int anchor = centers[0];
+  for (size_t i = 1; i < centers.size(); ++i) {
+    if (std::abs(centers[i] - anchor) > tolerance) {
+      ++columns;
+      anchor = centers[i];
+    } else {
+      anchor = (anchor + centers[i]) / 2;
+    }
+  }
+  return columns;
+}
+
+float ZoneRowRegularityScore(const Zone& zone) {
+  if (zone.lines.empty()) {
+    return 0.0f;
+  }
+  float mean = 0.0f;
+  for (const Line& line : zone.lines) {
+    mean += static_cast<float>(line.words.size());
+  }
+  mean /= static_cast<float>(zone.lines.size());
+  if (mean <= 0.0f) {
+    return 0.0f;
+  }
+
+  float variance = 0.0f;
+  for (const Line& line : zone.lines) {
+    const float delta = static_cast<float>(line.words.size()) - mean;
+    variance += delta * delta;
+  }
+  variance /= static_cast<float>(zone.lines.size());
+  const float sigma = std::sqrt(std::max(0.0f, variance));
+  const float normalized = sigma / std::max(1.0f, mean);
+  return ClampConfidence(1.0f - normalized);
+}
+
+float ComputeZoneSignification(const Zone& zone, int estimated_cols) {
+  const int line_count = static_cast<int>(zone.lines.size());
+  int word_count = 0;
+  for (const Line& line : zone.lines) {
+    word_count += static_cast<int>(line.words.size());
+  }
+  const float avg_words_per_line =
+      (line_count > 0) ? static_cast<float>(word_count) / static_cast<float>(line_count) : 0.0f;
+  const float numeric_ratio = ZoneNumericWordRatio(zone);
+  const float row_regularity = ZoneRowRegularityScore(zone);
+  const float line_density = ClampConfidence(static_cast<float>(line_count) / 10.0f);
+  const float word_density = ClampConfidence(avg_words_per_line / 6.0f);
+  const float col_score = ClampConfidence(static_cast<float>(estimated_cols) / 5.0f);
+  return ClampConfidence(
+      line_density * 0.18f +
+      word_density * 0.23f +
+      numeric_ratio * 0.27f +
+      col_score * 0.17f +
+      row_regularity * 0.15f);
+}
+
+ZoneElementCounts ComputeZoneElementCounts(const Zone& zone) {
+  ZoneElementCounts counts;
+  counts.lines = static_cast<int>(zone.lines.size());
+  for (const Line& line : zone.lines) {
+    counts.words += static_cast<int>(line.words.size());
+    for (const Word& word : line.words) {
+      counts.blobs += static_cast<int>(word.blobs.size());
+      const std::string word_text = NormalizeSpaces(word.text);
+      if (word_text.empty()) {
+        continue;
+      }
+      const int alnum = CountAlnum(word_text);
+      if (alnum <= 0) {
+        continue;
+      }
+      const int digits = CountDigits(word_text);
+      if (digits > 0 && digits * 2 >= alnum) {
+        ++counts.numeric_words;
+      } else {
+        ++counts.alpha_words;
+      }
+    }
+  }
+  return counts;
+}
+
+void ApplyZoneSignificationAndTypeForZone(
+    Zone* io_zone,
+    int zone_order,
+    const RecognitionOptions& options) {
+  if (io_zone == nullptr) {
+    return;
+  }
+
+  Zone& zone = *io_zone;
+  zone.zone_order = zone_order;
+  zone.table_rows = static_cast<int>(zone.lines.size());
+  zone.table_cols = EstimateTableColumns(zone);
+  zone.zone_signification =
+      options.enable_zone_signification ? ComputeZoneSignification(zone, zone.table_cols) : 0.0f;
+  zone.is_table_candidate = false;
+
+  if (zone.lines.empty()) {
+    zone.zone_type = ZoneType::kImage;
+    return;
+  }
+
+  const int min_lines = std::max(1, options.table_zone_min_lines);
+  const int min_cols = std::max(1, options.table_zone_min_columns);
+  const float min_numeric = ClampConfidence(options.table_zone_min_numeric_ratio);
+  const float min_signification = ClampConfidence(options.table_zone_min_signification);
+  const float numeric_ratio = ZoneNumericWordRatio(zone);
+  const bool meets_geometry = zone.table_rows >= min_lines && zone.table_cols >= min_cols;
+  const bool meets_signal =
+      numeric_ratio >= min_numeric || zone.zone_signification >= min_signification;
+  const bool table_candidate = options.enable_table_zone_detection && meets_geometry && meets_signal;
+  zone.is_table_candidate = table_candidate;
+
+  if (table_candidate && options.force_table_zone_type_on_detection) {
+    zone.zone_type = ZoneType::kTable;
+  } else {
+    zone.zone_type = ZoneType::kText;
+  }
+}
+
+void ApplyZoneSignificationAndType(
+    RecognitionResult* result,
+    const RecognitionOptions& options) {
+  if (result == nullptr) {
+    return;
+  }
+  for (size_t zi = 0; zi < result->zones.size(); ++zi) {
+    ApplyZoneSignificationAndTypeForZone(&result->zones[zi], static_cast<int>(zi), options);
   }
 }
 
@@ -2797,6 +3064,7 @@ StatusCode Drs15Recognizer::RecognizeInRect(
       SortZonesInReadingOrder(&result.zones, options);
     }
   }
+  ApplyZoneSignificationAndType(&result, options);
 
   RecomputeCounters(&result);
   InitializeResultMetadata(&result);
@@ -2915,19 +3183,536 @@ StatusCode Drs15Recognizer::RecognizeForAutolangWithPartialOcr(
   }
 
   ZoneRemoveEmptyLines(&result);
+  ApplyZoneSignificationAndType(&result, options);
   *out_result = std::move(result);
   return StatusCode::kOk;
 }
 
+StatusCode Drs15Recognizer::DetectTableZones(
+    RecognitionResult* io_result,
+    const RecognitionOptions& options) {
+  if (io_result == nullptr) {
+    return StatusCode::kInvalidArgument;
+  }
+  ApplyZoneSignificationAndType(io_result, options);
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Recognizer::DetectTableZone(
+    Zone* io_zone,
+    const RecognitionOptions& options) {
+  if (io_zone == nullptr) {
+    return StatusCode::kInvalidArgument;
+  }
+  ApplyZoneSignificationAndTypeForZone(io_zone, io_zone->zone_order, options);
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Recognizer::CountElementsInZone(
+    const Zone& zone,
+    ZoneElementCounts* out_counts) {
+  if (out_counts == nullptr) {
+    return StatusCode::kInvalidArgument;
+  }
+  *out_counts = ComputeZoneElementCounts(zone);
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Recognizer::FillZoneText(
+    Zone* io_zone,
+    std::string* out_zone_text) {
+  if (io_zone == nullptr) {
+    return StatusCode::kInvalidArgument;
+  }
+
+  io_zone->bbox = Rect{};
+  for (Line& line : io_zone->lines) {
+    line.text = BuildLineText(line);
+    io_zone->bbox = UnionRect(io_zone->bbox, line.bbox);
+  }
+  const std::string zone_text = BuildZoneText(*io_zone);
+  if (out_zone_text != nullptr) {
+    *out_zone_text = zone_text;
+  }
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Recognizer::ExportRecognizedZone(
+    const Zone& zone,
+    BridgeZoneRecord* out_zone) {
+  if (out_zone == nullptr) {
+    return StatusCode::kInvalidArgument;
+  }
+
+  BridgeZoneRecord bridge;
+  bridge.bbox = NormalizeRect(zone.bbox);
+  bridge.zone_type = zone.zone_type;
+  bridge.zone_order = zone.zone_order;
+  bridge.table_cols = std::max(0, zone.table_cols);
+  bridge.table_rows = std::max(0, zone.table_rows);
+  bridge.zone_signification = ClampConfidence(zone.zone_signification);
+  bridge.is_table_candidate = zone.is_table_candidate;
+  bridge.lines.reserve(zone.lines.size());
+
+  for (const Line& line : zone.lines) {
+    BridgeLineRecord bridge_line;
+    bridge_line.bbox = NormalizeRect(line.bbox);
+    bridge_line.line_id = line.line_id;
+    bridge_line.confidence = ClampConfidence(line.confidence);
+    bridge_line.words.reserve(line.words.size());
+
+    for (const Word& word : line.words) {
+      BridgeWordRecord bridge_word;
+      bridge_word.bbox = NormalizeRect(word.bbox);
+      bridge_word.confidence = ClampConfidence(word.confidence);
+      bridge_word.blobs.reserve(word.blobs.size());
+      for (const Blob& blob : word.blobs) {
+        BridgeBlobRecord bridge_blob;
+        bridge_blob.bbox = NormalizeRect(blob.bbox);
+        bridge_blob.area = std::max(0, blob.area);
+        bridge_blob.text = NormalizeSpaces(blob.text);
+        if (bridge_blob.text.empty()) {
+          bridge_blob.text = DefaultBlobText(bridge_blob.bbox);
+        }
+        bridge_blob.confidence = ClampConfidence(blob.confidence);
+        bridge_word.blobs.push_back(std::move(bridge_blob));
+      }
+
+      bridge_word.text = NormalizeSpaces(word.text);
+      if (bridge_word.text.empty()) {
+        bridge_word.text = BuildWordTextFromBlobs(word.blobs);
+      }
+      bridge_line.words.push_back(std::move(bridge_word));
+    }
+
+    bridge_line.text = NormalizeSpaces(line.text);
+    if (bridge_line.text.empty() && !line.words.empty()) {
+      bridge_line.text = BuildLineText(line);
+    }
+    bridge.lines.push_back(std::move(bridge_line));
+  }
+
+  *out_zone = std::move(bridge);
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Recognizer::ReadRecognizedZone(
+    const BridgeZoneRecord& bridge_zone,
+    Zone* out_zone) {
+  if (out_zone == nullptr) {
+    return StatusCode::kInvalidArgument;
+  }
+
+  Zone zone;
+  zone.bbox = NormalizeRect(bridge_zone.bbox);
+  zone.zone_type = bridge_zone.zone_type;
+  zone.zone_order = bridge_zone.zone_order;
+  zone.table_cols = std::max(0, bridge_zone.table_cols);
+  zone.table_rows = std::max(0, bridge_zone.table_rows);
+  zone.zone_signification = ClampConfidence(bridge_zone.zone_signification);
+  zone.is_table_candidate = bridge_zone.is_table_candidate;
+  zone.lines.reserve(bridge_zone.lines.size());
+
+  int fallback_line_id = 0;
+  for (const BridgeLineRecord& bridge_line : bridge_zone.lines) {
+    Line line;
+    line.bbox = NormalizeRect(bridge_line.bbox);
+    line.confidence = ClampConfidence(bridge_line.confidence);
+    line.line_id = bridge_line.line_id >= 0 ? bridge_line.line_id : fallback_line_id;
+    line.words.reserve(bridge_line.words.size());
+
+    for (const BridgeWordRecord& bridge_word : bridge_line.words) {
+      Word word;
+      word.bbox = NormalizeRect(bridge_word.bbox);
+      word.confidence = ClampConfidence(bridge_word.confidence);
+      word.line_id = line.line_id;
+      word.word_id = static_cast<int>(line.words.size());
+      word.last_update_source = UpdateSource::kExternal;
+      word.blobs.reserve(bridge_word.blobs.size());
+
+      for (const BridgeBlobRecord& bridge_blob : bridge_word.blobs) {
+        Blob blob;
+        blob.bbox = NormalizeRect(bridge_blob.bbox);
+        blob.area = std::max(0, bridge_blob.area);
+        if (blob.area <= 0 && IsValidRect(blob.bbox)) {
+          blob.area = blob.bbox.width * blob.bbox.height;
+        }
+        blob.text = NormalizeSpaces(bridge_blob.text);
+        if (blob.text.empty()) {
+          blob.text = DefaultBlobText(blob.bbox);
+        }
+        blob.confidence = ClampConfidence(bridge_blob.confidence);
+        word.blobs.push_back(std::move(blob));
+      }
+
+      word.text = NormalizeSpaces(bridge_word.text);
+      if (word.text.empty()) {
+        word.text = BuildBridgeWordTextFromBlobs(bridge_word.blobs);
+      }
+      if (word.original_text.empty()) {
+        word.original_text = word.text;
+      }
+      word.original_confidence = word.confidence;
+      if (!IsValidRect(word.bbox)) {
+        for (const Blob& blob : word.blobs) {
+          word.bbox = UnionRect(word.bbox, blob.bbox);
+        }
+      }
+      line.words.push_back(std::move(word));
+    }
+
+    line.text = NormalizeSpaces(bridge_line.text);
+    if (line.text.empty()) {
+      line.text = BuildLineText(line);
+    }
+    if (!IsValidRect(line.bbox)) {
+      for (const Word& word : line.words) {
+        line.bbox = UnionRect(line.bbox, word.bbox);
+      }
+    }
+    line.original_text = line.text;
+    line.original_confidence = line.confidence;
+    line.last_update_source = UpdateSource::kExternal;
+    zone.lines.push_back(std::move(line));
+    ++fallback_line_id;
+  }
+
+  if (!IsValidRect(zone.bbox)) {
+    for (const Line& line : zone.lines) {
+      zone.bbox = UnionRect(zone.bbox, line.bbox);
+    }
+  }
+
+  *out_zone = std::move(zone);
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Recognizer::ExportRecognizedResult(
+    const RecognitionResult& result,
+    std::vector<BridgeZoneRecord>* out_zones) {
+  if (out_zones == nullptr) {
+    return StatusCode::kInvalidArgument;
+  }
+  out_zones->clear();
+  out_zones->reserve(result.zones.size());
+  for (const Zone& zone : result.zones) {
+    BridgeZoneRecord bridge_zone;
+    const StatusCode zone_status = ExportRecognizedZone(zone, &bridge_zone);
+    if (zone_status != StatusCode::kOk) {
+      return zone_status;
+    }
+    out_zones->push_back(std::move(bridge_zone));
+  }
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Recognizer::ReadRecognizedResult(
+    const std::vector<BridgeZoneRecord>& bridge_zones,
+    RecognitionResult* out_result) {
+  if (out_result == nullptr) {
+    return StatusCode::kInvalidArgument;
+  }
+  RecognitionResult result;
+  result.zones.reserve(bridge_zones.size());
+  for (const BridgeZoneRecord& bridge_zone : bridge_zones) {
+    Zone zone;
+    const StatusCode zone_status = ReadRecognizedZone(bridge_zone, &zone);
+    if (zone_status != StatusCode::kOk) {
+      return zone_status;
+    }
+    result.zones.push_back(std::move(zone));
+  }
+  const StatusCode normalize_status = ValidateAndNormalizeResult(&result, nullptr);
+  if (normalize_status != StatusCode::kOk) {
+    return normalize_status;
+  }
+  *out_result = std::move(result);
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Recognizer::ValidateAndNormalizeResult(
+    RecognitionResult* io_result,
+    BridgeValidationReport* out_report) {
+  if (io_result == nullptr) {
+    return StatusCode::kInvalidArgument;
+  }
+
+  BridgeValidationReport report;
+  report.ok = true;
+  int next_line_id = 0;
+
+  for (size_t zi = 0; zi < io_result->zones.size(); ++zi) {
+    Zone& zone = io_result->zones[zi];
+    zone.zone_order = static_cast<int>(zi);
+    zone.table_cols = std::max(0, zone.table_cols);
+    zone.table_rows = std::max(0, zone.table_rows);
+    zone.zone_signification = ClampConfidence(zone.zone_signification);
+    zone.bbox = NormalizeRect(zone.bbox);
+
+    Rect computed_zone_bbox;
+    for (Line& line : zone.lines) {
+      line.bbox = NormalizeRect(line.bbox);
+      const float clamped_line_conf = ClampConfidence(line.confidence);
+      if (std::fabs(clamped_line_conf - line.confidence) > 1e-5f) {
+        ++report.fixed_lines;
+      }
+      line.confidence = clamped_line_conf;
+
+      if (line.line_id != next_line_id) {
+        line.line_id = next_line_id;
+        ++report.fixed_lines;
+      }
+      ++next_line_id;
+
+      Rect computed_line_bbox;
+      for (size_t wi = 0; wi < line.words.size(); ++wi) {
+        Word& word = line.words[wi];
+        word.bbox = NormalizeRect(word.bbox);
+        word.line_id = line.line_id;
+        if (word.word_id != static_cast<int>(wi)) {
+          ++report.fixed_words;
+        }
+        word.word_id = static_cast<int>(wi);
+        word.was_updated = false;
+        word.last_update_source = UpdateSource::kExternal;
+
+        const float clamped_word_conf = ClampConfidence(word.confidence);
+        if (std::fabs(clamped_word_conf - word.confidence) > 1e-5f) {
+          ++report.fixed_words;
+        }
+        word.confidence = clamped_word_conf;
+        word.original_confidence = word.confidence;
+
+        Rect computed_word_bbox;
+        for (Blob& blob : word.blobs) {
+          blob.bbox = NormalizeRect(blob.bbox);
+          if (blob.area <= 0 && IsValidRect(blob.bbox)) {
+            blob.area = blob.bbox.width * blob.bbox.height;
+            ++report.fixed_blobs;
+          } else if (blob.area < 0) {
+            blob.area = 0;
+            ++report.fixed_blobs;
+          }
+          blob.confidence = ClampConfidence(blob.confidence);
+          blob.text = NormalizeSpaces(blob.text);
+          if (blob.text.empty()) {
+            blob.text = DefaultBlobText(blob.bbox);
+            ++report.fixed_blobs;
+          }
+          computed_word_bbox = UnionRect(computed_word_bbox, blob.bbox);
+        }
+        if (!IsValidRect(word.bbox) && IsValidRect(computed_word_bbox)) {
+          word.bbox = computed_word_bbox;
+          ++report.fixed_words;
+        }
+
+        word.text = NormalizeSpaces(word.text);
+        if (word.text.empty() && !word.blobs.empty()) {
+          word.text = BuildWordTextFromBlobs(word.blobs);
+          ++report.fixed_words;
+        }
+        if (word.original_text.empty()) {
+          word.original_text = word.text;
+        }
+        computed_line_bbox = UnionRect(computed_line_bbox, word.bbox);
+      }
+
+      if (!IsValidRect(line.bbox) && IsValidRect(computed_line_bbox)) {
+        line.bbox = computed_line_bbox;
+        ++report.fixed_lines;
+      }
+      const std::string rebuilt_line_text = BuildLineText(line);
+      if (line.text.empty() || (line.words.size() > 0 && NormalizeSpaces(line.text) != rebuilt_line_text)) {
+        line.text = rebuilt_line_text;
+        ++report.fixed_lines;
+      } else {
+        line.text = NormalizeSpaces(line.text);
+      }
+      if (line.original_text.empty()) {
+        line.original_text = line.text;
+      }
+      line.original_confidence = line.confidence;
+      line.was_updated = false;
+      line.last_update_source = UpdateSource::kExternal;
+      computed_zone_bbox = UnionRect(computed_zone_bbox, line.bbox);
+    }
+
+    if (!IsValidRect(zone.bbox) && IsValidRect(computed_zone_bbox)) {
+      zone.bbox = computed_zone_bbox;
+      ++report.fixed_lines;
+    }
+  }
+
+  RecomputeCounters(io_result);
+  BuildResultText(io_result);
+
+  if (report.fixed_lines == 0 && report.fixed_words == 0 && report.fixed_blobs == 0) {
+    report.message = "ok";
+  } else {
+    report.message = "normalized";
+  }
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Recognizer::CompareResults(
+    const RecognitionResult& lhs,
+    const RecognitionResult& rhs,
+    RecognitionDiffSummary* out_diff) {
+  if (out_diff == nullptr) {
+    return StatusCode::kInvalidArgument;
+  }
+
+  RecognitionDiffSummary diff;
+  diff.zone_count_delta = static_cast<int>(lhs.zones.size()) - static_cast<int>(rhs.zones.size());
+  diff.line_count_delta = lhs.total_lines - rhs.total_lines;
+  diff.word_count_delta = lhs.total_words - rhs.total_words;
+  diff.blob_count_delta = lhs.total_blobs - rhs.total_blobs;
+  diff.text_length_delta =
+      static_cast<int>(lhs.utf8_text.size()) - static_cast<int>(rhs.utf8_text.size());
+
+  auto mark_mismatch = [&diff](bool mismatch) {
+    if (!mismatch) {
+      return;
+    }
+    diff.equivalent = false;
+    ++diff.field_mismatches;
+  };
+
+  mark_mismatch(lhs.total_lines != rhs.total_lines);
+  mark_mismatch(lhs.total_words != rhs.total_words);
+  mark_mismatch(lhs.total_blobs != rhs.total_blobs);
+  if (lhs.utf8_text != rhs.utf8_text) {
+    ++diff.line_text_mismatches;
+    mark_mismatch(true);
+  }
+
+  const size_t zone_limit = std::min(lhs.zones.size(), rhs.zones.size());
+  for (size_t zi = 0; zi < zone_limit; ++zi) {
+    const Zone& a = lhs.zones[zi];
+    const Zone& b = rhs.zones[zi];
+    bool zone_mismatch = false;
+    if (a.zone_type != b.zone_type ||
+        a.zone_order != b.zone_order ||
+        a.table_cols != b.table_cols ||
+        a.table_rows != b.table_rows ||
+        a.is_table_candidate != b.is_table_candidate ||
+        std::fabs(a.zone_signification - b.zone_signification) > 1e-4f ||
+        a.bbox.x != b.bbox.x ||
+        a.bbox.y != b.bbox.y ||
+        a.bbox.width != b.bbox.width ||
+        a.bbox.height != b.bbox.height ||
+        a.lines.size() != b.lines.size()) {
+      zone_mismatch = true;
+    }
+    if (zone_mismatch) {
+      ++diff.zone_metadata_mismatches;
+      mark_mismatch(true);
+    }
+
+    const size_t line_limit = std::min(a.lines.size(), b.lines.size());
+    for (size_t li = 0; li < line_limit; ++li) {
+      const Line& la = a.lines[li];
+      const Line& lb = b.lines[li];
+      if (la.text != lb.text) {
+        ++diff.line_text_mismatches;
+        mark_mismatch(true);
+      }
+      if (la.words.size() != lb.words.size() ||
+          la.line_id != lb.line_id ||
+          la.bbox.x != lb.bbox.x ||
+          la.bbox.y != lb.bbox.y ||
+          la.bbox.width != lb.bbox.width ||
+          la.bbox.height != lb.bbox.height) {
+        mark_mismatch(true);
+      }
+
+      const size_t word_limit = std::min(la.words.size(), lb.words.size());
+      for (size_t wi = 0; wi < word_limit; ++wi) {
+        const Word& wa = la.words[wi];
+        const Word& wb = lb.words[wi];
+        if (wa.text != wb.text) {
+          ++diff.word_text_mismatches;
+          mark_mismatch(true);
+        }
+        if (wa.word_id != wb.word_id ||
+            wa.line_id != wb.line_id ||
+            wa.blobs.size() != wb.blobs.size() ||
+            wa.bbox.x != wb.bbox.x ||
+            wa.bbox.y != wb.bbox.y ||
+            wa.bbox.width != wb.bbox.width ||
+            wa.bbox.height != wb.bbox.height) {
+          mark_mismatch(true);
+        }
+      }
+    }
+  }
+
+  std::ostringstream summary;
+  summary << "mismatches=" << diff.field_mismatches
+          << ",zone_delta=" << diff.zone_count_delta
+          << ",line_delta=" << diff.line_count_delta
+          << ",word_delta=" << diff.word_count_delta
+          << ",blob_delta=" << diff.blob_count_delta
+          << ",text_len_delta=" << diff.text_length_delta
+          << ",zone_meta_mismatches=" << diff.zone_metadata_mismatches
+          << ",line_text_mismatches=" << diff.line_text_mismatches
+          << ",word_text_mismatches=" << diff.word_text_mismatches;
+  diff.summary = summary.str();
+  *out_diff = diff;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Recognizer::CompareBridgeResults(
+    const std::vector<BridgeZoneRecord>& lhs,
+    const std::vector<BridgeZoneRecord>& rhs,
+    RecognitionDiffSummary* out_diff) {
+  if (out_diff == nullptr) {
+    return StatusCode::kInvalidArgument;
+  }
+
+  RecognitionResult lhs_result;
+  const StatusCode lhs_status = ReadRecognizedResult(lhs, &lhs_result);
+  if (lhs_status != StatusCode::kOk) {
+    return lhs_status;
+  }
+  RecognitionResult rhs_result;
+  const StatusCode rhs_status = ReadRecognizedResult(rhs, &rhs_result);
+  if (rhs_status != StatusCode::kOk) {
+    return rhs_status;
+  }
+  return CompareResults(lhs_result, rhs_result, out_diff);
+}
+
+float Drs15Recognizer::ReadZoneSignification(const Zone& zone) {
+  return ClampConfidence(zone.zone_signification);
+}
+
+float Drs15Recognizer::ReadTableZoneSig(const Zone& zone) {
+  if (!zone.is_table_candidate && zone.zone_type != ZoneType::kTable) {
+    return 0.0f;
+  }
+  return ClampConfidence(zone.zone_signification);
+}
+
+std::string Drs15Recognizer::ExportZoneText(const Zone& zone) {
+  return BuildZoneText(zone);
+}
+
 void Drs15Recognizer::ZoneOrdering(RecognitionResult* io_result) {
-  if (io_result == nullptr || io_result->zones.size() <= 1) {
+  if (io_result == nullptr) {
     return;
   }
   const RecognitionOptions default_options;
   for (Zone& zone : io_result->zones) {
     SortLinesInZone(&zone);
   }
-  SortZonesInReadingOrder(&io_result->zones, default_options);
+  if (io_result->zones.size() > 1) {
+    SortZonesInReadingOrder(&io_result->zones, default_options);
+  }
+  ApplyZoneSignificationAndType(io_result, default_options);
 }
 
 }  // namespace ocr::core::recognition

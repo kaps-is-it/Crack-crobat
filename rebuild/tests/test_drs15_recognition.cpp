@@ -20,6 +20,8 @@ using ocr::core::recognition::RecognitionOptions;
 using ocr::core::recognition::RecognitionResult;
 using ocr::core::recognition::Rect;
 using ocr::core::recognition::Zone;
+using ocr::core::recognition::ZoneElementCounts;
+using ocr::core::recognition::ZoneType;
 
 #define EXPECT_TRUE(cond)                                                                          \
   do {                                                                                             \
@@ -1064,6 +1066,299 @@ bool TestRecognizeForAutolangWithPartialOcr() {
   return true;
 }
 
+bool TestTableZoneDetectionAndSignificationApi() {
+  Zone zone;
+  zone.bbox = Rect{0, 0, 120, 48};
+  for (int li = 0; li < 3; ++li) {
+    ocr::core::recognition::Line line;
+    line.bbox = Rect{0, li * 14, 120, 12};
+    for (int wi = 0; wi < 3; ++wi) {
+      ocr::core::recognition::Word word;
+      word.bbox = Rect{4 + wi * 36, li * 14, 28, 12};
+      word.text = (wi == 0) ? "2024" : ((wi == 1) ? "150" : "92");
+      word.confidence = 0.82f;
+      line.words.push_back(word);
+    }
+    line.text = "2024 150 92";
+    line.confidence = 0.82f;
+    zone.lines.push_back(line);
+  }
+
+  RecognitionOptions options;
+  options.table_zone_min_lines = 2;
+  options.table_zone_min_columns = 2;
+  options.table_zone_min_numeric_ratio = 0.2f;
+  options.table_zone_min_signification = 0.45f;
+  options.force_table_zone_type_on_detection = true;
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::DetectTableZone(&zone, options)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(zone.is_table_candidate);
+  EXPECT_EQ(static_cast<int>(zone.zone_type), static_cast<int>(ZoneType::kTable));
+  EXPECT_TRUE(zone.table_rows >= 3);
+  EXPECT_TRUE(zone.table_cols >= 2);
+  EXPECT_TRUE(zone.zone_signification > 0.0f);
+  EXPECT_TRUE(Drs15Recognizer::ReadZoneSignification(zone) > 0.0f);
+  EXPECT_TRUE(Drs15Recognizer::ReadTableZoneSig(zone) > 0.0f);
+  return true;
+}
+
+bool TestCountElementsInZoneAndFillZoneText() {
+  Zone zone;
+  zone.bbox = Rect{0, 0, 80, 30};
+
+  ocr::core::recognition::Line line1;
+  line1.bbox = Rect{2, 2, 70, 10};
+  ocr::core::recognition::Word word11;
+  word11.text = "item";
+  word11.bbox = Rect{2, 2, 20, 10};
+  word11.blobs.push_back(ocr::core::recognition::Blob{Rect{2, 2, 8, 10}, 80, "it", 0.8f, {}});
+  ocr::core::recognition::Word word12;
+  word12.text = "42";
+  word12.bbox = Rect{28, 2, 16, 10};
+  word12.blobs.push_back(ocr::core::recognition::Blob{Rect{28, 2, 8, 10}, 80, "42", 0.7f, {}});
+  line1.words.push_back(word11);
+  line1.words.push_back(word12);
+
+  ocr::core::recognition::Line line2;
+  line2.bbox = Rect{2, 16, 70, 10};
+  ocr::core::recognition::Word word21;
+  word21.text = "cost";
+  word21.bbox = Rect{2, 16, 20, 10};
+  word21.blobs.push_back(ocr::core::recognition::Blob{Rect{2, 16, 8, 10}, 80, "co", 0.8f, {}});
+  line2.words.push_back(word21);
+
+  zone.lines.push_back(line1);
+  zone.lines.push_back(line2);
+
+  std::string zone_text;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::FillZoneText(&zone, &zone_text)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(zone_text == "item 42\ncost");
+  EXPECT_TRUE(Drs15Recognizer::ExportZoneText(zone) == "item 42\ncost");
+
+  ZoneElementCounts counts;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::CountElementsInZone(zone, &counts)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(counts.lines, 2);
+  EXPECT_EQ(counts.words, 3);
+  EXPECT_EQ(counts.blobs, 3);
+  EXPECT_EQ(counts.numeric_words, 1);
+  EXPECT_EQ(counts.alpha_words, 2);
+  return true;
+}
+
+bool TestBridgeZoneExportReadRoundtrip() {
+  using ocr::core::recognition::Blob;
+  using ocr::core::recognition::BridgeZoneRecord;
+  using ocr::core::recognition::Line;
+  using ocr::core::recognition::Word;
+
+  Zone zone;
+  zone.bbox = Rect{4, 6, 72, 22};
+  zone.zone_type = ZoneType::kTable;
+  zone.zone_order = 3;
+  zone.table_cols = 2;
+  zone.table_rows = 2;
+  zone.zone_signification = 0.78f;
+  zone.is_table_candidate = true;
+
+  Line line0;
+  line0.bbox = Rect{4, 6, 72, 8};
+  line0.line_id = 11;
+  line0.text = "qty 120";
+  line0.confidence = 0.81f;
+  Word word00;
+  word00.bbox = Rect{4, 6, 20, 8};
+  word00.text = "qty";
+  word00.confidence = 0.80f;
+  word00.blobs.push_back(Blob{Rect{4, 6, 6, 8}, 48, "q", 0.8f, {}});
+  word00.blobs.push_back(Blob{Rect{11, 6, 6, 8}, 48, "ty", 0.8f, {}});
+  Word word01;
+  word01.bbox = Rect{30, 6, 20, 8};
+  word01.text = "120";
+  word01.confidence = 0.82f;
+  word01.blobs.push_back(Blob{Rect{30, 6, 6, 8}, 48, "120", 0.82f, {}});
+  line0.words.push_back(word00);
+  line0.words.push_back(word01);
+
+  Line line1;
+  line1.bbox = Rect{4, 18, 72, 8};
+  line1.line_id = 12;
+  line1.text = "sum 240";
+  line1.confidence = 0.84f;
+  Word word10;
+  word10.bbox = Rect{4, 18, 20, 8};
+  word10.text = "sum";
+  word10.confidence = 0.84f;
+  word10.blobs.push_back(Blob{Rect{4, 18, 6, 8}, 48, "s", 0.84f, {}});
+  word10.blobs.push_back(Blob{Rect{11, 18, 6, 8}, 48, "um", 0.84f, {}});
+  line1.words.push_back(word10);
+
+  zone.lines.push_back(line0);
+  zone.lines.push_back(line1);
+
+  BridgeZoneRecord bridge;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ExportRecognizedZone(zone, &bridge)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(bridge.lines.size(), 2u);
+  EXPECT_EQ(bridge.lines[0].words.size(), 2u);
+  EXPECT_TRUE(bridge.lines[0].text == "qty 120");
+  EXPECT_EQ(static_cast<int>(bridge.zone_type), static_cast<int>(ZoneType::kTable));
+
+  Zone roundtrip;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ReadRecognizedZone(bridge, &roundtrip)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(roundtrip.lines.size(), 2u);
+  EXPECT_EQ(roundtrip.lines[0].words.size(), 2u);
+  EXPECT_TRUE(roundtrip.lines[0].text == "qty 120");
+  EXPECT_TRUE(roundtrip.lines[1].text == "sum 240");
+  EXPECT_EQ(static_cast<int>(roundtrip.zone_type), static_cast<int>(ZoneType::kTable));
+  EXPECT_TRUE(roundtrip.is_table_candidate);
+  return true;
+}
+
+bool TestBridgeResultRoundtripAndNormalize() {
+  using ocr::core::recognition::BridgeValidationReport;
+  using ocr::core::recognition::BridgeZoneRecord;
+
+  BridgeZoneRecord malformed;
+  malformed.bbox = Rect{40, 16, -20, -10};
+  malformed.zone_type = ZoneType::kUnknown;
+  malformed.zone_signification = 1.5f;
+  malformed.table_cols = -4;
+  malformed.table_rows = -2;
+
+  ocr::core::recognition::BridgeLineRecord line;
+  line.bbox = Rect{44, 18, -16, -8};
+  line.line_id = 99;
+  line.text = "  ";
+  line.confidence = 1.4f;
+
+  ocr::core::recognition::BridgeWordRecord word;
+  word.bbox = Rect{45, 19, -8, -8};
+  word.text = "";
+  word.confidence = -0.3f;
+
+  ocr::core::recognition::BridgeBlobRecord blob;
+  blob.bbox = Rect{46, 20, -6, -8};
+  blob.area = -5;
+  blob.text = "";
+  blob.confidence = 1.9f;
+  word.blobs.push_back(blob);
+  line.words.push_back(word);
+  malformed.lines.push_back(line);
+
+  RecognitionResult result;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ReadRecognizedResult({malformed}, &result)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(result.zones.size(), 1u);
+  EXPECT_EQ(result.total_lines, 1);
+  EXPECT_EQ(result.total_words, 1);
+  EXPECT_EQ(result.total_blobs, 1);
+  EXPECT_TRUE(!result.utf8_text.empty());
+  EXPECT_TRUE(result.zones[0].bbox.width > 0);
+  EXPECT_TRUE(result.zones[0].bbox.height > 0);
+  EXPECT_TRUE(result.zones[0].table_cols >= 0);
+  EXPECT_TRUE(result.zones[0].table_rows >= 0);
+  EXPECT_EQ(result.zones[0].lines[0].line_id, 0);
+  EXPECT_EQ(result.zones[0].lines[0].words[0].word_id, 0);
+  EXPECT_TRUE(!result.zones[0].lines[0].words[0].text.empty());
+  EXPECT_TRUE(result.zones[0].lines[0].words[0].blobs[0].area > 0);
+
+  BridgeValidationReport report;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ValidateAndNormalizeResult(&result, &report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(report.ok);
+  EXPECT_TRUE(report.message == "ok" || report.message == "normalized");
+
+  std::vector<BridgeZoneRecord> exported;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ExportRecognizedResult(result, &exported)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(exported.size(), 1u);
+  EXPECT_EQ(exported[0].lines.size(), 1u);
+  EXPECT_TRUE(!exported[0].lines[0].text.empty());
+  return true;
+}
+
+bool TestRecognitionCompareApis() {
+  RecognitionResult lhs;
+  Zone zone;
+  zone.bbox = Rect{0, 0, 64, 20};
+  ocr::core::recognition::Line line;
+  line.bbox = Rect{4, 4, 40, 10};
+  line.line_id = 0;
+  line.text = "hello";
+  line.confidence = 0.8f;
+  ocr::core::recognition::Word word;
+  word.bbox = Rect{4, 4, 40, 10};
+  word.line_id = 0;
+  word.word_id = 0;
+  word.text = "hello";
+  word.confidence = 0.8f;
+  word.blobs.push_back(ocr::core::recognition::Blob{Rect{4, 4, 20, 10}, 200, "he", 0.8f, {}});
+  word.blobs.push_back(ocr::core::recognition::Blob{Rect{25, 4, 19, 10}, 190, "llo", 0.8f, {}});
+  line.words.push_back(word);
+  zone.lines.push_back(line);
+  lhs.zones.push_back(zone);
+  lhs.total_lines = 1;
+  lhs.total_words = 1;
+  lhs.total_blobs = 2;
+  lhs.utf8_text = "hello";
+
+  RecognitionResult rhs = lhs;
+  ocr::core::recognition::RecognitionDiffSummary same_diff;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::CompareResults(lhs, rhs, &same_diff)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(same_diff.equivalent);
+  EXPECT_EQ(same_diff.field_mismatches, 0);
+
+  rhs.zones[0].lines[0].words[0].text = "hullo";
+  rhs.zones[0].lines[0].text = "hullo";
+  rhs.utf8_text = "hullo";
+  ocr::core::recognition::RecognitionDiffSummary changed_diff;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::CompareResults(lhs, rhs, &changed_diff)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!changed_diff.equivalent);
+  EXPECT_TRUE(changed_diff.field_mismatches > 0);
+  EXPECT_TRUE(changed_diff.word_text_mismatches > 0);
+  EXPECT_TRUE(changed_diff.line_text_mismatches > 0);
+  EXPECT_TRUE(changed_diff.summary.find("mismatches=") != std::string::npos);
+
+  std::vector<ocr::core::recognition::BridgeZoneRecord> lhs_bridge;
+  std::vector<ocr::core::recognition::BridgeZoneRecord> rhs_bridge;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ExportRecognizedResult(lhs, &lhs_bridge)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ExportRecognizedResult(rhs, &rhs_bridge)),
+      static_cast<int>(StatusCode::kOk));
+  ocr::core::recognition::RecognitionDiffSummary bridge_diff;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::CompareBridgeResults(lhs_bridge, rhs_bridge, &bridge_diff)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!bridge_diff.equivalent);
+  EXPECT_TRUE(bridge_diff.field_mismatches > 0);
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::CompareResults(lhs, rhs, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::CompareBridgeResults(lhs_bridge, rhs_bridge, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
 }  // namespace
 
 int main() {
@@ -1131,6 +1426,21 @@ int main() {
     return 1;
   }
   if (!TestRecognizeForAutolangWithPartialOcr()) {
+    return 1;
+  }
+  if (!TestTableZoneDetectionAndSignificationApi()) {
+    return 1;
+  }
+  if (!TestCountElementsInZoneAndFillZoneText()) {
+    return 1;
+  }
+  if (!TestBridgeZoneExportReadRoundtrip()) {
+    return 1;
+  }
+  if (!TestBridgeResultRoundtripAndNormalize()) {
+    return 1;
+  }
+  if (!TestRecognitionCompareApis()) {
     return 1;
   }
 

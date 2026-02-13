@@ -57,6 +57,8 @@ class Drs15EngineSession {
   preprocess::StatusCode SetLanguages(const std::vector<int>& language_ids);
   bool IsLanguageSet(int language_id) const;
   int GetLanguageFromName(const std::string& language_name_or_code) const;
+  std::vector<int> FontIndexesForLanguage(const std::string& language_name_or_code) const;
+  std::string GetOcrResourcePath(const std::string& resource_name) const;
   int AsianOcrNbLanguages() const;
   preprocess::StatusCode AsianOcrGetNthLanguage(int index, int* out_language_id) const;
   LanguageSummaryV2 DetectLanguageSummaryV2(const recognition::RecognitionResult& result) const;

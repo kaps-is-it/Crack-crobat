@@ -99,6 +99,248 @@ This folder contains machine-generated maps from decompiled `.c` files to help r
   - Batch 23 mapping for recognition layout/zoning parity (`drs_zn_lines`, `drs_fo_zones`, `drs_zn_zones_sort_order`, `ZoneOrdering`, and layout-aware `do_zones_rect` integration).
 - `rebuild_traceability_batch24_output_export_parity.csv`
   - Batch 24 mapping for output/export parity (`create_image_of_words_from_blobs`, blob property export surfaces, and JSON blob/word-image-box emission integration).
+- `rebuild_traceability_batch25_postprocess_line_zone_merge.csv`
+  - Batch 25 mapping for postprocess structural parity (`drs_zn_lines_merge`, line/zone merge families, and alternate merge-sort paths for words/blobs).
+- `rebuild_traceability_batch26_output_debug_roots.csv`
+  - Batch 26 mapping for output debug/root parity (`print_replaced_lines`, `print_drs_solution_in_current_debug_dir`, `getRootsOutput`).
+- `rebuild_traceability_batch27_recognition_tuv_dtw_fallback.csv`
+  - Batch 27 mapping for recognition fallback parity (`drs_tuv_ocr_find`, `drs_tuv_find_line1`, `drs_dtw_word`, and `do_ocr` fallback integration).
+- `rebuild_traceability_batch28_recognition_script_nn_refine.csv`
+  - Batch 28 mapping for script-aware recognition refine parity (`nnrecogn`, `drs_sg_asianocr`, script-coherence scoring, and dtw/nn integration pass).
+- `rebuild_traceability_batch29_pipeline_script_branch_fallback.csv`
+  - Batch 29 mapping for pipeline branch-fallback parity (arabic/asian branch compare, quality gate/tie policy, and orientation-to-script-hint propagation).
+- `rebuild_traceability_batch30_recognition_language_coherence.csv`
+  - Batch 30 mapping for recognition language/alphabet coherence parity (`get_alphabet`/`get_latin_alphabet`/`drs_dec_check_alphabet` scorecards, mixed-script guards, and line-level re-decode integration).
+- `rebuild_traceability_batch31_postprocess_lexical_merge_repair.csv`
+  - Batch 31 mapping for postprocess lexical parity (`drs_dec_merge_word`/`drs_al_part_merge`, fragment adjacency merge, lexical candidate ranking, and updater-backed confidence repairs).
+- `rebuild_traceability_batch32_pipeline_branch_vote_reconcile.csv`
+  - Batch 32 mapping for pipeline branch-vote parity (line-level primary/fallback reconciliation, metadata rebuild, and Arabic/Asian branch integration telemetry).
+- `rebuild_traceability_batch33_postprocess_dictionary_rescore.csv`
+  - Batch 33 mapping for postprocess dictionary-like rescoring parity (in-document lexicon extraction, edit-distance candidate recovery, and bounded low-confidence line rescore).
+- `rebuild_traceability_batch34_recognition_advanced_divide_cleanup.csv`
+  - Batch 34 mapping for recognition split/cleanup parity (`drs_divide`/`drs_separ`/`drs_cleanup`) plus stricter same-alphabet candidate gating.
+- `rebuild_traceability_batch35_recognition_zone_delimiter_split.csv`
+  - Batch 35 mapping for delimiter-driven zone split parity (`drs_fo_zones_div_xm`) and layout-zoning integration updates.
+- `rebuild_traceability_batch36_output_alternative_hierarchy.csv`
+  - Batch 36 mapping for output alternative hierarchy parity (source-weighted alternate ranking, provenance payloads, and per-node alternate caps).
+- `rebuild_traceability_batch37_pipeline_zone_reconcile.csv`
+  - Batch 37 mapping for pipeline zone-aware branch reconciliation parity (zone pairing, line IoU/overlap matching, and reconcile conflict telemetry).
+- `rebuild_traceability_batch38_postprocess_bucketed_dictionary.csv`
+  - Batch 38 mapping for postprocess bucketed dictionary parity (script/class token routing, bounded neighbor search, and bucket/fallback repair counters).
+- `rebuild_traceability_batch39_recognition_column_order.csv`
+  - Batch 39 mapping for recognition multi-column ordering parity (column clustering, confidence-gated column-major ordering, and row-order fallback behavior).
+- `rebuild_traceability_batch40_output_trace_exports.csv`
+  - Batch 40 mapping for output debug-trace parity (trace JSON summary/zone metrics/update-source aggregation and bounded update trace exports).
+- `rebuild_traceability_batch41_recognition_cross_zone_stitch.csv`
+  - Batch 41 mapping for recognition cross-zone line stitching parity (line-pair gating across zones, merge orchestration, and ordered integration in recognition flow).
+- `rebuild_traceability_batch42_output_root_alt_graph.csv`
+  - Batch 42 mapping for output roots/alternate-graph parity (ranked root hypothesis exports and bounded line-level alternative graph serialization).
+- `rebuild_traceability_batch43_pipeline_trace_propagation.csv`
+  - Batch 43 mapping for pipeline/page-level trace propagation parity (stage-event capture, branch decision metrics, and runtime-facing trace JSON propagation).
+- `rebuild_traceability_batch44_postprocess_graph_correction.csv`
+  - Batch 44 mapping for postprocess graph-aware correction parity (alternative-graph candidate scoring, bounded graph repair budgets, and confidence/context gating).
+- `rebuild_traceability_batch45_output_detailed_logs_context.csv`
+  - Batch 45 mapping for output/postprocess detailed-log parity (`output_detailed_logs` surfaces plus line+next-line blob context integration for reprocess fallbacks).
+- `rebuild_traceability_batch46_recognition_table_signification_api.csv`
+  - Batch 46 mapping for recognition table/signification API parity (`DetectTableZone`, zone signification readers, zone element counters, and zone-text fill/export behavior).
+- `rebuild_traceability_batch47_init_api_language_resource_normalization.csv`
+  - Batch 47 mapping for init/API language/resource parity (normalized bridge language handling, language-name fallback, `fontIndexesForLanguage`, and `GetOcrResourcePath`).
+- `rebuild_traceability_batch48_pipeline_output_zone_table_trace.csv`
+  - Batch 48 mapping for pipeline/output zone-table trace parity (zone text/count/table CSV output payloads and stage-level zone-type trace counters).
+- `rebuild_traceability_batch49_output_zone_export_serialization.csv`
+  - Batch 49 mapping for output zone export/serialization parity (`ExportZoneJson`, `ExportZoneText`, `ExportTableZoneCsv`, and deterministic serialization caps with truncation summary).
+- `rebuild_traceability_batch50_postprocess_line_reprocess_gating.csv`
+  - Batch 50 mapping for postprocess line-reprocess gating parity (line candidate ratio gating, forced empty-line reprocess path, and line-update acceptance policy controls).
+- `rebuild_traceability_batch51_recognition_bridge_zone_io.csv`
+  - Batch 51 mapping for recognition bridge zone/result IO parity (`ReadRecognizedZone`/`ExportRecognizedZone`, result bridge roundtrips, and normalization/validation coverage).
+- `rebuild_traceability_batch52_output_profile_bundle_manifest.csv`
+  - Batch 52 mapping for output profile/writer parity (`BuildOptionsForProfile`, profiled JSON export, manifest export, and bundle writer APIs).
+- `rebuild_traceability_batch53_pipeline_snapshot_bridge.csv`
+  - Batch 53 mapping for pipeline snapshot bridge parity (snapshot export/read/validate flows, stage-event normalization, and bridge-zone recognition payload handling).
+- `rebuild_traceability_batch54_runtime_batch_processing_snapshot.csv`
+  - Batch 54 mapping for runtime batch-processing parity (`ProcessImages` multi-page execution, batch failure telemetry, and per-page pipeline snapshot capture).
+- `rebuild_traceability_batch55_postprocess_provenance_digest.csv`
+  - Batch 55 mapping for postprocess provenance parity (update/alternate source attribution, touched-line/word accounting, and provenance JSON export).
+- `rebuild_traceability_batch56_output_manifest_validation.csv`
+  - Batch 56 mapping for output manifest parity (manifest normalization/validation and CSV/JSON manifest serializers).
+- `rebuild_traceability_batch57_pipeline_snapshot_replay_diff.csv`
+  - Batch 57 mapping for pipeline snapshot replay parity (snapshot-to-result diffing and normalized replay APIs with drift diagnostics).
+- `rebuild_traceability_batch58_runtime_snapshot_replay_validation.csv`
+  - Batch 58 mapping for runtime replay-validation parity (per-page snapshot replay verification and batch replay telemetry counters).
+- `rebuild_traceability_batch59_pipeline_postprocess_provenance.csv`
+  - Batch 59 mapping for pipeline postprocess-provenance parity (pipeline-level provenance digest capture, trace emission, and snapshot propagation).
+- `rebuild_traceability_batch60_runtime_replay_audit_workflow.csv`
+  - Batch 60 mapping for runtime replay-audit parity (audit report schemas, batch audit workflow, and strict replay enforcement checks).
+- `rebuild_traceability_batch61_output_audit_artifacts.csv`
+  - Batch 61 mapping for output audit-artifact parity (manifest validation/serialization plus unified audit artifact export).
+- `rebuild_traceability_batch62_recognition_result_diff_compare.csv`
+  - Batch 62 mapping for recognition diff parity (result/bridge comparison APIs and pipeline snapshot diff recognition diagnostics integration).
+- `rebuild_traceability_batch63_output_pipeline_provenance_unification.csv`
+  - Batch 63 mapping for output/pipeline provenance unification parity (pipeline-context schema, replay-diff payloads, unified audit envelope JSON, and artifact/context validators).
+- `rebuild_traceability_batch64_runtime_replay_drift_triage.csv`
+  - Batch 64 mapping for runtime replay-drift triage parity (triage ranking/cause counters, combined audit+triage batch API, and replay audit JSON export surfaces).
+- `rebuild_traceability_batch65_pipeline_audit_bundle_exports.csv`
+  - Batch 65 mapping for pipeline audit-bundle parity (pipeline-to-output context bridges, audit bundle export APIs, snapshot bundle pathway, and bundle validation helpers).
+- `rebuild_traceability_batch66_runtime_audit_bundle_surfaces.csv`
+  - Batch 66 mapping for runtime audit-bundle surface parity (per-page audit bundle integration, replay-context merge into artifacts, and extended runtime replay telemetry fields).
+- `rebuild_traceability_batch67_pipeline_audit_bundle_persistence.csv`
+  - Batch 67 mapping for pipeline audit-bundle persistence parity (bundle serialization/deserialization, file save/load APIs, and bundle comparison diagnostics).
+- `rebuild_traceability_batch68_runtime_replay_audit_persistence.csv`
+  - Batch 68 mapping for runtime replay-audit persistence parity (replay audit+triage serialization/deserialization and file persistence surfaces with normalization reporting).
+- `rebuild_traceability_batch69_runtime_replay_baseline_diff.csv`
+  - Batch 69 mapping for runtime replay baseline-diff parity (cross-run mismatch delta reports and baseline-diff JSON export APIs).
+- `rebuild_traceability_batch70_runtime_replay_trend_summary.csv`
+  - Batch 70 mapping for runtime replay trend-summary parity (multi-run aggregation, worst-run detection, and trend JSON export surfaces).
+- `rebuild_traceability_batch71_runtime_artifact_compatibility.csv`
+  - Batch 71 mapping for runtime cross-layer artifact compatibility parity (bundle/audit consistency validators with issue counters and per-page diagnostics).
+- `rebuild_traceability_batch72_runtime_artifact_checksum_compaction.csv`
+  - Batch 72 mapping for runtime artifact checksum/compaction parity (replay/pipeline checksum APIs and compact JSON exports).
+- `rebuild_traceability_batch73_runtime_replay_archive_persistence.csv`
+  - Batch 73 mapping for runtime replay-archive persistence parity (multi-run archive build, serialize/deserialize, and file save/load APIs).
+- `rebuild_traceability_batch74_runtime_replay_archive_compare_export.csv`
+  - Batch 74 mapping for runtime replay-archive compare/export parity (run-level drift comparison and archive/compare JSON export surfaces).
+- `rebuild_traceability_batch75_runtime_archive_merge_adapters.csv`
+  - Batch 75 mapping for runtime replay-archive merge parity (archive-run replay metadata merge into per-page audit bundles and triage-aware merge diagnostics).
+- `rebuild_traceability_batch76_runtime_archive_retention_prune.csv`
+  - Batch 76 mapping for runtime replay-archive retention/prune parity (policy-driven run selection, archive pruning, and prune-report JSON exports).
+- `rebuild_traceability_batch77_runtime_archive_label_alias_normalization.csv`
+  - Batch 77 mapping for runtime archive label/alias normalization parity (canonical run-tag normalization, alias resolution, and collision-aware label fixes).
+- `rebuild_traceability_batch78_runtime_archive_triage_synthesis.csv`
+  - Batch 78 mapping for runtime archive triage synthesis parity (run-level severity aggregation and triage summary JSON export).
+- `rebuild_traceability_batch79_runtime_archive_alias_merge_by_tag.csv`
+  - Batch 79 mapping for runtime alias-based archive merge parity (tag/alias run resolution and replay merge adapter wiring).
+- `rebuild_traceability_batch80_runtime_archive_leaderboard_exports.csv`
+  - Batch 80 mapping for runtime replay archive leaderboard parity (severity ranking/top-k selection and leaderboard JSON exports).
+- `rebuild_traceability_batch81_runtime_archive_stage_attribution_matrix.csv`
+  - Batch 81 mapping for runtime stage-attribution matrix parity (stage-level drift aggregation and top-run attribution JSON exports).
+- `rebuild_traceability_batch82_runtime_archive_regression_watchlist.csv`
+  - Batch 82 mapping for runtime archive regression watchlist parity (page-level recurring drift ranking and watchlist JSON exports).
+- `rebuild_traceability_batch83_runtime_archive_stage_transition_graph.csv`
+  - Batch 83 mapping for runtime archive stage-transition graph parity (cross-stage drift transition extraction and graph JSON exports).
+- `rebuild_traceability_batch84_runtime_archive_anomaly_clusters.csv`
+  - Batch 84 mapping for runtime archive anomaly-cluster parity (grouped replay anomaly synthesis and cluster ranking JSON exports).
+- `rebuild_traceability_batch85_runtime_stage_transition_diff.csv`
+  - Batch 85 mapping for runtime stage-transition diff parity (baseline/current transition-path regression deltas and diff JSON exports).
+- `rebuild_traceability_batch86_runtime_cluster_watchlist_links.csv`
+  - Batch 86 mapping for runtime cluster-watchlist linkage parity (anomaly cluster and watchlist join synthesis plus linkage JSON exports).
+- `rebuild_traceability_batch87_runtime_transition_diff_trend_rollup.csv`
+  - Batch 87 mapping for runtime transition-diff trend rollup parity (multi-diff trend aggregation and trend JSON exports).
+- `rebuild_traceability_batch88_runtime_linked_triage_action_pack.csv`
+  - Batch 88 mapping for runtime linked triage action-pack parity (cluster/watchlist-linked remediation pack synthesis and JSON exports).
+- `rebuild_traceability_batch89_runtime_action_execution_confidence_bundle.csv`
+  - Batch 89 mapping for runtime action execution + confidence/evidence parity (execution trace synthesis, scorecard/gate evaluation, and evidence-bundle persistence/diff surfaces).
+- `rebuild_traceability_batch90_runtime_evidence_ledger_exports.csv`
+  - Batch 90 mapping for runtime evidence-ledger parity (run-indexed confidence/gate ledger synthesis and JSON exports).
+- `rebuild_traceability_batch91_runtime_evidence_stability_matrix.csv`
+  - Batch 91 mapping for runtime evidence-stability parity (consecutive-run drift-edge scoring and matrix JSON exports).
+- `rebuild_traceability_batch92_runtime_evidence_campaign_report.csv`
+  - Batch 92 mapping for runtime evidence-campaign parity (policy-evaluated run rollups and campaign blocker exports).
+- `rebuild_traceability_batch93_runtime_confidence_policy_recommendation.csv`
+  - Batch 93 mapping for runtime confidence-policy recommendation parity (quantile-driven gate-policy tuning with predicted pass-rate outputs).
+- `rebuild_traceability_batch94_runtime_release_readiness_report.csv`
+  - Batch 94 mapping for runtime release-readiness parity (campaign + stability threshold gating and go/no-go blocker exports).
+- `rebuild_traceability_batch95_runtime_evidence_baseline_set.csv`
+  - Batch 95 mapping for runtime evidence-baseline-set parity (versioned bundle baselines and baseline persistence surfaces).
+- `rebuild_traceability_batch96_runtime_evidence_baseline_compare.csv`
+  - Batch 96 mapping for runtime evidence baseline-compare parity (baseline/current confidence/gate/checksum delta reports).
+- `rebuild_traceability_batch97_runtime_release_decision_packet.csv`
+  - Batch 97 mapping for runtime release-decision-packet parity (decision packet assembly, persistence, and JSON export).
+- `rebuild_traceability_batch98_runtime_policy_simulation.csv`
+  - Batch 98 mapping for runtime policy-simulation parity (multi-policy replay simulation and score-ranked export).
+- `rebuild_traceability_batch99_runtime_release_blocker_clusters.csv`
+  - Batch 99 mapping for runtime release-blocker-cluster parity (blocker reason clustering and severity-ranked export).
+- `rebuild_traceability_batch100_runtime_rollout_plan.csv`
+  - Batch 100 mapping for runtime rollout-plan parity (ordered release action-plan synthesis and JSON export).
+- `rebuild_traceability_batch101_runtime_decision_signature_policy.csv`
+  - Batch 101 mapping for runtime decision-signature-policy parity (decision packet signature-policy validation and JSON export).
+- `rebuild_traceability_batch102_runtime_baseline_drift_heatmap.csv`
+  - Batch 102 mapping for runtime baseline-drift heatmap parity (severity-band drift aggregation and heatmap JSON export).
+- `rebuild_traceability_batch103_runtime_release_decision_archive.csv`
+  - Batch 103 mapping for runtime release-decision archive parity (archive build/persistence and baseline-current compare surfaces).
+- `rebuild_traceability_batch104_runtime_policy_guardrail.csv`
+  - Batch 104 mapping for runtime policy guardrail parity (simulation-derived guardrail synthesis/evaluation and JSON export).
+- `rebuild_traceability_batch105_runtime_remediation_catalog.csv`
+  - Batch 105 mapping for runtime remediation catalog parity (cluster-driven remediation action catalog and JSON export).
+- `rebuild_traceability_batch106_runtime_rollout_execution_trace.csv`
+  - Batch 106 mapping for runtime rollout execution trace parity (step-status trace synthesis and JSON export).
+- `rebuild_traceability_batch107_runtime_rollout_execution_persistence.csv`
+  - Batch 107 mapping for runtime rollout execution persistence parity (trace serialization/deserialization/file IO and validation surfaces).
+- `rebuild_traceability_batch108_runtime_governance_dashboard_summary.csv`
+  - Batch 108 mapping for runtime governance dashboard summary parity (decision/simulation/rollout fused dashboard outputs).
+- `rebuild_traceability_batch109_runtime_remediation_assignment_plan.csv`
+  - Batch 109 mapping for runtime remediation-assignment parity (owner/SLA/escalation assignment-plan synthesis and JSON export).
+- `rebuild_traceability_batch110_runtime_governance_trend_ledger.csv`
+  - Batch 110 mapping for runtime governance trend-ledger parity (snapshot trend build, persistence, and trend JSON export surfaces).
+- `rebuild_traceability_batch111_runtime_decision_risk_histogram.csv`
+  - Batch 111 mapping for runtime decision-risk histogram parity (archive-derived risk-band bucketing and histogram JSON exports).
+- `rebuild_traceability_batch112_runtime_policy_consensus.csv`
+  - Batch 112 mapping for runtime policy-consensus parity (simulation spread/stability synthesis and consensus JSON exports).
+- `rebuild_traceability_batch113_runtime_rollout_sla_evaluation.csv`
+  - Batch 113 mapping for runtime rollout-SLA parity (trace-policy SLA evaluation with violations and JSON export).
+- `rebuild_traceability_batch114_runtime_remediation_progress.csv`
+  - Batch 114 mapping for runtime remediation-progress parity (status-normalized progress rollups and progress JSON exports).
+- `rebuild_traceability_batch115_runtime_governance_package.csv`
+  - Batch 115 mapping for runtime governance-package parity (dashboard/SLA/consensus checksummed package assembly and JSON export).
+- `rebuild_traceability_batch116_runtime_governance_batch_extension.csv`
+  - Batch 116 mapping for runtime governance extension parity (integrated runtime test expansion for assignment/trend/histogram and consensus/SLA/progress/package surfaces).
+- `rebuild_traceability_batch117_runtime_governance_package_persistence.csv`
+  - Batch 117 mapping for runtime governance-package persistence parity (payload serialization/deserialization/file IO and validation reporting).
+- `rebuild_traceability_batch118_runtime_governance_package_compare.csv`
+  - Batch 118 mapping for runtime governance-package compare parity (baseline-current delta/trend synthesis and compare JSON export).
+- `rebuild_traceability_batch119_runtime_governance_release_gate.csv`
+  - Batch 119 mapping for runtime governance release-gate parity (policy-driven gate decisions with blocker/warning scoring and JSON export).
+- `rebuild_traceability_batch120_runtime_governance_alert_routing.csv`
+  - Batch 120 mapping for runtime governance alert-routing parity (alert severity/owner/channel dispatch and routing JSON export).
+- `rebuild_traceability_batch121_runtime_governance_control_tower_snapshot.csv`
+  - Batch 121 mapping for runtime governance control-tower snapshot parity (multi-package rollup metrics and priority-alert aggregation exports).
+- `rebuild_traceability_batch122_runtime_governance_control_tower_persistence.csv`
+  - Batch 122 mapping for runtime governance control-tower persistence parity (snapshot serialization/deserialization/file IO and normalization reports).
+- `rebuild_traceability_batch123_runtime_governance_alert_execution_ledger.csv`
+  - Batch 123 mapping for runtime governance alert-execution ledger parity (route execution status/latency/escalation synthesis and JSON export).
+- `rebuild_traceability_batch124_runtime_governance_decision_dossier.csv`
+  - Batch 124 mapping for runtime governance decision-dossier parity (governance artifact bundling with deterministic checksum and JSON export).
+- `rebuild_traceability_batch125_runtime_governance_decision_dossier_persistence.csv`
+  - Batch 125 mapping for runtime governance decision-dossier persistence parity (payload serialization/deserialization/file IO with validation reports).
+- `rebuild_traceability_batch126_runtime_governance_release_board_portfolio.csv`
+  - Batch 126 mapping for runtime governance release-board portfolio parity (dossier ranking rollups and portfolio JSON exports).
+- `rebuild_traceability_batch127_runtime_governance_release_board_persistence.csv`
+  - Batch 127 mapping for runtime governance release-board persistence parity (portfolio serialization/deserialization/file IO with validation reporting).
+- `rebuild_traceability_batch128_runtime_governance_release_board_compare.csv`
+  - Batch 128 mapping for runtime governance release-board compare parity (baseline/current board diff synthesis and compare JSON exports).
+- `rebuild_traceability_batch129_runtime_governance_release_board_policy.csv`
+  - Batch 129 mapping for runtime governance release-board policy parity (portfolio policy evaluation and decision JSON export).
+- `rebuild_traceability_batch130_runtime_governance_portfolio_action_plan.csv`
+  - Batch 130 mapping for runtime governance portfolio action-plan parity (board-decision action synthesis and action-plan JSON export).
+- `rebuild_traceability_batch131_runtime_governance_portfolio_action_persistence.csv`
+  - Batch 131 mapping for runtime governance portfolio action-plan persistence parity (action plan payload/file roundtrip with validation reporting).
+- `rebuild_traceability_batch132_runtime_governance_campaign_timeline.csv`
+  - Batch 132 mapping for runtime governance campaign timeline parity (multi-portfolio trend ledger synthesis and timeline JSON exports).
+- `rebuild_traceability_batch133_runtime_governance_campaign_packet_persistence.csv`
+  - Batch 133 mapping for runtime governance campaign packet parity (campaign packet build/export and payload/file persistence with validation reporting).
+- `rebuild_traceability_batch134_runtime_governance_federation_board.csv`
+  - Batch 134 mapping for runtime governance federation-board parity (campaign packet federation rollups and board JSON export).
+- `rebuild_traceability_batch135_runtime_governance_federation_board_persistence.csv`
+  - Batch 135 mapping for runtime governance federation-board persistence parity (board serialization/deserialization/file IO with validation reporting).
+- `rebuild_traceability_batch136_runtime_governance_federation_compare.csv`
+  - Batch 136 mapping for runtime governance federation compare parity (baseline/current federation board diff synthesis and JSON export).
+- `rebuild_traceability_batch137_runtime_governance_federation_policy.csv`
+  - Batch 137 mapping for runtime governance federation policy parity (federation policy evaluation and decision JSON export).
+- `rebuild_traceability_batch138_runtime_governance_federation_action_plan.csv`
+  - Batch 138 mapping for runtime governance federation action-plan parity (federation action synthesis and JSON export).
+- `rebuild_traceability_batch139_runtime_governance_federation_action_persistence.csv`
+  - Batch 139 mapping for runtime governance federation action-plan persistence parity (action plan payload/file roundtrip with validation reporting).
+- `rebuild_traceability_batch140_runtime_governance_federation_timeline.csv`
+  - Batch 140 mapping for runtime governance federation timeline parity (multi-board trend ledger build/export/persistence surfaces).
+- `rebuild_traceability_batch141_runtime_governance_federation_bundle_persistence.csv`
+  - Batch 141 mapping for runtime governance federation bundle parity (bundle build/export and payload/file persistence with validation reporting).
+
+### Traceability anchors
+
+- All `rebuild_traceability_batch*.csv` files now include:
+  - `decompiled_anchor` (`<decompiled_file>:<start>-<end>` when resolved)
+  - `new_anchor` (`<new_file>:<start>-<end>` for implemented symbol ranges)
+  - `anchor_confidence` (`high`/`medium`/`low`)
+- `unresolved` anchors are expected when decompiled symbol names are synthetic/ambiguous in the source map.
 
 ## How to regenerate
 
@@ -142,6 +384,12 @@ Build ranked file recreation order:
 
 ```bash
 python3 analysis/build_recreate_file_order.py
+```
+
+Backfill/update line-range anchors in traceability CSVs:
+
+```bash
+python3 analysis/add_traceability_anchors.py
 ```
 
 ## Notes

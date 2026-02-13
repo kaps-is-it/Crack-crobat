@@ -63,9 +63,86 @@ struct Line {
   std::vector<TextAlternative> alternatives;
 };
 
+enum class ZoneType {
+  kText = 0,
+  kImage = 1,
+  kTable = 2,
+  kBarcode = 3,
+  kUnknown = 4,
+};
+
 struct Zone {
   Rect bbox;
   std::vector<Line> lines;
+  ZoneType zone_type = ZoneType::kText;
+  int zone_order = -1;
+  int table_cols = 0;
+  int table_rows = 0;
+  float zone_signification = 0.0f;
+  bool is_table_candidate = false;
+};
+
+struct ZoneElementCounts {
+  int lines = 0;
+  int words = 0;
+  int blobs = 0;
+  int numeric_words = 0;
+  int alpha_words = 0;
+};
+
+struct BridgeBlobRecord {
+  Rect bbox;
+  int area = 0;
+  std::string text;
+  float confidence = 0.0f;
+};
+
+struct BridgeWordRecord {
+  Rect bbox;
+  std::vector<BridgeBlobRecord> blobs;
+  std::string text;
+  float confidence = 0.0f;
+};
+
+struct BridgeLineRecord {
+  Rect bbox;
+  std::vector<BridgeWordRecord> words;
+  std::string text;
+  float confidence = 0.0f;
+  int line_id = -1;
+};
+
+struct BridgeZoneRecord {
+  Rect bbox;
+  std::vector<BridgeLineRecord> lines;
+  ZoneType zone_type = ZoneType::kText;
+  int zone_order = -1;
+  int table_cols = 0;
+  int table_rows = 0;
+  float zone_signification = 0.0f;
+  bool is_table_candidate = false;
+};
+
+struct BridgeValidationReport {
+  bool ok = true;
+  int fixed_lines = 0;
+  int fixed_words = 0;
+  int fixed_blobs = 0;
+  std::string message;
+};
+
+struct RecognitionDiffSummary {
+  bool equivalent = true;
+  int field_mismatches = 0;
+  int zone_count_delta = 0;
+  int line_count_delta = 0;
+  int word_count_delta = 0;
+  int blob_count_delta = 0;
+  int text_length_delta = 0;
+  int zone_metadata_mismatches = 0;
+  int line_text_mismatches = 0;
+  int word_text_mismatches = 0;
+  std::string summary;
 };
 
 struct UpdateRecord {
@@ -175,6 +252,13 @@ struct RecognitionOptions {
   bool enable_line_redecode_guard = true;
   float line_redecode_confidence_threshold = 0.66f;
   int max_line_redecode_words = 12;
+  bool enable_zone_signification = true;
+  bool enable_table_zone_detection = true;
+  int table_zone_min_lines = 2;
+  int table_zone_min_columns = 2;
+  float table_zone_min_numeric_ratio = 0.20f;
+  float table_zone_min_signification = 0.55f;
+  bool force_table_zone_type_on_detection = true;
   BlobRecognizer blob_recognizer;
   PostprocessHook best_accuracy_hook;
   PostprocessHook hqocr_hook;
@@ -215,6 +299,57 @@ class Drs15Recognizer {
       const preprocess::BinarizeResult& preprocessed,
       const RecognitionOptions& options,
       RecognitionResult* out_result);
+
+  static preprocess::StatusCode DetectTableZones(
+      RecognitionResult* io_result,
+      const RecognitionOptions& options);
+
+  static preprocess::StatusCode DetectTableZone(
+      Zone* io_zone,
+      const RecognitionOptions& options);
+
+  static preprocess::StatusCode CountElementsInZone(
+      const Zone& zone,
+      ZoneElementCounts* out_counts);
+
+  static preprocess::StatusCode FillZoneText(
+      Zone* io_zone,
+      std::string* out_zone_text = nullptr);
+
+  static preprocess::StatusCode ExportRecognizedZone(
+      const Zone& zone,
+      BridgeZoneRecord* out_zone);
+
+  static preprocess::StatusCode ReadRecognizedZone(
+      const BridgeZoneRecord& bridge_zone,
+      Zone* out_zone);
+
+  static preprocess::StatusCode ExportRecognizedResult(
+      const RecognitionResult& result,
+      std::vector<BridgeZoneRecord>* out_zones);
+
+  static preprocess::StatusCode ReadRecognizedResult(
+      const std::vector<BridgeZoneRecord>& bridge_zones,
+      RecognitionResult* out_result);
+
+  static preprocess::StatusCode ValidateAndNormalizeResult(
+      RecognitionResult* io_result,
+      BridgeValidationReport* out_report = nullptr);
+
+  static preprocess::StatusCode CompareResults(
+      const RecognitionResult& lhs,
+      const RecognitionResult& rhs,
+      RecognitionDiffSummary* out_diff);
+
+  static preprocess::StatusCode CompareBridgeResults(
+      const std::vector<BridgeZoneRecord>& lhs,
+      const std::vector<BridgeZoneRecord>& rhs,
+      RecognitionDiffSummary* out_diff);
+
+  static float ReadZoneSignification(const Zone& zone);
+  static float ReadTableZoneSig(const Zone& zone);
+
+  static std::string ExportZoneText(const Zone& zone);
 
   static void ZoneOrdering(RecognitionResult* io_result);
 };

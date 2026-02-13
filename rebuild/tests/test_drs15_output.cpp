@@ -7,8 +7,17 @@
 namespace {
 
 using ocr::core::output::Drs15OutputBuilder;
+using ocr::core::output::OutputBuildSummary;
+using ocr::core::output::OutputAuditArtifacts;
+using ocr::core::output::OutputArtifactValidationReport;
 using ocr::core::output::OutputOptions;
+using ocr::core::output::OutputPipelineContext;
+using ocr::core::output::OutputPipelineStageEvent;
+using ocr::core::output::OutputProfile;
+using ocr::core::output::OutputReplayDiffContext;
 using ocr::core::output::WordRootsOutput;
+using ocr::core::output::ZoneManifestEntry;
+using ocr::core::output::ZoneManifestValidationReport;
 using ocr::core::preprocess::StatusCode;
 using ocr::core::recognition::Blob;
 using ocr::core::recognition::Line;
@@ -18,6 +27,7 @@ using ocr::core::recognition::UpdateRecord;
 using ocr::core::recognition::UpdateSource;
 using ocr::core::recognition::Word;
 using ocr::core::recognition::Zone;
+using ocr::core::recognition::ZoneType;
 
 #define EXPECT_TRUE(cond)                                                                          \
   do {                                                                                             \
@@ -313,6 +323,354 @@ bool TestRootAndLineAltGraphJson() {
   return true;
 }
 
+bool TestDetailedLogsJsonAndText() {
+  const RecognitionResult result = BuildSampleResult();
+  OutputOptions opts;
+  opts.pretty_json = false;
+  opts.include_detailed_logs = true;
+  opts.max_detailed_log_lines = 1;
+  opts.max_detailed_log_alternates = 1;
+  const std::string json = Drs15OutputBuilder::ToJson(result, opts);
+  EXPECT_TRUE(json.find("\"detailed_logs\":{") != std::string::npos);
+  EXPECT_TRUE(json.find("\"line_summaries\":[") != std::string::npos);
+  EXPECT_TRUE(json.find("\"lines_considered\":1") != std::string::npos);
+
+  const std::string logs = Drs15OutputBuilder::OutputDetailedLogs(result, opts);
+  EXPECT_TRUE(logs.find("detailed OCR logs") != std::string::npos);
+  EXPECT_TRUE(logs.find("line 0:") != std::string::npos);
+  EXPECT_TRUE(logs.find("lines_total=") != std::string::npos);
+  return true;
+}
+
+bool TestZoneMetadataAndTableCsvJson() {
+  RecognitionResult result = BuildSampleResult();
+  result.zones[0].zone_type = ZoneType::kTable;
+  result.zones[0].zone_order = 2;
+  result.zones[0].table_rows = 2;
+  result.zones[0].table_cols = 2;
+  result.zones[0].zone_signification = 0.77f;
+  result.zones[0].is_table_candidate = true;
+  result.zones[0].lines[1].words[1].text = "42";
+  result.zones[0].lines[1].text = "line 42";
+
+  OutputOptions opts;
+  opts.pretty_json = false;
+  opts.include_zone_metadata = true;
+  opts.include_zone_text = true;
+  opts.include_zone_element_counts = true;
+  opts.include_table_zone_csv = true;
+  const std::string json = Drs15OutputBuilder::ToJson(result, opts);
+  EXPECT_TRUE(json.find("\"zone_metadata\":{\"type\":\"table\"") != std::string::npos);
+  EXPECT_TRUE(json.find("\"zone_text\":\"hello world\\nline 42\"") != std::string::npos);
+  EXPECT_TRUE(json.find("\"zone_counts\":{\"lines\":2,\"words\":4,\"blobs\":6") != std::string::npos);
+  EXPECT_TRUE(json.find("\"numeric_words\":1") != std::string::npos);
+  EXPECT_TRUE(json.find("\"table_csv\":\"hello,world\\nline,42\"") != std::string::npos);
+  return true;
+}
+
+bool TestZoneExportApisAndSerializationCaps() {
+  RecognitionResult result = BuildSampleResult();
+  result.zones[0].zone_type = ZoneType::kTable;
+  result.zones[0].is_table_candidate = true;
+  result.zones.push_back(result.zones[0]);
+  result.total_lines = 4;
+  result.total_words = 8;
+  result.total_blobs = 12;
+  result.utf8_text = "hello world\nline two\nhello world\nline two";
+
+  std::string zone_text;
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ExportZoneText(result, 0, &zone_text)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(zone_text == "hello world\nline two");
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ExportZoneText(result, 8, &zone_text)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+
+  std::string table_csv;
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ExportTableZoneCsv(result, 0, &table_csv)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(table_csv == "hello,world\nline,two");
+
+  std::string zone_json;
+  OutputOptions zone_opts;
+  zone_opts.pretty_json = false;
+  zone_opts.max_zones_per_result = 1;
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ExportZoneJson(result, 1, &zone_json, zone_opts)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(zone_json.find("\"zones\":[{") != std::string::npos);
+  EXPECT_TRUE(zone_json.find("\"text\":\"hello world\\nline two\"") != std::string::npos);
+
+  OutputOptions capped;
+  capped.pretty_json = false;
+  capped.include_blob_details = true;
+  capped.max_zones_per_result = 1;
+  capped.max_lines_per_zone = 1;
+  capped.max_words_per_line = 1;
+  capped.max_blobs_per_word = 1;
+  capped.include_export_truncation_summary = true;
+  const std::string capped_json = Drs15OutputBuilder::ToJson(result, capped);
+  EXPECT_TRUE(capped_json.find("\"serialization_limits\":{") != std::string::npos);
+  EXPECT_TRUE(capped_json.find("\"truncated_zones\":1") != std::string::npos);
+  EXPECT_TRUE(capped_json.find("\"truncated_lines\":1") != std::string::npos);
+  EXPECT_TRUE(capped_json.find("\"truncated_words\":1") != std::string::npos);
+  EXPECT_TRUE(capped_json.find("\"truncated_blobs\":1") != std::string::npos);
+  return true;
+}
+
+bool TestOutputProfilesAndBundleApis() {
+  const RecognitionResult result = BuildSampleResult();
+
+  const OutputOptions compact = Drs15OutputBuilder::BuildOptionsForProfile(OutputProfile::kCompact);
+  EXPECT_TRUE(!compact.pretty_json);
+  EXPECT_TRUE(!compact.include_confidence);
+  EXPECT_TRUE(!compact.include_debug_trace);
+  EXPECT_TRUE(!compact.include_detailed_logs);
+
+  const OutputOptions debug = Drs15OutputBuilder::BuildOptionsForProfile(OutputProfile::kDebug);
+  EXPECT_TRUE(debug.pretty_json);
+  EXPECT_TRUE(debug.include_debug_trace);
+  EXPECT_TRUE(debug.include_root_hypothesis_graph);
+  EXPECT_TRUE(debug.include_line_alt_graph);
+  EXPECT_TRUE(debug.include_detailed_logs);
+
+  std::string compact_json;
+  OutputBuildSummary compact_summary;
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ToJsonWithProfile(
+          result,
+          OutputProfile::kCompact,
+          &compact_json,
+          &compact_summary)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(compact_json.find("\n") == std::string::npos);
+  EXPECT_EQ(static_cast<int>(compact_summary.profile), static_cast<int>(OutputProfile::kCompact));
+  EXPECT_TRUE(!compact_summary.includes_trace);
+  EXPECT_TRUE(!compact_summary.includes_graphs);
+  EXPECT_TRUE(!compact_summary.includes_detailed_logs);
+
+  std::string text;
+  std::string debug_json;
+  std::vector<ZoneManifestEntry> manifest;
+  OutputBuildSummary bundle_summary;
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ExportResultBundle(
+          result,
+          OutputProfile::kDebug,
+          &text,
+          &debug_json,
+          &manifest,
+          &bundle_summary)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(text == "hello world\nline two");
+  EXPECT_TRUE(debug_json.find("\"trace\":{") != std::string::npos);
+  EXPECT_TRUE(debug_json.find("\"root_graph\":") != std::string::npos);
+  EXPECT_TRUE(debug_json.find("\"line_alt_graph\":") != std::string::npos);
+  EXPECT_TRUE(debug_json.find("\"detailed_logs\":") != std::string::npos);
+  EXPECT_EQ(manifest.size(), 1u);
+  EXPECT_EQ(manifest[0].zone_index, 0);
+  EXPECT_EQ(manifest[0].line_count, 2);
+  EXPECT_EQ(manifest[0].word_count, 4);
+  EXPECT_EQ(manifest[0].blob_count, 6);
+  EXPECT_TRUE(bundle_summary.includes_trace);
+  EXPECT_TRUE(bundle_summary.includes_graphs);
+  EXPECT_TRUE(bundle_summary.includes_detailed_logs);
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::BuildZoneManifest(result, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestZoneManifestValidationAndSerializers() {
+  const RecognitionResult result = BuildSampleResult();
+  std::vector<ZoneManifestEntry> manifest;
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::BuildZoneManifest(result, &manifest)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(manifest.size(), 1u);
+
+  manifest[0].zone_index = 8;
+  manifest[0].line_count = -1;
+  manifest[0].word_count = -2;
+  manifest[0].blob_count = -3;
+  manifest[0].table_cols = -4;
+  manifest[0].table_rows = -5;
+  manifest[0].bbox = {-10, 6, -40, -8};
+  manifest[0].zone_signification = 1.5f;
+  manifest[0].zone_type = static_cast<ZoneType>(99);
+
+  ZoneManifestValidationReport report;
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ValidateZoneManifest(&manifest, &report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(report.ok);
+  EXPECT_TRUE(report.fixed_entries > 0);
+  EXPECT_TRUE(report.message == "normalized");
+  EXPECT_EQ(manifest[0].zone_index, 0);
+  EXPECT_TRUE(manifest[0].line_count >= 0);
+  EXPECT_TRUE(manifest[0].word_count >= 0);
+  EXPECT_TRUE(manifest[0].blob_count >= 0);
+  EXPECT_TRUE(manifest[0].table_cols >= 0);
+  EXPECT_TRUE(manifest[0].table_rows >= 0);
+  EXPECT_TRUE(manifest[0].bbox.width >= 0);
+  EXPECT_TRUE(manifest[0].bbox.height >= 0);
+  EXPECT_TRUE(manifest[0].zone_signification >= 0.0f && manifest[0].zone_signification <= 1.0f);
+  EXPECT_EQ(
+      static_cast<int>(manifest[0].zone_type),
+      static_cast<int>(ZoneType::kUnknown));
+
+  std::string csv;
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ExportZoneManifestCsv(result, &csv)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(csv.find("zone_index,zone_type,x,y,width,height") != std::string::npos);
+  EXPECT_TRUE(csv.find("0,text,0,0,120,40,2,4,6") != std::string::npos);
+
+  std::string json;
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ExportZoneManifestJson(result, &json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(json.find("\"zone_index\":0") != std::string::npos);
+  EXPECT_TRUE(json.find("\"zone_type\":\"text\"") != std::string::npos);
+  EXPECT_TRUE(json.find("\"line_count\":2") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ValidateZoneManifest(nullptr, &report)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ExportZoneManifestCsv(result, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ExportZoneManifestJson(result, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestExportAuditArtifacts() {
+  const RecognitionResult result = BuildSampleResult();
+  OutputAuditArtifacts artifacts;
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ExportAuditArtifacts(
+          result,
+          OutputProfile::kDebug,
+          &artifacts,
+          nullptr,
+          true)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(static_cast<int>(artifacts.profile), static_cast<int>(OutputProfile::kDebug));
+  EXPECT_TRUE(!artifacts.plain_text.empty());
+  EXPECT_TRUE(artifacts.json.find("\"trace\":{") != std::string::npos);
+  EXPECT_TRUE(artifacts.zone_manifest_csv.find("zone_index,zone_type,x,y,width,height") != std::string::npos);
+  EXPECT_TRUE(artifacts.zone_manifest_json.find("\n") != std::string::npos);
+  EXPECT_TRUE(!artifacts.roots.empty());
+  EXPECT_TRUE(artifacts.summary.includes_trace);
+  EXPECT_TRUE(artifacts.summary.includes_graphs);
+  EXPECT_TRUE(artifacts.summary.includes_detailed_logs);
+  EXPECT_EQ(
+      static_cast<int>(
+          Drs15OutputBuilder::ExportAuditArtifacts(result, OutputProfile::kDefault, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestPipelineContextMergeAndEnvelopeApis() {
+  const RecognitionResult result = BuildSampleResult();
+  OutputAuditArtifacts artifacts;
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ExportAuditArtifacts(
+          result, OutputProfile::kDebug, &artifacts, nullptr, false)),
+      static_cast<int>(StatusCode::kOk));
+
+  OutputPipelineContext context;
+  context.route = "";
+  context.used_autolang_partial_ocr = true;
+  context.used_script_branch_fallback = true;
+  context.postprocess_applied = true;
+  context.has_postprocess_provenance = true;
+  context.postprocess_provenance_json = "";
+  context.primary_branch_quality = 1.4f;
+  context.fallback_branch_quality = -0.2f;
+  context.reconciled_branch_quality = 1.9f;
+  context.reconciled_line_count = -3;
+  context.reconciled_zone_pairs = -2;
+  context.reconcile_conflict_count = -1;
+  OutputPipelineStageEvent stage;
+  stage.stage = "";
+  stage.status = "";
+  stage.zones = -1;
+  stage.lines = -2;
+  stage.words = -3;
+  stage.blobs = -4;
+  stage.quality = 1.4f;
+  context.stage_events.push_back(stage);
+
+  OutputArtifactValidationReport context_report;
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ValidatePipelineContext(&context, &context_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(context_report.ok);
+  EXPECT_TRUE(context_report.fixed_fields > 0);
+  EXPECT_TRUE(context_report.message == "normalized");
+  EXPECT_TRUE(!context.route.empty());
+  EXPECT_TRUE(context.postprocess_provenance_json == "{}");
+  EXPECT_TRUE(context.reconciled_line_count >= 0);
+  EXPECT_TRUE(context.primary_branch_quality >= 0.0f && context.primary_branch_quality <= 1.0f);
+  EXPECT_TRUE(context.stage_events[0].stage == "unknown");
+  EXPECT_TRUE(context.stage_events[0].status == "unknown");
+
+  OutputReplayDiffContext replay_diff;
+  replay_diff.available = true;
+  replay_diff.equivalent = false;
+  replay_diff.field_mismatches = 7;
+  replay_diff.recognition_field_mismatches = 3;
+  replay_diff.line_count_delta = 1;
+  replay_diff.word_count_delta = 2;
+  replay_diff.text_length_delta = 5;
+  replay_diff.summary = "mismatches=7";
+  replay_diff.recognition_summary = "recognition_mismatches=3";
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::MergePipelineContextIntoArtifacts(
+          &artifacts, context, &replay_diff, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(artifacts.has_pipeline_context);
+  EXPECT_TRUE(artifacts.pipeline_context_json.find("\"stage_events\"") != std::string::npos);
+  EXPECT_TRUE(artifacts.has_replay_diff);
+  EXPECT_TRUE(artifacts.replay_diff_json.find("\"field_mismatches\":7") != std::string::npos);
+  EXPECT_TRUE(artifacts.unified_audit_json.find("\"pipeline_context\":") != std::string::npos);
+  EXPECT_TRUE(artifacts.unified_audit_json.find("\"replay_diff\":") != std::string::npos);
+
+  OutputArtifactValidationReport artifact_report;
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ValidateAuditArtifacts(&artifacts, &artifact_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(artifact_report.ok);
+  EXPECT_TRUE(!artifacts.unified_audit_json.empty());
+
+  const std::string context_json = Drs15OutputBuilder::BuildPipelineContextJson(context, false);
+  EXPECT_TRUE(context_json.find("\"route\":\"unknown\"") != std::string::npos);
+  const std::string replay_json = Drs15OutputBuilder::BuildReplayDiffJson(replay_diff, false);
+  EXPECT_TRUE(replay_json.find("\"field_mismatches\":7") != std::string::npos);
+  const std::string envelope = Drs15OutputBuilder::BuildAuditEnvelopeJson(artifacts, false);
+  EXPECT_TRUE(envelope.find("\"profile\":\"debug\"") != std::string::npos);
+  EXPECT_TRUE(envelope.find("\"replay_diff_summary\":\"mismatches=7\"") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ValidatePipelineContext(nullptr, &context_report)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::MergePipelineContextIntoArtifacts(
+          nullptr, context, &replay_diff, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(Drs15OutputBuilder::ValidateAuditArtifacts(nullptr, &artifact_report)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
 bool TestCreateDeleteOcrResult() {
   RecognitionResult* created = Drs15OutputBuilder::CreateOcrResult();
   EXPECT_TRUE(created != nullptr);
@@ -362,6 +720,27 @@ int main() {
     return 1;
   }
   if (!TestRootAndLineAltGraphJson()) {
+    return 1;
+  }
+  if (!TestDetailedLogsJsonAndText()) {
+    return 1;
+  }
+  if (!TestZoneMetadataAndTableCsvJson()) {
+    return 1;
+  }
+  if (!TestZoneExportApisAndSerializationCaps()) {
+    return 1;
+  }
+  if (!TestOutputProfilesAndBundleApis()) {
+    return 1;
+  }
+  if (!TestZoneManifestValidationAndSerializers()) {
+    return 1;
+  }
+  if (!TestExportAuditArtifacts()) {
+    return 1;
+  }
+  if (!TestPipelineContextMergeAndEnvelopeApis()) {
     return 1;
   }
   std::cout << "All DRS15 output tests passed.\n";

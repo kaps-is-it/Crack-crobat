@@ -10,6 +10,7 @@ namespace {
 using ocr::core::postprocess::BlobProperties;
 using ocr::core::postprocess::Drs15PostprocessWithHqOcr;
 using ocr::core::postprocess::PostprocessOptions;
+using ocr::core::postprocess::PostprocessProvenanceDigest;
 using ocr::core::postprocess::PostprocessStats;
 using ocr::core::preprocess::StatusCode;
 using ocr::core::recognition::Blob;
@@ -564,6 +565,363 @@ bool TestDictionaryBucketFallbackToggle() {
   return true;
 }
 
+bool TestGraphAwareCorrectionUsesNeighborContext() {
+  auto build_result = []() {
+    RecognitionResult result;
+    Zone zone;
+    zone.bbox = {0, 0, 180, 56};
+
+    Line anchor;
+    anchor.bbox = {6, 6, 100, 10};
+    anchor.confidence = 0.94f;
+    Word a1;
+    a1.bbox = {6, 6, 36, 10};
+    a1.text = "total";
+    a1.confidence = 0.94f;
+    Word a2;
+    a2.bbox = {46, 6, 40, 10};
+    a2.text = "value";
+    a2.confidence = 0.93f;
+    anchor.words.push_back(a1);
+    anchor.words.push_back(a2);
+    anchor.text = "total value";
+
+    Line weak;
+    weak.bbox = {6, 24, 100, 10};
+    weak.confidence = 0.40f;
+    weak.alternatives.push_back({"total value", 0.48f, ocr::core::recognition::UpdateSource::kPostprocessLine});
+    Word w1;
+    w1.bbox = {6, 24, 36, 10};
+    w1.text = "total";
+    w1.confidence = 0.80f;
+    Word w2;
+    w2.bbox = {46, 24, 40, 10};
+    w2.text = "va2ue";
+    w2.confidence = 0.43f;
+    weak.words.push_back(w1);
+    weak.words.push_back(w2);
+    weak.text = "total va2ue";
+
+    zone.lines.push_back(anchor);
+    zone.lines.push_back(weak);
+    result.zones.push_back(zone);
+    result.total_lines = 2;
+    result.total_words = 4;
+    return result;
+  };
+
+  PostprocessOptions options;
+  options.enable_latin_zone_reprocess = false;
+  options.enable_full_line_reprocess = false;
+  options.enable_word_reprocess = false;
+  options.enable_line_merge = false;
+  options.enable_text_zone_merge = false;
+  options.enable_lexical_fragment_merge = false;
+  options.enable_lexical_confidence_repair = false;
+  options.enable_line_dictionary_rescore = false;
+  options.enable_graph_aware_correction = true;
+  options.enable_alternative_merge_sort = false;
+  options.word_confidence_level = 0.90f;
+  options.max_graph_repairs = 8;
+  options.graph_min_gain = 0.10f;
+  options.graph_alt_bonus = 0.0f;
+  options.graph_context_bonus = 0.25f;
+  options.graph_line_context_window = 1;
+
+  RecognitionResult strict_result = build_result();
+  PostprocessStats strict_stats;
+  options.graph_use_neighbor_line_context = false;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&strict_result, options, &strict_stats)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(strict_result.zones[0].lines[1].words[1].text == "va2ue");
+  EXPECT_EQ(strict_stats.graph_repairs_applied, 0);
+
+  RecognitionResult context_result = build_result();
+  PostprocessStats context_stats;
+  options.graph_use_neighbor_line_context = true;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&context_result, options, &context_stats)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(context_result.zones[0].lines[1].words[1].text == "value");
+  EXPECT_TRUE(context_stats.graph_repairs_applied > 0);
+  EXPECT_TRUE(context_stats.graph_line_context_repairs > 0);
+  return true;
+}
+
+bool TestLineNextBlobContextFallback() {
+  RecognitionResult result;
+  Zone zone;
+  zone.bbox = {0, 0, 120, 40};
+
+  Line weak;
+  weak.bbox = {6, 6, 28, 10};
+  weak.confidence = 0.20f;
+  Word weak_word;
+  weak_word.bbox = {6, 6, 28, 10};
+  weak_word.confidence = 0.20f;
+  weak.words.push_back(weak_word);
+  weak.text.clear();
+
+  Line next;
+  next.bbox = {6, 22, 36, 10};
+  next.confidence = 0.90f;
+  Word next_word;
+  next_word.bbox = {6, 22, 36, 10};
+  next_word.confidence = 0.90f;
+  next_word.blobs.push_back(Blob{{6, 22, 12, 10}, 120, "see", 0.90f, {}});
+  next_word.blobs.push_back(Blob{{19, 22, 12, 10}, 120, "d", 0.90f, {}});
+  next_word.text = "seed";
+  next.words.push_back(next_word);
+  next.text = "seed";
+
+  zone.lines.push_back(weak);
+  zone.lines.push_back(next);
+  result.zones.push_back(zone);
+  result.total_lines = 2;
+  result.total_words = 2;
+
+  PostprocessOptions options;
+  options.enable_latin_zone_reprocess = false;
+  options.enable_full_line_reprocess = true;
+  options.enable_word_reprocess = false;
+  options.enable_line_merge = false;
+  options.enable_text_zone_merge = false;
+  options.enable_lexical_fragment_merge = false;
+  options.enable_lexical_confidence_repair = false;
+  options.enable_line_dictionary_rescore = false;
+  options.enable_graph_aware_correction = false;
+  options.enable_alternative_merge_sort = false;
+  options.low_confidence_level = 0.80f;
+  options.enable_line_next_blob_context = true;
+  options.line_next_blob_context_span = 1;
+
+  PostprocessStats stats;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&result, options, &stats)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(result.zones[0].lines[0].text == "seed");
+  EXPECT_TRUE(stats.lines_reprocessed > 0);
+  return true;
+}
+
+bool TestLineReprocessRatioGateSkipsStableWords() {
+  RecognitionResult result;
+  Zone zone;
+  zone.bbox = {0, 0, 120, 30};
+  Line line;
+  line.bbox = {6, 6, 80, 10};
+  line.confidence = 0.20f;
+
+  Word w1;
+  w1.bbox = {6, 6, 24, 10};
+  w1.text = "alpha";
+  w1.confidence = 0.95f;
+  Word w2;
+  w2.bbox = {34, 6, 24, 10};
+  w2.text = "beta";
+  w2.confidence = 0.96f;
+  line.words.push_back(w1);
+  line.words.push_back(w2);
+  line.text = "alpha beta";
+  zone.lines.push_back(line);
+  result.zones.push_back(zone);
+  result.total_lines = 1;
+  result.total_words = 2;
+
+  PostprocessOptions options;
+  options.enable_latin_zone_reprocess = false;
+  options.enable_full_line_reprocess = true;
+  options.enable_word_reprocess = false;
+  options.enable_line_merge = false;
+  options.enable_text_zone_merge = false;
+  options.enable_lexical_fragment_merge = false;
+  options.enable_lexical_confidence_repair = false;
+  options.enable_line_dictionary_rescore = false;
+  options.enable_graph_aware_correction = false;
+  options.enable_alternative_merge_sort = false;
+  options.low_confidence_level = 0.80f;
+  options.word_confidence_level = 0.50f;
+  options.enable_line_reprocess_word_ratio_gate = true;
+  options.min_low_conf_words_for_line_reprocess = 1;
+  options.min_low_conf_word_ratio_for_line_reprocess = 0.5f;
+  options.force_line_reprocess_when_text_empty = false;
+
+  bool line_hook_called = false;
+  options.line_hook = [&line_hook_called](Line*, int) { line_hook_called = true; };
+
+  PostprocessStats stats;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&result, options, &stats)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!line_hook_called);
+  EXPECT_TRUE(result.zones[0].lines[0].text == "alpha beta");
+  EXPECT_TRUE(stats.line_reprocess_skipped > 0);
+  return true;
+}
+
+bool TestForceLineReprocessWhenTextEmpty() {
+  RecognitionResult result;
+  Zone zone;
+  zone.bbox = {0, 0, 120, 30};
+  Line line;
+  line.bbox = {6, 6, 30, 10};
+  line.confidence = 0.20f;
+
+  Word word;
+  word.bbox = {6, 6, 30, 10};
+  word.confidence = 0.95f;
+  word.text.clear();
+  word.blobs.push_back(Blob{{6, 6, 12, 10}, 120, "se", 0.90f, {}});
+  word.blobs.push_back(Blob{{19, 6, 12, 10}, 120, "ed", 0.90f, {}});
+  line.words.push_back(word);
+  line.text.clear();
+  zone.lines.push_back(line);
+  result.zones.push_back(zone);
+  result.total_lines = 1;
+  result.total_words = 1;
+  result.total_blobs = 2;
+
+  PostprocessOptions options;
+  options.enable_latin_zone_reprocess = false;
+  options.enable_full_line_reprocess = true;
+  options.enable_word_reprocess = false;
+  options.enable_line_merge = false;
+  options.enable_text_zone_merge = false;
+  options.enable_lexical_fragment_merge = false;
+  options.enable_lexical_confidence_repair = false;
+  options.enable_line_dictionary_rescore = false;
+  options.enable_graph_aware_correction = false;
+  options.enable_alternative_merge_sort = false;
+  options.low_confidence_level = 0.80f;
+  options.word_confidence_level = 0.50f;
+  options.enable_line_reprocess_word_ratio_gate = true;
+  options.min_low_conf_words_for_line_reprocess = 2;
+  options.min_low_conf_word_ratio_for_line_reprocess = 0.9f;
+  options.force_line_reprocess_when_text_empty = true;
+
+  bool line_hook_called = false;
+  options.line_hook = [&line_hook_called](Line*, int) { line_hook_called = true; };
+
+  PostprocessStats stats;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&result, options, &stats)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(line_hook_called);
+  EXPECT_TRUE(result.zones[0].lines[0].text == "seed");
+  EXPECT_TRUE(stats.line_reprocess_forced > 0);
+  return true;
+}
+
+bool TestLineReprocessMinGainGateToggle() {
+  auto build_result = []() {
+    RecognitionResult result;
+    Zone zone;
+    zone.bbox = {0, 0, 120, 30};
+    Line line;
+    line.bbox = {6, 6, 30, 10};
+    line.confidence = 0.60f;
+    line.text = "a";
+
+    Word word;
+    word.bbox = {6, 6, 30, 10};
+    word.confidence = 0.60f;
+    word.text.clear();
+    word.blobs.push_back(Blob{{6, 6, 15, 10}, 150, "ab", 0.60f, {}});
+    line.words.push_back(word);
+
+    zone.lines.push_back(line);
+    result.zones.push_back(zone);
+    result.total_lines = 1;
+    result.total_words = 1;
+    result.total_blobs = 1;
+    result.utf8_text = "a";
+    return result;
+  };
+
+  PostprocessOptions options;
+  options.enable_latin_zone_reprocess = false;
+  options.enable_full_line_reprocess = true;
+  options.enable_word_reprocess = false;
+  options.enable_line_merge = false;
+  options.enable_text_zone_merge = false;
+  options.enable_lexical_fragment_merge = false;
+  options.enable_lexical_confidence_repair = false;
+  options.enable_line_dictionary_rescore = false;
+  options.enable_graph_aware_correction = false;
+  options.enable_alternative_merge_sort = false;
+  options.enable_line_reprocess_word_ratio_gate = false;
+  options.low_confidence_level = 0.95f;
+  options.min_line_confidence_improvement = 0.20f;
+  options.line_reprocess_allow_same_confidence_if_text_longer = false;
+  options.force_line_reprocess_when_text_empty = false;
+
+  RecognitionResult strict_result = build_result();
+  PostprocessStats strict_stats;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&strict_result, options, &strict_stats)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(strict_result.zones[0].lines[0].text == "a");
+  EXPECT_TRUE(strict_stats.line_reprocess_skipped > 0);
+
+  RecognitionResult relaxed_result = build_result();
+  PostprocessStats relaxed_stats;
+  options.line_reprocess_allow_same_confidence_if_text_longer = true;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&relaxed_result, options, &relaxed_stats)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(relaxed_result.zones[0].lines[0].text == "ab");
+  return true;
+}
+
+bool TestPostprocessProvenanceDigest() {
+  RecognitionResult result = BuildSampleResult();
+
+  PostprocessOptions options;
+  options.enable_latin_zone_reprocess = true;
+  options.enable_full_line_reprocess = true;
+  options.enable_word_reprocess = true;
+  options.low_confidence_level = 0.90f;
+  options.word_confidence_level = 0.90f;
+  options.enable_graph_aware_correction = true;
+  options.graph_min_gain = 0.0f;
+  options.max_graph_repairs = 8;
+  options.enable_alternative_merge_sort = true;
+
+  PostprocessStats stats;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&result, options, &stats)),
+      static_cast<int>(StatusCode::kOk));
+
+  PostprocessProvenanceDigest digest;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::BuildProvenanceDigest(result, stats, &digest)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(digest.total_updates >= digest.applied_updates);
+  EXPECT_TRUE(digest.applied_updates >= 0);
+  EXPECT_TRUE(digest.alternatives_total >= 0);
+  EXPECT_TRUE(digest.applied_update_ratio >= 0.0f);
+  EXPECT_TRUE(digest.applied_update_ratio <= 1.0f);
+  EXPECT_TRUE(digest.postprocess_source_ratio >= 0.0f);
+  EXPECT_TRUE(digest.postprocess_source_ratio <= 1.0f);
+  EXPECT_TRUE(digest.lines_touched >= 0);
+  EXPECT_TRUE(digest.words_touched >= 0);
+  EXPECT_TRUE(
+      digest.updates_from_postprocess_line > 0 ||
+      digest.updates_from_postprocess_word > 0 ||
+      digest.total_updates == 0);
+
+  const std::string json = Drs15PostprocessWithHqOcr::ProvenanceDigestToJson(digest);
+  EXPECT_TRUE(json.find("\"total_updates\":") != std::string::npos);
+  EXPECT_TRUE(json.find("\"updates_by_source\":{") != std::string::npos);
+  EXPECT_TRUE(json.find("\"alternatives_by_source\":{") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::BuildProvenanceDigest(result, stats, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
 }  // namespace
 
 int main() {
@@ -595,6 +953,24 @@ int main() {
     return 1;
   }
   if (!TestDictionaryBucketFallbackToggle()) {
+    return 1;
+  }
+  if (!TestGraphAwareCorrectionUsesNeighborContext()) {
+    return 1;
+  }
+  if (!TestLineNextBlobContextFallback()) {
+    return 1;
+  }
+  if (!TestLineReprocessRatioGateSkipsStableWords()) {
+    return 1;
+  }
+  if (!TestForceLineReprocessWhenTextEmpty()) {
+    return 1;
+  }
+  if (!TestLineReprocessMinGainGateToggle()) {
+    return 1;
+  }
+  if (!TestPostprocessProvenanceDigest()) {
     return 1;
   }
   std::cout << "All DRS15 postprocess tests passed.\n";

@@ -46,6 +46,36 @@ std::string DefaultLanguage(const char* language) {
   return std::string(language);
 }
 
+std::string NormalizeLanguageTag(std::string tag) {
+  std::transform(tag.begin(), tag.end(), tag.begin(), [](unsigned char ch) {
+    if (ch == '_') {
+      return static_cast<char>('-');
+    }
+    return static_cast<char>(std::tolower(ch));
+  });
+  return tag;
+}
+
+std::string BaseLanguageTag(const std::string& tag) {
+  const size_t dash = tag.find('-');
+  if (dash == std::string::npos) {
+    return tag;
+  }
+  return tag.substr(0, dash);
+}
+
+bool LanguageTagsCompatible(const std::string& lhs, const std::string& rhs) {
+  const std::string a = NormalizeLanguageTag(lhs);
+  const std::string b = NormalizeLanguageTag(rhs);
+  if (a == b) {
+    return true;
+  }
+  if (a.empty() || b.empty()) {
+    return false;
+  }
+  return BaseLanguageTag(a) == BaseLanguageTag(b);
+}
+
 bool HasControlChars(const std::wstring& value) {
   for (wchar_t ch : value) {
     if (ch < L' ') {
@@ -89,7 +119,7 @@ preprocess::StatusCode OcrSessionBridge::InitializeOcrEngine(const char* languag
   const uint32_t masked_engine = ApplyEngineChoice(engine_mask, &solid_legacy_mode);
   solid_legacy_mode_requested_ = solid_legacy_mode;
 
-  const std::string requested_language = DefaultLanguage(language);
+  const std::string requested_language = NormalizeLanguageTag(DefaultLanguage(language));
 
   if ((masked_engine & OcrEngineMask::kIris) != 0 && !engine_) {
     Log("COCRSession::InitializeOCREngine() - let's try to initialize IRIS engine");
@@ -198,12 +228,13 @@ preprocess::StatusCode OcrSessionBridge::GetOcrEngine(const char* language) {
   }
 
   if (language != nullptr) {
-    const std::string requested(language);
+    const std::string requested = NormalizeLanguageTag(std::string(language));
     if (requested != current_language_) {
       bool supported = false;
       for (const std::string& available : engine_->supported_languages) {
-        if (available == requested) {
+        if (LanguageTagsCompatible(available, requested)) {
           supported = true;
+          current_language_ = NormalizeLanguageTag(available);
           break;
         }
       }
@@ -211,7 +242,9 @@ preprocess::StatusCode OcrSessionBridge::GetOcrEngine(const char* language) {
         current_language_.clear();
         return preprocess::StatusCode::kInvalidArgument;
       }
-      current_language_ = requested;
+      if (current_language_.empty()) {
+        current_language_ = requested;
+      }
     }
   }
 
@@ -254,9 +287,9 @@ bool OcrSessionBridge::IsOcrLanguageSupported(const char* language) {
     return false;
   }
 
-  const std::string requested(language);
+  const std::string requested = NormalizeLanguageTag(std::string(language));
   for (const std::string& current : languages) {
-    if (current == requested) {
+    if (LanguageTagsCompatible(current, requested)) {
       return true;
     }
   }
@@ -318,9 +351,14 @@ uint64_t OcrSessionBridge::Release() {
 }
 
 const std::wstring* OcrSessionBridge::GetOcrLanguageName(const std::string& language_code) const {
-  const auto it = language_names_.find(language_code);
+  const std::string normalized = NormalizeLanguageTag(language_code);
+  const auto it = language_names_.find(normalized);
   if (it == language_names_.end()) {
-    return nullptr;
+    const auto base_it = language_names_.find(BaseLanguageTag(normalized));
+    if (base_it == language_names_.end()) {
+      return nullptr;
+    }
+    return &base_it->second;
   }
   return &it->second;
 }
@@ -581,9 +619,9 @@ bool OcrSessionBridge::SupportsLanguage(const OcrEngineSpec& spec, const std::st
   if (spec.supported_languages.empty()) {
     return true;
   }
-  const std::string wanted = LowerAscii(language);
+  const std::string wanted = NormalizeLanguageTag(language);
   for (const std::string& current : spec.supported_languages) {
-    if (LowerAscii(current) == wanted) {
+    if (LanguageTagsCompatible(current, wanted)) {
       return true;
     }
   }
