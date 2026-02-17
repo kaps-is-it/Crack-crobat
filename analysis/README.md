@@ -333,6 +333,56 @@ This folder contains machine-generated maps from decompiled `.c` files to help r
   - Batch 140 mapping for runtime governance federation timeline parity (multi-board trend ledger build/export/persistence surfaces).
 - `rebuild_traceability_batch141_runtime_governance_federation_bundle_persistence.csv`
   - Batch 141 mapping for runtime governance federation bundle parity (bundle build/export and payload/file persistence with validation reporting).
+- `rebuild_traceability_batch142_runtime_governance_federation_superboard.csv`
+  - Batch 142 mapping for runtime governance federation superboard parity (cross-bundle aggregation/ranking and superboard JSON export).
+- `rebuild_traceability_batch143_runtime_governance_federation_superboard_persistence.csv`
+  - Batch 143 mapping for runtime governance federation superboard persistence parity (superboard payload/file roundtrip with validation reporting).
+- `rebuild_traceability_batch144_runtime_governance_federation_superboard_compare.csv`
+  - Batch 144 mapping for runtime governance federation superboard compare parity (baseline/current drift synthesis and compare JSON export).
+- `rebuild_traceability_batch145_runtime_governance_federation_superboard_policy.csv`
+  - Batch 145 mapping for runtime governance federation superboard policy parity (policy evaluation and decision JSON export).
+- `rebuild_traceability_batch146_runtime_governance_federation_superboard_action_plan.csv`
+  - Batch 146 mapping for runtime governance federation superboard action-plan parity (member remediation synthesis and action-plan JSON export).
+- `rebuild_traceability_batch147_runtime_governance_federation_superboard_action_persistence.csv`
+  - Batch 147 mapping for runtime governance federation superboard action-plan persistence parity (payload/file roundtrip with validation reporting).
+- `rebuild_traceability_batch148_runtime_governance_federation_superboard_timeline.csv`
+  - Batch 148 mapping for runtime governance federation superboard timeline parity (multi-superboard timeline build/export/persistence with confidence windows).
+- `rebuild_traceability_batch149_runtime_governance_federation_superboard_packet_persistence.csv`
+  - Batch 149 mapping for runtime governance federation superboard packet parity (packet build/export and payload/file persistence with validation reporting).
+- `rebuild_traceability_batch150_runtime_governance_federation_council_ledger.csv`
+  - Batch 150 mapping for runtime governance federation council ledger parity (superboard-packet aggregation/ranking and council ledger JSON export).
+- `rebuild_traceability_batch151_runtime_governance_federation_council_ledger_persistence.csv`
+  - Batch 151 mapping for runtime governance federation council ledger persistence parity (payload/file roundtrip with validation reporting).
+- `rebuild_traceability_batch152_runtime_governance_federation_council_compare.csv`
+  - Batch 152 mapping for runtime governance federation council compare parity (baseline/current drift synthesis and compare JSON export).
+- `rebuild_traceability_batch153_runtime_governance_federation_council_policy.csv`
+  - Batch 153 mapping for runtime governance federation council policy parity (policy evaluation and decision JSON export).
+- `rebuild_traceability_batch154_runtime_governance_federation_council_action_plan.csv`
+  - Batch 154 mapping for runtime governance federation council action-plan parity (seat remediation synthesis and action-plan JSON export).
+- `rebuild_traceability_batch155_runtime_governance_federation_council_action_persistence.csv`
+  - Batch 155 mapping for runtime governance federation council action-plan persistence parity (payload/file roundtrip with validation reporting).
+- `rebuild_traceability_batch156_runtime_governance_federation_council_timeline.csv`
+  - Batch 156 mapping for runtime governance federation council timeline parity (multi-ledger timeline build/export/persistence with confidence windows).
+- `rebuild_traceability_batch157_runtime_governance_federation_council_packet_persistence.csv`
+  - Batch 157 mapping for runtime governance federation council packet parity (packet build/export and payload/file persistence with validation reporting).
+- `rebuild_traceability_batch158_runtime_governance_federation_conclave_board.csv`
+  - Batch 158 mapping for runtime governance federation conclave board parity (council-packet aggregation/ranking and board payload/file roundtrip with legacy seat-field fallback).
+- `rebuild_traceability_batch159_runtime_governance_federation_conclave_policy.csv`
+  - Batch 159 mapping for runtime governance federation conclave compare/policy/action parity (drift synthesis, policy gating, action-plan build/export/persistence).
+- `rebuild_traceability_batch160_runtime_governance_federation_conclave_timeline_packet.csv`
+  - Batch 160 mapping for runtime governance federation conclave timeline/packet parity (timeline build/export/persistence and packet build/export/payload/file with legacy packet fallback).
+- `rebuild_traceability_batch161_runtime_governance_federation_conclave_simulation.csv`
+  - Batch 161 mapping for runtime governance federation conclave simulation parity (scenario policy what-if evaluation, ranked simulation report export, and integration coverage).
+- `rebuild_traceability_batch162_runtime_governance_federation_conclave_simulation_persistence.csv`
+  - Batch 162 mapping for runtime governance federation conclave simulation persistence parity (payload/file roundtrip with normalization reporting and integration coverage).
+- `rebuild_traceability_batch163_runtime_governance_federation_conclave_simulation_compare_consensus.csv`
+  - Batch 163 mapping for runtime governance federation conclave simulation compare/consensus parity (baseline/current scenario deltas, stability synthesis, and JSON exports).
+- `rebuild_traceability_batch164_runtime_governance_federation_senate_board.csv`
+  - Batch 164 mapping for runtime governance federation senate board/policy/action parity (board ranking, drift diagnostics, policy gating, action-plan persistence).
+- `rebuild_traceability_batch165_runtime_governance_federation_senate_timeline_packet.csv`
+  - Batch 165 mapping for runtime governance federation senate timeline/packet parity (timeline trend synthesis and packet build/export/payload/file persistence).
+- `rebuild_traceability_batch166_runtime_governance_federation_senate_simulation_compare_consensus.csv`
+  - Batch 166 mapping for runtime governance federation senate simulation parity (scenario evaluation persistence, baseline/current compare deltas, consensus stability exports).
 
 ### Traceability anchors
 

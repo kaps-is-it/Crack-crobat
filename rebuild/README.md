@@ -3875,12 +3875,712 @@ Current clean behavior:
   - supports payload/file roundtrip with normalization reporting
 
 
+## Batch 142 (runtime governance federation superboard parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- cross-bundle federation superboard rollups for global governance views
+- deterministic superboard ranking and summary exports
+
+Current clean behavior:
+- Added superboard schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationSuperboardMember`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSuperboard`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSuperboardValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationSuperboard`
+  - `ExportReplayArchiveGovernanceFederationSuperboardJson`
+- Superboard behavior:
+  - aggregates federation bundles into blocked-first superboard ranking
+  - computes per-member confidence scores with deterministic ordering
+  - emits stable superboard rollup summaries
+
+
+## Batch 143 (runtime governance federation superboard persistence parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- superboard payload/file persistence
+- normalization-safe superboard restore pathways
+
+Current clean behavior:
+- Added runtime APIs:
+  - `SerializeReplayArchiveGovernanceFederationSuperboard`
+  - `DeserializeReplayArchiveGovernanceFederationSuperboard`
+  - `SaveReplayArchiveGovernanceFederationSuperboardToFile`
+  - `LoadReplayArchiveGovernanceFederationSuperboardFromFile`
+- Superboard persistence behavior:
+  - serializes superboard/member metrics deterministically
+  - restores payloads with normalization reporting
+  - supports file-based superboard checkpoints
+
+
+## Batch 144 (runtime governance federation superboard compare parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- baseline/current superboard drift diagnostics
+- ranked top-delta compare exports
+
+Current clean behavior:
+- Added compare schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationSuperboardDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSuperboardCompareReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationSuperboardCompareReport`
+  - `ExportReplayArchiveGovernanceFederationSuperboardCompareReportJson`
+- Superboard compare behavior:
+  - tracks member add/remove/approval flips and risk/blocking/confidence deltas
+  - ranks high-severity deltas deterministically
+  - emits compact compare reports for governance triage
+
+
+## Batch 145 (runtime governance federation superboard policy parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- superboard-level policy gating for promotion readiness
+- scored decision exports with blocker/warning diagnostics
+
+Current clean behavior:
+- Added policy schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationSuperboardPolicy`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSuperboardDecision`
+- Added runtime APIs:
+  - `EvaluateReplayArchiveGovernanceFederationSuperboardPolicy`
+  - `ExportReplayArchiveGovernanceFederationSuperboardDecisionJson`
+- Superboard policy behavior:
+  - evaluates blocked-bundle/risk/approval/blocking/confidence thresholds
+  - supports compare-aware regression gating
+  - emits deterministic approve/block decisions with reason trails
+
+
+## Batch 146 (runtime governance federation superboard action-plan parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- superboard remediation/action scheduling from member + decision state
+- deterministic action-plan export for operations execution
+
+Current clean behavior:
+- Added action-plan schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationSuperboardActionItem`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSuperboardActionPlan`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationSuperboardActionPlan`
+  - `ExportReplayArchiveGovernanceFederationSuperboardActionPlanJson`
+- Superboard action-plan behavior:
+  - derives bundle-level actions from blocked/risk/confidence states
+  - assigns owners/priorities with deterministic ordering
+  - tracks blocking actions for governance release control
+
+
+## Batch 147 (runtime governance federation superboard action-plan persistence parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- superboard action-plan payload/file persistence
+- normalization-aware action-plan restoration
+
+Current clean behavior:
+- Added action-plan validation schema:
+  - `OcrRuntimeReplayArchiveGovernanceFederationSuperboardActionPlanValidationReport`
+- Added runtime APIs:
+  - `SerializeReplayArchiveGovernanceFederationSuperboardActionPlan`
+  - `DeserializeReplayArchiveGovernanceFederationSuperboardActionPlan`
+  - `SaveReplayArchiveGovernanceFederationSuperboardActionPlanToFile`
+  - `LoadReplayArchiveGovernanceFederationSuperboardActionPlanFromFile`
+- Superboard action-plan persistence behavior:
+  - serializes per-action metadata deterministically
+  - restores plans with normalization reporting
+  - supports file-based action-plan checkpoints
+
+
+## Batch 148 (runtime governance federation superboard timeline parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- multi-superboard timeline trend synthesis
+- timeline export and persistence for longitudinal superboard governance analysis
+
+Current clean behavior:
+- Added superboard timeline schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationSuperboardTimelinePoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSuperboardTimelineLedger`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSuperboardTimelineValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationSuperboardTimelineLedger`
+  - `ExportReplayArchiveGovernanceFederationSuperboardTimelineLedgerJson`
+  - `SerializeReplayArchiveGovernanceFederationSuperboardTimelineLedger`
+  - `DeserializeReplayArchiveGovernanceFederationSuperboardTimelineLedger`
+  - `SaveReplayArchiveGovernanceFederationSuperboardTimelineLedgerToFile`
+  - `LoadReplayArchiveGovernanceFederationSuperboardTimelineLedgerFromFile`
+- Superboard timeline behavior:
+  - compacts superboard snapshots into labeled trend points
+  - tracks risk and confidence floor/ceiling windows
+  - supports payload/file roundtrips with normalization reporting
+
+
+## Batch 149 (runtime governance federation superboard packet parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- superboard packet assembly for end-to-end governance handoff
+- packet export and persistence with deterministic checksums
+
+Current clean behavior:
+- Added superboard packet schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationSuperboardPacket`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSuperboardPacketValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationSuperboardPacket`
+  - `ExportReplayArchiveGovernanceFederationSuperboardPacketJson`
+  - `SerializeReplayArchiveGovernanceFederationSuperboardPacket`
+  - `DeserializeReplayArchiveGovernanceFederationSuperboardPacket`
+  - `SaveReplayArchiveGovernanceFederationSuperboardPacketToFile`
+  - `LoadReplayArchiveGovernanceFederationSuperboardPacketFromFile`
+- Superboard packet behavior:
+  - aggregates superboard/decision/action/timeline artifacts
+  - computes deterministic superboard packet checksum
+  - supports payload/file roundtrip with normalization reporting
+
+
+## Batch 150 (runtime governance federation council-ledger parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- superboard-packet federation council rollups for executive governance views
+- deterministic council-ledger ranking and summary exports
+
+Current clean behavior:
+- Added council-ledger schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationCouncilSeat`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCouncilLedger`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCouncilLedgerValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationCouncilLedger`
+  - `ExportReplayArchiveGovernanceFederationCouncilLedgerJson`
+- Council-ledger behavior:
+  - aggregates superboard packets into blocked-first council ranking
+  - computes confidence-aware seat ordering and rollups
+  - emits stable council summary payloads
+
+
+## Batch 151 (runtime governance federation council-ledger persistence parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- council-ledger payload/file persistence
+- normalization-safe council restore pathways
+
+Current clean behavior:
+- Added runtime APIs:
+  - `SerializeReplayArchiveGovernanceFederationCouncilLedger`
+  - `DeserializeReplayArchiveGovernanceFederationCouncilLedger`
+  - `SaveReplayArchiveGovernanceFederationCouncilLedgerToFile`
+  - `LoadReplayArchiveGovernanceFederationCouncilLedgerFromFile`
+- Council-ledger persistence behavior:
+  - serializes council/seat metrics deterministically
+  - restores payloads with normalization reporting
+  - supports file-based council checkpoints
+
+
+## Batch 152 (runtime governance federation council compare parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- baseline/current council drift diagnostics
+- ranked top-delta compare exports
+
+Current clean behavior:
+- Added council compare schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationCouncilDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCouncilCompareReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationCouncilCompareReport`
+  - `ExportReplayArchiveGovernanceFederationCouncilCompareReportJson`
+- Council compare behavior:
+  - tracks packet add/remove/approval flips and risk/blocking/confidence deltas
+  - ranks high-severity council drifts deterministically
+  - emits compact compare reports for governance triage
+
+
+## Batch 153 (runtime governance federation council policy parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- council-level policy gating for promotion readiness
+- scored decision exports with blocker/warning diagnostics
+
+Current clean behavior:
+- Added council policy schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationCouncilPolicy`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCouncilDecision`
+- Added runtime APIs:
+  - `EvaluateReplayArchiveGovernanceFederationCouncilPolicy`
+  - `ExportReplayArchiveGovernanceFederationCouncilDecisionJson`
+- Council policy behavior:
+  - evaluates blocked-packet/risk/approval/blocking/confidence thresholds
+  - supports compare-aware regression gating
+  - emits deterministic approve/block decisions with reason trails
+
+
+## Batch 154 (runtime governance federation council action-plan parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- council remediation/action scheduling from seat + decision state
+- deterministic action-plan export for operations execution
+
+Current clean behavior:
+- Added council action-plan schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationCouncilActionItem`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCouncilActionPlan`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationCouncilActionPlan`
+  - `ExportReplayArchiveGovernanceFederationCouncilActionPlanJson`
+- Council action-plan behavior:
+  - derives packet-level actions from blocked/risk/confidence states
+  - assigns owners/priorities with deterministic ordering
+  - tracks blocking actions for governance release control
+
+
+## Batch 155 (runtime governance federation council action-plan persistence parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- council action-plan payload/file persistence
+- normalization-aware action-plan restoration
+
+Current clean behavior:
+- Added action-plan validation schema:
+  - `OcrRuntimeReplayArchiveGovernanceFederationCouncilActionPlanValidationReport`
+- Added runtime APIs:
+  - `SerializeReplayArchiveGovernanceFederationCouncilActionPlan`
+  - `DeserializeReplayArchiveGovernanceFederationCouncilActionPlan`
+  - `SaveReplayArchiveGovernanceFederationCouncilActionPlanToFile`
+  - `LoadReplayArchiveGovernanceFederationCouncilActionPlanFromFile`
+- Council action-plan persistence behavior:
+  - serializes per-action metadata deterministically
+  - restores plans with normalization reporting
+  - supports file-based action-plan checkpoints
+
+
+## Batch 156 (runtime governance federation council timeline parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- multi-ledger council timeline trend synthesis
+- timeline export and persistence for longitudinal council governance analysis
+
+Current clean behavior:
+- Added council timeline schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationCouncilTimelinePoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCouncilTimelineLedger`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCouncilTimelineValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationCouncilTimelineLedger`
+  - `ExportReplayArchiveGovernanceFederationCouncilTimelineLedgerJson`
+  - `SerializeReplayArchiveGovernanceFederationCouncilTimelineLedger`
+  - `DeserializeReplayArchiveGovernanceFederationCouncilTimelineLedger`
+  - `SaveReplayArchiveGovernanceFederationCouncilTimelineLedgerToFile`
+  - `LoadReplayArchiveGovernanceFederationCouncilTimelineLedgerFromFile`
+- Council timeline behavior:
+  - compacts council snapshots into labeled trend points
+  - tracks risk and confidence floor/ceiling windows
+  - supports payload/file roundtrips with normalization reporting
+
+
+## Batch 157 (runtime governance federation council packet parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- council packet assembly for end-to-end executive governance handoff
+- packet export and persistence with deterministic checksums
+
+Current clean behavior:
+- Added council packet schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationCouncilPacket`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCouncilPacketValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationCouncilPacket`
+  - `ExportReplayArchiveGovernanceFederationCouncilPacketJson`
+  - `SerializeReplayArchiveGovernanceFederationCouncilPacket`
+  - `DeserializeReplayArchiveGovernanceFederationCouncilPacket`
+  - `SaveReplayArchiveGovernanceFederationCouncilPacketToFile`
+  - `LoadReplayArchiveGovernanceFederationCouncilPacketFromFile`
+- Council packet behavior:
+  - aggregates ledger/decision/action/timeline artifacts
+  - computes deterministic council packet checksum
+  - supports payload/file roundtrip with normalization reporting
+
+
+## Batch 158 (runtime governance federation conclave board parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- council-packet federation conclave board rollups for higher-order governance views
+- deterministic conclave board ranking/export/persistence
+
+Current clean behavior:
+- Added conclave board schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveSeat`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveBoard`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveBoardValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationConclaveBoard`
+  - `ExportReplayArchiveGovernanceFederationConclaveBoardJson`
+  - `SerializeReplayArchiveGovernanceFederationConclaveBoard`
+  - `DeserializeReplayArchiveGovernanceFederationConclaveBoard`
+  - `SaveReplayArchiveGovernanceFederationConclaveBoardToFile`
+  - `LoadReplayArchiveGovernanceFederationConclaveBoardFromFile`
+- Conclave board behavior:
+  - aggregates council packets into blocked-first conclave seat rankings
+  - computes risk/decision/confidence rollups and deterministic summaries
+  - supports payload/file roundtrips with legacy seat-field normalization (`members_selected`/`blocked_bundles`)
+
+
+## Batch 159 (runtime governance federation conclave compare-policy-action parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- baseline/current conclave drift diagnostics and gating
+- deterministic conclave action-plan synthesis and persistence
+
+Current clean behavior:
+- Added conclave compare/policy/action schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclavePolicy`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveDecision`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveActionItem`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveActionPlan`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveActionPlanValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationConclaveCompareReport`
+  - `ExportReplayArchiveGovernanceFederationConclaveCompareReportJson`
+  - `EvaluateReplayArchiveGovernanceFederationConclavePolicy`
+  - `ExportReplayArchiveGovernanceFederationConclaveDecisionJson`
+  - `BuildReplayArchiveGovernanceFederationConclaveActionPlan`
+  - `ExportReplayArchiveGovernanceFederationConclaveActionPlanJson`
+  - `SerializeReplayArchiveGovernanceFederationConclaveActionPlan`
+  - `DeserializeReplayArchiveGovernanceFederationConclaveActionPlan`
+  - `SaveReplayArchiveGovernanceFederationConclaveActionPlanToFile`
+  - `LoadReplayArchiveGovernanceFederationConclaveActionPlanFromFile`
+- Conclave compare/policy/action behavior:
+  - computes deterministic drift deltas across packets/risk/blocking/confidence
+  - evaluates scored approve/block decisions with regression-aware blockers
+  - derives owner/priority action plans and persists them via payload/file roundtrip
+
+
+## Batch 160 (runtime governance federation conclave timeline-packet parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- multi-board conclave timeline trend synthesis
+- conclave packet assembly/export/persistence with backward-compatible restore
+
+Current clean behavior:
+- Added conclave timeline/packet schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveTimelinePoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveTimelineLedger`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveTimelineValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclavePacket`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclavePacketValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationConclaveTimelineLedger`
+  - `ExportReplayArchiveGovernanceFederationConclaveTimelineLedgerJson`
+  - `SerializeReplayArchiveGovernanceFederationConclaveTimelineLedger`
+  - `DeserializeReplayArchiveGovernanceFederationConclaveTimelineLedger`
+  - `SaveReplayArchiveGovernanceFederationConclaveTimelineLedgerToFile`
+  - `LoadReplayArchiveGovernanceFederationConclaveTimelineLedgerFromFile`
+  - `BuildReplayArchiveGovernanceFederationConclavePacket`
+  - `ExportReplayArchiveGovernanceFederationConclavePacketJson`
+  - `SerializeReplayArchiveGovernanceFederationConclavePacket`
+  - `DeserializeReplayArchiveGovernanceFederationConclavePacket`
+  - `SaveReplayArchiveGovernanceFederationConclavePacketToFile`
+  - `LoadReplayArchiveGovernanceFederationConclavePacketFromFile`
+- Conclave timeline/packet behavior:
+  - compacts conclave board snapshots into labeled trend points with risk/confidence windows
+  - builds deterministic conclave packet checksums and JSON exports
+  - supports compatibility restore for legacy council-header/`packet.ledger.*` payloads
+
+
+## Batch 161 (runtime governance federation conclave simulation parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- scenario-driven conclave policy what-if evaluation
+- ranked simulation report exports for governance decision support
+
+Current clean behavior:
+- Added conclave simulation schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveSimulationScenario`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveSimulationPoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveSimulationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationConclaveSimulationReport`
+  - `ExportReplayArchiveGovernanceFederationConclaveSimulationReportJson`
+- Conclave simulation behavior:
+  - evaluates multiple policy scenarios against the same conclave board/compare context
+  - ranks scenarios by approval/score/risk/confidence criteria
+  - exports deterministic simulation summaries with blocker/warning counts
+
+
+## Batch 162 (runtime governance federation conclave simulation persistence parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- conclave simulation payload/file persistence
+- normalization-safe simulation restore pathways
+
+Current clean behavior:
+- Added simulation validation schema:
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveSimulationValidationReport`
+- Added runtime APIs:
+  - `SerializeReplayArchiveGovernanceFederationConclaveSimulationReport`
+  - `DeserializeReplayArchiveGovernanceFederationConclaveSimulationReport`
+  - `SaveReplayArchiveGovernanceFederationConclaveSimulationReportToFile`
+  - `LoadReplayArchiveGovernanceFederationConclaveSimulationReportFromFile`
+- Conclave simulation persistence behavior:
+  - serializes scenario policy/decision/metric payloads deterministically
+  - restores payloads with normalization reporting
+  - supports file-based simulation checkpoints
+
+
+## Batch 163 (runtime governance federation conclave simulation compare-consensus parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- baseline/current simulation drift diagnostics
+- simulation consensus/stability synthesis for governance decisions
+
+Current clean behavior:
+- Added simulation compare/consensus schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveSimulationDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveSimulationCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationConclaveSimulationConsensusReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationConclaveSimulationCompareReport`
+  - `ExportReplayArchiveGovernanceFederationConclaveSimulationCompareReportJson`
+  - `BuildReplayArchiveGovernanceFederationConclaveSimulationConsensusReport`
+  - `ExportReplayArchiveGovernanceFederationConclaveSimulationConsensusReportJson`
+- Conclave simulation compare/consensus behavior:
+  - computes scenario-level approval/score/blocker/warning deltas across runs
+  - ranks high-severity simulation drifts deterministically
+  - emits consensus stability summaries (approval rate, spread, average score) for release governance
+
+
+## Batch 164 (runtime governance federation senate board-policy-action parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- senate board aggregation/ranking on top of tribunal packets
+- senate compare/policy/action orchestration with deterministic persistence
+
+Current clean behavior:
+- Added senate board/compare/policy/action schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateSeat`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateBoard`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateBoardValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenatePolicy`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateDecision`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateActionItem`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateActionPlan`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateActionPlanValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationSenateBoard`
+  - `ExportReplayArchiveGovernanceFederationSenateBoardJson`
+  - `SerializeReplayArchiveGovernanceFederationSenateBoard`
+  - `DeserializeReplayArchiveGovernanceFederationSenateBoard`
+  - `SaveReplayArchiveGovernanceFederationSenateBoardToFile`
+  - `LoadReplayArchiveGovernanceFederationSenateBoardFromFile`
+  - `BuildReplayArchiveGovernanceFederationSenateCompareReport`
+  - `ExportReplayArchiveGovernanceFederationSenateCompareReportJson`
+  - `EvaluateReplayArchiveGovernanceFederationSenatePolicy`
+  - `ExportReplayArchiveGovernanceFederationSenateDecisionJson`
+  - `BuildReplayArchiveGovernanceFederationSenateActionPlan`
+  - `ExportReplayArchiveGovernanceFederationSenateActionPlanJson`
+  - `SerializeReplayArchiveGovernanceFederationSenateActionPlan`
+  - `DeserializeReplayArchiveGovernanceFederationSenateActionPlan`
+  - `SaveReplayArchiveGovernanceFederationSenateActionPlanToFile`
+  - `LoadReplayArchiveGovernanceFederationSenateActionPlanFromFile`
+- Senate board/policy/action behavior:
+  - ranks senate seats using blocked-first risk/action/confidence ordering
+  - synthesizes baseline/current drift deltas and scored approve/block outcomes
+  - emits owner/priority remediation plans with payload/file roundtrip support
+
+
+## Batch 165 (runtime governance federation senate timeline-packet parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- senate timeline trend synthesis over multi-board snapshots
+- senate packet assembly/export/persistence with compatibility fallback
+
+Current clean behavior:
+- Added senate timeline/packet schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateTimelinePoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateTimelineLedger`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateTimelineValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenatePacket`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenatePacketValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationSenateTimelineLedger`
+  - `ExportReplayArchiveGovernanceFederationSenateTimelineLedgerJson`
+  - `SerializeReplayArchiveGovernanceFederationSenateTimelineLedger`
+  - `DeserializeReplayArchiveGovernanceFederationSenateTimelineLedger`
+  - `SaveReplayArchiveGovernanceFederationSenateTimelineLedgerToFile`
+  - `LoadReplayArchiveGovernanceFederationSenateTimelineLedgerFromFile`
+  - `BuildReplayArchiveGovernanceFederationSenatePacket`
+  - `ExportReplayArchiveGovernanceFederationSenatePacketJson`
+  - `SerializeReplayArchiveGovernanceFederationSenatePacket`
+  - `DeserializeReplayArchiveGovernanceFederationSenatePacket`
+  - `SaveReplayArchiveGovernanceFederationSenatePacketToFile`
+  - `LoadReplayArchiveGovernanceFederationSenatePacketFromFile`
+- Senate timeline/packet behavior:
+  - compacts senate snapshots into bounded timeline points with risk/confidence windows
+  - builds deterministic senate packet checksums and JSON exports
+  - supports compatibility restore for legacy tribunal packet headers
+
+
+## Batch 166 (runtime governance federation senate simulation compare-consensus parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- senate scenario simulation persistence and drift diagnostics
+- senate consensus/stability synthesis for governance approvals
+
+Current clean behavior:
+- Added senate simulation schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateSimulationScenario`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateSimulationPoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateSimulationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateSimulationValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateSimulationDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateSimulationCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSenateSimulationConsensusReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationSenateSimulationReport`
+  - `ExportReplayArchiveGovernanceFederationSenateSimulationReportJson`
+  - `SerializeReplayArchiveGovernanceFederationSenateSimulationReport`
+  - `DeserializeReplayArchiveGovernanceFederationSenateSimulationReport`
+  - `SaveReplayArchiveGovernanceFederationSenateSimulationReportToFile`
+  - `LoadReplayArchiveGovernanceFederationSenateSimulationReportFromFile`
+  - `BuildReplayArchiveGovernanceFederationSenateSimulationCompareReport`
+  - `ExportReplayArchiveGovernanceFederationSenateSimulationCompareReportJson`
+  - `BuildReplayArchiveGovernanceFederationSenateSimulationConsensusReport`
+  - `ExportReplayArchiveGovernanceFederationSenateSimulationConsensusReportJson`
+- Senate simulation behavior:
+  - evaluates multi-policy scenarios against senate board + compare context
+  - serializes/restores simulation payloads with normalization-safe defaults
+  - ranks high-delta scenario regressions and emits consensus stability summaries
+
+
 ## Next queued long-run batches
 
-- **Batch 142 (planned): federation superboard parity**
-  - Target: merge multiple federation bundles into global superboard governance views.
-  - Scope: superboard schemas, builder/export/persistence APIs, and runtime tests.
-
-- **Batch 143 (planned): federation superboard policy controls parity**
-  - Target: compare superboards across runs and gate promotion with superboard-level policy decisions.
-  - Scope: superboard compare/policy/action APIs and integration tests.
+- **Batch 167 (planned): federation senate successor layer parity**
+  - Target: continue the next governance aggregation layer above senate with full board/compare/policy/action surfaces.
+  - Scope: schema/build/export/payload/file APIs + integration coverage in `test_ocr_runtime.cpp`.
