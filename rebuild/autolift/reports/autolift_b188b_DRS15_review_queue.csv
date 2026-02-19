@@ -1,0 +1,12 @@
+batch_id,source_file,decompiled_function,rewritten_function,function_address,anchor,reason,suggested_action
+188B,PaperCapture(4).acroplugin/DRS15.c,is_whole_line_to_be_reprocessed,is_whole_line_to_be_reprocessed,00008fc8,PaperCapture(4).acroplugin/DRS15.c:2804-3018,high_complexity,review_name_and_port_logic_in_subchunks
+188B,PaperCapture(4).acroplugin/DRS15.c,create_image_of_words_from_blobs,create_image_of_words_from_blobs,000097a0,PaperCapture(4).acroplugin/DRS15.c:3222-3624,high_complexity|large_function,review_name_and_port_logic_in_subchunks
+188B,PaperCapture(4).acroplugin/DRS15.c,push_confidence_level_line_and_next_lines,push_confidence_level_line_and_next_lines,0000a1f0,PaperCapture(4).acroplugin/DRS15.c:3697-3930,large_function,review_name_and_port_logic_in_subchunks
+188B,PaperCapture(4).acroplugin/DRS15.c,get_confidence_level_for_each_word,get_confidence_level_for_each_word,0000be1c,PaperCapture(4).acroplugin/DRS15.c:4902-5448,high_complexity|large_function,review_name_and_port_logic_in_subchunks
+188B,PaperCapture(4).acroplugin/DRS15.c,operator[],operator_fn,0000cdf4,PaperCapture(4).acroplugin/DRS15.c:5581-5734,high_complexity,review_name_and_port_logic_in_subchunks
+188B,PaperCapture(4).acroplugin/DRS15.c,select_and_merge_words,select_and_merge_words,0000d054,PaperCapture(4).acroplugin/DRS15.c:5745-6083,high_complexity|large_function,review_name_and_port_logic_in_subchunks
+188B,PaperCapture(4).acroplugin/DRS15.c,reprocess_words_and_update_results,reprocess_words_and_update_results,0000e470,PaperCapture(4).acroplugin/DRS15.c:6777-6942,high_complexity,review_name_and_port_logic_in_subchunks
+188B,PaperCapture(4).acroplugin/DRS15.c,is_drs_string_to_be_replaced_by_rnn_string,is_drs_string_to_be_replaced_by_rnn_string,0000ed0c,PaperCapture(4).acroplugin/DRS15.c:7070-7246,high_complexity,review_name_and_port_logic_in_subchunks
+188B,PaperCapture(4).acroplugin/DRS15.c,push_all_drs_blobs_with_properties_line_and_next_lines,push_all_drs_blobs_with_properties_line_and_next_lines,0000f4c8,PaperCapture(4).acroplugin/DRS15.c:7370-7558,high_complexity,review_name_and_port_logic_in_subchunks
+188B,PaperCapture(4).acroplugin/DRS15.c,operator[],operator_fn_2,0000f898,PaperCapture(4).acroplugin/DRS15.c:7570-7723,high_complexity,review_name_and_port_logic_in_subchunks
+188B,PaperCapture(4).acroplugin/DRS15.c,recognize_whole_image_as_one_line,recognize_whole_image_as_one_line,0000fe04,PaperCapture(4).acroplugin/DRS15.c:7924-8388,high_complexity|large_function,review_name_and_port_logic_in_subchunks

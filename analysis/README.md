@@ -383,6 +383,84 @@ This folder contains machine-generated maps from decompiled `.c` files to help r
   - Batch 165 mapping for runtime governance federation senate timeline/packet parity (timeline trend synthesis and packet build/export/payload/file persistence).
 - `rebuild_traceability_batch166_runtime_governance_federation_senate_simulation_compare_consensus.csv`
   - Batch 166 mapping for runtime governance federation senate simulation parity (scenario evaluation persistence, baseline/current compare deltas, consensus stability exports).
+- `rebuild_traceability_batch167_runtime_governance_federation_assembly_board.csv`
+  - Batch 167 mapping for runtime governance federation assembly board/policy/action parity (board ranking, drift diagnostics, policy gating, action-plan persistence).
+- `rebuild_traceability_batch168_runtime_governance_federation_assembly_timeline_packet.csv`
+  - Batch 168 mapping for runtime governance federation assembly timeline/packet parity (timeline trend synthesis and packet build/export/payload/file persistence).
+- `rebuild_traceability_batch169_runtime_governance_federation_assembly_simulation_compare_consensus.csv`
+  - Batch 169 mapping for runtime governance federation assembly simulation parity (scenario evaluation persistence, baseline/current compare deltas, consensus stability exports).
+- `rebuild_traceability_batch170_runtime_governance_federation_directorate_board.csv`
+  - Batch 170 mapping for runtime governance federation directorate board/policy/action parity (board ranking, drift diagnostics, policy gating, action-plan persistence).
+- `rebuild_traceability_batch171_runtime_governance_federation_directorate_timeline_packet.csv`
+  - Batch 171 mapping for runtime governance federation directorate timeline/packet parity (timeline trend synthesis and packet build/export/payload/file persistence).
+- `rebuild_traceability_batch172_runtime_governance_federation_directorate_simulation_compare_consensus.csv`
+  - Batch 172 mapping for runtime governance federation directorate simulation parity (scenario evaluation persistence, baseline/current compare deltas, consensus stability exports).
+- `rebuild_traceability_batch173_runtime_governance_federation_cabinet_board.csv`
+  - Batch 173 mapping for runtime governance federation cabinet board/policy/action parity (board ranking, drift diagnostics, policy gating, action-plan persistence).
+- `rebuild_traceability_batch174_runtime_governance_federation_cabinet_timeline_packet.csv`
+  - Batch 174 mapping for runtime governance federation cabinet timeline/packet parity (timeline trend synthesis and packet build/export/payload/file persistence).
+- `rebuild_traceability_batch175_runtime_governance_federation_cabinet_simulation_compare_consensus.csv`
+  - Batch 175 mapping for runtime governance federation cabinet simulation parity (scenario evaluation persistence, baseline/current compare deltas, consensus stability exports).
+- `rebuild_traceability_batch176_runtime_governance_federation_secretariat_board.csv`
+  - Batch 176 mapping for runtime governance federation secretariat board/policy/action parity (board ranking, drift diagnostics, policy gating, action-plan persistence).
+- `rebuild_traceability_batch177_runtime_governance_federation_secretariat_timeline_packet.csv`
+  - Batch 177 mapping for runtime governance federation secretariat timeline/packet parity (timeline trend synthesis and packet build/export/payload/file persistence).
+- `rebuild_traceability_batch178_runtime_governance_federation_secretariat_simulation_compare_consensus.csv`
+  - Batch 178 mapping for runtime governance federation secretariat simulation parity (scenario evaluation persistence, baseline/current compare deltas, consensus stability exports).
+- `rebuild_traceability_batch179_runtime_governance_federation_presidium_board.csv`
+  - Batch 179 mapping for runtime governance federation presidium board/policy/action parity (board ranking, drift diagnostics, policy gating, action-plan persistence).
+- `rebuild_traceability_batch180_runtime_governance_federation_presidium_timeline_packet.csv`
+  - Batch 180 mapping for runtime governance federation presidium timeline/packet parity (timeline trend synthesis and packet build/export/payload/file persistence).
+- `rebuild_traceability_batch181_runtime_governance_federation_presidium_simulation_compare_consensus.csv`
+  - Batch 181 mapping for runtime governance federation presidium simulation parity (scenario evaluation persistence, baseline/current compare deltas, consensus stability exports).
+- `rebuild_traceability_batch182_runtime_governance_federation_chancellery_board.csv`
+  - Batch 182 mapping for runtime governance federation chancellery board/policy/action parity (board ranking, drift diagnostics, policy gating, action-plan persistence).
+- `rebuild_traceability_batch183_runtime_governance_federation_chancellery_timeline_packet.csv`
+  - Batch 183 mapping for runtime governance federation chancellery timeline/packet parity (timeline trend synthesis and packet build/export/payload/file persistence).
+- `rebuild_traceability_batch184_runtime_governance_federation_chancellery_simulation_compare_consensus.csv`
+  - Batch 184 mapping for runtime governance federation chancellery simulation parity (scenario evaluation persistence, baseline/current compare deltas, consensus stability exports).
+- `rebuild_traceability_batch185_runtime_governance_federation_bureau_board.csv`
+  - Batch 185 mapping for runtime governance federation bureau board/policy/action parity (board ranking, drift diagnostics, policy gating, action-plan persistence).
+- `rebuild_traceability_batch186_runtime_governance_federation_bureau_timeline_packet.csv`
+  - Batch 186 mapping for runtime governance federation bureau timeline/packet parity (timeline trend synthesis and packet build/export/payload/file persistence).
+- `rebuild_traceability_batch187_runtime_governance_federation_bureau_simulation_compare_consensus.csv`
+  - Batch 187 mapping for runtime governance federation bureau simulation parity (scenario evaluation persistence, baseline/current compare deltas, consensus stability exports).
+- `rebuild_traceability_batch189_postprocess_word_replacement_confidence_merge.csv`
+  - Batch 189 mapping for postprocess parity conversion from staged decompiled slice (confidence-level ranking intake, DRS-vs-RNN replacement gate, and selective word-merge integration).
+- `rebuild_traceability_batch190_recognition_whole_image_zone_one_line.csv`
+  - Batch 190 mapping for recognition one-line parity conversion (`recognize_whole_image_as_one_line` / `recognize_whole_zone_as_one_line`) with explicit API+integration coverage.
+- `rebuild_traceability_batch191_postprocess_whole_line_reprocess_api.csv`
+  - Batch 191 mapping for explicit postprocess whole-line reprocess gate API parity conversion (`is_whole_line_to_be_reprocessed`).
+- `rebuild_traceability_batch192_recognition_tabul_thickness.csv`
+  - Batch 192 mapping for recognition table-structure/thickness parity conversion (`drs_fo_tabul*`, `drs_fo_thick_*`, `drs_fo_thickness`) with integrated zone-signification/type gating coverage.
+- `rebuild_traceability_batch193_recognition_sg_tree_accessors.csv`
+  - Batch 193 mapping for recognition SG tree accessor parity conversion (`drs_sg_get_page_margin_*`, `drs_sg_get_zone_*`, `drs_sg_get_line_*`, `drs_sg_get_word_*`, `drs_sg_read/write_*`, `drs_sg_get_blob_*`) with global-index traversal and mutation recompute integration.
+- `rebuild_traceability_batch194_recognition_sg_layout_sections_columns.csv`
+  - Batch 194 mapping for recognition SG layout graph parity conversion (`drs_sg_get_section_*`, `drs_sg_get_column_*`, `drs_sg_get_zone_next_in_section`, `drs_sg_get_zone_next_in_column`) with deterministic section/column reconstruction.
+- `rebuild_traceability_batch195_recognition_sg_typography_color.csv`
+  - Batch 195 mapping for recognition SG typography/color parity conversion (`drs_sg_get_typeface_*`, `drs_sg_get_glyph_*`, `drs_sg_get_font_*`, `drs_sg_get_blob_font`, `drs_sg_get_color_*`, `drs_sg_get_blob_fcolor`, `drs_sg_get_blob_bcolor`) using deterministic derived catalogs.
+- `rebuild_traceability_batch196_recognition_sg_parag_pstyle_list_cellstyle.csv`
+  - Batch 196 mapping for recognition SG paragraph/style/list/cellstyle parity conversion (`drs_sg_get_zone_first_fparag`, `drs_sg_get_parag_*`, `drs_sg_get_pstyle_*`, `drs_sg_get_partab_*`, `drs_sg_get_list_*`, `drs_sg_get_cellstyle_*`) with reconstructed style graph APIs.
+- `rebuild_traceability_batch197_recognition_sg_table_side_square.csv`
+  - Batch 197 mapping for recognition SG zone-side-cell-square parity conversion (`drs_sg_get_zone_skew`, `drs_sg_get_zone_first_child`, `drs_sg_get_zone_topleft_cell`, `drs_sg_get_zone_first_side`, `drs_sg_get_zone_first_square`, `drs_sg_get_side_*`, `drs_sg_get_cell_*`, `drs_sg_get_square_*`) with deterministic SG table graph synthesis.
+- `rebuild_traceability_batch198_recognition_sg_line_parag_partab_box.csv`
+  - Batch 198 mapping for recognition SG line/parag/partab/box parity conversion (`drs_sg_get_line_next_in_parag`, `drs_sg_get_line_parag`, `drs_sg_get_line_next_in_row`, `drs_sg_get_line_cell`, `drs_sg_get_line_dubious`, `drs_sg_get_line_endpar`, `drs_sg_get_line_fendpar`, `drs_sg_get_line_first_box`, `drs_sg_get_parag_first_line`, `drs_sg_get_word_npartabs`, `drs_sg_get_word_first_partab`, `drs_sg_get_box_*`) with synthesized cross-index links.
+- `rebuild_traceability_batch199_recognition_sg_blobcleanup_shape_barcode.csv`
+  - Batch 199 mapping for recognition SG blobcleanup/shape/barcode parity conversion (`drs_sg_get_page_language`, `drs_sg_get_blob_next_in_word`, `drs_sg_get_blob_nbr_alternatives`, `drs_sg_get_blob_alternative`, `drs_sg_read_*alternatives`, `drs_sg_get_blobcleanup_*`, `drs_sg_get_number_of_shapes`, `drs_sg_get_gshape_*`, `drs_sg_get_barcode_*`) with cleanup and graphics catalogs.
+- `rebuild_traceability_batch200_recognition_sg_mutation_links.csv`
+  - Batch 200 mapping for recognition SG mutation-link parity conversion (`drs_sg_read_number`, `drs_sg_write_weight`, `drs_sg_add_links`, `drs_sg_concatenate_lines`, `drs_sg_add_underline`, `drs_sg_bidi`) with deterministic graph-refresh semantics.
+- `rebuild_traceability_batch201_recognition_sg_flip_deskew.csv`
+  - Batch 201 mapping for recognition SG geometry-flip/deskew parity conversion (`drs_sg_flip_*`, `drs_sg_deskew_*`) with mirror/shear transform coverage.
+- `rebuild_traceability_batch202_recognition_sg_cleanup_pitch_fence.csv`
+  - Batch 202 mapping for recognition SG cleanup+analysis parity conversion (`drs_sg_divide`, `drs_sg_cleanup`, `drs_sg_blobcleanup`, `drs_sg_cleanup_xtract`, `drs_sg_find_pitch`, `drs_sg_find_break`, `drs_sg_fence`) with extraction counters and spacing/fence diagnostics.
+- `rebuild_traceability_batch203_recognition_sg_layout_mutations.csv`
+  - Batch 203 mapping for recognition SG layout-mutation parity conversion (`drs_sg_new_section`, `drs_sg_new_column`, `drs_sg_add_column_in_section`, `drs_sg_add_zone_in_section`, `drs_sg_add_zone_in_column`, `drs_sg_set_section_coordinates`, `drs_sg_set_column_coordinates`, `drs_sg_set_section_line_between`) with affine section/column transform semantics.
+- `rebuild_traceability_batch204_recognition_sg_skew_reskew_rotate_mirror.csv`
+  - Batch 204 mapping for recognition SG skew/reskew/rotate/mirror parity conversion (`drs_sg_skew_max`, `drs_sg_skew_corr`, `drs_sg_reskew_*`, `drs_sg_rotate_boxes`, `drs_sg_mirror_bitmap`) with deterministic geometry transform semantics.
+- `rebuild_traceability_batch205_recognition_sg_line_tab_speckle.csv`
+  - Batch 205 mapping for recognition SG line/tab/speckle analytical parity conversion (`drs_sg_line_hmean`, `drs_sg_linei_eol`, `drs_sg_tab_leader`, `drs_sg_zone_speckle`) with rebuilt graph metric APIs.
+- `rebuild_traceability_batch206_recognition_sg_box_mutation.csv`
+  - Batch 206 mapping for recognition SG box mutation parity conversion (`drs_sg_add_box_in_block`, `drs_sg_free_box`) with add/remove blob-chain parity operations.
 
 ### Traceability anchors
 
@@ -391,6 +469,61 @@ This folder contains machine-generated maps from decompiled `.c` files to help r
   - `new_anchor` (`<new_file>:<start>-<end>` for implemented symbol ranges)
   - `anchor_confidence` (`high`/`medium`/`low`)
 - `unresolved` anchors are expected when decompiled symbol names are synthetic/ambiguous in the source map.
+
+### Autolift intake checkpoint (Batch 188A)
+
+- Tooling bootstrap is now available under:
+  - `rebuild/autolift/bin/autolift_pipeline.py`
+  - `rebuild/autolift/bin/autolift_apply_names.py`
+  - `rebuild/scripts/run_autolift_batch.sh`
+  - `rebuild/autolift/name_map.csv`
+- Verified sample intake run:
+  - `./rebuild/scripts/run_autolift_batch.sh --batch-id 188A --source '/Users/kapilpatel/Desktop/OCR/PaperCapture(4).acroplugin/DRS15.c' --start-line 1 --end-line 2600 --max-functions 30 --max-lines 2500`
+- Produced intake artifacts (for parity planning + manual porting):
+  - `rebuild/autolift/staging/autolift_b188a_DRS15_scaffold.cpp`
+  - `rebuild/autolift/staging/autolift_b188a_DRS15_raw.cpp`
+  - `rebuild/autolift/reports/autolift_b188a_DRS15_function_map.csv`
+  - `rebuild/autolift/reports/autolift_b188a_DRS15_review_queue.csv`
+  - `rebuild/autolift/logs/autolift_b188a_DRS15_summary.md`
+  - `rebuild/autolift/logs/autolift_b188a_DRS15_compile.log`
+- High-throughput chained intake runs also completed:
+  - `188B`: lines `2601-9000`, `58` functions, `5372` decompiled lines, compile `pass`
+  - `188C`: lines `9001-20000`, `120` functions, `3700` decompiled lines, compile `pass`
+  - `188D`: lines `20001-50000`, `150` functions, `7291` decompiled lines, compile `pass`
+- Additional larger chained intake runs completed:
+  - `188E`: lines `50001-120000`, `208` functions, `13774` decompiled lines, compile `pass`
+  - `188F`: lines `120001-220000`, `240` functions, `15800` decompiled lines, compile `pass`
+  - `188G`: lines `220001-360000`, `138` functions, `17809` decompiled lines, compile `pass`
+  - `188H`: lines `360001-520000`, `81` functions, `15965` decompiled lines, compile `pass`
+- Extended larger chained intake runs completed:
+  - `188I`: lines `520001-700000`, `320` functions, `17421` decompiled lines, compile `pass`
+  - `188J`: lines `700001-900000`, `340` functions, `21896` decompiled lines, compile `pass`
+  - `188K`: lines `900001-1200000`, `360` functions, `23607` decompiled lines, compile `pass`
+  - `188L`: lines `1200001-1550000`, `335` functions, `27983` decompiled lines, compile `pass`
+- Chained-run manifest:
+  - `rebuild/autolift/reports/autolift_run_manifest.csv`
+- Intake totals (`188A-188L`):
+  - staged functions: `2379`
+  - decompiled lines covered: `172949`
+- Conversion checkpoint:
+  - `Batch 189` starts staged-to-production conversion by porting postprocess parity functions into `rebuild/core/src/postprocess/drs15_postprocess.cpp` with dedicated tests and traceability mapping.
+  - `Batch 190` continues staged-to-production conversion by porting one-line recognition entry paths into `rebuild/core/src/recognition/drs15_recognition.cpp` with dedicated tests and traceability mapping.
+  - `Batch 191` continues staged-to-production conversion by exposing the whole-line reprocess gate as an explicit postprocess API with dedicated tests and traceability mapping.
+  - `Batch 192` continues staged-to-production conversion by porting table tabulation/thickness families into `rebuild/core/src/recognition/drs15_recognition.cpp` with dedicated structural-gate tests and traceability mapping.
+  - `Batch 193` continues staged-to-production conversion by porting SG tree accessor families into `rebuild/core/src/recognition/drs15_recognition.cpp` and exposing them in `drs15_recognition.h` with dedicated integration tests.
+  - `Batch 194` continues staged-to-production conversion by porting SG section/column layout accessor families into `rebuild/core/src/recognition/drs15_recognition.cpp` with deterministic layout reconstruction and dedicated tests.
+  - `Batch 195` continues staged-to-production conversion by porting SG typography/font/color accessor families into `rebuild/core/src/recognition/drs15_recognition.cpp` with synthetic-catalog parity APIs and integration tests.
+  - `Batch 196` continues staged-to-production conversion by porting SG paragraph/style/list/cellstyle accessor families into `rebuild/core/src/recognition/drs15_recognition.cpp` with reconstructed style graph APIs and integration tests.
+  - `Batch 197` continues staged-to-production conversion by porting SG zone-side-cell-square structural accessor families into `rebuild/core/src/recognition/drs15_recognition.cpp` with deterministic table graph synthesis and integration tests.
+  - `Batch 198` continues staged-to-production conversion by porting SG line/parag/partab/box accessor families into `rebuild/core/src/recognition/drs15_recognition.cpp` with cross-index linkage and integration tests.
+  - `Batch 199` continues staged-to-production conversion by porting SG blob-alternative/blobcleanup + graphics-shape + barcode accessor families into `rebuild/core/src/recognition/drs15_recognition.cpp` with extended catalogs and integration tests.
+  - `Batch 200` continues staged-to-production conversion by porting SG mutation-link families (`read/write weight`, `add_links`, `concatenate_lines`, `add_underline`, `bidi`) into `rebuild/core/src/recognition/drs15_recognition.cpp` with integration tests.
+  - `Batch 201` continues staged-to-production conversion by porting SG flip/deskew geometry mutation families into `rebuild/core/src/recognition/drs15_recognition.cpp` using deterministic mirror/shear helpers and integration tests.
+  - `Batch 202` continues staged-to-production conversion by porting SG divide/cleanup/blobcleanup/cleanup_xtract + pitch/break/fence analytical families into `rebuild/core/src/recognition/drs15_recognition.cpp` with integration tests.
+  - `Batch 203` continues staged-to-production conversion by porting SG section/column layout mutation families (`new/add/set`) into `rebuild/core/src/recognition/drs15_recognition.cpp` with stateful affine layout transforms and integration tests.
+  - `Batch 204` continues staged-to-production conversion by porting SG skew/reskew/rotate/mirror families into `rebuild/core/src/recognition/drs15_recognition.cpp` with deterministic geometry and bitmap transform helpers.
+  - `Batch 205` continues staged-to-production conversion by porting SG line/tab/speckle analytical families into `rebuild/core/src/recognition/drs15_recognition.cpp` with graph-derived metric APIs.
+  - `Batch 206` continues staged-to-production conversion by porting SG add/free box mutation families into `rebuild/core/src/recognition/drs15_recognition.cpp` with blob-chain mutation and cleanup semantics.
 
 ## How to regenerate
 
@@ -448,3 +581,62 @@ python3 analysis/add_traceability_anchors.py
 - These are inferred maps from decompiled output; call edges are heuristic token matches.
 - Confidence is higher for named functions and lower for `FUN_*` placeholders.
 - Use this map as a navigation and planning layer before detailed per-function reconstruction.
+
+### Traceability update (Batch 207-208)
+
+- `rebuild_traceability_batch207_recognition_sg_ocr_wrappers_script_bridge.csv`
+  - Batch 207 mapping for SG script/skew/dropcap wrapper closure:
+    `drs_sg_dropcap`, `drs_sg_photo`, `drs_sg_brokenv`, `drs_sg_dec_corr_dx`,
+    `drs_sg_dec_correction_dx`, `drs_sg_skew*`, `drs_sg_slant*`,
+    `drs_sg_reskew_{blocks,tables,graphics}`, `drs_sg_zone_remove_empty_lines`,
+    and `drs_sg_arab*` / `drs_sg_arabic*` / `drs_sg_asian*` / `drs_sg_autolang*` wrapper families.
+- `rebuild_traceability_batch208_recognition_sg_legacy_name_aliases.csv`
+  - Batch 208 mapping for exact-name SG alias closure:
+    `drs_sg_blobs_bitmap`, `drs_sg_blobs_ocr_score`, `drs_sg_blobs_ocr_weight`,
+    `drs_sg_blobs_dropcap`, `drs_sg_blobs_dropcap_i`, `drs_sg_blobs_reject_sol`,
+    `drs_sg_linei_interval`, `drs_sg_blobs_pentabs`, `drs_sg_correction_2`,
+    `drs_sg_correction_3`, and `drs_sg_log_bbox`.
+
+### SG parity checkpoint
+
+- Recomputed symbol-level SG parity (`drs_sg_*` in decompiled `PaperCapture(4).acroplugin/DRS15.c` vs rebuilt public SG APIs):
+  - decompiled symbols: `343`
+  - mapped symbols: `343`
+  - unresolved symbols: `0`
+
+### Traceability update (Batch 209-210)
+
+- `rebuild_traceability_batch209_preprocess_gr_bitmap_morphology.csv`
+  - Batch 209 mapping for preprocess `drs_gr_*` parity expansion:
+    bitmap logic/count/geometry wrappers (`invert/and/or/xor/edge/nb_black/or_rect/resize/swap/despeckle`)
+    and morphology wrappers (`dilate/erode/opening/closing/open_8y/close_8y/remove_8y`).
+- `rebuild_traceability_batch210_recognition_fo_table_style_wrappers.csv`
+  - Batch 210 mapping for recognition `drs_fo_*` wrapper expansion:
+    tabular pitch/alignment/leader/sort, thickness synthesis, zone/table orchestration,
+    and paragraph/list/style helper bridges.
+
+### Parity checkpoint extension
+
+- Added explicit public parity bridges for decompiled FO/GR families in OCR core:
+  - preprocess `drs_gr_*` bitmap+morphology wrappers now exposed under `Drs15Preprocessor`.
+  - recognition `drs_fo_*` table/style wrappers now exposed under `Drs15Recognizer`.
+
+- Wrapper exposure progress from decompiled symbol sets:
+  - `drs_fo_*`: `22 / 62` currently mapped to explicit public FO bridge APIs.
+  - `drs_gr_*`: `56 / 131` currently mapped to explicit public GR bridge APIs.
+
+### Traceability update (Batch 211)
+
+- `rebuild_traceability_batch211_recognition_fo_legacy_wrapper_closure.csv`
+  - Batch 211 mapping for recognition `drs_fo_*` legacy wrapper closure:
+    `drs_fo_ambiguity_*`, `drs_fo_bidi*`, `drs_fo_color*`, `drs_fo_font*`,
+    `drs_fo_list_link_parag`, `drs_fo_merge_fonts_with_similar_size`,
+    `drs_fo_parag*`, `drs_fo_style_abort`, `drs_fo_tabul*`, `drs_fo_typeface`,
+    and `drs_fo_zones_{lines,runs,text_runs,intersect,div_xm}`.
+
+### Parity checkpoint extension (Batch 211)
+
+- Recomputed symbol-level FO bridge exposure (`drs_fo_*` in decompiled `PaperCapture(4).acroplugin/DRS15.c` vs rebuilt public FO APIs):
+  - decompiled symbols: `63`
+  - mapped symbols: `62`
+  - unresolved symbols: `1` (`drs_fo_ambiguity_groupToTwo`, casing-variant legacy name; behavior covered by `FoAmbiguityGroupToTwo`).

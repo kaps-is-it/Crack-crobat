@@ -148,6 +148,76 @@ constexpr const char* kRuntimeGovernanceFederationSenatePacketHeader =
     "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_SENATE_PACKET_V1";
 constexpr const char* kRuntimeGovernanceFederationSenateSimulationHeader =
     "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_SENATE_SIMULATION_V1";
+constexpr const char* kRuntimeGovernanceFederationAssemblyBoardHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_ASSEMBLY_BOARD_V1";
+constexpr const char* kRuntimeGovernanceFederationAssemblyActionPlanHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_ASSEMBLY_ACTION_PLAN_V1";
+constexpr const char* kRuntimeGovernanceFederationAssemblyTimelineHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_ASSEMBLY_TIMELINE_V1";
+constexpr const char* kRuntimeGovernanceFederationAssemblyPacketHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_ASSEMBLY_PACKET_V1";
+constexpr const char* kRuntimeGovernanceFederationAssemblySimulationHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_ASSEMBLY_SIMULATION_V1";
+constexpr const char* kRuntimeGovernanceFederationDirectorateBoardHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_DIRECTORATE_BOARD_V1";
+constexpr const char* kRuntimeGovernanceFederationDirectorateActionPlanHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_DIRECTORATE_ACTION_PLAN_V1";
+constexpr const char* kRuntimeGovernanceFederationDirectorateTimelineHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_DIRECTORATE_TIMELINE_V1";
+constexpr const char* kRuntimeGovernanceFederationDirectoratePacketHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_DIRECTORATE_PACKET_V1";
+constexpr const char* kRuntimeGovernanceFederationDirectorateSimulationHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_DIRECTORATE_SIMULATION_V1";
+constexpr const char* kRuntimeGovernanceFederationCabinetBoardHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CABINET_BOARD_V1";
+constexpr const char* kRuntimeGovernanceFederationCabinetActionPlanHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CABINET_ACTION_PLAN_V1";
+constexpr const char* kRuntimeGovernanceFederationCabinetTimelineHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CABINET_TIMELINE_V1";
+constexpr const char* kRuntimeGovernanceFederationCabinetPacketHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CABINET_PACKET_V1";
+constexpr const char* kRuntimeGovernanceFederationCabinetSimulationHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CABINET_SIMULATION_V1";
+constexpr const char* kRuntimeGovernanceFederationSecretariatBoardHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_SECRETARIAT_BOARD_V1";
+constexpr const char* kRuntimeGovernanceFederationSecretariatActionPlanHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_SECRETARIAT_ACTION_PLAN_V1";
+constexpr const char* kRuntimeGovernanceFederationSecretariatTimelineHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_SECRETARIAT_TIMELINE_V1";
+constexpr const char* kRuntimeGovernanceFederationSecretariatPacketHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_SECRETARIAT_PACKET_V1";
+constexpr const char* kRuntimeGovernanceFederationSecretariatSimulationHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_SECRETARIAT_SIMULATION_V1";
+constexpr const char* kRuntimeGovernanceFederationPresidiumBoardHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_PRESIDIUM_BOARD_V1";
+constexpr const char* kRuntimeGovernanceFederationPresidiumActionPlanHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_PRESIDIUM_ACTION_PLAN_V1";
+constexpr const char* kRuntimeGovernanceFederationPresidiumTimelineHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_PRESIDIUM_TIMELINE_V1";
+constexpr const char* kRuntimeGovernanceFederationPresidiumPacketHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_PRESIDIUM_PACKET_V1";
+constexpr const char* kRuntimeGovernanceFederationPresidiumSimulationHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_PRESIDIUM_SIMULATION_V1";
+constexpr const char* kRuntimeGovernanceFederationChancelleryBoardHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CHANCELLERY_BOARD_V1";
+constexpr const char* kRuntimeGovernanceFederationChancelleryActionPlanHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CHANCELLERY_ACTION_PLAN_V1";
+constexpr const char* kRuntimeGovernanceFederationChancelleryTimelineHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CHANCELLERY_TIMELINE_V1";
+constexpr const char* kRuntimeGovernanceFederationChancelleryPacketHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CHANCELLERY_PACKET_V1";
+constexpr const char* kRuntimeGovernanceFederationChancellerySimulationHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CHANCELLERY_SIMULATION_V1";
+constexpr const char* kRuntimeGovernanceFederationBureauBoardHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_BUREAU_BOARD_V1";
+constexpr const char* kRuntimeGovernanceFederationBureauActionPlanHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_BUREAU_ACTION_PLAN_V1";
+constexpr const char* kRuntimeGovernanceFederationBureauTimelineHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_BUREAU_TIMELINE_V1";
+constexpr const char* kRuntimeGovernanceFederationBureauPacketHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_BUREAU_PACKET_V1";
+constexpr const char* kRuntimeGovernanceFederationBureauSimulationHeader =
+    "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_BUREAU_SIMULATION_V1";
 
 void AppendField(std::string* out, const std::string& key, const std::string& value) {
   if (out == nullptr) {
@@ -24254,6 +24324,16433 @@ preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationSenate
 
 
 
+
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationAssemblyBoard(
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationSenatePacket>& packets,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard* out_ledger,
+    int max_seats) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard ledger;
+  ledger.packets_considered = static_cast<int>(packets.size());
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblySeat> seats;
+  seats.reserve(packets.size());
+  for (size_t i = 0; i < packets.size(); ++i) {
+    const auto& packet = packets[i];
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblySeat seat;
+    seat.seat_id = static_cast<int>(i);
+    seat.packet_name = packet.packet_name.empty() ? ("packet_" + std::to_string(i)) : packet.packet_name;
+    seat.approved = packet.decision.approved;
+    seat.decision_score = std::max(0, packet.decision.score);
+    seat.seats_selected = std::max(0, packet.board.seats_selected);
+    seat.blocked_packets = std::max(0, packet.board.blocked_packets);
+    seat.blocking_actions = std::max(0, packet.action_plan.blocking_actions);
+    seat.average_risk_score = std::max(0, packet.board.average_risk_score);
+    seat.average_confidence_bps = std::clamp(packet.board.average_confidence_bps, 0, 10000);
+    const std::string trend =
+        (seat.blocked_packets <= 0 && seat.average_risk_score <= 240 &&
+         seat.blocking_actions <= 0 && seat.average_confidence_bps >= 8500)
+            ? "improved"
+            : ((seat.blocked_packets > 0 || seat.average_risk_score > 380 ||
+                seat.blocking_actions > 2 || seat.average_confidence_bps < 6500)
+                   ? "degraded"
+                   : "stable");
+    seat.trend = trend;
+    std::ostringstream summary;
+    summary << "packet_name=" << seat.packet_name
+            << ",approved=" << (seat.approved ? 1 : 0)
+            << ",decision_score=" << seat.decision_score
+            << ",seats_selected=" << seat.seats_selected
+            << ",blocked_packets=" << seat.blocked_packets
+            << ",blocking_actions=" << seat.blocking_actions
+            << ",average_risk_score=" << seat.average_risk_score
+            << ",average_confidence_bps=" << seat.average_confidence_bps
+            << ",trend=" << seat.trend;
+    seat.summary = summary.str();
+    seats.push_back(std::move(seat));
+  }
+
+  std::sort(
+      seats.begin(),
+      seats.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationAssemblySeat& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationAssemblySeat& rhs) {
+        if (lhs.approved != rhs.approved) {
+          return !lhs.approved && rhs.approved;
+        }
+        if (lhs.average_risk_score != rhs.average_risk_score) {
+          return lhs.average_risk_score > rhs.average_risk_score;
+        }
+        if (lhs.blocking_actions != rhs.blocking_actions) {
+          return lhs.blocking_actions > rhs.blocking_actions;
+        }
+        if (lhs.average_confidence_bps != rhs.average_confidence_bps) {
+          return lhs.average_confidence_bps < rhs.average_confidence_bps;
+        }
+        if (lhs.decision_score != rhs.decision_score) {
+          return lhs.decision_score < rhs.decision_score;
+        }
+        return lhs.packet_name < rhs.packet_name;
+      });
+
+  const int limit = (max_seats <= 0)
+                        ? static_cast<int>(seats.size())
+                        : std::max(1, std::min(max_seats, static_cast<int>(seats.size())));
+  if (static_cast<int>(seats.size()) > limit) {
+    seats.resize(static_cast<size_t>(limit));
+  }
+
+  int risk_sum = 0;
+  int score_sum = 0;
+  int blocking_sum = 0;
+  int confidence_sum = 0;
+  for (size_t i = 0; i < seats.size(); ++i) {
+    auto& seat = seats[i];
+    seat.priority_rank = static_cast<int>(i + 1);
+    risk_sum += seat.average_risk_score;
+    score_sum += seat.decision_score;
+    blocking_sum += seat.blocking_actions;
+    confidence_sum += seat.average_confidence_bps;
+    if (seat.approved) {
+      ++ledger.approved_packets;
+    } else {
+      ++ledger.blocked_packets;
+    }
+  }
+
+  ledger.seats = std::move(seats);
+  ledger.seats_selected = static_cast<int>(ledger.seats.size());
+  if (ledger.seats_selected > 0) {
+    ledger.average_risk_score = risk_sum / ledger.seats_selected;
+    ledger.average_decision_score = score_sum / ledger.seats_selected;
+    ledger.average_confidence_bps = confidence_sum / ledger.seats_selected;
+  }
+  ledger.total_blocking_actions = blocking_sum;
+
+  std::ostringstream summary;
+  summary << "packets_considered=" << ledger.packets_considered
+          << ",seats_selected=" << ledger.seats_selected
+          << ",approved_packets=" << ledger.approved_packets
+          << ",blocked_packets=" << ledger.blocked_packets
+          << ",average_risk_score=" << ledger.average_risk_score
+          << ",average_decision_score=" << ledger.average_decision_score
+          << ",total_blocking_actions=" << ledger.total_blocking_actions
+          << ",average_confidence_bps=" << ledger.average_confidence_bps;
+  ledger.summary = summary.str();
+
+  *out_ledger = std::move(ledger);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationAssemblyBoardJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& ledger,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_considered\":" << ledger.packets_considered << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats_selected\":" << ledger.seats_selected << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved_packets\":" << ledger.approved_packets << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocked_packets\":" << ledger.blocked_packets << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_risk_score\":" << ledger.average_risk_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_decision_score\":" << ledger.average_decision_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"total_blocking_actions\":" << ledger.total_blocking_actions << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_confidence_bps\":" << ledger.average_confidence_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < ledger.seats.size(); ++i) {
+    const auto& seat = ledger.seats[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"seat_id\":" << seat.seat_id
+       << ",\"packet_name\":\"" << EscapeJson(seat.packet_name) << "\""
+       << ",\"approved\":" << (seat.approved ? "true" : "false")
+       << ",\"decision_score\":" << seat.decision_score
+       << ",\"seats_selected\":" << seat.seats_selected
+       << ",\"blocked_packets\":" << seat.blocked_packets
+       << ",\"blocking_actions\":" << seat.blocking_actions
+       << ",\"average_risk_score\":" << seat.average_risk_score
+       << ",\"average_confidence_bps\":" << seat.average_confidence_bps
+       << ",\"trend\":\"" << EscapeJson(seat.trend) << "\""
+       << ",\"priority_rank\":" << seat.priority_rank
+       << ",\"summary\":\"" << EscapeJson(seat.summary) << "\"}";
+    if (i + 1 < ledger.seats.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(ledger.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationAssemblyBoard(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& ledger,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationAssemblyBoardHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "ledger.packets_considered", ledger.packets_considered);
+  AppendIntField(&payload, "ledger.seats_selected", ledger.seats_selected);
+  AppendIntField(&payload, "ledger.approved_packets", ledger.approved_packets);
+  AppendIntField(&payload, "ledger.blocked_packets", ledger.blocked_packets);
+  AppendIntField(&payload, "ledger.average_risk_score", ledger.average_risk_score);
+  AppendIntField(&payload, "ledger.average_decision_score", ledger.average_decision_score);
+  AppendIntField(&payload, "ledger.total_blocking_actions", ledger.total_blocking_actions);
+  AppendIntField(&payload, "ledger.average_confidence_bps", ledger.average_confidence_bps);
+  AppendIntField(&payload, "ledger.seats.count", static_cast<int>(ledger.seats.size()));
+  for (size_t i = 0; i < ledger.seats.size(); ++i) {
+    const auto& seat = ledger.seats[i];
+    const std::string prefix = "ledger.seats." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".seat_id", seat.seat_id);
+    AppendField(&payload, prefix + ".packet_name", seat.packet_name);
+    AppendBoolField(&payload, prefix + ".approved", seat.approved);
+    AppendIntField(&payload, prefix + ".decision_score", seat.decision_score);
+    AppendIntField(&payload, prefix + ".seats_selected", seat.seats_selected);
+    AppendIntField(&payload, prefix + ".blocked_packets", seat.blocked_packets);
+    AppendIntField(&payload, prefix + ".blocking_actions", seat.blocking_actions);
+    AppendIntField(&payload, prefix + ".average_risk_score", seat.average_risk_score);
+    AppendIntField(&payload, prefix + ".average_confidence_bps", seat.average_confidence_bps);
+    AppendField(&payload, prefix + ".trend", seat.trend);
+    AppendIntField(&payload, prefix + ".priority_rank", seat.priority_rank);
+    AppendField(&payload, prefix + ".summary", seat.summary);
+  }
+  AppendField(&payload, "ledger.summary", ledger.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationAssemblyBoard(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoardValidationReport* out_report) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationAssemblyBoardHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoardValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard ledger;
+  ledger.packets_considered = ClampNonNegative(GetIntOrDefault(fields, "ledger.packets_considered", 0));
+  ledger.seats_selected = ClampNonNegative(GetIntOrDefault(fields, "ledger.seats_selected", 0));
+  ledger.approved_packets = ClampNonNegative(GetIntOrDefault(fields, "ledger.approved_packets", 0));
+  ledger.blocked_packets = ClampNonNegative(GetIntOrDefault(fields, "ledger.blocked_packets", 0));
+  ledger.average_risk_score = ClampNonNegative(GetIntOrDefault(fields, "ledger.average_risk_score", 0));
+  ledger.average_decision_score =
+      ClampNonNegative(GetIntOrDefault(fields, "ledger.average_decision_score", 0));
+  ledger.total_blocking_actions =
+      ClampNonNegative(GetIntOrDefault(fields, "ledger.total_blocking_actions", 0));
+  ledger.average_confidence_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.average_confidence_bps", 0), 0, 10000);
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "ledger.seats.count", 0));
+  ledger.seats.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "ledger.seats." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblySeat seat;
+    seat.seat_id = GetIntOrDefault(fields, prefix + ".seat_id", i);
+    seat.packet_name = GetStringOrDefault(fields, prefix + ".packet_name", "packet_" + std::to_string(i));
+    seat.approved = GetBoolOrDefault(fields, prefix + ".approved", false);
+    seat.decision_score = ClampNonNegative(GetIntOrDefault(fields, prefix + ".decision_score", 0));
+    seat.seats_selected = ClampNonNegative(GetIntOrDefault(
+        fields, prefix + ".seats_selected", GetIntOrDefault(fields, prefix + ".members_selected", 0)));
+    seat.blocked_packets = ClampNonNegative(GetIntOrDefault(
+        fields, prefix + ".blocked_packets", GetIntOrDefault(fields, prefix + ".blocked_bundles", 0)));
+    seat.blocking_actions = ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocking_actions", 0));
+    seat.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    seat.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    seat.trend = GetStringOrDefault(fields, prefix + ".trend", "stable");
+    seat.priority_rank = ClampNonNegative(GetIntOrDefault(fields, prefix + ".priority_rank", i + 1));
+    seat.summary = GetStringOrDefault(fields, prefix + ".summary");
+    ledger.seats.push_back(std::move(seat));
+  }
+  ledger.summary = GetStringOrDefault(fields, "ledger.summary");
+  if (ledger.seats_selected != static_cast<int>(ledger.seats.size())) {
+    ledger.seats_selected = static_cast<int>(ledger.seats.size());
+    ++report.fixed_fields;
+  }
+  if (ledger.summary.empty()) {
+    std::ostringstream summary;
+    summary << "packets_considered=" << ledger.packets_considered
+            << ",seats_selected=" << ledger.seats_selected
+            << ",approved_packets=" << ledger.approved_packets
+            << ",blocked_packets=" << ledger.blocked_packets
+            << ",average_risk_score=" << ledger.average_risk_score
+            << ",average_decision_score=" << ledger.average_decision_score
+            << ",total_blocking_actions=" << ledger.total_blocking_actions
+            << ",average_confidence_bps=" << ledger.average_confidence_bps;
+    ledger.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_ledger = std::move(ledger);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationAssemblyBoardToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& ledger,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationAssemblyBoard(ledger, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationAssemblyBoardFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoardValidationReport* out_report) const {
+  if (path.empty() || out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationAssemblyBoard(ss.str(), out_ledger, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationAssemblyCompareReport(
+    const std::string& baseline_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& baseline,
+    const std::string& current_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& current,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyCompareReport* out_report,
+    int max_deltas) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyCompareReport report;
+  report.baseline_name = baseline_name.empty() ? "baseline" : baseline_name;
+  report.current_name = current_name.empty() ? "current" : current_name;
+
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationAssemblySeat> baseline_map;
+  for (const auto& seat : baseline.seats) {
+    if (!seat.packet_name.empty()) {
+      baseline_map.emplace(seat.packet_name, seat);
+    }
+  }
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationAssemblySeat> current_map;
+  for (const auto& seat : current.seats) {
+    if (!seat.packet_name.empty()) {
+      current_map.emplace(seat.packet_name, seat);
+    }
+  }
+
+  std::set<std::string> names;
+  for (const auto& it : baseline_map) {
+    names.insert(it.first);
+  }
+  for (const auto& it : current_map) {
+    names.insert(it.first);
+  }
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblyDiffEntry> deltas;
+  deltas.reserve(names.size());
+  for (const std::string& name : names) {
+    const auto baseline_it = baseline_map.find(name);
+    const auto current_it = current_map.find(name);
+    const bool in_baseline = baseline_it != baseline_map.end();
+    const bool in_current = current_it != current_map.end();
+
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyDiffEntry delta;
+    delta.packet_name = name;
+    delta.present_in_baseline = in_baseline;
+    delta.present_in_current = in_current;
+    if (!in_baseline && in_current) {
+      ++report.packets_added;
+    }
+    if (in_baseline && !in_current) {
+      ++report.packets_removed;
+    }
+
+    const bool baseline_approved = in_baseline ? baseline_it->second.approved : false;
+    const bool current_approved = in_current ? current_it->second.approved : false;
+    delta.approval_flipped = in_baseline && in_current && (baseline_approved != current_approved);
+    if (delta.approval_flipped) {
+      ++report.approval_flips;
+    }
+
+    const int baseline_decision = in_baseline ? baseline_it->second.decision_score : 0;
+    const int current_decision = in_current ? current_it->second.decision_score : 0;
+    const int baseline_risk = in_baseline ? baseline_it->second.average_risk_score : 0;
+    const int current_risk = in_current ? current_it->second.average_risk_score : 0;
+    const int baseline_blocking = in_baseline ? baseline_it->second.blocking_actions : 0;
+    const int current_blocking = in_current ? current_it->second.blocking_actions : 0;
+    const int baseline_confidence = in_baseline ? baseline_it->second.average_confidence_bps : 0;
+    const int current_confidence = in_current ? current_it->second.average_confidence_bps : 0;
+
+    delta.decision_score_delta = current_decision - baseline_decision;
+    delta.risk_score_delta = current_risk - baseline_risk;
+    delta.blocking_actions_delta = current_blocking - baseline_blocking;
+    delta.confidence_delta_bps = current_confidence - baseline_confidence;
+    report.risk_delta_total += delta.risk_score_delta;
+    report.blocking_actions_delta_total += delta.blocking_actions_delta;
+    report.confidence_delta_total_bps += delta.confidence_delta_bps;
+
+    if (!in_baseline && in_current) {
+      delta.trend = "added";
+    } else if (in_baseline && !in_current) {
+      delta.trend = "removed";
+    } else if (delta.approval_flipped || delta.risk_score_delta > 0 ||
+               delta.blocking_actions_delta > 0 || delta.confidence_delta_bps < 0) {
+      delta.trend = "regressed";
+    } else if (delta.risk_score_delta < 0 && delta.blocking_actions_delta <= 0 &&
+               delta.confidence_delta_bps >= 0) {
+      delta.trend = "improved";
+    } else {
+      delta.trend = "stable";
+    }
+    std::ostringstream summary;
+    summary << "packet_name=" << delta.packet_name
+            << ",present_in_baseline=" << (delta.present_in_baseline ? 1 : 0)
+            << ",present_in_current=" << (delta.present_in_current ? 1 : 0)
+            << ",approval_flipped=" << (delta.approval_flipped ? 1 : 0)
+            << ",decision_score_delta=" << delta.decision_score_delta
+            << ",risk_score_delta=" << delta.risk_score_delta
+            << ",blocking_actions_delta=" << delta.blocking_actions_delta
+            << ",confidence_delta_bps=" << delta.confidence_delta_bps
+            << ",trend=" << delta.trend;
+    delta.summary = summary.str();
+    deltas.push_back(std::move(delta));
+  }
+
+  std::sort(
+      deltas.begin(),
+      deltas.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationAssemblyDiffEntry& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationAssemblyDiffEntry& rhs) {
+        const int lhs_severity = std::abs(lhs.risk_score_delta) * 3 +
+                                 std::abs(lhs.blocking_actions_delta) * 2 +
+                                 std::abs(lhs.decision_score_delta) +
+                                 std::abs(lhs.confidence_delta_bps) / 100;
+        const int rhs_severity = std::abs(rhs.risk_score_delta) * 3 +
+                                 std::abs(rhs.blocking_actions_delta) * 2 +
+                                 std::abs(rhs.decision_score_delta) +
+                                 std::abs(rhs.confidence_delta_bps) / 100;
+        if (lhs_severity != rhs_severity) {
+          return lhs_severity > rhs_severity;
+        }
+        return lhs.packet_name < rhs.packet_name;
+      });
+
+  const int limit = (max_deltas <= 0)
+                        ? static_cast<int>(deltas.size())
+                        : std::max(1, std::min(max_deltas, static_cast<int>(deltas.size())));
+  if (static_cast<int>(deltas.size()) > limit) {
+    deltas.resize(static_cast<size_t>(limit));
+  }
+  report.top_deltas = std::move(deltas);
+
+  std::ostringstream summary;
+  summary << "baseline_name=" << report.baseline_name
+          << ",current_name=" << report.current_name
+          << ",packets_added=" << report.packets_added
+          << ",packets_removed=" << report.packets_removed
+          << ",approval_flips=" << report.approval_flips
+          << ",risk_delta_total=" << report.risk_delta_total
+          << ",blocking_actions_delta_total=" << report.blocking_actions_delta_total
+          << ",confidence_delta_total_bps=" << report.confidence_delta_total_bps;
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationAssemblyCompareReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyCompareReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"baseline_name\":\"" << EscapeJson(report.baseline_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"current_name\":\"" << EscapeJson(report.current_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_added\":" << report.packets_added << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_removed\":" << report.packets_removed << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_flips\":" << report.approval_flips << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_delta_total\":" << report.risk_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocking_actions_delta_total\":" << report.blocking_actions_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_delta_total_bps\":" << report.confidence_delta_total_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"top_deltas\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.top_deltas.size(); ++i) {
+    const auto& delta = report.top_deltas[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"packet_name\":\"" << EscapeJson(delta.packet_name) << "\""
+       << ",\"present_in_baseline\":" << (delta.present_in_baseline ? "true" : "false")
+       << ",\"present_in_current\":" << (delta.present_in_current ? "true" : "false")
+       << ",\"approval_flipped\":" << (delta.approval_flipped ? "true" : "false")
+       << ",\"decision_score_delta\":" << delta.decision_score_delta
+       << ",\"risk_score_delta\":" << delta.risk_score_delta
+       << ",\"blocking_actions_delta\":" << delta.blocking_actions_delta
+       << ",\"confidence_delta_bps\":" << delta.confidence_delta_bps
+       << ",\"trend\":\"" << EscapeJson(delta.trend) << "\""
+       << ",\"summary\":\"" << EscapeJson(delta.summary) << "\"}";
+    if (i + 1 < report.top_deltas.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::EvaluateReplayArchiveGovernanceFederationAssemblyPolicy(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& ledger,
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyCompareReport* compare_report,
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyPolicy& policy,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision* out_decision) const {
+  if (out_decision == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision decision;
+  const int seats = std::max(0, ledger.seats_selected);
+  const int approval_rate_bps =
+      (seats > 0) ? ((std::max(0, ledger.approved_packets) * 10000) / seats) : 0;
+
+  if (ledger.blocked_packets > policy.max_blocked_packets) {
+    decision.blockers.push_back("blocked_packets_exceeded");
+  }
+  if (ledger.average_risk_score > policy.max_average_risk_score) {
+    decision.blockers.push_back("average_risk_exceeded");
+  }
+  if (approval_rate_bps < policy.min_approval_rate_bps) {
+    decision.blockers.push_back("approval_rate_below_minimum");
+  }
+  if (ledger.total_blocking_actions > policy.max_total_blocking_actions) {
+    decision.blockers.push_back("blocking_actions_exceeded");
+  }
+  if (ledger.average_confidence_bps < policy.min_average_confidence_bps) {
+    decision.blockers.push_back("average_confidence_below_minimum");
+  }
+
+  if (compare_report != nullptr) {
+    if (compare_report->packets_added > 0) {
+      decision.warnings.push_back("new_assembly_packets_added");
+    }
+    if (compare_report->approval_flips > 0) {
+      decision.warnings.push_back("assembly_approval_flips_detected");
+    }
+    if (compare_report->risk_delta_total > 0) {
+      decision.warnings.push_back("risk_regression_detected");
+    }
+    if (compare_report->confidence_delta_total_bps < 0) {
+      decision.warnings.push_back("confidence_regression_detected");
+    }
+    const bool regressive =
+        compare_report->risk_delta_total > 0 || compare_report->blocking_actions_delta_total > 0 ||
+        compare_report->confidence_delta_total_bps < 0;
+    if (policy.block_on_regressive_trend && regressive) {
+      decision.blockers.push_back("regressive_assembly_trend");
+    }
+  }
+
+  int score = 1000;
+  score -= std::min(460, std::max(0, ledger.blocked_packets - policy.max_blocked_packets) * 180);
+  score -= std::min(300, std::max(0, ledger.average_risk_score - policy.max_average_risk_score) / 2);
+  score -= std::min(220, std::max(0, policy.min_approval_rate_bps - approval_rate_bps) / 20);
+  score -= std::min(
+      180, std::max(0, ledger.total_blocking_actions - policy.max_total_blocking_actions) * 30);
+  score -= std::min(
+      220, std::max(0, policy.min_average_confidence_bps - ledger.average_confidence_bps) / 15);
+  if (compare_report != nullptr) {
+    score -= std::min(100, std::max(0, compare_report->risk_delta_total));
+    score -= std::min(100, std::max(0, -compare_report->confidence_delta_total_bps) / 50);
+  }
+  score = std::max(0, score);
+
+  decision.approved = decision.blockers.empty();
+  decision.score = score;
+  decision.decision = decision.approved ? "approve" : "block";
+  std::ostringstream summary;
+  summary << "approved=" << (decision.approved ? 1 : 0)
+          << ",score=" << decision.score
+          << ",approval_rate_bps=" << approval_rate_bps
+          << ",blocked_packets=" << ledger.blocked_packets
+          << ",average_risk_score=" << ledger.average_risk_score
+          << ",average_confidence_bps=" << ledger.average_confidence_bps
+          << ",blockers=" << decision.blockers.size()
+          << ",warnings=" << decision.warnings.size();
+  decision.summary = summary.str();
+  *out_decision = std::move(decision);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationAssemblyDecisionJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision& decision,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved\":" << (decision.approved ? "true" : "false") << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score\":" << decision.score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"decision\":\"" << EscapeJson(decision.decision) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blockers\":[";
+  for (size_t i = 0; i < decision.blockers.size(); ++i) {
+    ss << "\"" << EscapeJson(decision.blockers[i]) << "\"";
+    if (i + 1 < decision.blockers.size()) {
+      ss << ",";
+    }
+  }
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"warnings\":[";
+  for (size_t i = 0; i < decision.warnings.size(); ++i) {
+    ss << "\"" << EscapeJson(decision.warnings[i]) << "\"";
+    if (i + 1 < decision.warnings.size()) {
+      ss << ",";
+    }
+  }
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(decision.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationAssemblyActionPlan(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& ledger,
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision& decision,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan* out_plan,
+    int max_actions) const {
+  if (out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan plan;
+  plan.seats_considered = std::max(0, ledger.seats_selected);
+
+  const int limit = (max_actions <= 0) ? 0 : max_actions;
+  auto add_item = [&](const std::string& packet_name,
+                      const std::string& action,
+                      const std::string& owner,
+                      const std::string& priority,
+                      bool blocking) {
+    if (limit > 0 && static_cast<int>(plan.items.size()) >= limit) {
+      return;
+    }
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionItem item;
+    item.item_id = static_cast<int>(plan.items.size());
+    item.packet_name = packet_name;
+    item.action = action;
+    item.owner = owner;
+    item.priority = priority;
+    item.blocking = blocking;
+    std::ostringstream summary;
+    summary << "packet_name=" << item.packet_name
+            << ",action=" << item.action
+            << ",owner=" << item.owner
+            << ",priority=" << item.priority
+            << ",blocking=" << (item.blocking ? 1 : 0);
+    item.summary = summary.str();
+    plan.items.push_back(std::move(item));
+  };
+
+  for (const auto& seat : ledger.seats) {
+    if (!seat.approved) {
+      add_item(seat.packet_name, "escalate_packet_gate", "assembly_ops", "P0", true);
+    }
+    if (seat.blocked_packets > 0) {
+      add_item(seat.packet_name, "clear_blocked_packets", "federation_ops", "P0", true);
+    }
+    if (seat.average_risk_score > 360) {
+      add_item(seat.packet_name, "reduce_packet_risk", "risk_team", "P1", false);
+    }
+    if (seat.average_confidence_bps < 7600) {
+      const bool blocking = seat.average_confidence_bps < 6200;
+      add_item(
+          seat.packet_name, "raise_packet_confidence", "quality_team", blocking ? "P0" : "P1",
+          blocking);
+    }
+    if (limit > 0 && static_cast<int>(plan.items.size()) >= limit) {
+      break;
+    }
+  }
+
+  if (plan.items.empty() && decision.approved) {
+    add_item("assembly", "monitor_assembly_health", "release_ops", "P2", false);
+  }
+
+  plan.actions_selected = static_cast<int>(plan.items.size());
+  for (const auto& item : plan.items) {
+    if (item.blocking) {
+      ++plan.blocking_actions;
+    }
+  }
+  std::ostringstream summary;
+  summary << "seats_considered=" << plan.seats_considered
+          << ",actions_selected=" << plan.actions_selected
+          << ",blocking_actions=" << plan.blocking_actions;
+  plan.summary = summary.str();
+  *out_plan = std::move(plan);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationAssemblyActionPlanJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan& plan,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats_considered\":" << plan.seats_considered << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"actions_selected\":" << plan.actions_selected << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocking_actions\":" << plan.blocking_actions << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"items\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < plan.items.size(); ++i) {
+    const auto& item = plan.items[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"item_id\":" << item.item_id
+       << ",\"packet_name\":\"" << EscapeJson(item.packet_name) << "\""
+       << ",\"action\":\"" << EscapeJson(item.action) << "\""
+       << ",\"owner\":\"" << EscapeJson(item.owner) << "\""
+       << ",\"priority\":\"" << EscapeJson(item.priority) << "\""
+       << ",\"blocking\":" << (item.blocking ? "true" : "false")
+       << ",\"summary\":\"" << EscapeJson(item.summary) << "\"}";
+    if (i + 1 < plan.items.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(plan.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationAssemblyActionPlan(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan& plan,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationAssemblyActionPlanHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "plan.seats_considered", plan.seats_considered);
+  AppendIntField(&payload, "plan.actions_selected", plan.actions_selected);
+  AppendIntField(&payload, "plan.blocking_actions", plan.blocking_actions);
+  AppendIntField(&payload, "plan.items.count", static_cast<int>(plan.items.size()));
+  for (size_t i = 0; i < plan.items.size(); ++i) {
+    const auto& item = plan.items[i];
+    const std::string prefix = "plan.items." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".item_id", item.item_id);
+    AppendField(&payload, prefix + ".packet_name", item.packet_name);
+    AppendField(&payload, prefix + ".action", item.action);
+    AppendField(&payload, prefix + ".owner", item.owner);
+    AppendField(&payload, prefix + ".priority", item.priority);
+    AppendBoolField(&payload, prefix + ".blocking", item.blocking);
+    AppendField(&payload, prefix + ".summary", item.summary);
+  }
+  AppendField(&payload, "plan.summary", plan.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationAssemblyActionPlan(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan* out_plan,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlanValidationReport* out_report) const {
+  if (out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationAssemblyActionPlanHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlanValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan plan;
+  plan.seats_considered = ClampNonNegative(GetIntOrDefault(fields, "plan.seats_considered", 0));
+  plan.actions_selected = ClampNonNegative(GetIntOrDefault(fields, "plan.actions_selected", 0));
+  plan.blocking_actions = ClampNonNegative(GetIntOrDefault(fields, "plan.blocking_actions", 0));
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "plan.items.count", 0));
+  plan.items.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "plan.items." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionItem item;
+    item.item_id = GetIntOrDefault(fields, prefix + ".item_id", i);
+    item.packet_name = GetStringOrDefault(fields, prefix + ".packet_name", "packet_" + std::to_string(i));
+    item.action = GetStringOrDefault(fields, prefix + ".action");
+    item.owner = GetStringOrDefault(fields, prefix + ".owner");
+    item.priority = GetStringOrDefault(fields, prefix + ".priority");
+    item.blocking = GetBoolOrDefault(fields, prefix + ".blocking", false);
+    item.summary = GetStringOrDefault(fields, prefix + ".summary");
+    plan.items.push_back(std::move(item));
+  }
+  plan.summary = GetStringOrDefault(fields, "plan.summary");
+  if (plan.actions_selected != static_cast<int>(plan.items.size())) {
+    plan.actions_selected = static_cast<int>(plan.items.size());
+    ++report.fixed_fields;
+  }
+  int blocking_actions = 0;
+  for (const auto& item : plan.items) {
+    if (item.blocking) {
+      ++blocking_actions;
+    }
+  }
+  if (plan.blocking_actions != blocking_actions) {
+    plan.blocking_actions = blocking_actions;
+    ++report.fixed_fields;
+  }
+  if (plan.summary.empty()) {
+    std::ostringstream summary;
+    summary << "seats_considered=" << plan.seats_considered
+            << ",actions_selected=" << plan.actions_selected
+            << ",blocking_actions=" << plan.blocking_actions;
+    plan.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_plan = std::move(plan);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationAssemblyActionPlanToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan& plan,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationAssemblyActionPlan(plan, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationAssemblyActionPlanFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan* out_plan,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlanValidationReport* out_report) const {
+  if (path.empty() || out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationAssemblyActionPlan(ss.str(), out_plan, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationAssemblyTimelineLedger(
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard>& snapshots,
+    const std::vector<std::string>* labels,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger* out_ledger,
+    int max_points) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger ledger;
+  ledger.snapshots = static_cast<int>(snapshots.size());
+  const int limit = (max_points <= 0)
+                        ? static_cast<int>(snapshots.size())
+                        : std::max(1, std::min(max_points, static_cast<int>(snapshots.size())));
+  const int start = std::max(0, static_cast<int>(snapshots.size()) - limit);
+  ledger.points.reserve(static_cast<size_t>(limit));
+  bool first_point = true;
+  for (int i = start; i < static_cast<int>(snapshots.size()); ++i) {
+    const auto& snapshot = snapshots[static_cast<size_t>(i)];
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelinePoint point;
+    point.index = i - start;
+    point.label = (labels != nullptr && static_cast<size_t>(i) < labels->size() && !(*labels)[i].empty())
+                      ? (*labels)[i]
+                      : ("snapshot_" + std::to_string(i));
+    point.approved_packets = std::max(0, snapshot.approved_packets);
+    point.blocked_packets = std::max(0, snapshot.blocked_packets);
+    point.average_risk_score = std::max(0, snapshot.average_risk_score);
+    point.average_decision_score = std::max(0, snapshot.average_decision_score);
+    point.average_confidence_bps = std::clamp(snapshot.average_confidence_bps, 0, 10000);
+    std::ostringstream summary;
+    summary << "label=" << point.label
+            << ",approved_packets=" << point.approved_packets
+            << ",blocked_packets=" << point.blocked_packets
+            << ",average_risk_score=" << point.average_risk_score
+            << ",average_decision_score=" << point.average_decision_score
+            << ",average_confidence_bps=" << point.average_confidence_bps;
+    point.summary = summary.str();
+    if (point.blocked_packets <= 0) {
+      ++ledger.approved_points;
+    } else {
+      ++ledger.blocked_points;
+    }
+    if (first_point) {
+      ledger.risk_floor = point.average_risk_score;
+      ledger.risk_ceiling = point.average_risk_score;
+      ledger.confidence_floor_bps = point.average_confidence_bps;
+      ledger.confidence_ceiling_bps = point.average_confidence_bps;
+      first_point = false;
+    } else {
+      ledger.risk_floor = std::min(ledger.risk_floor, point.average_risk_score);
+      ledger.risk_ceiling = std::max(ledger.risk_ceiling, point.average_risk_score);
+      ledger.confidence_floor_bps = std::min(ledger.confidence_floor_bps, point.average_confidence_bps);
+      ledger.confidence_ceiling_bps =
+          std::max(ledger.confidence_ceiling_bps, point.average_confidence_bps);
+    }
+    ledger.points.push_back(std::move(point));
+  }
+  ledger.points_exported = static_cast<int>(ledger.points.size());
+  if (ledger.points.empty()) {
+    ledger.risk_floor = 0;
+    ledger.risk_ceiling = 0;
+    ledger.confidence_floor_bps = 0;
+    ledger.confidence_ceiling_bps = 0;
+  }
+  std::ostringstream summary;
+  summary << "snapshots=" << ledger.snapshots
+          << ",points_exported=" << ledger.points_exported
+          << ",approved_points=" << ledger.approved_points
+          << ",blocked_points=" << ledger.blocked_points
+          << ",risk_floor=" << ledger.risk_floor
+          << ",risk_ceiling=" << ledger.risk_ceiling
+          << ",confidence_floor_bps=" << ledger.confidence_floor_bps
+          << ",confidence_ceiling_bps=" << ledger.confidence_ceiling_bps;
+  ledger.summary = summary.str();
+  *out_ledger = std::move(ledger);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationAssemblyTimelineLedgerJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger& ledger,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"snapshots\":" << ledger.snapshots << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points_exported\":" << ledger.points_exported << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved_points\":" << ledger.approved_points << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocked_points\":" << ledger.blocked_points << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_floor\":" << ledger.risk_floor << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_ceiling\":" << ledger.risk_ceiling << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_floor_bps\":" << ledger.confidence_floor_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_ceiling_bps\":" << ledger.confidence_ceiling_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < ledger.points.size(); ++i) {
+    const auto& point = ledger.points[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"index\":" << point.index
+       << ",\"label\":\"" << EscapeJson(point.label) << "\""
+       << ",\"approved_packets\":" << point.approved_packets
+       << ",\"blocked_packets\":" << point.blocked_packets
+       << ",\"average_risk_score\":" << point.average_risk_score
+       << ",\"average_decision_score\":" << point.average_decision_score
+       << ",\"average_confidence_bps\":" << point.average_confidence_bps
+       << ",\"summary\":\"" << EscapeJson(point.summary) << "\"}";
+    if (i + 1 < ledger.points.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(ledger.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationAssemblyTimelineLedger(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger& ledger,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationAssemblyTimelineHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "ledger.snapshots", ledger.snapshots);
+  AppendIntField(&payload, "ledger.points_exported", ledger.points_exported);
+  AppendIntField(&payload, "ledger.approved_points", ledger.approved_points);
+  AppendIntField(&payload, "ledger.blocked_points", ledger.blocked_points);
+  AppendIntField(&payload, "ledger.risk_floor", ledger.risk_floor);
+  AppendIntField(&payload, "ledger.risk_ceiling", ledger.risk_ceiling);
+  AppendIntField(&payload, "ledger.confidence_floor_bps", ledger.confidence_floor_bps);
+  AppendIntField(&payload, "ledger.confidence_ceiling_bps", ledger.confidence_ceiling_bps);
+  AppendIntField(&payload, "ledger.points.count", static_cast<int>(ledger.points.size()));
+  for (size_t i = 0; i < ledger.points.size(); ++i) {
+    const auto& point = ledger.points[i];
+    const std::string prefix = "ledger.points." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".index", point.index);
+    AppendField(&payload, prefix + ".label", point.label);
+    AppendIntField(&payload, prefix + ".approved_packets", point.approved_packets);
+    AppendIntField(&payload, prefix + ".blocked_packets", point.blocked_packets);
+    AppendIntField(&payload, prefix + ".average_risk_score", point.average_risk_score);
+    AppendIntField(&payload, prefix + ".average_decision_score", point.average_decision_score);
+    AppendIntField(&payload, prefix + ".average_confidence_bps", point.average_confidence_bps);
+    AppendField(&payload, prefix + ".summary", point.summary);
+  }
+  AppendField(&payload, "ledger.summary", ledger.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationAssemblyTimelineLedger(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineValidationReport* out_report) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationAssemblyTimelineHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger ledger;
+  ledger.snapshots = ClampNonNegative(GetIntOrDefault(fields, "ledger.snapshots", 0));
+  ledger.points_exported = ClampNonNegative(GetIntOrDefault(fields, "ledger.points_exported", 0));
+  ledger.approved_points = ClampNonNegative(GetIntOrDefault(fields, "ledger.approved_points", 0));
+  ledger.blocked_points = ClampNonNegative(GetIntOrDefault(fields, "ledger.blocked_points", 0));
+  ledger.risk_floor = ClampNonNegative(GetIntOrDefault(fields, "ledger.risk_floor", 0));
+  ledger.risk_ceiling = ClampNonNegative(GetIntOrDefault(fields, "ledger.risk_ceiling", 0));
+  ledger.confidence_floor_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.confidence_floor_bps", 0), 0, 10000);
+  ledger.confidence_ceiling_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.confidence_ceiling_bps", 0), 0, 10000);
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "ledger.points.count", 0));
+  ledger.points.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "ledger.points." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelinePoint point;
+    point.index = GetIntOrDefault(fields, prefix + ".index", i);
+    point.label = GetStringOrDefault(fields, prefix + ".label", "snapshot_" + std::to_string(i));
+    point.approved_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".approved_packets", 0));
+    point.blocked_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocked_packets", 0));
+    point.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    point.average_decision_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_decision_score", 0));
+    point.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    point.summary = GetStringOrDefault(fields, prefix + ".summary");
+    ledger.points.push_back(std::move(point));
+  }
+  ledger.summary = GetStringOrDefault(fields, "ledger.summary");
+  if (ledger.points_exported != static_cast<int>(ledger.points.size())) {
+    ledger.points_exported = static_cast<int>(ledger.points.size());
+    ++report.fixed_fields;
+  }
+  if (ledger.summary.empty()) {
+    std::ostringstream summary;
+    summary << "snapshots=" << ledger.snapshots
+            << ",points_exported=" << ledger.points_exported
+            << ",approved_points=" << ledger.approved_points
+            << ",blocked_points=" << ledger.blocked_points
+            << ",risk_floor=" << ledger.risk_floor
+            << ",risk_ceiling=" << ledger.risk_ceiling
+            << ",confidence_floor_bps=" << ledger.confidence_floor_bps
+            << ",confidence_ceiling_bps=" << ledger.confidence_ceiling_bps;
+    ledger.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_ledger = std::move(ledger);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationAssemblyTimelineLedgerToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger& ledger,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationAssemblyTimelineLedger(ledger, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationAssemblyTimelineLedgerFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineValidationReport* out_report) const {
+  if (path.empty() || out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationAssemblyTimelineLedger(
+      ss.str(), out_ledger, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationAssemblyPacket(
+    const std::string& packet_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& board,
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision& decision,
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan& action_plan,
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger& timeline,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket* out_packet) const {
+  if (out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket packet;
+  packet.packet_name = packet_name.empty() ? "federation_assembly_packet" : packet_name;
+  packet.board = board;
+  packet.decision = decision;
+  packet.action_plan = action_plan;
+  packet.timeline = timeline;
+  std::ostringstream digest;
+  digest << packet.packet_name << "|"
+         << packet.board.summary << "|"
+         << packet.decision.summary << "|"
+         << packet.action_plan.summary << "|"
+         << packet.timeline.summary;
+  const std::string digest_text = digest.str();
+  packet.checksum.algorithm = "fnv1a64";
+  packet.checksum.value = Fnv1a64(digest_text);
+  packet.checksum.bytes = static_cast<int>(digest_text.size());
+  std::ostringstream summary;
+  summary << "packet_name=" << packet.packet_name
+          << ",seats_selected=" << packet.board.seats_selected
+          << ",approved_packets=" << packet.board.approved_packets
+          << ",blocked_packets=" << packet.board.blocked_packets
+          << ",decision=" << packet.decision.decision
+          << ",actions_selected=" << packet.action_plan.actions_selected
+          << ",timeline_points=" << packet.timeline.points_exported
+          << ",checksum=" << packet.checksum.value;
+  packet.summary = summary.str();
+  *out_packet = std::move(packet);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationAssemblyPacketJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket& packet,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packet_name\":\"" << EscapeJson(packet.packet_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"board\":{"
+     << "\"seats_selected\":" << packet.board.seats_selected
+     << ",\"approved_packets\":" << packet.board.approved_packets
+     << ",\"blocked_packets\":" << packet.board.blocked_packets
+     << ",\"average_risk_score\":" << packet.board.average_risk_score
+     << ",\"average_decision_score\":" << packet.board.average_decision_score
+     << ",\"total_blocking_actions\":" << packet.board.total_blocking_actions
+     << ",\"average_confidence_bps\":" << packet.board.average_confidence_bps
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"decision\":{"
+     << "\"approved\":" << (packet.decision.approved ? "true" : "false")
+     << ",\"score\":" << packet.decision.score
+     << ",\"decision\":\"" << EscapeJson(packet.decision.decision) << "\""
+     << ",\"blockers\":" << packet.decision.blockers.size()
+     << ",\"warnings\":" << packet.decision.warnings.size()
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"action_plan\":{"
+     << "\"actions_selected\":" << packet.action_plan.actions_selected
+     << ",\"blocking_actions\":" << packet.action_plan.blocking_actions
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"timeline\":{"
+     << "\"points_exported\":" << packet.timeline.points_exported
+     << ",\"approved_points\":" << packet.timeline.approved_points
+     << ",\"blocked_points\":" << packet.timeline.blocked_points
+     << ",\"risk_floor\":" << packet.timeline.risk_floor
+     << ",\"risk_ceiling\":" << packet.timeline.risk_ceiling
+     << ",\"confidence_floor_bps\":" << packet.timeline.confidence_floor_bps
+     << ",\"confidence_ceiling_bps\":" << packet.timeline.confidence_ceiling_bps
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"checksum\":{"
+     << "\"algorithm\":\"" << EscapeJson(packet.checksum.algorithm) << "\""
+     << ",\"value\":\"" << packet.checksum.value << "\""
+     << ",\"bytes\":" << packet.checksum.bytes
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(packet.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationAssemblyPacket(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket& packet,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationAssemblyPacketHeader);
+  payload.push_back('\n');
+  AppendField(&payload, "packet.name", packet.packet_name);
+  AppendField(&payload, "packet.summary", packet.summary);
+  AppendIntField(&payload, "packet.board.seats_selected", packet.board.seats_selected);
+  AppendIntField(&payload, "packet.board.approved_packets", packet.board.approved_packets);
+  AppendIntField(&payload, "packet.board.blocked_packets", packet.board.blocked_packets);
+  AppendIntField(&payload, "packet.board.average_risk_score", packet.board.average_risk_score);
+  AppendIntField(
+      &payload, "packet.board.average_decision_score", packet.board.average_decision_score);
+  AppendIntField(
+      &payload, "packet.board.total_blocking_actions", packet.board.total_blocking_actions);
+  AppendIntField(
+      &payload, "packet.board.average_confidence_bps", packet.board.average_confidence_bps);
+  AppendField(&payload, "packet.board.summary", packet.board.summary);
+  AppendBoolField(&payload, "packet.decision.approved", packet.decision.approved);
+  AppendIntField(&payload, "packet.decision.score", packet.decision.score);
+  AppendField(&payload, "packet.decision.decision", packet.decision.decision);
+  AppendField(&payload, "packet.decision.summary", packet.decision.summary);
+  AppendIntField(
+      &payload, "packet.decision.blockers.count", static_cast<int>(packet.decision.blockers.size()));
+  for (size_t i = 0; i < packet.decision.blockers.size(); ++i) {
+    AppendField(
+        &payload, "packet.decision.blockers." + std::to_string(i), packet.decision.blockers[i]);
+  }
+  AppendIntField(
+      &payload, "packet.decision.warnings.count", static_cast<int>(packet.decision.warnings.size()));
+  for (size_t i = 0; i < packet.decision.warnings.size(); ++i) {
+    AppendField(
+        &payload, "packet.decision.warnings." + std::to_string(i), packet.decision.warnings[i]);
+  }
+  AppendIntField(&payload, "packet.action_plan.seats_considered", packet.action_plan.seats_considered);
+  AppendIntField(&payload, "packet.action_plan.actions_selected", packet.action_plan.actions_selected);
+  AppendIntField(&payload, "packet.action_plan.blocking_actions", packet.action_plan.blocking_actions);
+  AppendField(&payload, "packet.action_plan.summary", packet.action_plan.summary);
+  AppendIntField(&payload, "packet.timeline.snapshots", packet.timeline.snapshots);
+  AppendIntField(&payload, "packet.timeline.points_exported", packet.timeline.points_exported);
+  AppendIntField(&payload, "packet.timeline.approved_points", packet.timeline.approved_points);
+  AppendIntField(&payload, "packet.timeline.blocked_points", packet.timeline.blocked_points);
+  AppendIntField(&payload, "packet.timeline.risk_floor", packet.timeline.risk_floor);
+  AppendIntField(&payload, "packet.timeline.risk_ceiling", packet.timeline.risk_ceiling);
+  AppendIntField(
+      &payload, "packet.timeline.confidence_floor_bps", packet.timeline.confidence_floor_bps);
+  AppendIntField(
+      &payload, "packet.timeline.confidence_ceiling_bps", packet.timeline.confidence_ceiling_bps);
+  AppendField(&payload, "packet.timeline.summary", packet.timeline.summary);
+  AppendField(&payload, "packet.checksum.algorithm", packet.checksum.algorithm);
+  AppendField(&payload, "packet.checksum.value", std::to_string(packet.checksum.value));
+  AppendIntField(&payload, "packet.checksum.bytes", packet.checksum.bytes);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationAssemblyPacket(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket* out_packet,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacketValidationReport* out_report) const {
+  if (out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  bool used_legacy_header = false;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationAssemblyPacketHeader, &fields)) {
+    if (!ParseFieldMap(payload, kRuntimeGovernanceFederationSenatePacketHeader, &fields)) {
+      return preprocess::StatusCode::kInvalidArgument;
+    }
+    used_legacy_header = true;
+  }
+  auto parse_u64 = [](const std::string& text, uint64_t* out_value) {
+    if (out_value == nullptr) {
+      return false;
+    }
+    try {
+      size_t consumed = 0;
+      const unsigned long long parsed = std::stoull(text, &consumed, 10);
+      if (consumed != text.size() ||
+          parsed > static_cast<unsigned long long>(std::numeric_limits<uint64_t>::max())) {
+        return false;
+      }
+      *out_value = static_cast<uint64_t>(parsed);
+      return true;
+    } catch (...) {
+      return false;
+    }
+  };
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacketValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket packet;
+  packet.packet_name = GetStringOrDefault(fields, "packet.name", "federation_assembly_packet");
+  if (packet.packet_name.empty()) {
+    packet.packet_name = "federation_assembly_packet";
+    ++report.fixed_fields;
+  }
+  packet.summary = GetStringOrDefault(fields, "packet.summary");
+  packet.board.seats_selected = ClampNonNegative(GetIntOrDefault(
+      fields, "packet.board.seats_selected", GetIntOrDefault(fields, "packet.board.seats_selected", 0)));
+  packet.board.approved_packets = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.approved_packets",
+      GetIntOrDefault(fields, "packet.board.approved_packets", 0)));
+  packet.board.blocked_packets = ClampNonNegative(GetIntOrDefault(
+      fields, "packet.board.blocked_packets", GetIntOrDefault(fields, "packet.board.blocked_packets", 0)));
+  packet.board.average_risk_score = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.average_risk_score",
+      GetIntOrDefault(fields, "packet.board.average_risk_score", 0)));
+  packet.board.average_decision_score = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.average_decision_score",
+      GetIntOrDefault(fields, "packet.board.average_decision_score", 0)));
+  packet.board.total_blocking_actions = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.total_blocking_actions",
+      GetIntOrDefault(fields, "packet.board.total_blocking_actions", 0)));
+  packet.board.average_confidence_bps = std::clamp(
+      GetIntOrDefault(
+          fields,
+          "packet.board.average_confidence_bps",
+          GetIntOrDefault(fields, "packet.board.average_confidence_bps", 0)),
+      0,
+      10000);
+  packet.board.summary =
+      GetStringOrDefault(fields, "packet.board.summary", GetStringOrDefault(fields, "packet.board.summary"));
+  packet.decision.approved = GetBoolOrDefault(fields, "packet.decision.approved", false);
+  packet.decision.score = ClampNonNegative(GetIntOrDefault(fields, "packet.decision.score", 0));
+  packet.decision.decision = GetStringOrDefault(fields, "packet.decision.decision");
+  packet.decision.summary = GetStringOrDefault(fields, "packet.decision.summary");
+  const int blockers_count =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.decision.blockers.count", 0));
+  for (int i = 0; i < blockers_count; ++i) {
+    packet.decision.blockers.push_back(
+        GetStringOrDefault(fields, "packet.decision.blockers." + std::to_string(i)));
+  }
+  const int warnings_count =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.decision.warnings.count", 0));
+  for (int i = 0; i < warnings_count; ++i) {
+    packet.decision.warnings.push_back(
+        GetStringOrDefault(fields, "packet.decision.warnings." + std::to_string(i)));
+  }
+  packet.action_plan.seats_considered =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.seats_considered", 0));
+  packet.action_plan.actions_selected =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.actions_selected", 0));
+  packet.action_plan.blocking_actions =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.blocking_actions", 0));
+  packet.action_plan.summary = GetStringOrDefault(fields, "packet.action_plan.summary");
+  packet.timeline.snapshots = ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.snapshots", 0));
+  packet.timeline.points_exported =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.points_exported", 0));
+  packet.timeline.approved_points =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.approved_points", 0));
+  packet.timeline.blocked_points =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.blocked_points", 0));
+  packet.timeline.risk_floor = ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.risk_floor", 0));
+  packet.timeline.risk_ceiling =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.risk_ceiling", 0));
+  packet.timeline.confidence_floor_bps =
+      std::clamp(GetIntOrDefault(fields, "packet.timeline.confidence_floor_bps", 0), 0, 10000);
+  packet.timeline.confidence_ceiling_bps =
+      std::clamp(GetIntOrDefault(fields, "packet.timeline.confidence_ceiling_bps", 0), 0, 10000);
+  packet.timeline.summary = GetStringOrDefault(fields, "packet.timeline.summary");
+  packet.checksum.algorithm = GetStringOrDefault(fields, "packet.checksum.algorithm", "fnv1a64");
+  uint64_t checksum_value = 0;
+  if (!parse_u64(GetStringOrDefault(fields, "packet.checksum.value", "0"), &checksum_value)) {
+    ++report.fixed_fields;
+  }
+  packet.checksum.value = checksum_value;
+  packet.checksum.bytes = ClampNonNegative(GetIntOrDefault(fields, "packet.checksum.bytes", 0));
+  if (packet.summary.empty()) {
+    std::ostringstream summary;
+    summary << "packet_name=" << packet.packet_name
+            << ",seats_selected=" << packet.board.seats_selected
+            << ",approved_packets=" << packet.board.approved_packets
+            << ",blocked_packets=" << packet.board.blocked_packets
+            << ",decision=" << packet.decision.decision
+            << ",actions_selected=" << packet.action_plan.actions_selected
+            << ",timeline_points=" << packet.timeline.points_exported;
+    packet.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  if (used_legacy_header) {
+    ++report.fixed_fields;
+    report.message = "normalized";
+  }
+  *out_packet = std::move(packet);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationAssemblyPacketToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket& packet,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationAssemblyPacket(packet, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationAssemblyPacketFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket* out_packet,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacketValidationReport* out_report) const {
+  if (path.empty() || out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationAssemblyPacket(ss.str(), out_packet, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationAssemblySimulationReport(
+    const std::string& board_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& board,
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblyCompareReport* compare_report,
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationScenario>& scenarios,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport* out_report,
+    int max_points) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport report;
+  report.board_name = board_name.empty() ? "assembly_board" : board_name;
+  report.scenarios_evaluated = static_cast<int>(scenarios.size());
+
+  const int seats = std::max(0, board.seats_selected);
+  const int approval_rate_bps =
+      (seats > 0) ? ((std::max(0, board.approved_packets) * 10000) / seats) : 0;
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationPoint> points;
+  points.reserve(scenarios.size());
+  for (size_t i = 0; i < scenarios.size(); ++i) {
+    const auto& scenario = scenarios[i];
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision decision;
+    const preprocess::StatusCode status =
+        EvaluateReplayArchiveGovernanceFederationAssemblyPolicy(
+            board, compare_report, scenario.policy, &decision);
+    if (status != preprocess::StatusCode::kOk) {
+      return status;
+    }
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationPoint point;
+    point.rank = static_cast<int>(i + 1);
+    point.scenario_name = scenario.scenario_name.empty()
+                              ? ("scenario_" + std::to_string(i))
+                              : scenario.scenario_name;
+    point.policy = scenario.policy;
+    point.decision = std::move(decision);
+    point.approval_rate_bps = approval_rate_bps;
+    point.blocked_packets = std::max(0, board.blocked_packets);
+    point.average_risk_score = std::max(0, board.average_risk_score);
+    point.average_confidence_bps = std::clamp(board.average_confidence_bps, 0, 10000);
+    std::ostringstream summary;
+    summary << "scenario_name=" << point.scenario_name
+            << ",decision=" << point.decision.decision
+            << ",score=" << point.decision.score
+            << ",approval_rate_bps=" << point.approval_rate_bps
+            << ",blocked_packets=" << point.blocked_packets
+            << ",average_risk_score=" << point.average_risk_score
+            << ",average_confidence_bps=" << point.average_confidence_bps
+            << ",blockers=" << point.decision.blockers.size()
+            << ",warnings=" << point.decision.warnings.size();
+    point.summary = summary.str();
+    points.push_back(std::move(point));
+  }
+
+  std::sort(
+      points.begin(),
+      points.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationPoint& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationPoint& rhs) {
+        if (lhs.decision.approved != rhs.decision.approved) {
+          return lhs.decision.approved && !rhs.decision.approved;
+        }
+        if (lhs.decision.score != rhs.decision.score) {
+          return lhs.decision.score > rhs.decision.score;
+        }
+        if (lhs.blocked_packets != rhs.blocked_packets) {
+          return lhs.blocked_packets < rhs.blocked_packets;
+        }
+        if (lhs.average_risk_score != rhs.average_risk_score) {
+          return lhs.average_risk_score < rhs.average_risk_score;
+        }
+        if (lhs.average_confidence_bps != rhs.average_confidence_bps) {
+          return lhs.average_confidence_bps > rhs.average_confidence_bps;
+        }
+        return lhs.scenario_name < rhs.scenario_name;
+      });
+
+  const int limit = (max_points <= 0)
+                        ? static_cast<int>(points.size())
+                        : std::max(1, std::min(max_points, static_cast<int>(points.size())));
+  if (static_cast<int>(points.size()) > limit) {
+    points.resize(static_cast<size_t>(limit));
+  }
+  report.points = std::move(points);
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    auto& point = report.points[i];
+    point.rank = static_cast<int>(i + 1);
+    if (point.decision.approved) {
+      ++report.approvals;
+    } else {
+      ++report.blocks;
+    }
+    if (i == 0) {
+      report.best_score = point.decision.score;
+      report.worst_score = point.decision.score;
+    } else {
+      report.best_score = std::max(report.best_score, point.decision.score);
+      report.worst_score = std::min(report.worst_score, point.decision.score);
+    }
+  }
+
+  std::ostringstream summary;
+  summary << "board_name=" << report.board_name
+          << ",scenarios_evaluated=" << report.scenarios_evaluated
+          << ",points_retained=" << report.points.size()
+          << ",approvals=" << report.approvals
+          << ",blocks=" << report.blocks
+          << ",best_score=" << report.best_score
+          << ",worst_score=" << report.worst_score;
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationAssemblySimulationReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"board_name\":\"" << EscapeJson(report.board_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_evaluated\":" << report.scenarios_evaluated << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approvals\":" << report.approvals << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocks\":" << report.blocks << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"best_score\":" << report.best_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"worst_score\":" << report.worst_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    const auto& point = report.points[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"rank\":" << point.rank
+       << ",\"scenario_name\":\"" << EscapeJson(point.scenario_name) << "\""
+       << ",\"decision\":\"" << EscapeJson(point.decision.decision) << "\""
+       << ",\"score\":" << point.decision.score
+       << ",\"approved\":" << (point.decision.approved ? "true" : "false")
+       << ",\"approval_rate_bps\":" << point.approval_rate_bps
+       << ",\"blocked_packets\":" << point.blocked_packets
+       << ",\"average_risk_score\":" << point.average_risk_score
+       << ",\"average_confidence_bps\":" << point.average_confidence_bps
+       << ",\"blockers\":" << point.decision.blockers.size()
+       << ",\"warnings\":" << point.decision.warnings.size()
+       << ",\"summary\":\"" << EscapeJson(point.summary) << "\"}";
+    if (i + 1 < report.points.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationAssemblySimulationReport(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport& report,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(16384);
+  payload.append(kRuntimeGovernanceFederationAssemblySimulationHeader);
+  payload.push_back('\n');
+  AppendField(&payload, "report.board_name", report.board_name);
+  AppendIntField(&payload, "report.scenarios_evaluated", report.scenarios_evaluated);
+  AppendIntField(&payload, "report.approvals", report.approvals);
+  AppendIntField(&payload, "report.blocks", report.blocks);
+  AppendIntField(&payload, "report.best_score", report.best_score);
+  AppendIntField(&payload, "report.worst_score", report.worst_score);
+  AppendField(&payload, "report.summary", report.summary);
+  AppendIntField(&payload, "report.points.count", static_cast<int>(report.points.size()));
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    const auto& point = report.points[i];
+    const std::string prefix = "report.points." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".rank", point.rank);
+    AppendField(&payload, prefix + ".scenario_name", point.scenario_name);
+    AppendIntField(&payload, prefix + ".policy.max_blocked_packets", point.policy.max_blocked_packets);
+    AppendIntField(
+        &payload, prefix + ".policy.max_average_risk_score", point.policy.max_average_risk_score);
+    AppendIntField(&payload, prefix + ".policy.min_approval_rate_bps", point.policy.min_approval_rate_bps);
+    AppendIntField(
+        &payload, prefix + ".policy.max_total_blocking_actions", point.policy.max_total_blocking_actions);
+    AppendIntField(
+        &payload,
+        prefix + ".policy.min_average_confidence_bps",
+        point.policy.min_average_confidence_bps);
+    AppendBoolField(
+        &payload,
+        prefix + ".policy.block_on_regressive_trend",
+        point.policy.block_on_regressive_trend);
+    AppendBoolField(&payload, prefix + ".decision.approved", point.decision.approved);
+    AppendIntField(&payload, prefix + ".decision.score", point.decision.score);
+    AppendField(&payload, prefix + ".decision.decision", point.decision.decision);
+    AppendField(&payload, prefix + ".decision.summary", point.decision.summary);
+    AppendIntField(
+        &payload,
+        prefix + ".decision.blockers.count",
+        static_cast<int>(point.decision.blockers.size()));
+    for (size_t j = 0; j < point.decision.blockers.size(); ++j) {
+      AppendField(
+          &payload,
+          prefix + ".decision.blockers." + std::to_string(j),
+          point.decision.blockers[j]);
+    }
+    AppendIntField(
+        &payload,
+        prefix + ".decision.warnings.count",
+        static_cast<int>(point.decision.warnings.size()));
+    for (size_t j = 0; j < point.decision.warnings.size(); ++j) {
+      AppendField(
+          &payload,
+          prefix + ".decision.warnings." + std::to_string(j),
+          point.decision.warnings[j]);
+    }
+    AppendIntField(&payload, prefix + ".approval_rate_bps", point.approval_rate_bps);
+    AppendIntField(&payload, prefix + ".blocked_packets", point.blocked_packets);
+    AppendIntField(&payload, prefix + ".average_risk_score", point.average_risk_score);
+    AppendIntField(
+        &payload, prefix + ".average_confidence_bps", point.average_confidence_bps);
+    AppendField(&payload, prefix + ".summary", point.summary);
+  }
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationAssemblySimulationReport(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport* out_report,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationValidationReport* out_validation) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationAssemblySimulationHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationValidationReport validation;
+  validation.ok = true;
+  validation.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport report;
+  report.board_name = GetStringOrDefault(fields, "report.board_name", "assembly_board");
+  report.scenarios_evaluated = ClampNonNegative(GetIntOrDefault(fields, "report.scenarios_evaluated", 0));
+  report.approvals = ClampNonNegative(GetIntOrDefault(fields, "report.approvals", 0));
+  report.blocks = ClampNonNegative(GetIntOrDefault(fields, "report.blocks", 0));
+  report.best_score = ClampNonNegative(GetIntOrDefault(fields, "report.best_score", 0));
+  report.worst_score = ClampNonNegative(GetIntOrDefault(fields, "report.worst_score", 0));
+  report.summary = GetStringOrDefault(fields, "report.summary");
+
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "report.points.count", 0));
+  report.points.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "report.points." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationPoint point;
+    point.rank = ClampNonNegative(GetIntOrDefault(fields, prefix + ".rank", i + 1));
+    point.scenario_name =
+        GetStringOrDefault(fields, prefix + ".scenario_name", "scenario_" + std::to_string(i));
+    point.policy.max_blocked_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".policy.max_blocked_packets", 0));
+    point.policy.max_average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".policy.max_average_risk_score", 260));
+    point.policy.min_approval_rate_bps = std::clamp(
+        GetIntOrDefault(fields, prefix + ".policy.min_approval_rate_bps", 9400), 0, 10000);
+    point.policy.max_total_blocking_actions = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".policy.max_total_blocking_actions", 5));
+    point.policy.min_average_confidence_bps = std::clamp(
+        GetIntOrDefault(fields, prefix + ".policy.min_average_confidence_bps", 7800), 0, 10000);
+    point.policy.block_on_regressive_trend =
+        GetBoolOrDefault(fields, prefix + ".policy.block_on_regressive_trend", true);
+
+    point.decision.approved = GetBoolOrDefault(fields, prefix + ".decision.approved", false);
+    point.decision.score = ClampNonNegative(GetIntOrDefault(fields, prefix + ".decision.score", 0));
+    point.decision.decision = GetStringOrDefault(
+        fields, prefix + ".decision.decision", point.decision.approved ? "approve" : "block");
+    point.decision.summary = GetStringOrDefault(fields, prefix + ".decision.summary");
+    const int blockers_count = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".decision.blockers.count", 0));
+    for (int j = 0; j < blockers_count; ++j) {
+      point.decision.blockers.push_back(
+          GetStringOrDefault(fields, prefix + ".decision.blockers." + std::to_string(j)));
+    }
+    const int warnings_count = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".decision.warnings.count", 0));
+    for (int j = 0; j < warnings_count; ++j) {
+      point.decision.warnings.push_back(
+          GetStringOrDefault(fields, prefix + ".decision.warnings." + std::to_string(j)));
+    }
+
+    point.approval_rate_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".approval_rate_bps", 0), 0, 10000);
+    point.blocked_packets = ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocked_packets", 0));
+    point.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    point.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    point.summary = GetStringOrDefault(fields, prefix + ".summary");
+
+    if (point.summary.empty()) {
+      std::ostringstream summary;
+      summary << "scenario_name=" << point.scenario_name
+              << ",decision=" << point.decision.decision
+              << ",score=" << point.decision.score
+              << ",approval_rate_bps=" << point.approval_rate_bps
+              << ",blocked_packets=" << point.blocked_packets
+              << ",average_risk_score=" << point.average_risk_score
+              << ",average_confidence_bps=" << point.average_confidence_bps
+              << ",blockers=" << point.decision.blockers.size()
+              << ",warnings=" << point.decision.warnings.size();
+      point.summary = summary.str();
+      ++validation.fixed_fields;
+    }
+    report.points.push_back(std::move(point));
+  }
+
+  if (report.scenarios_evaluated != static_cast<int>(report.points.size())) {
+    report.scenarios_evaluated = static_cast<int>(report.points.size());
+    ++validation.fixed_fields;
+  }
+  int approvals = 0;
+  int blocks = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  bool first = true;
+  for (const auto& point : report.points) {
+    if (point.decision.approved) {
+      ++approvals;
+    } else {
+      ++blocks;
+    }
+    if (first) {
+      best_score = point.decision.score;
+      worst_score = point.decision.score;
+      first = false;
+    } else {
+      best_score = std::max(best_score, point.decision.score);
+      worst_score = std::min(worst_score, point.decision.score);
+    }
+  }
+  if (report.approvals != approvals) {
+    report.approvals = approvals;
+    ++validation.fixed_fields;
+  }
+  if (report.blocks != blocks) {
+    report.blocks = blocks;
+    ++validation.fixed_fields;
+  }
+  if (!report.points.empty()) {
+    if (report.best_score != best_score) {
+      report.best_score = best_score;
+      ++validation.fixed_fields;
+    }
+    if (report.worst_score != worst_score) {
+      report.worst_score = worst_score;
+      ++validation.fixed_fields;
+    }
+  } else {
+    if (report.best_score != 0) {
+      report.best_score = 0;
+      ++validation.fixed_fields;
+    }
+    if (report.worst_score != 0) {
+      report.worst_score = 0;
+      ++validation.fixed_fields;
+    }
+  }
+  if (report.summary.empty()) {
+    std::ostringstream summary;
+    summary << "board_name=" << report.board_name
+            << ",scenarios_evaluated=" << report.scenarios_evaluated
+            << ",points_retained=" << report.points.size()
+            << ",approvals=" << report.approvals
+            << ",blocks=" << report.blocks
+            << ",best_score=" << report.best_score
+            << ",worst_score=" << report.worst_score;
+    report.summary = summary.str();
+    ++validation.fixed_fields;
+  }
+  if (validation.fixed_fields > 0) {
+    validation.message = "normalized";
+  }
+  *out_report = std::move(report);
+  if (out_validation != nullptr) {
+    *out_validation = validation;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationAssemblySimulationReportToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport& report,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationAssemblySimulationReport(report, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationAssemblySimulationReportFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport* out_report,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationValidationReport* out_validation) const {
+  if (path.empty() || out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationAssemblySimulationReport(
+      ss.str(), out_report, out_validation);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationAssemblySimulationCompareReport(
+    const std::string& baseline_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport& baseline,
+    const std::string& current_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport& current,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationCompareReport* out_report,
+    int max_deltas) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationCompareReport report;
+  report.baseline_name = baseline_name.empty() ? "baseline" : baseline_name;
+  report.current_name = current_name.empty() ? "current" : current_name;
+
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationPoint>
+      baseline_map;
+  for (size_t i = 0; i < baseline.points.size(); ++i) {
+    const auto& point = baseline.points[i];
+    const std::string key =
+        point.scenario_name.empty() ? ("scenario_" + std::to_string(i)) : point.scenario_name;
+    baseline_map.emplace(key, point);
+  }
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationPoint>
+      current_map;
+  for (size_t i = 0; i < current.points.size(); ++i) {
+    const auto& point = current.points[i];
+    const std::string key =
+        point.scenario_name.empty() ? ("scenario_" + std::to_string(i)) : point.scenario_name;
+    current_map.emplace(key, point);
+  }
+  std::set<std::string> names;
+  for (const auto& it : baseline_map) {
+    names.insert(it.first);
+  }
+  for (const auto& it : current_map) {
+    names.insert(it.first);
+  }
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationDiffEntry> deltas;
+  deltas.reserve(names.size());
+  for (const auto& name : names) {
+    const auto baseline_it = baseline_map.find(name);
+    const auto current_it = current_map.find(name);
+    const bool in_baseline = baseline_it != baseline_map.end();
+    const bool in_current = current_it != current_map.end();
+
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationDiffEntry delta;
+    delta.scenario_name = name;
+    delta.present_in_baseline = in_baseline;
+    delta.present_in_current = in_current;
+    if (!in_baseline && in_current) {
+      ++report.scenarios_added;
+    }
+    if (in_baseline && !in_current) {
+      ++report.scenarios_removed;
+    }
+    const bool baseline_approved = in_baseline ? baseline_it->second.decision.approved : false;
+    const bool current_approved = in_current ? current_it->second.decision.approved : false;
+    delta.approval_flipped = in_baseline && in_current && (baseline_approved != current_approved);
+    if (delta.approval_flipped) {
+      ++report.approval_flips;
+    }
+    const int baseline_score = in_baseline ? baseline_it->second.decision.score : 0;
+    const int current_score = in_current ? current_it->second.decision.score : 0;
+    const int baseline_blockers =
+        in_baseline ? static_cast<int>(baseline_it->second.decision.blockers.size()) : 0;
+    const int current_blockers =
+        in_current ? static_cast<int>(current_it->second.decision.blockers.size()) : 0;
+    const int baseline_warnings =
+        in_baseline ? static_cast<int>(baseline_it->second.decision.warnings.size()) : 0;
+    const int current_warnings =
+        in_current ? static_cast<int>(current_it->second.decision.warnings.size()) : 0;
+
+    delta.score_delta = current_score - baseline_score;
+    delta.blockers_delta = current_blockers - baseline_blockers;
+    delta.warnings_delta = current_warnings - baseline_warnings;
+    report.score_delta_total += delta.score_delta;
+    report.blockers_delta_total += delta.blockers_delta;
+    report.warnings_delta_total += delta.warnings_delta;
+
+    std::ostringstream summary;
+    summary << "scenario_name=" << delta.scenario_name
+            << ",present_in_baseline=" << (delta.present_in_baseline ? 1 : 0)
+            << ",present_in_current=" << (delta.present_in_current ? 1 : 0)
+            << ",approval_flipped=" << (delta.approval_flipped ? 1 : 0)
+            << ",score_delta=" << delta.score_delta
+            << ",blockers_delta=" << delta.blockers_delta
+            << ",warnings_delta=" << delta.warnings_delta;
+    delta.summary = summary.str();
+    deltas.push_back(std::move(delta));
+  }
+
+  std::sort(
+      deltas.begin(),
+      deltas.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationDiffEntry& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationDiffEntry& rhs) {
+        const int lhs_severity = std::abs(lhs.score_delta) * 3 + std::abs(lhs.blockers_delta) * 120 +
+                                 std::abs(lhs.warnings_delta) * 80 +
+                                 (lhs.approval_flipped ? 600 : 0) +
+                                 ((lhs.present_in_baseline != lhs.present_in_current) ? 300 : 0);
+        const int rhs_severity = std::abs(rhs.score_delta) * 3 + std::abs(rhs.blockers_delta) * 120 +
+                                 std::abs(rhs.warnings_delta) * 80 +
+                                 (rhs.approval_flipped ? 600 : 0) +
+                                 ((rhs.present_in_baseline != rhs.present_in_current) ? 300 : 0);
+        if (lhs_severity != rhs_severity) {
+          return lhs_severity > rhs_severity;
+        }
+        return lhs.scenario_name < rhs.scenario_name;
+      });
+  const int limit = (max_deltas <= 0)
+                        ? static_cast<int>(deltas.size())
+                        : std::max(1, std::min(max_deltas, static_cast<int>(deltas.size())));
+  if (static_cast<int>(deltas.size()) > limit) {
+    deltas.resize(static_cast<size_t>(limit));
+  }
+  report.top_deltas = std::move(deltas);
+
+  std::ostringstream summary;
+  summary << "baseline_name=" << report.baseline_name
+          << ",current_name=" << report.current_name
+          << ",scenarios_added=" << report.scenarios_added
+          << ",scenarios_removed=" << report.scenarios_removed
+          << ",approval_flips=" << report.approval_flips
+          << ",score_delta_total=" << report.score_delta_total
+          << ",blockers_delta_total=" << report.blockers_delta_total
+          << ",warnings_delta_total=" << report.warnings_delta_total;
+  report.summary = summary.str();
+
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationAssemblySimulationCompareReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationCompareReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"baseline_name\":\"" << EscapeJson(report.baseline_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"current_name\":\"" << EscapeJson(report.current_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_added\":" << report.scenarios_added << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_removed\":" << report.scenarios_removed << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_flips\":" << report.approval_flips << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score_delta_total\":" << report.score_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blockers_delta_total\":" << report.blockers_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"warnings_delta_total\":" << report.warnings_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"top_deltas\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.top_deltas.size(); ++i) {
+    const auto& delta = report.top_deltas[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"scenario_name\":\"" << EscapeJson(delta.scenario_name) << "\""
+       << ",\"present_in_baseline\":" << (delta.present_in_baseline ? "true" : "false")
+       << ",\"present_in_current\":" << (delta.present_in_current ? "true" : "false")
+       << ",\"approval_flipped\":" << (delta.approval_flipped ? "true" : "false")
+       << ",\"score_delta\":" << delta.score_delta
+       << ",\"blockers_delta\":" << delta.blockers_delta
+       << ",\"warnings_delta\":" << delta.warnings_delta
+       << ",\"summary\":\"" << EscapeJson(delta.summary) << "\"}";
+    if (i + 1 < report.top_deltas.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationAssemblySimulationConsensusReport(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport& simulation,
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationConsensusReport* out_report) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationConsensusReport report;
+  report.scenarios_evaluated = std::max(
+      simulation.scenarios_evaluated, static_cast<int>(simulation.points.size()));
+  int score_sum = 0;
+  bool first = true;
+  for (const auto& point : simulation.points) {
+    if (point.decision.approved) {
+      ++report.approvals;
+    } else {
+      ++report.blocks;
+    }
+    score_sum += point.decision.score;
+    if (first) {
+      report.best_score = point.decision.score;
+      report.worst_score = point.decision.score;
+      first = false;
+    } else {
+      report.best_score = std::max(report.best_score, point.decision.score);
+      report.worst_score = std::min(report.worst_score, point.decision.score);
+    }
+  }
+  if (!simulation.points.empty()) {
+    report.average_score = score_sum / static_cast<int>(simulation.points.size());
+    report.approval_rate_bps =
+        (report.approvals * 10000) / static_cast<int>(simulation.points.size());
+  }
+  report.score_spread = std::max(0, report.best_score - report.worst_score);
+  report.stable = !simulation.points.empty() && report.score_spread <= 220 &&
+                  report.approval_rate_bps >= 4000 && report.approval_rate_bps <= 9500;
+
+  std::ostringstream summary;
+  summary << "scenarios_evaluated=" << report.scenarios_evaluated
+          << ",approvals=" << report.approvals
+          << ",blocks=" << report.blocks
+          << ",approval_rate_bps=" << report.approval_rate_bps
+          << ",best_score=" << report.best_score
+          << ",worst_score=" << report.worst_score
+          << ",score_spread=" << report.score_spread
+          << ",average_score=" << report.average_score
+          << ",stable=" << (report.stable ? 1 : 0);
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationAssemblySimulationConsensusReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationConsensusReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_evaluated\":" << report.scenarios_evaluated << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approvals\":" << report.approvals << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocks\":" << report.blocks << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_rate_bps\":" << report.approval_rate_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"best_score\":" << report.best_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"worst_score\":" << report.worst_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score_spread\":" << report.score_spread << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_score\":" << report.average_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"stable\":" << (report.stable ? "true" : "false") << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+
+
+
+
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationDirectorateBoard(
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket>& packets,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard* out_ledger,
+    int max_seats) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard ledger;
+  ledger.packets_considered = static_cast<int>(packets.size());
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateSeat> seats;
+  seats.reserve(packets.size());
+  for (size_t i = 0; i < packets.size(); ++i) {
+    const auto& packet = packets[i];
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateSeat seat;
+    seat.seat_id = static_cast<int>(i);
+    seat.packet_name = packet.packet_name.empty() ? ("packet_" + std::to_string(i)) : packet.packet_name;
+    seat.approved = packet.decision.approved;
+    seat.decision_score = std::max(0, packet.decision.score);
+    seat.seats_selected = std::max(0, packet.board.seats_selected);
+    seat.blocked_packets = std::max(0, packet.board.blocked_packets);
+    seat.blocking_actions = std::max(0, packet.action_plan.blocking_actions);
+    seat.average_risk_score = std::max(0, packet.board.average_risk_score);
+    seat.average_confidence_bps = std::clamp(packet.board.average_confidence_bps, 0, 10000);
+    const std::string trend =
+        (seat.blocked_packets <= 0 && seat.average_risk_score <= 240 &&
+         seat.blocking_actions <= 0 && seat.average_confidence_bps >= 8500)
+            ? "improved"
+            : ((seat.blocked_packets > 0 || seat.average_risk_score > 380 ||
+                seat.blocking_actions > 2 || seat.average_confidence_bps < 6500)
+                   ? "degraded"
+                   : "stable");
+    seat.trend = trend;
+    std::ostringstream summary;
+    summary << "packet_name=" << seat.packet_name
+            << ",approved=" << (seat.approved ? 1 : 0)
+            << ",decision_score=" << seat.decision_score
+            << ",seats_selected=" << seat.seats_selected
+            << ",blocked_packets=" << seat.blocked_packets
+            << ",blocking_actions=" << seat.blocking_actions
+            << ",average_risk_score=" << seat.average_risk_score
+            << ",average_confidence_bps=" << seat.average_confidence_bps
+            << ",trend=" << seat.trend;
+    seat.summary = summary.str();
+    seats.push_back(std::move(seat));
+  }
+
+  std::sort(
+      seats.begin(),
+      seats.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSeat& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSeat& rhs) {
+        if (lhs.approved != rhs.approved) {
+          return !lhs.approved && rhs.approved;
+        }
+        if (lhs.average_risk_score != rhs.average_risk_score) {
+          return lhs.average_risk_score > rhs.average_risk_score;
+        }
+        if (lhs.blocking_actions != rhs.blocking_actions) {
+          return lhs.blocking_actions > rhs.blocking_actions;
+        }
+        if (lhs.average_confidence_bps != rhs.average_confidence_bps) {
+          return lhs.average_confidence_bps < rhs.average_confidence_bps;
+        }
+        if (lhs.decision_score != rhs.decision_score) {
+          return lhs.decision_score < rhs.decision_score;
+        }
+        return lhs.packet_name < rhs.packet_name;
+      });
+
+  const int limit = (max_seats <= 0)
+                        ? static_cast<int>(seats.size())
+                        : std::max(1, std::min(max_seats, static_cast<int>(seats.size())));
+  if (static_cast<int>(seats.size()) > limit) {
+    seats.resize(static_cast<size_t>(limit));
+  }
+
+  int risk_sum = 0;
+  int score_sum = 0;
+  int blocking_sum = 0;
+  int confidence_sum = 0;
+  for (size_t i = 0; i < seats.size(); ++i) {
+    auto& seat = seats[i];
+    seat.priority_rank = static_cast<int>(i + 1);
+    risk_sum += seat.average_risk_score;
+    score_sum += seat.decision_score;
+    blocking_sum += seat.blocking_actions;
+    confidence_sum += seat.average_confidence_bps;
+    if (seat.approved) {
+      ++ledger.approved_packets;
+    } else {
+      ++ledger.blocked_packets;
+    }
+  }
+
+  ledger.seats = std::move(seats);
+  ledger.seats_selected = static_cast<int>(ledger.seats.size());
+  if (ledger.seats_selected > 0) {
+    ledger.average_risk_score = risk_sum / ledger.seats_selected;
+    ledger.average_decision_score = score_sum / ledger.seats_selected;
+    ledger.average_confidence_bps = confidence_sum / ledger.seats_selected;
+  }
+  ledger.total_blocking_actions = blocking_sum;
+
+  std::ostringstream summary;
+  summary << "packets_considered=" << ledger.packets_considered
+          << ",seats_selected=" << ledger.seats_selected
+          << ",approved_packets=" << ledger.approved_packets
+          << ",blocked_packets=" << ledger.blocked_packets
+          << ",average_risk_score=" << ledger.average_risk_score
+          << ",average_decision_score=" << ledger.average_decision_score
+          << ",total_blocking_actions=" << ledger.total_blocking_actions
+          << ",average_confidence_bps=" << ledger.average_confidence_bps;
+  ledger.summary = summary.str();
+
+  *out_ledger = std::move(ledger);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationDirectorateBoardJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& ledger,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_considered\":" << ledger.packets_considered << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats_selected\":" << ledger.seats_selected << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved_packets\":" << ledger.approved_packets << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocked_packets\":" << ledger.blocked_packets << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_risk_score\":" << ledger.average_risk_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_decision_score\":" << ledger.average_decision_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"total_blocking_actions\":" << ledger.total_blocking_actions << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_confidence_bps\":" << ledger.average_confidence_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < ledger.seats.size(); ++i) {
+    const auto& seat = ledger.seats[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"seat_id\":" << seat.seat_id
+       << ",\"packet_name\":\"" << EscapeJson(seat.packet_name) << "\""
+       << ",\"approved\":" << (seat.approved ? "true" : "false")
+       << ",\"decision_score\":" << seat.decision_score
+       << ",\"seats_selected\":" << seat.seats_selected
+       << ",\"blocked_packets\":" << seat.blocked_packets
+       << ",\"blocking_actions\":" << seat.blocking_actions
+       << ",\"average_risk_score\":" << seat.average_risk_score
+       << ",\"average_confidence_bps\":" << seat.average_confidence_bps
+       << ",\"trend\":\"" << EscapeJson(seat.trend) << "\""
+       << ",\"priority_rank\":" << seat.priority_rank
+       << ",\"summary\":\"" << EscapeJson(seat.summary) << "\"}";
+    if (i + 1 < ledger.seats.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(ledger.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationDirectorateBoard(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& ledger,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationDirectorateBoardHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "ledger.packets_considered", ledger.packets_considered);
+  AppendIntField(&payload, "ledger.seats_selected", ledger.seats_selected);
+  AppendIntField(&payload, "ledger.approved_packets", ledger.approved_packets);
+  AppendIntField(&payload, "ledger.blocked_packets", ledger.blocked_packets);
+  AppendIntField(&payload, "ledger.average_risk_score", ledger.average_risk_score);
+  AppendIntField(&payload, "ledger.average_decision_score", ledger.average_decision_score);
+  AppendIntField(&payload, "ledger.total_blocking_actions", ledger.total_blocking_actions);
+  AppendIntField(&payload, "ledger.average_confidence_bps", ledger.average_confidence_bps);
+  AppendIntField(&payload, "ledger.seats.count", static_cast<int>(ledger.seats.size()));
+  for (size_t i = 0; i < ledger.seats.size(); ++i) {
+    const auto& seat = ledger.seats[i];
+    const std::string prefix = "ledger.seats." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".seat_id", seat.seat_id);
+    AppendField(&payload, prefix + ".packet_name", seat.packet_name);
+    AppendBoolField(&payload, prefix + ".approved", seat.approved);
+    AppendIntField(&payload, prefix + ".decision_score", seat.decision_score);
+    AppendIntField(&payload, prefix + ".seats_selected", seat.seats_selected);
+    AppendIntField(&payload, prefix + ".blocked_packets", seat.blocked_packets);
+    AppendIntField(&payload, prefix + ".blocking_actions", seat.blocking_actions);
+    AppendIntField(&payload, prefix + ".average_risk_score", seat.average_risk_score);
+    AppendIntField(&payload, prefix + ".average_confidence_bps", seat.average_confidence_bps);
+    AppendField(&payload, prefix + ".trend", seat.trend);
+    AppendIntField(&payload, prefix + ".priority_rank", seat.priority_rank);
+    AppendField(&payload, prefix + ".summary", seat.summary);
+  }
+  AppendField(&payload, "ledger.summary", ledger.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationDirectorateBoard(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoardValidationReport* out_report) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationDirectorateBoardHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoardValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard ledger;
+  ledger.packets_considered = ClampNonNegative(GetIntOrDefault(fields, "ledger.packets_considered", 0));
+  ledger.seats_selected = ClampNonNegative(GetIntOrDefault(fields, "ledger.seats_selected", 0));
+  ledger.approved_packets = ClampNonNegative(GetIntOrDefault(fields, "ledger.approved_packets", 0));
+  ledger.blocked_packets = ClampNonNegative(GetIntOrDefault(fields, "ledger.blocked_packets", 0));
+  ledger.average_risk_score = ClampNonNegative(GetIntOrDefault(fields, "ledger.average_risk_score", 0));
+  ledger.average_decision_score =
+      ClampNonNegative(GetIntOrDefault(fields, "ledger.average_decision_score", 0));
+  ledger.total_blocking_actions =
+      ClampNonNegative(GetIntOrDefault(fields, "ledger.total_blocking_actions", 0));
+  ledger.average_confidence_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.average_confidence_bps", 0), 0, 10000);
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "ledger.seats.count", 0));
+  ledger.seats.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "ledger.seats." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateSeat seat;
+    seat.seat_id = GetIntOrDefault(fields, prefix + ".seat_id", i);
+    seat.packet_name = GetStringOrDefault(fields, prefix + ".packet_name", "packet_" + std::to_string(i));
+    seat.approved = GetBoolOrDefault(fields, prefix + ".approved", false);
+    seat.decision_score = ClampNonNegative(GetIntOrDefault(fields, prefix + ".decision_score", 0));
+    seat.seats_selected = ClampNonNegative(GetIntOrDefault(
+        fields, prefix + ".seats_selected", GetIntOrDefault(fields, prefix + ".members_selected", 0)));
+    seat.blocked_packets = ClampNonNegative(GetIntOrDefault(
+        fields, prefix + ".blocked_packets", GetIntOrDefault(fields, prefix + ".blocked_bundles", 0)));
+    seat.blocking_actions = ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocking_actions", 0));
+    seat.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    seat.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    seat.trend = GetStringOrDefault(fields, prefix + ".trend", "stable");
+    seat.priority_rank = ClampNonNegative(GetIntOrDefault(fields, prefix + ".priority_rank", i + 1));
+    seat.summary = GetStringOrDefault(fields, prefix + ".summary");
+    ledger.seats.push_back(std::move(seat));
+  }
+  ledger.summary = GetStringOrDefault(fields, "ledger.summary");
+  if (ledger.seats_selected != static_cast<int>(ledger.seats.size())) {
+    ledger.seats_selected = static_cast<int>(ledger.seats.size());
+    ++report.fixed_fields;
+  }
+  if (ledger.summary.empty()) {
+    std::ostringstream summary;
+    summary << "packets_considered=" << ledger.packets_considered
+            << ",seats_selected=" << ledger.seats_selected
+            << ",approved_packets=" << ledger.approved_packets
+            << ",blocked_packets=" << ledger.blocked_packets
+            << ",average_risk_score=" << ledger.average_risk_score
+            << ",average_decision_score=" << ledger.average_decision_score
+            << ",total_blocking_actions=" << ledger.total_blocking_actions
+            << ",average_confidence_bps=" << ledger.average_confidence_bps;
+    ledger.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_ledger = std::move(ledger);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationDirectorateBoardToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& ledger,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationDirectorateBoard(ledger, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationDirectorateBoardFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoardValidationReport* out_report) const {
+  if (path.empty() || out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationDirectorateBoard(ss.str(), out_ledger, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationDirectorateCompareReport(
+    const std::string& baseline_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& baseline,
+    const std::string& current_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& current,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateCompareReport* out_report,
+    int max_deltas) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateCompareReport report;
+  report.baseline_name = baseline_name.empty() ? "baseline" : baseline_name;
+  report.current_name = current_name.empty() ? "current" : current_name;
+
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationDirectorateSeat> baseline_map;
+  for (const auto& seat : baseline.seats) {
+    if (!seat.packet_name.empty()) {
+      baseline_map.emplace(seat.packet_name, seat);
+    }
+  }
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationDirectorateSeat> current_map;
+  for (const auto& seat : current.seats) {
+    if (!seat.packet_name.empty()) {
+      current_map.emplace(seat.packet_name, seat);
+    }
+  }
+
+  std::set<std::string> names;
+  for (const auto& it : baseline_map) {
+    names.insert(it.first);
+  }
+  for (const auto& it : current_map) {
+    names.insert(it.first);
+  }
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateDiffEntry> deltas;
+  deltas.reserve(names.size());
+  for (const std::string& name : names) {
+    const auto baseline_it = baseline_map.find(name);
+    const auto current_it = current_map.find(name);
+    const bool in_baseline = baseline_it != baseline_map.end();
+    const bool in_current = current_it != current_map.end();
+
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateDiffEntry delta;
+    delta.packet_name = name;
+    delta.present_in_baseline = in_baseline;
+    delta.present_in_current = in_current;
+    if (!in_baseline && in_current) {
+      ++report.packets_added;
+    }
+    if (in_baseline && !in_current) {
+      ++report.packets_removed;
+    }
+
+    const bool baseline_approved = in_baseline ? baseline_it->second.approved : false;
+    const bool current_approved = in_current ? current_it->second.approved : false;
+    delta.approval_flipped = in_baseline && in_current && (baseline_approved != current_approved);
+    if (delta.approval_flipped) {
+      ++report.approval_flips;
+    }
+
+    const int baseline_decision = in_baseline ? baseline_it->second.decision_score : 0;
+    const int current_decision = in_current ? current_it->second.decision_score : 0;
+    const int baseline_risk = in_baseline ? baseline_it->second.average_risk_score : 0;
+    const int current_risk = in_current ? current_it->second.average_risk_score : 0;
+    const int baseline_blocking = in_baseline ? baseline_it->second.blocking_actions : 0;
+    const int current_blocking = in_current ? current_it->second.blocking_actions : 0;
+    const int baseline_confidence = in_baseline ? baseline_it->second.average_confidence_bps : 0;
+    const int current_confidence = in_current ? current_it->second.average_confidence_bps : 0;
+
+    delta.decision_score_delta = current_decision - baseline_decision;
+    delta.risk_score_delta = current_risk - baseline_risk;
+    delta.blocking_actions_delta = current_blocking - baseline_blocking;
+    delta.confidence_delta_bps = current_confidence - baseline_confidence;
+    report.risk_delta_total += delta.risk_score_delta;
+    report.blocking_actions_delta_total += delta.blocking_actions_delta;
+    report.confidence_delta_total_bps += delta.confidence_delta_bps;
+
+    if (!in_baseline && in_current) {
+      delta.trend = "added";
+    } else if (in_baseline && !in_current) {
+      delta.trend = "removed";
+    } else if (delta.approval_flipped || delta.risk_score_delta > 0 ||
+               delta.blocking_actions_delta > 0 || delta.confidence_delta_bps < 0) {
+      delta.trend = "regressed";
+    } else if (delta.risk_score_delta < 0 && delta.blocking_actions_delta <= 0 &&
+               delta.confidence_delta_bps >= 0) {
+      delta.trend = "improved";
+    } else {
+      delta.trend = "stable";
+    }
+    std::ostringstream summary;
+    summary << "packet_name=" << delta.packet_name
+            << ",present_in_baseline=" << (delta.present_in_baseline ? 1 : 0)
+            << ",present_in_current=" << (delta.present_in_current ? 1 : 0)
+            << ",approval_flipped=" << (delta.approval_flipped ? 1 : 0)
+            << ",decision_score_delta=" << delta.decision_score_delta
+            << ",risk_score_delta=" << delta.risk_score_delta
+            << ",blocking_actions_delta=" << delta.blocking_actions_delta
+            << ",confidence_delta_bps=" << delta.confidence_delta_bps
+            << ",trend=" << delta.trend;
+    delta.summary = summary.str();
+    deltas.push_back(std::move(delta));
+  }
+
+  std::sort(
+      deltas.begin(),
+      deltas.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationDirectorateDiffEntry& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationDirectorateDiffEntry& rhs) {
+        const int lhs_severity = std::abs(lhs.risk_score_delta) * 3 +
+                                 std::abs(lhs.blocking_actions_delta) * 2 +
+                                 std::abs(lhs.decision_score_delta) +
+                                 std::abs(lhs.confidence_delta_bps) / 100;
+        const int rhs_severity = std::abs(rhs.risk_score_delta) * 3 +
+                                 std::abs(rhs.blocking_actions_delta) * 2 +
+                                 std::abs(rhs.decision_score_delta) +
+                                 std::abs(rhs.confidence_delta_bps) / 100;
+        if (lhs_severity != rhs_severity) {
+          return lhs_severity > rhs_severity;
+        }
+        return lhs.packet_name < rhs.packet_name;
+      });
+
+  const int limit = (max_deltas <= 0)
+                        ? static_cast<int>(deltas.size())
+                        : std::max(1, std::min(max_deltas, static_cast<int>(deltas.size())));
+  if (static_cast<int>(deltas.size()) > limit) {
+    deltas.resize(static_cast<size_t>(limit));
+  }
+  report.top_deltas = std::move(deltas);
+
+  std::ostringstream summary;
+  summary << "baseline_name=" << report.baseline_name
+          << ",current_name=" << report.current_name
+          << ",packets_added=" << report.packets_added
+          << ",packets_removed=" << report.packets_removed
+          << ",approval_flips=" << report.approval_flips
+          << ",risk_delta_total=" << report.risk_delta_total
+          << ",blocking_actions_delta_total=" << report.blocking_actions_delta_total
+          << ",confidence_delta_total_bps=" << report.confidence_delta_total_bps;
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationDirectorateCompareReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateCompareReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"baseline_name\":\"" << EscapeJson(report.baseline_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"current_name\":\"" << EscapeJson(report.current_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_added\":" << report.packets_added << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_removed\":" << report.packets_removed << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_flips\":" << report.approval_flips << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_delta_total\":" << report.risk_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocking_actions_delta_total\":" << report.blocking_actions_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_delta_total_bps\":" << report.confidence_delta_total_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"top_deltas\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.top_deltas.size(); ++i) {
+    const auto& delta = report.top_deltas[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"packet_name\":\"" << EscapeJson(delta.packet_name) << "\""
+       << ",\"present_in_baseline\":" << (delta.present_in_baseline ? "true" : "false")
+       << ",\"present_in_current\":" << (delta.present_in_current ? "true" : "false")
+       << ",\"approval_flipped\":" << (delta.approval_flipped ? "true" : "false")
+       << ",\"decision_score_delta\":" << delta.decision_score_delta
+       << ",\"risk_score_delta\":" << delta.risk_score_delta
+       << ",\"blocking_actions_delta\":" << delta.blocking_actions_delta
+       << ",\"confidence_delta_bps\":" << delta.confidence_delta_bps
+       << ",\"trend\":\"" << EscapeJson(delta.trend) << "\""
+       << ",\"summary\":\"" << EscapeJson(delta.summary) << "\"}";
+    if (i + 1 < report.top_deltas.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::EvaluateReplayArchiveGovernanceFederationDirectoratePolicy(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& ledger,
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateCompareReport* compare_report,
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectoratePolicy& policy,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision* out_decision) const {
+  if (out_decision == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision decision;
+  const int seats = std::max(0, ledger.seats_selected);
+  const int approval_rate_bps =
+      (seats > 0) ? ((std::max(0, ledger.approved_packets) * 10000) / seats) : 0;
+
+  if (ledger.blocked_packets > policy.max_blocked_packets) {
+    decision.blockers.push_back("blocked_packets_exceeded");
+  }
+  if (ledger.average_risk_score > policy.max_average_risk_score) {
+    decision.blockers.push_back("average_risk_exceeded");
+  }
+  if (approval_rate_bps < policy.min_approval_rate_bps) {
+    decision.blockers.push_back("approval_rate_below_minimum");
+  }
+  if (ledger.total_blocking_actions > policy.max_total_blocking_actions) {
+    decision.blockers.push_back("blocking_actions_exceeded");
+  }
+  if (ledger.average_confidence_bps < policy.min_average_confidence_bps) {
+    decision.blockers.push_back("average_confidence_below_minimum");
+  }
+
+  if (compare_report != nullptr) {
+    if (compare_report->packets_added > 0) {
+      decision.warnings.push_back("new_directorate_packets_added");
+    }
+    if (compare_report->approval_flips > 0) {
+      decision.warnings.push_back("directorate_approval_flips_detected");
+    }
+    if (compare_report->risk_delta_total > 0) {
+      decision.warnings.push_back("risk_regression_detected");
+    }
+    if (compare_report->confidence_delta_total_bps < 0) {
+      decision.warnings.push_back("confidence_regression_detected");
+    }
+    const bool regressive =
+        compare_report->risk_delta_total > 0 || compare_report->blocking_actions_delta_total > 0 ||
+        compare_report->confidence_delta_total_bps < 0;
+    if (policy.block_on_regressive_trend && regressive) {
+      decision.blockers.push_back("regressive_directorate_trend");
+    }
+  }
+
+  int score = 1000;
+  score -= std::min(460, std::max(0, ledger.blocked_packets - policy.max_blocked_packets) * 180);
+  score -= std::min(300, std::max(0, ledger.average_risk_score - policy.max_average_risk_score) / 2);
+  score -= std::min(220, std::max(0, policy.min_approval_rate_bps - approval_rate_bps) / 20);
+  score -= std::min(
+      180, std::max(0, ledger.total_blocking_actions - policy.max_total_blocking_actions) * 30);
+  score -= std::min(
+      220, std::max(0, policy.min_average_confidence_bps - ledger.average_confidence_bps) / 15);
+  if (compare_report != nullptr) {
+    score -= std::min(100, std::max(0, compare_report->risk_delta_total));
+    score -= std::min(100, std::max(0, -compare_report->confidence_delta_total_bps) / 50);
+  }
+  score = std::max(0, score);
+
+  decision.approved = decision.blockers.empty();
+  decision.score = score;
+  decision.decision = decision.approved ? "approve" : "block";
+  std::ostringstream summary;
+  summary << "approved=" << (decision.approved ? 1 : 0)
+          << ",score=" << decision.score
+          << ",approval_rate_bps=" << approval_rate_bps
+          << ",blocked_packets=" << ledger.blocked_packets
+          << ",average_risk_score=" << ledger.average_risk_score
+          << ",average_confidence_bps=" << ledger.average_confidence_bps
+          << ",blockers=" << decision.blockers.size()
+          << ",warnings=" << decision.warnings.size();
+  decision.summary = summary.str();
+  *out_decision = std::move(decision);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationDirectorateDecisionJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision& decision,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved\":" << (decision.approved ? "true" : "false") << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score\":" << decision.score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"decision\":\"" << EscapeJson(decision.decision) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blockers\":[";
+  for (size_t i = 0; i < decision.blockers.size(); ++i) {
+    ss << "\"" << EscapeJson(decision.blockers[i]) << "\"";
+    if (i + 1 < decision.blockers.size()) {
+      ss << ",";
+    }
+  }
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"warnings\":[";
+  for (size_t i = 0; i < decision.warnings.size(); ++i) {
+    ss << "\"" << EscapeJson(decision.warnings[i]) << "\"";
+    if (i + 1 < decision.warnings.size()) {
+      ss << ",";
+    }
+  }
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(decision.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationDirectorateActionPlan(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& ledger,
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision& decision,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan* out_plan,
+    int max_actions) const {
+  if (out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan plan;
+  plan.seats_considered = std::max(0, ledger.seats_selected);
+
+  const int limit = (max_actions <= 0) ? 0 : max_actions;
+  auto add_item = [&](const std::string& packet_name,
+                      const std::string& action,
+                      const std::string& owner,
+                      const std::string& priority,
+                      bool blocking) {
+    if (limit > 0 && static_cast<int>(plan.items.size()) >= limit) {
+      return;
+    }
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionItem item;
+    item.item_id = static_cast<int>(plan.items.size());
+    item.packet_name = packet_name;
+    item.action = action;
+    item.owner = owner;
+    item.priority = priority;
+    item.blocking = blocking;
+    std::ostringstream summary;
+    summary << "packet_name=" << item.packet_name
+            << ",action=" << item.action
+            << ",owner=" << item.owner
+            << ",priority=" << item.priority
+            << ",blocking=" << (item.blocking ? 1 : 0);
+    item.summary = summary.str();
+    plan.items.push_back(std::move(item));
+  };
+
+  for (const auto& seat : ledger.seats) {
+    if (!seat.approved) {
+      add_item(seat.packet_name, "escalate_packet_gate", "directorate_ops", "P0", true);
+    }
+    if (seat.blocked_packets > 0) {
+      add_item(seat.packet_name, "clear_blocked_packets", "federation_ops", "P0", true);
+    }
+    if (seat.average_risk_score > 360) {
+      add_item(seat.packet_name, "reduce_packet_risk", "risk_team", "P1", false);
+    }
+    if (seat.average_confidence_bps < 7600) {
+      const bool blocking = seat.average_confidence_bps < 6200;
+      add_item(
+          seat.packet_name, "raise_packet_confidence", "quality_team", blocking ? "P0" : "P1",
+          blocking);
+    }
+    if (limit > 0 && static_cast<int>(plan.items.size()) >= limit) {
+      break;
+    }
+  }
+
+  if (plan.items.empty() && decision.approved) {
+    add_item("directorate", "monitor_directorate_health", "release_ops", "P2", false);
+  }
+
+  plan.actions_selected = static_cast<int>(plan.items.size());
+  for (const auto& item : plan.items) {
+    if (item.blocking) {
+      ++plan.blocking_actions;
+    }
+  }
+  std::ostringstream summary;
+  summary << "seats_considered=" << plan.seats_considered
+          << ",actions_selected=" << plan.actions_selected
+          << ",blocking_actions=" << plan.blocking_actions;
+  plan.summary = summary.str();
+  *out_plan = std::move(plan);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationDirectorateActionPlanJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan& plan,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats_considered\":" << plan.seats_considered << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"actions_selected\":" << plan.actions_selected << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocking_actions\":" << plan.blocking_actions << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"items\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < plan.items.size(); ++i) {
+    const auto& item = plan.items[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"item_id\":" << item.item_id
+       << ",\"packet_name\":\"" << EscapeJson(item.packet_name) << "\""
+       << ",\"action\":\"" << EscapeJson(item.action) << "\""
+       << ",\"owner\":\"" << EscapeJson(item.owner) << "\""
+       << ",\"priority\":\"" << EscapeJson(item.priority) << "\""
+       << ",\"blocking\":" << (item.blocking ? "true" : "false")
+       << ",\"summary\":\"" << EscapeJson(item.summary) << "\"}";
+    if (i + 1 < plan.items.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(plan.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationDirectorateActionPlan(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan& plan,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationDirectorateActionPlanHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "plan.seats_considered", plan.seats_considered);
+  AppendIntField(&payload, "plan.actions_selected", plan.actions_selected);
+  AppendIntField(&payload, "plan.blocking_actions", plan.blocking_actions);
+  AppendIntField(&payload, "plan.items.count", static_cast<int>(plan.items.size()));
+  for (size_t i = 0; i < plan.items.size(); ++i) {
+    const auto& item = plan.items[i];
+    const std::string prefix = "plan.items." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".item_id", item.item_id);
+    AppendField(&payload, prefix + ".packet_name", item.packet_name);
+    AppendField(&payload, prefix + ".action", item.action);
+    AppendField(&payload, prefix + ".owner", item.owner);
+    AppendField(&payload, prefix + ".priority", item.priority);
+    AppendBoolField(&payload, prefix + ".blocking", item.blocking);
+    AppendField(&payload, prefix + ".summary", item.summary);
+  }
+  AppendField(&payload, "plan.summary", plan.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationDirectorateActionPlan(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan* out_plan,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlanValidationReport* out_report) const {
+  if (out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationDirectorateActionPlanHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlanValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan plan;
+  plan.seats_considered = ClampNonNegative(GetIntOrDefault(fields, "plan.seats_considered", 0));
+  plan.actions_selected = ClampNonNegative(GetIntOrDefault(fields, "plan.actions_selected", 0));
+  plan.blocking_actions = ClampNonNegative(GetIntOrDefault(fields, "plan.blocking_actions", 0));
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "plan.items.count", 0));
+  plan.items.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "plan.items." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionItem item;
+    item.item_id = GetIntOrDefault(fields, prefix + ".item_id", i);
+    item.packet_name = GetStringOrDefault(fields, prefix + ".packet_name", "packet_" + std::to_string(i));
+    item.action = GetStringOrDefault(fields, prefix + ".action");
+    item.owner = GetStringOrDefault(fields, prefix + ".owner");
+    item.priority = GetStringOrDefault(fields, prefix + ".priority");
+    item.blocking = GetBoolOrDefault(fields, prefix + ".blocking", false);
+    item.summary = GetStringOrDefault(fields, prefix + ".summary");
+    plan.items.push_back(std::move(item));
+  }
+  plan.summary = GetStringOrDefault(fields, "plan.summary");
+  if (plan.actions_selected != static_cast<int>(plan.items.size())) {
+    plan.actions_selected = static_cast<int>(plan.items.size());
+    ++report.fixed_fields;
+  }
+  int blocking_actions = 0;
+  for (const auto& item : plan.items) {
+    if (item.blocking) {
+      ++blocking_actions;
+    }
+  }
+  if (plan.blocking_actions != blocking_actions) {
+    plan.blocking_actions = blocking_actions;
+    ++report.fixed_fields;
+  }
+  if (plan.summary.empty()) {
+    std::ostringstream summary;
+    summary << "seats_considered=" << plan.seats_considered
+            << ",actions_selected=" << plan.actions_selected
+            << ",blocking_actions=" << plan.blocking_actions;
+    plan.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_plan = std::move(plan);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationDirectorateActionPlanToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan& plan,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationDirectorateActionPlan(plan, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationDirectorateActionPlanFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan* out_plan,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlanValidationReport* out_report) const {
+  if (path.empty() || out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationDirectorateActionPlan(ss.str(), out_plan, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationDirectorateTimelineLedger(
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard>& snapshots,
+    const std::vector<std::string>* labels,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger* out_ledger,
+    int max_points) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger ledger;
+  ledger.snapshots = static_cast<int>(snapshots.size());
+  const int limit = (max_points <= 0)
+                        ? static_cast<int>(snapshots.size())
+                        : std::max(1, std::min(max_points, static_cast<int>(snapshots.size())));
+  const int start = std::max(0, static_cast<int>(snapshots.size()) - limit);
+  ledger.points.reserve(static_cast<size_t>(limit));
+  bool first_point = true;
+  for (int i = start; i < static_cast<int>(snapshots.size()); ++i) {
+    const auto& snapshot = snapshots[static_cast<size_t>(i)];
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelinePoint point;
+    point.index = i - start;
+    point.label = (labels != nullptr && static_cast<size_t>(i) < labels->size() && !(*labels)[i].empty())
+                      ? (*labels)[i]
+                      : ("snapshot_" + std::to_string(i));
+    point.approved_packets = std::max(0, snapshot.approved_packets);
+    point.blocked_packets = std::max(0, snapshot.blocked_packets);
+    point.average_risk_score = std::max(0, snapshot.average_risk_score);
+    point.average_decision_score = std::max(0, snapshot.average_decision_score);
+    point.average_confidence_bps = std::clamp(snapshot.average_confidence_bps, 0, 10000);
+    std::ostringstream summary;
+    summary << "label=" << point.label
+            << ",approved_packets=" << point.approved_packets
+            << ",blocked_packets=" << point.blocked_packets
+            << ",average_risk_score=" << point.average_risk_score
+            << ",average_decision_score=" << point.average_decision_score
+            << ",average_confidence_bps=" << point.average_confidence_bps;
+    point.summary = summary.str();
+    if (point.blocked_packets <= 0) {
+      ++ledger.approved_points;
+    } else {
+      ++ledger.blocked_points;
+    }
+    if (first_point) {
+      ledger.risk_floor = point.average_risk_score;
+      ledger.risk_ceiling = point.average_risk_score;
+      ledger.confidence_floor_bps = point.average_confidence_bps;
+      ledger.confidence_ceiling_bps = point.average_confidence_bps;
+      first_point = false;
+    } else {
+      ledger.risk_floor = std::min(ledger.risk_floor, point.average_risk_score);
+      ledger.risk_ceiling = std::max(ledger.risk_ceiling, point.average_risk_score);
+      ledger.confidence_floor_bps = std::min(ledger.confidence_floor_bps, point.average_confidence_bps);
+      ledger.confidence_ceiling_bps =
+          std::max(ledger.confidence_ceiling_bps, point.average_confidence_bps);
+    }
+    ledger.points.push_back(std::move(point));
+  }
+  ledger.points_exported = static_cast<int>(ledger.points.size());
+  if (ledger.points.empty()) {
+    ledger.risk_floor = 0;
+    ledger.risk_ceiling = 0;
+    ledger.confidence_floor_bps = 0;
+    ledger.confidence_ceiling_bps = 0;
+  }
+  std::ostringstream summary;
+  summary << "snapshots=" << ledger.snapshots
+          << ",points_exported=" << ledger.points_exported
+          << ",approved_points=" << ledger.approved_points
+          << ",blocked_points=" << ledger.blocked_points
+          << ",risk_floor=" << ledger.risk_floor
+          << ",risk_ceiling=" << ledger.risk_ceiling
+          << ",confidence_floor_bps=" << ledger.confidence_floor_bps
+          << ",confidence_ceiling_bps=" << ledger.confidence_ceiling_bps;
+  ledger.summary = summary.str();
+  *out_ledger = std::move(ledger);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationDirectorateTimelineLedgerJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger& ledger,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"snapshots\":" << ledger.snapshots << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points_exported\":" << ledger.points_exported << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved_points\":" << ledger.approved_points << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocked_points\":" << ledger.blocked_points << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_floor\":" << ledger.risk_floor << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_ceiling\":" << ledger.risk_ceiling << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_floor_bps\":" << ledger.confidence_floor_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_ceiling_bps\":" << ledger.confidence_ceiling_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < ledger.points.size(); ++i) {
+    const auto& point = ledger.points[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"index\":" << point.index
+       << ",\"label\":\"" << EscapeJson(point.label) << "\""
+       << ",\"approved_packets\":" << point.approved_packets
+       << ",\"blocked_packets\":" << point.blocked_packets
+       << ",\"average_risk_score\":" << point.average_risk_score
+       << ",\"average_decision_score\":" << point.average_decision_score
+       << ",\"average_confidence_bps\":" << point.average_confidence_bps
+       << ",\"summary\":\"" << EscapeJson(point.summary) << "\"}";
+    if (i + 1 < ledger.points.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(ledger.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationDirectorateTimelineLedger(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger& ledger,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationDirectorateTimelineHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "ledger.snapshots", ledger.snapshots);
+  AppendIntField(&payload, "ledger.points_exported", ledger.points_exported);
+  AppendIntField(&payload, "ledger.approved_points", ledger.approved_points);
+  AppendIntField(&payload, "ledger.blocked_points", ledger.blocked_points);
+  AppendIntField(&payload, "ledger.risk_floor", ledger.risk_floor);
+  AppendIntField(&payload, "ledger.risk_ceiling", ledger.risk_ceiling);
+  AppendIntField(&payload, "ledger.confidence_floor_bps", ledger.confidence_floor_bps);
+  AppendIntField(&payload, "ledger.confidence_ceiling_bps", ledger.confidence_ceiling_bps);
+  AppendIntField(&payload, "ledger.points.count", static_cast<int>(ledger.points.size()));
+  for (size_t i = 0; i < ledger.points.size(); ++i) {
+    const auto& point = ledger.points[i];
+    const std::string prefix = "ledger.points." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".index", point.index);
+    AppendField(&payload, prefix + ".label", point.label);
+    AppendIntField(&payload, prefix + ".approved_packets", point.approved_packets);
+    AppendIntField(&payload, prefix + ".blocked_packets", point.blocked_packets);
+    AppendIntField(&payload, prefix + ".average_risk_score", point.average_risk_score);
+    AppendIntField(&payload, prefix + ".average_decision_score", point.average_decision_score);
+    AppendIntField(&payload, prefix + ".average_confidence_bps", point.average_confidence_bps);
+    AppendField(&payload, prefix + ".summary", point.summary);
+  }
+  AppendField(&payload, "ledger.summary", ledger.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationDirectorateTimelineLedger(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineValidationReport* out_report) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationDirectorateTimelineHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger ledger;
+  ledger.snapshots = ClampNonNegative(GetIntOrDefault(fields, "ledger.snapshots", 0));
+  ledger.points_exported = ClampNonNegative(GetIntOrDefault(fields, "ledger.points_exported", 0));
+  ledger.approved_points = ClampNonNegative(GetIntOrDefault(fields, "ledger.approved_points", 0));
+  ledger.blocked_points = ClampNonNegative(GetIntOrDefault(fields, "ledger.blocked_points", 0));
+  ledger.risk_floor = ClampNonNegative(GetIntOrDefault(fields, "ledger.risk_floor", 0));
+  ledger.risk_ceiling = ClampNonNegative(GetIntOrDefault(fields, "ledger.risk_ceiling", 0));
+  ledger.confidence_floor_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.confidence_floor_bps", 0), 0, 10000);
+  ledger.confidence_ceiling_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.confidence_ceiling_bps", 0), 0, 10000);
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "ledger.points.count", 0));
+  ledger.points.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "ledger.points." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelinePoint point;
+    point.index = GetIntOrDefault(fields, prefix + ".index", i);
+    point.label = GetStringOrDefault(fields, prefix + ".label", "snapshot_" + std::to_string(i));
+    point.approved_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".approved_packets", 0));
+    point.blocked_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocked_packets", 0));
+    point.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    point.average_decision_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_decision_score", 0));
+    point.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    point.summary = GetStringOrDefault(fields, prefix + ".summary");
+    ledger.points.push_back(std::move(point));
+  }
+  ledger.summary = GetStringOrDefault(fields, "ledger.summary");
+  if (ledger.points_exported != static_cast<int>(ledger.points.size())) {
+    ledger.points_exported = static_cast<int>(ledger.points.size());
+    ++report.fixed_fields;
+  }
+  if (ledger.summary.empty()) {
+    std::ostringstream summary;
+    summary << "snapshots=" << ledger.snapshots
+            << ",points_exported=" << ledger.points_exported
+            << ",approved_points=" << ledger.approved_points
+            << ",blocked_points=" << ledger.blocked_points
+            << ",risk_floor=" << ledger.risk_floor
+            << ",risk_ceiling=" << ledger.risk_ceiling
+            << ",confidence_floor_bps=" << ledger.confidence_floor_bps
+            << ",confidence_ceiling_bps=" << ledger.confidence_ceiling_bps;
+    ledger.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_ledger = std::move(ledger);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationDirectorateTimelineLedgerToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger& ledger,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationDirectorateTimelineLedger(ledger, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationDirectorateTimelineLedgerFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineValidationReport* out_report) const {
+  if (path.empty() || out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationDirectorateTimelineLedger(
+      ss.str(), out_ledger, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationDirectoratePacket(
+    const std::string& packet_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& board,
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision& decision,
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan& action_plan,
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger& timeline,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket* out_packet) const {
+  if (out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket packet;
+  packet.packet_name = packet_name.empty() ? "federation_directorate_packet" : packet_name;
+  packet.board = board;
+  packet.decision = decision;
+  packet.action_plan = action_plan;
+  packet.timeline = timeline;
+  std::ostringstream digest;
+  digest << packet.packet_name << "|"
+         << packet.board.summary << "|"
+         << packet.decision.summary << "|"
+         << packet.action_plan.summary << "|"
+         << packet.timeline.summary;
+  const std::string digest_text = digest.str();
+  packet.checksum.algorithm = "fnv1a64";
+  packet.checksum.value = Fnv1a64(digest_text);
+  packet.checksum.bytes = static_cast<int>(digest_text.size());
+  std::ostringstream summary;
+  summary << "packet_name=" << packet.packet_name
+          << ",seats_selected=" << packet.board.seats_selected
+          << ",approved_packets=" << packet.board.approved_packets
+          << ",blocked_packets=" << packet.board.blocked_packets
+          << ",decision=" << packet.decision.decision
+          << ",actions_selected=" << packet.action_plan.actions_selected
+          << ",timeline_points=" << packet.timeline.points_exported
+          << ",checksum=" << packet.checksum.value;
+  packet.summary = summary.str();
+  *out_packet = std::move(packet);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationDirectoratePacketJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket& packet,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packet_name\":\"" << EscapeJson(packet.packet_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"board\":{"
+     << "\"seats_selected\":" << packet.board.seats_selected
+     << ",\"approved_packets\":" << packet.board.approved_packets
+     << ",\"blocked_packets\":" << packet.board.blocked_packets
+     << ",\"average_risk_score\":" << packet.board.average_risk_score
+     << ",\"average_decision_score\":" << packet.board.average_decision_score
+     << ",\"total_blocking_actions\":" << packet.board.total_blocking_actions
+     << ",\"average_confidence_bps\":" << packet.board.average_confidence_bps
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"decision\":{"
+     << "\"approved\":" << (packet.decision.approved ? "true" : "false")
+     << ",\"score\":" << packet.decision.score
+     << ",\"decision\":\"" << EscapeJson(packet.decision.decision) << "\""
+     << ",\"blockers\":" << packet.decision.blockers.size()
+     << ",\"warnings\":" << packet.decision.warnings.size()
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"action_plan\":{"
+     << "\"actions_selected\":" << packet.action_plan.actions_selected
+     << ",\"blocking_actions\":" << packet.action_plan.blocking_actions
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"timeline\":{"
+     << "\"points_exported\":" << packet.timeline.points_exported
+     << ",\"approved_points\":" << packet.timeline.approved_points
+     << ",\"blocked_points\":" << packet.timeline.blocked_points
+     << ",\"risk_floor\":" << packet.timeline.risk_floor
+     << ",\"risk_ceiling\":" << packet.timeline.risk_ceiling
+     << ",\"confidence_floor_bps\":" << packet.timeline.confidence_floor_bps
+     << ",\"confidence_ceiling_bps\":" << packet.timeline.confidence_ceiling_bps
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"checksum\":{"
+     << "\"algorithm\":\"" << EscapeJson(packet.checksum.algorithm) << "\""
+     << ",\"value\":\"" << packet.checksum.value << "\""
+     << ",\"bytes\":" << packet.checksum.bytes
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(packet.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationDirectoratePacket(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket& packet,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationDirectoratePacketHeader);
+  payload.push_back('\n');
+  AppendField(&payload, "packet.name", packet.packet_name);
+  AppendField(&payload, "packet.summary", packet.summary);
+  AppendIntField(&payload, "packet.board.seats_selected", packet.board.seats_selected);
+  AppendIntField(&payload, "packet.board.approved_packets", packet.board.approved_packets);
+  AppendIntField(&payload, "packet.board.blocked_packets", packet.board.blocked_packets);
+  AppendIntField(&payload, "packet.board.average_risk_score", packet.board.average_risk_score);
+  AppendIntField(
+      &payload, "packet.board.average_decision_score", packet.board.average_decision_score);
+  AppendIntField(
+      &payload, "packet.board.total_blocking_actions", packet.board.total_blocking_actions);
+  AppendIntField(
+      &payload, "packet.board.average_confidence_bps", packet.board.average_confidence_bps);
+  AppendField(&payload, "packet.board.summary", packet.board.summary);
+  AppendBoolField(&payload, "packet.decision.approved", packet.decision.approved);
+  AppendIntField(&payload, "packet.decision.score", packet.decision.score);
+  AppendField(&payload, "packet.decision.decision", packet.decision.decision);
+  AppendField(&payload, "packet.decision.summary", packet.decision.summary);
+  AppendIntField(
+      &payload, "packet.decision.blockers.count", static_cast<int>(packet.decision.blockers.size()));
+  for (size_t i = 0; i < packet.decision.blockers.size(); ++i) {
+    AppendField(
+        &payload, "packet.decision.blockers." + std::to_string(i), packet.decision.blockers[i]);
+  }
+  AppendIntField(
+      &payload, "packet.decision.warnings.count", static_cast<int>(packet.decision.warnings.size()));
+  for (size_t i = 0; i < packet.decision.warnings.size(); ++i) {
+    AppendField(
+        &payload, "packet.decision.warnings." + std::to_string(i), packet.decision.warnings[i]);
+  }
+  AppendIntField(&payload, "packet.action_plan.seats_considered", packet.action_plan.seats_considered);
+  AppendIntField(&payload, "packet.action_plan.actions_selected", packet.action_plan.actions_selected);
+  AppendIntField(&payload, "packet.action_plan.blocking_actions", packet.action_plan.blocking_actions);
+  AppendField(&payload, "packet.action_plan.summary", packet.action_plan.summary);
+  AppendIntField(&payload, "packet.timeline.snapshots", packet.timeline.snapshots);
+  AppendIntField(&payload, "packet.timeline.points_exported", packet.timeline.points_exported);
+  AppendIntField(&payload, "packet.timeline.approved_points", packet.timeline.approved_points);
+  AppendIntField(&payload, "packet.timeline.blocked_points", packet.timeline.blocked_points);
+  AppendIntField(&payload, "packet.timeline.risk_floor", packet.timeline.risk_floor);
+  AppendIntField(&payload, "packet.timeline.risk_ceiling", packet.timeline.risk_ceiling);
+  AppendIntField(
+      &payload, "packet.timeline.confidence_floor_bps", packet.timeline.confidence_floor_bps);
+  AppendIntField(
+      &payload, "packet.timeline.confidence_ceiling_bps", packet.timeline.confidence_ceiling_bps);
+  AppendField(&payload, "packet.timeline.summary", packet.timeline.summary);
+  AppendField(&payload, "packet.checksum.algorithm", packet.checksum.algorithm);
+  AppendField(&payload, "packet.checksum.value", std::to_string(packet.checksum.value));
+  AppendIntField(&payload, "packet.checksum.bytes", packet.checksum.bytes);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationDirectoratePacket(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket* out_packet,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacketValidationReport* out_report) const {
+  if (out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  bool used_legacy_header = false;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationDirectoratePacketHeader, &fields)) {
+    if (!ParseFieldMap(payload, kRuntimeGovernanceFederationAssemblyPacketHeader, &fields)) {
+      return preprocess::StatusCode::kInvalidArgument;
+    }
+    used_legacy_header = true;
+  }
+  auto parse_u64 = [](const std::string& text, uint64_t* out_value) {
+    if (out_value == nullptr) {
+      return false;
+    }
+    try {
+      size_t consumed = 0;
+      const unsigned long long parsed = std::stoull(text, &consumed, 10);
+      if (consumed != text.size() ||
+          parsed > static_cast<unsigned long long>(std::numeric_limits<uint64_t>::max())) {
+        return false;
+      }
+      *out_value = static_cast<uint64_t>(parsed);
+      return true;
+    } catch (...) {
+      return false;
+    }
+  };
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacketValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket packet;
+  packet.packet_name = GetStringOrDefault(fields, "packet.name", "federation_directorate_packet");
+  if (packet.packet_name.empty()) {
+    packet.packet_name = "federation_directorate_packet";
+    ++report.fixed_fields;
+  }
+  packet.summary = GetStringOrDefault(fields, "packet.summary");
+  packet.board.seats_selected = ClampNonNegative(GetIntOrDefault(
+      fields, "packet.board.seats_selected", GetIntOrDefault(fields, "packet.board.seats_selected", 0)));
+  packet.board.approved_packets = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.approved_packets",
+      GetIntOrDefault(fields, "packet.board.approved_packets", 0)));
+  packet.board.blocked_packets = ClampNonNegative(GetIntOrDefault(
+      fields, "packet.board.blocked_packets", GetIntOrDefault(fields, "packet.board.blocked_packets", 0)));
+  packet.board.average_risk_score = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.average_risk_score",
+      GetIntOrDefault(fields, "packet.board.average_risk_score", 0)));
+  packet.board.average_decision_score = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.average_decision_score",
+      GetIntOrDefault(fields, "packet.board.average_decision_score", 0)));
+  packet.board.total_blocking_actions = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.total_blocking_actions",
+      GetIntOrDefault(fields, "packet.board.total_blocking_actions", 0)));
+  packet.board.average_confidence_bps = std::clamp(
+      GetIntOrDefault(
+          fields,
+          "packet.board.average_confidence_bps",
+          GetIntOrDefault(fields, "packet.board.average_confidence_bps", 0)),
+      0,
+      10000);
+  packet.board.summary =
+      GetStringOrDefault(fields, "packet.board.summary", GetStringOrDefault(fields, "packet.board.summary"));
+  packet.decision.approved = GetBoolOrDefault(fields, "packet.decision.approved", false);
+  packet.decision.score = ClampNonNegative(GetIntOrDefault(fields, "packet.decision.score", 0));
+  packet.decision.decision = GetStringOrDefault(fields, "packet.decision.decision");
+  packet.decision.summary = GetStringOrDefault(fields, "packet.decision.summary");
+  const int blockers_count =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.decision.blockers.count", 0));
+  for (int i = 0; i < blockers_count; ++i) {
+    packet.decision.blockers.push_back(
+        GetStringOrDefault(fields, "packet.decision.blockers." + std::to_string(i)));
+  }
+  const int warnings_count =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.decision.warnings.count", 0));
+  for (int i = 0; i < warnings_count; ++i) {
+    packet.decision.warnings.push_back(
+        GetStringOrDefault(fields, "packet.decision.warnings." + std::to_string(i)));
+  }
+  packet.action_plan.seats_considered =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.seats_considered", 0));
+  packet.action_plan.actions_selected =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.actions_selected", 0));
+  packet.action_plan.blocking_actions =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.blocking_actions", 0));
+  packet.action_plan.summary = GetStringOrDefault(fields, "packet.action_plan.summary");
+  packet.timeline.snapshots = ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.snapshots", 0));
+  packet.timeline.points_exported =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.points_exported", 0));
+  packet.timeline.approved_points =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.approved_points", 0));
+  packet.timeline.blocked_points =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.blocked_points", 0));
+  packet.timeline.risk_floor = ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.risk_floor", 0));
+  packet.timeline.risk_ceiling =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.risk_ceiling", 0));
+  packet.timeline.confidence_floor_bps =
+      std::clamp(GetIntOrDefault(fields, "packet.timeline.confidence_floor_bps", 0), 0, 10000);
+  packet.timeline.confidence_ceiling_bps =
+      std::clamp(GetIntOrDefault(fields, "packet.timeline.confidence_ceiling_bps", 0), 0, 10000);
+  packet.timeline.summary = GetStringOrDefault(fields, "packet.timeline.summary");
+  packet.checksum.algorithm = GetStringOrDefault(fields, "packet.checksum.algorithm", "fnv1a64");
+  uint64_t checksum_value = 0;
+  if (!parse_u64(GetStringOrDefault(fields, "packet.checksum.value", "0"), &checksum_value)) {
+    ++report.fixed_fields;
+  }
+  packet.checksum.value = checksum_value;
+  packet.checksum.bytes = ClampNonNegative(GetIntOrDefault(fields, "packet.checksum.bytes", 0));
+  if (packet.summary.empty()) {
+    std::ostringstream summary;
+    summary << "packet_name=" << packet.packet_name
+            << ",seats_selected=" << packet.board.seats_selected
+            << ",approved_packets=" << packet.board.approved_packets
+            << ",blocked_packets=" << packet.board.blocked_packets
+            << ",decision=" << packet.decision.decision
+            << ",actions_selected=" << packet.action_plan.actions_selected
+            << ",timeline_points=" << packet.timeline.points_exported;
+    packet.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  if (used_legacy_header) {
+    ++report.fixed_fields;
+    report.message = "normalized";
+  }
+  *out_packet = std::move(packet);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationDirectoratePacketToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket& packet,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationDirectoratePacket(packet, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationDirectoratePacketFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket* out_packet,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacketValidationReport* out_report) const {
+  if (path.empty() || out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationDirectoratePacket(ss.str(), out_packet, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationDirectorateSimulationReport(
+    const std::string& board_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& board,
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateCompareReport* compare_report,
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationScenario>& scenarios,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport* out_report,
+    int max_points) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport report;
+  report.board_name = board_name.empty() ? "directorate_board" : board_name;
+  report.scenarios_evaluated = static_cast<int>(scenarios.size());
+
+  const int seats = std::max(0, board.seats_selected);
+  const int approval_rate_bps =
+      (seats > 0) ? ((std::max(0, board.approved_packets) * 10000) / seats) : 0;
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationPoint> points;
+  points.reserve(scenarios.size());
+  for (size_t i = 0; i < scenarios.size(); ++i) {
+    const auto& scenario = scenarios[i];
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision decision;
+    const preprocess::StatusCode status =
+        EvaluateReplayArchiveGovernanceFederationDirectoratePolicy(
+            board, compare_report, scenario.policy, &decision);
+    if (status != preprocess::StatusCode::kOk) {
+      return status;
+    }
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationPoint point;
+    point.rank = static_cast<int>(i + 1);
+    point.scenario_name = scenario.scenario_name.empty()
+                              ? ("scenario_" + std::to_string(i))
+                              : scenario.scenario_name;
+    point.policy = scenario.policy;
+    point.decision = std::move(decision);
+    point.approval_rate_bps = approval_rate_bps;
+    point.blocked_packets = std::max(0, board.blocked_packets);
+    point.average_risk_score = std::max(0, board.average_risk_score);
+    point.average_confidence_bps = std::clamp(board.average_confidence_bps, 0, 10000);
+    std::ostringstream summary;
+    summary << "scenario_name=" << point.scenario_name
+            << ",decision=" << point.decision.decision
+            << ",score=" << point.decision.score
+            << ",approval_rate_bps=" << point.approval_rate_bps
+            << ",blocked_packets=" << point.blocked_packets
+            << ",average_risk_score=" << point.average_risk_score
+            << ",average_confidence_bps=" << point.average_confidence_bps
+            << ",blockers=" << point.decision.blockers.size()
+            << ",warnings=" << point.decision.warnings.size();
+    point.summary = summary.str();
+    points.push_back(std::move(point));
+  }
+
+  std::sort(
+      points.begin(),
+      points.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationPoint& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationPoint& rhs) {
+        if (lhs.decision.approved != rhs.decision.approved) {
+          return lhs.decision.approved && !rhs.decision.approved;
+        }
+        if (lhs.decision.score != rhs.decision.score) {
+          return lhs.decision.score > rhs.decision.score;
+        }
+        if (lhs.blocked_packets != rhs.blocked_packets) {
+          return lhs.blocked_packets < rhs.blocked_packets;
+        }
+        if (lhs.average_risk_score != rhs.average_risk_score) {
+          return lhs.average_risk_score < rhs.average_risk_score;
+        }
+        if (lhs.average_confidence_bps != rhs.average_confidence_bps) {
+          return lhs.average_confidence_bps > rhs.average_confidence_bps;
+        }
+        return lhs.scenario_name < rhs.scenario_name;
+      });
+
+  const int limit = (max_points <= 0)
+                        ? static_cast<int>(points.size())
+                        : std::max(1, std::min(max_points, static_cast<int>(points.size())));
+  if (static_cast<int>(points.size()) > limit) {
+    points.resize(static_cast<size_t>(limit));
+  }
+  report.points = std::move(points);
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    auto& point = report.points[i];
+    point.rank = static_cast<int>(i + 1);
+    if (point.decision.approved) {
+      ++report.approvals;
+    } else {
+      ++report.blocks;
+    }
+    if (i == 0) {
+      report.best_score = point.decision.score;
+      report.worst_score = point.decision.score;
+    } else {
+      report.best_score = std::max(report.best_score, point.decision.score);
+      report.worst_score = std::min(report.worst_score, point.decision.score);
+    }
+  }
+
+  std::ostringstream summary;
+  summary << "board_name=" << report.board_name
+          << ",scenarios_evaluated=" << report.scenarios_evaluated
+          << ",points_retained=" << report.points.size()
+          << ",approvals=" << report.approvals
+          << ",blocks=" << report.blocks
+          << ",best_score=" << report.best_score
+          << ",worst_score=" << report.worst_score;
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationDirectorateSimulationReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"board_name\":\"" << EscapeJson(report.board_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_evaluated\":" << report.scenarios_evaluated << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approvals\":" << report.approvals << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocks\":" << report.blocks << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"best_score\":" << report.best_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"worst_score\":" << report.worst_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    const auto& point = report.points[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"rank\":" << point.rank
+       << ",\"scenario_name\":\"" << EscapeJson(point.scenario_name) << "\""
+       << ",\"decision\":\"" << EscapeJson(point.decision.decision) << "\""
+       << ",\"score\":" << point.decision.score
+       << ",\"approved\":" << (point.decision.approved ? "true" : "false")
+       << ",\"approval_rate_bps\":" << point.approval_rate_bps
+       << ",\"blocked_packets\":" << point.blocked_packets
+       << ",\"average_risk_score\":" << point.average_risk_score
+       << ",\"average_confidence_bps\":" << point.average_confidence_bps
+       << ",\"blockers\":" << point.decision.blockers.size()
+       << ",\"warnings\":" << point.decision.warnings.size()
+       << ",\"summary\":\"" << EscapeJson(point.summary) << "\"}";
+    if (i + 1 < report.points.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationDirectorateSimulationReport(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport& report,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(16384);
+  payload.append(kRuntimeGovernanceFederationDirectorateSimulationHeader);
+  payload.push_back('\n');
+  AppendField(&payload, "report.board_name", report.board_name);
+  AppendIntField(&payload, "report.scenarios_evaluated", report.scenarios_evaluated);
+  AppendIntField(&payload, "report.approvals", report.approvals);
+  AppendIntField(&payload, "report.blocks", report.blocks);
+  AppendIntField(&payload, "report.best_score", report.best_score);
+  AppendIntField(&payload, "report.worst_score", report.worst_score);
+  AppendField(&payload, "report.summary", report.summary);
+  AppendIntField(&payload, "report.points.count", static_cast<int>(report.points.size()));
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    const auto& point = report.points[i];
+    const std::string prefix = "report.points." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".rank", point.rank);
+    AppendField(&payload, prefix + ".scenario_name", point.scenario_name);
+    AppendIntField(&payload, prefix + ".policy.max_blocked_packets", point.policy.max_blocked_packets);
+    AppendIntField(
+        &payload, prefix + ".policy.max_average_risk_score", point.policy.max_average_risk_score);
+    AppendIntField(&payload, prefix + ".policy.min_approval_rate_bps", point.policy.min_approval_rate_bps);
+    AppendIntField(
+        &payload, prefix + ".policy.max_total_blocking_actions", point.policy.max_total_blocking_actions);
+    AppendIntField(
+        &payload,
+        prefix + ".policy.min_average_confidence_bps",
+        point.policy.min_average_confidence_bps);
+    AppendBoolField(
+        &payload,
+        prefix + ".policy.block_on_regressive_trend",
+        point.policy.block_on_regressive_trend);
+    AppendBoolField(&payload, prefix + ".decision.approved", point.decision.approved);
+    AppendIntField(&payload, prefix + ".decision.score", point.decision.score);
+    AppendField(&payload, prefix + ".decision.decision", point.decision.decision);
+    AppendField(&payload, prefix + ".decision.summary", point.decision.summary);
+    AppendIntField(
+        &payload,
+        prefix + ".decision.blockers.count",
+        static_cast<int>(point.decision.blockers.size()));
+    for (size_t j = 0; j < point.decision.blockers.size(); ++j) {
+      AppendField(
+          &payload,
+          prefix + ".decision.blockers." + std::to_string(j),
+          point.decision.blockers[j]);
+    }
+    AppendIntField(
+        &payload,
+        prefix + ".decision.warnings.count",
+        static_cast<int>(point.decision.warnings.size()));
+    for (size_t j = 0; j < point.decision.warnings.size(); ++j) {
+      AppendField(
+          &payload,
+          prefix + ".decision.warnings." + std::to_string(j),
+          point.decision.warnings[j]);
+    }
+    AppendIntField(&payload, prefix + ".approval_rate_bps", point.approval_rate_bps);
+    AppendIntField(&payload, prefix + ".blocked_packets", point.blocked_packets);
+    AppendIntField(&payload, prefix + ".average_risk_score", point.average_risk_score);
+    AppendIntField(
+        &payload, prefix + ".average_confidence_bps", point.average_confidence_bps);
+    AppendField(&payload, prefix + ".summary", point.summary);
+  }
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationDirectorateSimulationReport(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport* out_report,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationValidationReport* out_validation) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationDirectorateSimulationHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationValidationReport validation;
+  validation.ok = true;
+  validation.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport report;
+  report.board_name = GetStringOrDefault(fields, "report.board_name", "directorate_board");
+  report.scenarios_evaluated = ClampNonNegative(GetIntOrDefault(fields, "report.scenarios_evaluated", 0));
+  report.approvals = ClampNonNegative(GetIntOrDefault(fields, "report.approvals", 0));
+  report.blocks = ClampNonNegative(GetIntOrDefault(fields, "report.blocks", 0));
+  report.best_score = ClampNonNegative(GetIntOrDefault(fields, "report.best_score", 0));
+  report.worst_score = ClampNonNegative(GetIntOrDefault(fields, "report.worst_score", 0));
+  report.summary = GetStringOrDefault(fields, "report.summary");
+
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "report.points.count", 0));
+  report.points.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "report.points." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationPoint point;
+    point.rank = ClampNonNegative(GetIntOrDefault(fields, prefix + ".rank", i + 1));
+    point.scenario_name =
+        GetStringOrDefault(fields, prefix + ".scenario_name", "scenario_" + std::to_string(i));
+    point.policy.max_blocked_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".policy.max_blocked_packets", 0));
+    point.policy.max_average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".policy.max_average_risk_score", 260));
+    point.policy.min_approval_rate_bps = std::clamp(
+        GetIntOrDefault(fields, prefix + ".policy.min_approval_rate_bps", 9400), 0, 10000);
+    point.policy.max_total_blocking_actions = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".policy.max_total_blocking_actions", 5));
+    point.policy.min_average_confidence_bps = std::clamp(
+        GetIntOrDefault(fields, prefix + ".policy.min_average_confidence_bps", 7800), 0, 10000);
+    point.policy.block_on_regressive_trend =
+        GetBoolOrDefault(fields, prefix + ".policy.block_on_regressive_trend", true);
+
+    point.decision.approved = GetBoolOrDefault(fields, prefix + ".decision.approved", false);
+    point.decision.score = ClampNonNegative(GetIntOrDefault(fields, prefix + ".decision.score", 0));
+    point.decision.decision = GetStringOrDefault(
+        fields, prefix + ".decision.decision", point.decision.approved ? "approve" : "block");
+    point.decision.summary = GetStringOrDefault(fields, prefix + ".decision.summary");
+    const int blockers_count = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".decision.blockers.count", 0));
+    for (int j = 0; j < blockers_count; ++j) {
+      point.decision.blockers.push_back(
+          GetStringOrDefault(fields, prefix + ".decision.blockers." + std::to_string(j)));
+    }
+    const int warnings_count = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".decision.warnings.count", 0));
+    for (int j = 0; j < warnings_count; ++j) {
+      point.decision.warnings.push_back(
+          GetStringOrDefault(fields, prefix + ".decision.warnings." + std::to_string(j)));
+    }
+
+    point.approval_rate_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".approval_rate_bps", 0), 0, 10000);
+    point.blocked_packets = ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocked_packets", 0));
+    point.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    point.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    point.summary = GetStringOrDefault(fields, prefix + ".summary");
+
+    if (point.summary.empty()) {
+      std::ostringstream summary;
+      summary << "scenario_name=" << point.scenario_name
+              << ",decision=" << point.decision.decision
+              << ",score=" << point.decision.score
+              << ",approval_rate_bps=" << point.approval_rate_bps
+              << ",blocked_packets=" << point.blocked_packets
+              << ",average_risk_score=" << point.average_risk_score
+              << ",average_confidence_bps=" << point.average_confidence_bps
+              << ",blockers=" << point.decision.blockers.size()
+              << ",warnings=" << point.decision.warnings.size();
+      point.summary = summary.str();
+      ++validation.fixed_fields;
+    }
+    report.points.push_back(std::move(point));
+  }
+
+  if (report.scenarios_evaluated != static_cast<int>(report.points.size())) {
+    report.scenarios_evaluated = static_cast<int>(report.points.size());
+    ++validation.fixed_fields;
+  }
+  int approvals = 0;
+  int blocks = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  bool first = true;
+  for (const auto& point : report.points) {
+    if (point.decision.approved) {
+      ++approvals;
+    } else {
+      ++blocks;
+    }
+    if (first) {
+      best_score = point.decision.score;
+      worst_score = point.decision.score;
+      first = false;
+    } else {
+      best_score = std::max(best_score, point.decision.score);
+      worst_score = std::min(worst_score, point.decision.score);
+    }
+  }
+  if (report.approvals != approvals) {
+    report.approvals = approvals;
+    ++validation.fixed_fields;
+  }
+  if (report.blocks != blocks) {
+    report.blocks = blocks;
+    ++validation.fixed_fields;
+  }
+  if (!report.points.empty()) {
+    if (report.best_score != best_score) {
+      report.best_score = best_score;
+      ++validation.fixed_fields;
+    }
+    if (report.worst_score != worst_score) {
+      report.worst_score = worst_score;
+      ++validation.fixed_fields;
+    }
+  } else {
+    if (report.best_score != 0) {
+      report.best_score = 0;
+      ++validation.fixed_fields;
+    }
+    if (report.worst_score != 0) {
+      report.worst_score = 0;
+      ++validation.fixed_fields;
+    }
+  }
+  if (report.summary.empty()) {
+    std::ostringstream summary;
+    summary << "board_name=" << report.board_name
+            << ",scenarios_evaluated=" << report.scenarios_evaluated
+            << ",points_retained=" << report.points.size()
+            << ",approvals=" << report.approvals
+            << ",blocks=" << report.blocks
+            << ",best_score=" << report.best_score
+            << ",worst_score=" << report.worst_score;
+    report.summary = summary.str();
+    ++validation.fixed_fields;
+  }
+  if (validation.fixed_fields > 0) {
+    validation.message = "normalized";
+  }
+  *out_report = std::move(report);
+  if (out_validation != nullptr) {
+    *out_validation = validation;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationDirectorateSimulationReportToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport& report,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationDirectorateSimulationReport(report, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationDirectorateSimulationReportFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport* out_report,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationValidationReport* out_validation) const {
+  if (path.empty() || out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationDirectorateSimulationReport(
+      ss.str(), out_report, out_validation);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationDirectorateSimulationCompareReport(
+    const std::string& baseline_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport& baseline,
+    const std::string& current_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport& current,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationCompareReport* out_report,
+    int max_deltas) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationCompareReport report;
+  report.baseline_name = baseline_name.empty() ? "baseline" : baseline_name;
+  report.current_name = current_name.empty() ? "current" : current_name;
+
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationPoint>
+      baseline_map;
+  for (size_t i = 0; i < baseline.points.size(); ++i) {
+    const auto& point = baseline.points[i];
+    const std::string key =
+        point.scenario_name.empty() ? ("scenario_" + std::to_string(i)) : point.scenario_name;
+    baseline_map.emplace(key, point);
+  }
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationPoint>
+      current_map;
+  for (size_t i = 0; i < current.points.size(); ++i) {
+    const auto& point = current.points[i];
+    const std::string key =
+        point.scenario_name.empty() ? ("scenario_" + std::to_string(i)) : point.scenario_name;
+    current_map.emplace(key, point);
+  }
+  std::set<std::string> names;
+  for (const auto& it : baseline_map) {
+    names.insert(it.first);
+  }
+  for (const auto& it : current_map) {
+    names.insert(it.first);
+  }
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationDiffEntry> deltas;
+  deltas.reserve(names.size());
+  for (const auto& name : names) {
+    const auto baseline_it = baseline_map.find(name);
+    const auto current_it = current_map.find(name);
+    const bool in_baseline = baseline_it != baseline_map.end();
+    const bool in_current = current_it != current_map.end();
+
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationDiffEntry delta;
+    delta.scenario_name = name;
+    delta.present_in_baseline = in_baseline;
+    delta.present_in_current = in_current;
+    if (!in_baseline && in_current) {
+      ++report.scenarios_added;
+    }
+    if (in_baseline && !in_current) {
+      ++report.scenarios_removed;
+    }
+    const bool baseline_approved = in_baseline ? baseline_it->second.decision.approved : false;
+    const bool current_approved = in_current ? current_it->second.decision.approved : false;
+    delta.approval_flipped = in_baseline && in_current && (baseline_approved != current_approved);
+    if (delta.approval_flipped) {
+      ++report.approval_flips;
+    }
+    const int baseline_score = in_baseline ? baseline_it->second.decision.score : 0;
+    const int current_score = in_current ? current_it->second.decision.score : 0;
+    const int baseline_blockers =
+        in_baseline ? static_cast<int>(baseline_it->second.decision.blockers.size()) : 0;
+    const int current_blockers =
+        in_current ? static_cast<int>(current_it->second.decision.blockers.size()) : 0;
+    const int baseline_warnings =
+        in_baseline ? static_cast<int>(baseline_it->second.decision.warnings.size()) : 0;
+    const int current_warnings =
+        in_current ? static_cast<int>(current_it->second.decision.warnings.size()) : 0;
+
+    delta.score_delta = current_score - baseline_score;
+    delta.blockers_delta = current_blockers - baseline_blockers;
+    delta.warnings_delta = current_warnings - baseline_warnings;
+    report.score_delta_total += delta.score_delta;
+    report.blockers_delta_total += delta.blockers_delta;
+    report.warnings_delta_total += delta.warnings_delta;
+
+    std::ostringstream summary;
+    summary << "scenario_name=" << delta.scenario_name
+            << ",present_in_baseline=" << (delta.present_in_baseline ? 1 : 0)
+            << ",present_in_current=" << (delta.present_in_current ? 1 : 0)
+            << ",approval_flipped=" << (delta.approval_flipped ? 1 : 0)
+            << ",score_delta=" << delta.score_delta
+            << ",blockers_delta=" << delta.blockers_delta
+            << ",warnings_delta=" << delta.warnings_delta;
+    delta.summary = summary.str();
+    deltas.push_back(std::move(delta));
+  }
+
+  std::sort(
+      deltas.begin(),
+      deltas.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationDiffEntry& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationDiffEntry& rhs) {
+        const int lhs_severity = std::abs(lhs.score_delta) * 3 + std::abs(lhs.blockers_delta) * 120 +
+                                 std::abs(lhs.warnings_delta) * 80 +
+                                 (lhs.approval_flipped ? 600 : 0) +
+                                 ((lhs.present_in_baseline != lhs.present_in_current) ? 300 : 0);
+        const int rhs_severity = std::abs(rhs.score_delta) * 3 + std::abs(rhs.blockers_delta) * 120 +
+                                 std::abs(rhs.warnings_delta) * 80 +
+                                 (rhs.approval_flipped ? 600 : 0) +
+                                 ((rhs.present_in_baseline != rhs.present_in_current) ? 300 : 0);
+        if (lhs_severity != rhs_severity) {
+          return lhs_severity > rhs_severity;
+        }
+        return lhs.scenario_name < rhs.scenario_name;
+      });
+  const int limit = (max_deltas <= 0)
+                        ? static_cast<int>(deltas.size())
+                        : std::max(1, std::min(max_deltas, static_cast<int>(deltas.size())));
+  if (static_cast<int>(deltas.size()) > limit) {
+    deltas.resize(static_cast<size_t>(limit));
+  }
+  report.top_deltas = std::move(deltas);
+
+  std::ostringstream summary;
+  summary << "baseline_name=" << report.baseline_name
+          << ",current_name=" << report.current_name
+          << ",scenarios_added=" << report.scenarios_added
+          << ",scenarios_removed=" << report.scenarios_removed
+          << ",approval_flips=" << report.approval_flips
+          << ",score_delta_total=" << report.score_delta_total
+          << ",blockers_delta_total=" << report.blockers_delta_total
+          << ",warnings_delta_total=" << report.warnings_delta_total;
+  report.summary = summary.str();
+
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationDirectorateSimulationCompareReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationCompareReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"baseline_name\":\"" << EscapeJson(report.baseline_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"current_name\":\"" << EscapeJson(report.current_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_added\":" << report.scenarios_added << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_removed\":" << report.scenarios_removed << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_flips\":" << report.approval_flips << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score_delta_total\":" << report.score_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blockers_delta_total\":" << report.blockers_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"warnings_delta_total\":" << report.warnings_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"top_deltas\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.top_deltas.size(); ++i) {
+    const auto& delta = report.top_deltas[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"scenario_name\":\"" << EscapeJson(delta.scenario_name) << "\""
+       << ",\"present_in_baseline\":" << (delta.present_in_baseline ? "true" : "false")
+       << ",\"present_in_current\":" << (delta.present_in_current ? "true" : "false")
+       << ",\"approval_flipped\":" << (delta.approval_flipped ? "true" : "false")
+       << ",\"score_delta\":" << delta.score_delta
+       << ",\"blockers_delta\":" << delta.blockers_delta
+       << ",\"warnings_delta\":" << delta.warnings_delta
+       << ",\"summary\":\"" << EscapeJson(delta.summary) << "\"}";
+    if (i + 1 < report.top_deltas.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationDirectorateSimulationConsensusReport(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport& simulation,
+    OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationConsensusReport* out_report) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationConsensusReport report;
+  report.scenarios_evaluated = std::max(
+      simulation.scenarios_evaluated, static_cast<int>(simulation.points.size()));
+  int score_sum = 0;
+  bool first = true;
+  for (const auto& point : simulation.points) {
+    if (point.decision.approved) {
+      ++report.approvals;
+    } else {
+      ++report.blocks;
+    }
+    score_sum += point.decision.score;
+    if (first) {
+      report.best_score = point.decision.score;
+      report.worst_score = point.decision.score;
+      first = false;
+    } else {
+      report.best_score = std::max(report.best_score, point.decision.score);
+      report.worst_score = std::min(report.worst_score, point.decision.score);
+    }
+  }
+  if (!simulation.points.empty()) {
+    report.average_score = score_sum / static_cast<int>(simulation.points.size());
+    report.approval_rate_bps =
+        (report.approvals * 10000) / static_cast<int>(simulation.points.size());
+  }
+  report.score_spread = std::max(0, report.best_score - report.worst_score);
+  report.stable = !simulation.points.empty() && report.score_spread <= 220 &&
+                  report.approval_rate_bps >= 4000 && report.approval_rate_bps <= 9500;
+
+  std::ostringstream summary;
+  summary << "scenarios_evaluated=" << report.scenarios_evaluated
+          << ",approvals=" << report.approvals
+          << ",blocks=" << report.blocks
+          << ",approval_rate_bps=" << report.approval_rate_bps
+          << ",best_score=" << report.best_score
+          << ",worst_score=" << report.worst_score
+          << ",score_spread=" << report.score_spread
+          << ",average_score=" << report.average_score
+          << ",stable=" << (report.stable ? 1 : 0);
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationDirectorateSimulationConsensusReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationConsensusReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_evaluated\":" << report.scenarios_evaluated << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approvals\":" << report.approvals << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocks\":" << report.blocks << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_rate_bps\":" << report.approval_rate_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"best_score\":" << report.best_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"worst_score\":" << report.worst_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score_spread\":" << report.score_spread << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_score\":" << report.average_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"stable\":" << (report.stable ? "true" : "false") << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+
+
+
+
+
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationCabinetBoard(
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket>& packets,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard* out_ledger,
+    int max_seats) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard ledger;
+  ledger.packets_considered = static_cast<int>(packets.size());
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetSeat> seats;
+  seats.reserve(packets.size());
+  for (size_t i = 0; i < packets.size(); ++i) {
+    const auto& packet = packets[i];
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetSeat seat;
+    seat.seat_id = static_cast<int>(i);
+    seat.packet_name = packet.packet_name.empty() ? ("packet_" + std::to_string(i)) : packet.packet_name;
+    seat.approved = packet.decision.approved;
+    seat.decision_score = std::max(0, packet.decision.score);
+    seat.seats_selected = std::max(0, packet.board.seats_selected);
+    seat.blocked_packets = std::max(0, packet.board.blocked_packets);
+    seat.blocking_actions = std::max(0, packet.action_plan.blocking_actions);
+    seat.average_risk_score = std::max(0, packet.board.average_risk_score);
+    seat.average_confidence_bps = std::clamp(packet.board.average_confidence_bps, 0, 10000);
+    const std::string trend =
+        (seat.blocked_packets <= 0 && seat.average_risk_score <= 240 &&
+         seat.blocking_actions <= 0 && seat.average_confidence_bps >= 8500)
+            ? "improved"
+            : ((seat.blocked_packets > 0 || seat.average_risk_score > 380 ||
+                seat.blocking_actions > 2 || seat.average_confidence_bps < 6500)
+                   ? "degraded"
+                   : "stable");
+    seat.trend = trend;
+    std::ostringstream summary;
+    summary << "packet_name=" << seat.packet_name
+            << ",approved=" << (seat.approved ? 1 : 0)
+            << ",decision_score=" << seat.decision_score
+            << ",seats_selected=" << seat.seats_selected
+            << ",blocked_packets=" << seat.blocked_packets
+            << ",blocking_actions=" << seat.blocking_actions
+            << ",average_risk_score=" << seat.average_risk_score
+            << ",average_confidence_bps=" << seat.average_confidence_bps
+            << ",trend=" << seat.trend;
+    seat.summary = summary.str();
+    seats.push_back(std::move(seat));
+  }
+
+  std::sort(
+      seats.begin(),
+      seats.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationCabinetSeat& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationCabinetSeat& rhs) {
+        if (lhs.approved != rhs.approved) {
+          return !lhs.approved && rhs.approved;
+        }
+        if (lhs.average_risk_score != rhs.average_risk_score) {
+          return lhs.average_risk_score > rhs.average_risk_score;
+        }
+        if (lhs.blocking_actions != rhs.blocking_actions) {
+          return lhs.blocking_actions > rhs.blocking_actions;
+        }
+        if (lhs.average_confidence_bps != rhs.average_confidence_bps) {
+          return lhs.average_confidence_bps < rhs.average_confidence_bps;
+        }
+        if (lhs.decision_score != rhs.decision_score) {
+          return lhs.decision_score < rhs.decision_score;
+        }
+        return lhs.packet_name < rhs.packet_name;
+      });
+
+  const int limit = (max_seats <= 0)
+                        ? static_cast<int>(seats.size())
+                        : std::max(1, std::min(max_seats, static_cast<int>(seats.size())));
+  if (static_cast<int>(seats.size()) > limit) {
+    seats.resize(static_cast<size_t>(limit));
+  }
+
+  int risk_sum = 0;
+  int score_sum = 0;
+  int blocking_sum = 0;
+  int confidence_sum = 0;
+  for (size_t i = 0; i < seats.size(); ++i) {
+    auto& seat = seats[i];
+    seat.priority_rank = static_cast<int>(i + 1);
+    risk_sum += seat.average_risk_score;
+    score_sum += seat.decision_score;
+    blocking_sum += seat.blocking_actions;
+    confidence_sum += seat.average_confidence_bps;
+    if (seat.approved) {
+      ++ledger.approved_packets;
+    } else {
+      ++ledger.blocked_packets;
+    }
+  }
+
+  ledger.seats = std::move(seats);
+  ledger.seats_selected = static_cast<int>(ledger.seats.size());
+  if (ledger.seats_selected > 0) {
+    ledger.average_risk_score = risk_sum / ledger.seats_selected;
+    ledger.average_decision_score = score_sum / ledger.seats_selected;
+    ledger.average_confidence_bps = confidence_sum / ledger.seats_selected;
+  }
+  ledger.total_blocking_actions = blocking_sum;
+
+  std::ostringstream summary;
+  summary << "packets_considered=" << ledger.packets_considered
+          << ",seats_selected=" << ledger.seats_selected
+          << ",approved_packets=" << ledger.approved_packets
+          << ",blocked_packets=" << ledger.blocked_packets
+          << ",average_risk_score=" << ledger.average_risk_score
+          << ",average_decision_score=" << ledger.average_decision_score
+          << ",total_blocking_actions=" << ledger.total_blocking_actions
+          << ",average_confidence_bps=" << ledger.average_confidence_bps;
+  ledger.summary = summary.str();
+
+  *out_ledger = std::move(ledger);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationCabinetBoardJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& ledger,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_considered\":" << ledger.packets_considered << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats_selected\":" << ledger.seats_selected << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved_packets\":" << ledger.approved_packets << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocked_packets\":" << ledger.blocked_packets << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_risk_score\":" << ledger.average_risk_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_decision_score\":" << ledger.average_decision_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"total_blocking_actions\":" << ledger.total_blocking_actions << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_confidence_bps\":" << ledger.average_confidence_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < ledger.seats.size(); ++i) {
+    const auto& seat = ledger.seats[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"seat_id\":" << seat.seat_id
+       << ",\"packet_name\":\"" << EscapeJson(seat.packet_name) << "\""
+       << ",\"approved\":" << (seat.approved ? "true" : "false")
+       << ",\"decision_score\":" << seat.decision_score
+       << ",\"seats_selected\":" << seat.seats_selected
+       << ",\"blocked_packets\":" << seat.blocked_packets
+       << ",\"blocking_actions\":" << seat.blocking_actions
+       << ",\"average_risk_score\":" << seat.average_risk_score
+       << ",\"average_confidence_bps\":" << seat.average_confidence_bps
+       << ",\"trend\":\"" << EscapeJson(seat.trend) << "\""
+       << ",\"priority_rank\":" << seat.priority_rank
+       << ",\"summary\":\"" << EscapeJson(seat.summary) << "\"}";
+    if (i + 1 < ledger.seats.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(ledger.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationCabinetBoard(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& ledger,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationCabinetBoardHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "ledger.packets_considered", ledger.packets_considered);
+  AppendIntField(&payload, "ledger.seats_selected", ledger.seats_selected);
+  AppendIntField(&payload, "ledger.approved_packets", ledger.approved_packets);
+  AppendIntField(&payload, "ledger.blocked_packets", ledger.blocked_packets);
+  AppendIntField(&payload, "ledger.average_risk_score", ledger.average_risk_score);
+  AppendIntField(&payload, "ledger.average_decision_score", ledger.average_decision_score);
+  AppendIntField(&payload, "ledger.total_blocking_actions", ledger.total_blocking_actions);
+  AppendIntField(&payload, "ledger.average_confidence_bps", ledger.average_confidence_bps);
+  AppendIntField(&payload, "ledger.seats.count", static_cast<int>(ledger.seats.size()));
+  for (size_t i = 0; i < ledger.seats.size(); ++i) {
+    const auto& seat = ledger.seats[i];
+    const std::string prefix = "ledger.seats." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".seat_id", seat.seat_id);
+    AppendField(&payload, prefix + ".packet_name", seat.packet_name);
+    AppendBoolField(&payload, prefix + ".approved", seat.approved);
+    AppendIntField(&payload, prefix + ".decision_score", seat.decision_score);
+    AppendIntField(&payload, prefix + ".seats_selected", seat.seats_selected);
+    AppendIntField(&payload, prefix + ".blocked_packets", seat.blocked_packets);
+    AppendIntField(&payload, prefix + ".blocking_actions", seat.blocking_actions);
+    AppendIntField(&payload, prefix + ".average_risk_score", seat.average_risk_score);
+    AppendIntField(&payload, prefix + ".average_confidence_bps", seat.average_confidence_bps);
+    AppendField(&payload, prefix + ".trend", seat.trend);
+    AppendIntField(&payload, prefix + ".priority_rank", seat.priority_rank);
+    AppendField(&payload, prefix + ".summary", seat.summary);
+  }
+  AppendField(&payload, "ledger.summary", ledger.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationCabinetBoard(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetBoardValidationReport* out_report) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationCabinetBoardHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetBoardValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard ledger;
+  ledger.packets_considered = ClampNonNegative(GetIntOrDefault(fields, "ledger.packets_considered", 0));
+  ledger.seats_selected = ClampNonNegative(GetIntOrDefault(fields, "ledger.seats_selected", 0));
+  ledger.approved_packets = ClampNonNegative(GetIntOrDefault(fields, "ledger.approved_packets", 0));
+  ledger.blocked_packets = ClampNonNegative(GetIntOrDefault(fields, "ledger.blocked_packets", 0));
+  ledger.average_risk_score = ClampNonNegative(GetIntOrDefault(fields, "ledger.average_risk_score", 0));
+  ledger.average_decision_score =
+      ClampNonNegative(GetIntOrDefault(fields, "ledger.average_decision_score", 0));
+  ledger.total_blocking_actions =
+      ClampNonNegative(GetIntOrDefault(fields, "ledger.total_blocking_actions", 0));
+  ledger.average_confidence_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.average_confidence_bps", 0), 0, 10000);
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "ledger.seats.count", 0));
+  ledger.seats.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "ledger.seats." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetSeat seat;
+    seat.seat_id = GetIntOrDefault(fields, prefix + ".seat_id", i);
+    seat.packet_name = GetStringOrDefault(fields, prefix + ".packet_name", "packet_" + std::to_string(i));
+    seat.approved = GetBoolOrDefault(fields, prefix + ".approved", false);
+    seat.decision_score = ClampNonNegative(GetIntOrDefault(fields, prefix + ".decision_score", 0));
+    seat.seats_selected = ClampNonNegative(GetIntOrDefault(
+        fields, prefix + ".seats_selected", GetIntOrDefault(fields, prefix + ".members_selected", 0)));
+    seat.blocked_packets = ClampNonNegative(GetIntOrDefault(
+        fields, prefix + ".blocked_packets", GetIntOrDefault(fields, prefix + ".blocked_bundles", 0)));
+    seat.blocking_actions = ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocking_actions", 0));
+    seat.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    seat.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    seat.trend = GetStringOrDefault(fields, prefix + ".trend", "stable");
+    seat.priority_rank = ClampNonNegative(GetIntOrDefault(fields, prefix + ".priority_rank", i + 1));
+    seat.summary = GetStringOrDefault(fields, prefix + ".summary");
+    ledger.seats.push_back(std::move(seat));
+  }
+  ledger.summary = GetStringOrDefault(fields, "ledger.summary");
+  if (ledger.seats_selected != static_cast<int>(ledger.seats.size())) {
+    ledger.seats_selected = static_cast<int>(ledger.seats.size());
+    ++report.fixed_fields;
+  }
+  if (ledger.summary.empty()) {
+    std::ostringstream summary;
+    summary << "packets_considered=" << ledger.packets_considered
+            << ",seats_selected=" << ledger.seats_selected
+            << ",approved_packets=" << ledger.approved_packets
+            << ",blocked_packets=" << ledger.blocked_packets
+            << ",average_risk_score=" << ledger.average_risk_score
+            << ",average_decision_score=" << ledger.average_decision_score
+            << ",total_blocking_actions=" << ledger.total_blocking_actions
+            << ",average_confidence_bps=" << ledger.average_confidence_bps;
+    ledger.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_ledger = std::move(ledger);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationCabinetBoardToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& ledger,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationCabinetBoard(ledger, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationCabinetBoardFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetBoardValidationReport* out_report) const {
+  if (path.empty() || out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationCabinetBoard(ss.str(), out_ledger, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationCabinetCompareReport(
+    const std::string& baseline_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& baseline,
+    const std::string& current_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& current,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetCompareReport* out_report,
+    int max_deltas) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetCompareReport report;
+  report.baseline_name = baseline_name.empty() ? "baseline" : baseline_name;
+  report.current_name = current_name.empty() ? "current" : current_name;
+
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationCabinetSeat> baseline_map;
+  for (const auto& seat : baseline.seats) {
+    if (!seat.packet_name.empty()) {
+      baseline_map.emplace(seat.packet_name, seat);
+    }
+  }
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationCabinetSeat> current_map;
+  for (const auto& seat : current.seats) {
+    if (!seat.packet_name.empty()) {
+      current_map.emplace(seat.packet_name, seat);
+    }
+  }
+
+  std::set<std::string> names;
+  for (const auto& it : baseline_map) {
+    names.insert(it.first);
+  }
+  for (const auto& it : current_map) {
+    names.insert(it.first);
+  }
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetDiffEntry> deltas;
+  deltas.reserve(names.size());
+  for (const std::string& name : names) {
+    const auto baseline_it = baseline_map.find(name);
+    const auto current_it = current_map.find(name);
+    const bool in_baseline = baseline_it != baseline_map.end();
+    const bool in_current = current_it != current_map.end();
+
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetDiffEntry delta;
+    delta.packet_name = name;
+    delta.present_in_baseline = in_baseline;
+    delta.present_in_current = in_current;
+    if (!in_baseline && in_current) {
+      ++report.packets_added;
+    }
+    if (in_baseline && !in_current) {
+      ++report.packets_removed;
+    }
+
+    const bool baseline_approved = in_baseline ? baseline_it->second.approved : false;
+    const bool current_approved = in_current ? current_it->second.approved : false;
+    delta.approval_flipped = in_baseline && in_current && (baseline_approved != current_approved);
+    if (delta.approval_flipped) {
+      ++report.approval_flips;
+    }
+
+    const int baseline_decision = in_baseline ? baseline_it->second.decision_score : 0;
+    const int current_decision = in_current ? current_it->second.decision_score : 0;
+    const int baseline_risk = in_baseline ? baseline_it->second.average_risk_score : 0;
+    const int current_risk = in_current ? current_it->second.average_risk_score : 0;
+    const int baseline_blocking = in_baseline ? baseline_it->second.blocking_actions : 0;
+    const int current_blocking = in_current ? current_it->second.blocking_actions : 0;
+    const int baseline_confidence = in_baseline ? baseline_it->second.average_confidence_bps : 0;
+    const int current_confidence = in_current ? current_it->second.average_confidence_bps : 0;
+
+    delta.decision_score_delta = current_decision - baseline_decision;
+    delta.risk_score_delta = current_risk - baseline_risk;
+    delta.blocking_actions_delta = current_blocking - baseline_blocking;
+    delta.confidence_delta_bps = current_confidence - baseline_confidence;
+    report.risk_delta_total += delta.risk_score_delta;
+    report.blocking_actions_delta_total += delta.blocking_actions_delta;
+    report.confidence_delta_total_bps += delta.confidence_delta_bps;
+
+    if (!in_baseline && in_current) {
+      delta.trend = "added";
+    } else if (in_baseline && !in_current) {
+      delta.trend = "removed";
+    } else if (delta.approval_flipped || delta.risk_score_delta > 0 ||
+               delta.blocking_actions_delta > 0 || delta.confidence_delta_bps < 0) {
+      delta.trend = "regressed";
+    } else if (delta.risk_score_delta < 0 && delta.blocking_actions_delta <= 0 &&
+               delta.confidence_delta_bps >= 0) {
+      delta.trend = "improved";
+    } else {
+      delta.trend = "stable";
+    }
+    std::ostringstream summary;
+    summary << "packet_name=" << delta.packet_name
+            << ",present_in_baseline=" << (delta.present_in_baseline ? 1 : 0)
+            << ",present_in_current=" << (delta.present_in_current ? 1 : 0)
+            << ",approval_flipped=" << (delta.approval_flipped ? 1 : 0)
+            << ",decision_score_delta=" << delta.decision_score_delta
+            << ",risk_score_delta=" << delta.risk_score_delta
+            << ",blocking_actions_delta=" << delta.blocking_actions_delta
+            << ",confidence_delta_bps=" << delta.confidence_delta_bps
+            << ",trend=" << delta.trend;
+    delta.summary = summary.str();
+    deltas.push_back(std::move(delta));
+  }
+
+  std::sort(
+      deltas.begin(),
+      deltas.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationCabinetDiffEntry& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationCabinetDiffEntry& rhs) {
+        const int lhs_severity = std::abs(lhs.risk_score_delta) * 3 +
+                                 std::abs(lhs.blocking_actions_delta) * 2 +
+                                 std::abs(lhs.decision_score_delta) +
+                                 std::abs(lhs.confidence_delta_bps) / 100;
+        const int rhs_severity = std::abs(rhs.risk_score_delta) * 3 +
+                                 std::abs(rhs.blocking_actions_delta) * 2 +
+                                 std::abs(rhs.decision_score_delta) +
+                                 std::abs(rhs.confidence_delta_bps) / 100;
+        if (lhs_severity != rhs_severity) {
+          return lhs_severity > rhs_severity;
+        }
+        return lhs.packet_name < rhs.packet_name;
+      });
+
+  const int limit = (max_deltas <= 0)
+                        ? static_cast<int>(deltas.size())
+                        : std::max(1, std::min(max_deltas, static_cast<int>(deltas.size())));
+  if (static_cast<int>(deltas.size()) > limit) {
+    deltas.resize(static_cast<size_t>(limit));
+  }
+  report.top_deltas = std::move(deltas);
+
+  std::ostringstream summary;
+  summary << "baseline_name=" << report.baseline_name
+          << ",current_name=" << report.current_name
+          << ",packets_added=" << report.packets_added
+          << ",packets_removed=" << report.packets_removed
+          << ",approval_flips=" << report.approval_flips
+          << ",risk_delta_total=" << report.risk_delta_total
+          << ",blocking_actions_delta_total=" << report.blocking_actions_delta_total
+          << ",confidence_delta_total_bps=" << report.confidence_delta_total_bps;
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationCabinetCompareReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetCompareReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"baseline_name\":\"" << EscapeJson(report.baseline_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"current_name\":\"" << EscapeJson(report.current_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_added\":" << report.packets_added << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_removed\":" << report.packets_removed << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_flips\":" << report.approval_flips << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_delta_total\":" << report.risk_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocking_actions_delta_total\":" << report.blocking_actions_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_delta_total_bps\":" << report.confidence_delta_total_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"top_deltas\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.top_deltas.size(); ++i) {
+    const auto& delta = report.top_deltas[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"packet_name\":\"" << EscapeJson(delta.packet_name) << "\""
+       << ",\"present_in_baseline\":" << (delta.present_in_baseline ? "true" : "false")
+       << ",\"present_in_current\":" << (delta.present_in_current ? "true" : "false")
+       << ",\"approval_flipped\":" << (delta.approval_flipped ? "true" : "false")
+       << ",\"decision_score_delta\":" << delta.decision_score_delta
+       << ",\"risk_score_delta\":" << delta.risk_score_delta
+       << ",\"blocking_actions_delta\":" << delta.blocking_actions_delta
+       << ",\"confidence_delta_bps\":" << delta.confidence_delta_bps
+       << ",\"trend\":\"" << EscapeJson(delta.trend) << "\""
+       << ",\"summary\":\"" << EscapeJson(delta.summary) << "\"}";
+    if (i + 1 < report.top_deltas.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::EvaluateReplayArchiveGovernanceFederationCabinetPolicy(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& ledger,
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetCompareReport* compare_report,
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetPolicy& policy,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision* out_decision) const {
+  if (out_decision == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision decision;
+  const int seats = std::max(0, ledger.seats_selected);
+  const int approval_rate_bps =
+      (seats > 0) ? ((std::max(0, ledger.approved_packets) * 10000) / seats) : 0;
+
+  if (ledger.blocked_packets > policy.max_blocked_packets) {
+    decision.blockers.push_back("blocked_packets_exceeded");
+  }
+  if (ledger.average_risk_score > policy.max_average_risk_score) {
+    decision.blockers.push_back("average_risk_exceeded");
+  }
+  if (approval_rate_bps < policy.min_approval_rate_bps) {
+    decision.blockers.push_back("approval_rate_below_minimum");
+  }
+  if (ledger.total_blocking_actions > policy.max_total_blocking_actions) {
+    decision.blockers.push_back("blocking_actions_exceeded");
+  }
+  if (ledger.average_confidence_bps < policy.min_average_confidence_bps) {
+    decision.blockers.push_back("average_confidence_below_minimum");
+  }
+
+  if (compare_report != nullptr) {
+    if (compare_report->packets_added > 0) {
+      decision.warnings.push_back("new_cabinet_packets_added");
+    }
+    if (compare_report->approval_flips > 0) {
+      decision.warnings.push_back("cabinet_approval_flips_detected");
+    }
+    if (compare_report->risk_delta_total > 0) {
+      decision.warnings.push_back("risk_regression_detected");
+    }
+    if (compare_report->confidence_delta_total_bps < 0) {
+      decision.warnings.push_back("confidence_regression_detected");
+    }
+    const bool regressive =
+        compare_report->risk_delta_total > 0 || compare_report->blocking_actions_delta_total > 0 ||
+        compare_report->confidence_delta_total_bps < 0;
+    if (policy.block_on_regressive_trend && regressive) {
+      decision.blockers.push_back("regressive_cabinet_trend");
+    }
+  }
+
+  int score = 1000;
+  score -= std::min(460, std::max(0, ledger.blocked_packets - policy.max_blocked_packets) * 180);
+  score -= std::min(300, std::max(0, ledger.average_risk_score - policy.max_average_risk_score) / 2);
+  score -= std::min(220, std::max(0, policy.min_approval_rate_bps - approval_rate_bps) / 20);
+  score -= std::min(
+      180, std::max(0, ledger.total_blocking_actions - policy.max_total_blocking_actions) * 30);
+  score -= std::min(
+      220, std::max(0, policy.min_average_confidence_bps - ledger.average_confidence_bps) / 15);
+  if (compare_report != nullptr) {
+    score -= std::min(100, std::max(0, compare_report->risk_delta_total));
+    score -= std::min(100, std::max(0, -compare_report->confidence_delta_total_bps) / 50);
+  }
+  score = std::max(0, score);
+
+  decision.approved = decision.blockers.empty();
+  decision.score = score;
+  decision.decision = decision.approved ? "approve" : "block";
+  std::ostringstream summary;
+  summary << "approved=" << (decision.approved ? 1 : 0)
+          << ",score=" << decision.score
+          << ",approval_rate_bps=" << approval_rate_bps
+          << ",blocked_packets=" << ledger.blocked_packets
+          << ",average_risk_score=" << ledger.average_risk_score
+          << ",average_confidence_bps=" << ledger.average_confidence_bps
+          << ",blockers=" << decision.blockers.size()
+          << ",warnings=" << decision.warnings.size();
+  decision.summary = summary.str();
+  *out_decision = std::move(decision);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationCabinetDecisionJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision& decision,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved\":" << (decision.approved ? "true" : "false") << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score\":" << decision.score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"decision\":\"" << EscapeJson(decision.decision) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blockers\":[";
+  for (size_t i = 0; i < decision.blockers.size(); ++i) {
+    ss << "\"" << EscapeJson(decision.blockers[i]) << "\"";
+    if (i + 1 < decision.blockers.size()) {
+      ss << ",";
+    }
+  }
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"warnings\":[";
+  for (size_t i = 0; i < decision.warnings.size(); ++i) {
+    ss << "\"" << EscapeJson(decision.warnings[i]) << "\"";
+    if (i + 1 < decision.warnings.size()) {
+      ss << ",";
+    }
+  }
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(decision.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationCabinetActionPlan(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& ledger,
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision& decision,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan* out_plan,
+    int max_actions) const {
+  if (out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan plan;
+  plan.seats_considered = std::max(0, ledger.seats_selected);
+
+  const int limit = (max_actions <= 0) ? 0 : max_actions;
+  auto add_item = [&](const std::string& packet_name,
+                      const std::string& action,
+                      const std::string& owner,
+                      const std::string& priority,
+                      bool blocking) {
+    if (limit > 0 && static_cast<int>(plan.items.size()) >= limit) {
+      return;
+    }
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetActionItem item;
+    item.item_id = static_cast<int>(plan.items.size());
+    item.packet_name = packet_name;
+    item.action = action;
+    item.owner = owner;
+    item.priority = priority;
+    item.blocking = blocking;
+    std::ostringstream summary;
+    summary << "packet_name=" << item.packet_name
+            << ",action=" << item.action
+            << ",owner=" << item.owner
+            << ",priority=" << item.priority
+            << ",blocking=" << (item.blocking ? 1 : 0);
+    item.summary = summary.str();
+    plan.items.push_back(std::move(item));
+  };
+
+  for (const auto& seat : ledger.seats) {
+    if (!seat.approved) {
+      add_item(seat.packet_name, "escalate_packet_gate", "cabinet_ops", "P0", true);
+    }
+    if (seat.blocked_packets > 0) {
+      add_item(seat.packet_name, "clear_blocked_packets", "federation_ops", "P0", true);
+    }
+    if (seat.average_risk_score > 360) {
+      add_item(seat.packet_name, "reduce_packet_risk", "risk_team", "P1", false);
+    }
+    if (seat.average_confidence_bps < 7600) {
+      const bool blocking = seat.average_confidence_bps < 6200;
+      add_item(
+          seat.packet_name, "raise_packet_confidence", "quality_team", blocking ? "P0" : "P1",
+          blocking);
+    }
+    if (limit > 0 && static_cast<int>(plan.items.size()) >= limit) {
+      break;
+    }
+  }
+
+  if (plan.items.empty() && decision.approved) {
+    add_item("cabinet", "monitor_cabinet_health", "release_ops", "P2", false);
+  }
+
+  plan.actions_selected = static_cast<int>(plan.items.size());
+  for (const auto& item : plan.items) {
+    if (item.blocking) {
+      ++plan.blocking_actions;
+    }
+  }
+  std::ostringstream summary;
+  summary << "seats_considered=" << plan.seats_considered
+          << ",actions_selected=" << plan.actions_selected
+          << ",blocking_actions=" << plan.blocking_actions;
+  plan.summary = summary.str();
+  *out_plan = std::move(plan);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationCabinetActionPlanJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan& plan,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats_considered\":" << plan.seats_considered << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"actions_selected\":" << plan.actions_selected << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocking_actions\":" << plan.blocking_actions << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"items\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < plan.items.size(); ++i) {
+    const auto& item = plan.items[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"item_id\":" << item.item_id
+       << ",\"packet_name\":\"" << EscapeJson(item.packet_name) << "\""
+       << ",\"action\":\"" << EscapeJson(item.action) << "\""
+       << ",\"owner\":\"" << EscapeJson(item.owner) << "\""
+       << ",\"priority\":\"" << EscapeJson(item.priority) << "\""
+       << ",\"blocking\":" << (item.blocking ? "true" : "false")
+       << ",\"summary\":\"" << EscapeJson(item.summary) << "\"}";
+    if (i + 1 < plan.items.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(plan.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationCabinetActionPlan(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan& plan,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationCabinetActionPlanHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "plan.seats_considered", plan.seats_considered);
+  AppendIntField(&payload, "plan.actions_selected", plan.actions_selected);
+  AppendIntField(&payload, "plan.blocking_actions", plan.blocking_actions);
+  AppendIntField(&payload, "plan.items.count", static_cast<int>(plan.items.size()));
+  for (size_t i = 0; i < plan.items.size(); ++i) {
+    const auto& item = plan.items[i];
+    const std::string prefix = "plan.items." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".item_id", item.item_id);
+    AppendField(&payload, prefix + ".packet_name", item.packet_name);
+    AppendField(&payload, prefix + ".action", item.action);
+    AppendField(&payload, prefix + ".owner", item.owner);
+    AppendField(&payload, prefix + ".priority", item.priority);
+    AppendBoolField(&payload, prefix + ".blocking", item.blocking);
+    AppendField(&payload, prefix + ".summary", item.summary);
+  }
+  AppendField(&payload, "plan.summary", plan.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationCabinetActionPlan(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan* out_plan,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlanValidationReport* out_report) const {
+  if (out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationCabinetActionPlanHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlanValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan plan;
+  plan.seats_considered = ClampNonNegative(GetIntOrDefault(fields, "plan.seats_considered", 0));
+  plan.actions_selected = ClampNonNegative(GetIntOrDefault(fields, "plan.actions_selected", 0));
+  plan.blocking_actions = ClampNonNegative(GetIntOrDefault(fields, "plan.blocking_actions", 0));
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "plan.items.count", 0));
+  plan.items.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "plan.items." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetActionItem item;
+    item.item_id = GetIntOrDefault(fields, prefix + ".item_id", i);
+    item.packet_name = GetStringOrDefault(fields, prefix + ".packet_name", "packet_" + std::to_string(i));
+    item.action = GetStringOrDefault(fields, prefix + ".action");
+    item.owner = GetStringOrDefault(fields, prefix + ".owner");
+    item.priority = GetStringOrDefault(fields, prefix + ".priority");
+    item.blocking = GetBoolOrDefault(fields, prefix + ".blocking", false);
+    item.summary = GetStringOrDefault(fields, prefix + ".summary");
+    plan.items.push_back(std::move(item));
+  }
+  plan.summary = GetStringOrDefault(fields, "plan.summary");
+  if (plan.actions_selected != static_cast<int>(plan.items.size())) {
+    plan.actions_selected = static_cast<int>(plan.items.size());
+    ++report.fixed_fields;
+  }
+  int blocking_actions = 0;
+  for (const auto& item : plan.items) {
+    if (item.blocking) {
+      ++blocking_actions;
+    }
+  }
+  if (plan.blocking_actions != blocking_actions) {
+    plan.blocking_actions = blocking_actions;
+    ++report.fixed_fields;
+  }
+  if (plan.summary.empty()) {
+    std::ostringstream summary;
+    summary << "seats_considered=" << plan.seats_considered
+            << ",actions_selected=" << plan.actions_selected
+            << ",blocking_actions=" << plan.blocking_actions;
+    plan.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_plan = std::move(plan);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationCabinetActionPlanToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan& plan,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationCabinetActionPlan(plan, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationCabinetActionPlanFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan* out_plan,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlanValidationReport* out_report) const {
+  if (path.empty() || out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationCabinetActionPlan(ss.str(), out_plan, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationCabinetTimelineLedger(
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard>& snapshots,
+    const std::vector<std::string>* labels,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger* out_ledger,
+    int max_points) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger ledger;
+  ledger.snapshots = static_cast<int>(snapshots.size());
+  const int limit = (max_points <= 0)
+                        ? static_cast<int>(snapshots.size())
+                        : std::max(1, std::min(max_points, static_cast<int>(snapshots.size())));
+  const int start = std::max(0, static_cast<int>(snapshots.size()) - limit);
+  ledger.points.reserve(static_cast<size_t>(limit));
+  bool first_point = true;
+  for (int i = start; i < static_cast<int>(snapshots.size()); ++i) {
+    const auto& snapshot = snapshots[static_cast<size_t>(i)];
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelinePoint point;
+    point.index = i - start;
+    point.label = (labels != nullptr && static_cast<size_t>(i) < labels->size() && !(*labels)[i].empty())
+                      ? (*labels)[i]
+                      : ("snapshot_" + std::to_string(i));
+    point.approved_packets = std::max(0, snapshot.approved_packets);
+    point.blocked_packets = std::max(0, snapshot.blocked_packets);
+    point.average_risk_score = std::max(0, snapshot.average_risk_score);
+    point.average_decision_score = std::max(0, snapshot.average_decision_score);
+    point.average_confidence_bps = std::clamp(snapshot.average_confidence_bps, 0, 10000);
+    std::ostringstream summary;
+    summary << "label=" << point.label
+            << ",approved_packets=" << point.approved_packets
+            << ",blocked_packets=" << point.blocked_packets
+            << ",average_risk_score=" << point.average_risk_score
+            << ",average_decision_score=" << point.average_decision_score
+            << ",average_confidence_bps=" << point.average_confidence_bps;
+    point.summary = summary.str();
+    if (point.blocked_packets <= 0) {
+      ++ledger.approved_points;
+    } else {
+      ++ledger.blocked_points;
+    }
+    if (first_point) {
+      ledger.risk_floor = point.average_risk_score;
+      ledger.risk_ceiling = point.average_risk_score;
+      ledger.confidence_floor_bps = point.average_confidence_bps;
+      ledger.confidence_ceiling_bps = point.average_confidence_bps;
+      first_point = false;
+    } else {
+      ledger.risk_floor = std::min(ledger.risk_floor, point.average_risk_score);
+      ledger.risk_ceiling = std::max(ledger.risk_ceiling, point.average_risk_score);
+      ledger.confidence_floor_bps = std::min(ledger.confidence_floor_bps, point.average_confidence_bps);
+      ledger.confidence_ceiling_bps =
+          std::max(ledger.confidence_ceiling_bps, point.average_confidence_bps);
+    }
+    ledger.points.push_back(std::move(point));
+  }
+  ledger.points_exported = static_cast<int>(ledger.points.size());
+  if (ledger.points.empty()) {
+    ledger.risk_floor = 0;
+    ledger.risk_ceiling = 0;
+    ledger.confidence_floor_bps = 0;
+    ledger.confidence_ceiling_bps = 0;
+  }
+  std::ostringstream summary;
+  summary << "snapshots=" << ledger.snapshots
+          << ",points_exported=" << ledger.points_exported
+          << ",approved_points=" << ledger.approved_points
+          << ",blocked_points=" << ledger.blocked_points
+          << ",risk_floor=" << ledger.risk_floor
+          << ",risk_ceiling=" << ledger.risk_ceiling
+          << ",confidence_floor_bps=" << ledger.confidence_floor_bps
+          << ",confidence_ceiling_bps=" << ledger.confidence_ceiling_bps;
+  ledger.summary = summary.str();
+  *out_ledger = std::move(ledger);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationCabinetTimelineLedgerJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger& ledger,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"snapshots\":" << ledger.snapshots << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points_exported\":" << ledger.points_exported << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved_points\":" << ledger.approved_points << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocked_points\":" << ledger.blocked_points << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_floor\":" << ledger.risk_floor << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_ceiling\":" << ledger.risk_ceiling << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_floor_bps\":" << ledger.confidence_floor_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_ceiling_bps\":" << ledger.confidence_ceiling_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < ledger.points.size(); ++i) {
+    const auto& point = ledger.points[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"index\":" << point.index
+       << ",\"label\":\"" << EscapeJson(point.label) << "\""
+       << ",\"approved_packets\":" << point.approved_packets
+       << ",\"blocked_packets\":" << point.blocked_packets
+       << ",\"average_risk_score\":" << point.average_risk_score
+       << ",\"average_decision_score\":" << point.average_decision_score
+       << ",\"average_confidence_bps\":" << point.average_confidence_bps
+       << ",\"summary\":\"" << EscapeJson(point.summary) << "\"}";
+    if (i + 1 < ledger.points.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(ledger.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationCabinetTimelineLedger(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger& ledger,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationCabinetTimelineHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "ledger.snapshots", ledger.snapshots);
+  AppendIntField(&payload, "ledger.points_exported", ledger.points_exported);
+  AppendIntField(&payload, "ledger.approved_points", ledger.approved_points);
+  AppendIntField(&payload, "ledger.blocked_points", ledger.blocked_points);
+  AppendIntField(&payload, "ledger.risk_floor", ledger.risk_floor);
+  AppendIntField(&payload, "ledger.risk_ceiling", ledger.risk_ceiling);
+  AppendIntField(&payload, "ledger.confidence_floor_bps", ledger.confidence_floor_bps);
+  AppendIntField(&payload, "ledger.confidence_ceiling_bps", ledger.confidence_ceiling_bps);
+  AppendIntField(&payload, "ledger.points.count", static_cast<int>(ledger.points.size()));
+  for (size_t i = 0; i < ledger.points.size(); ++i) {
+    const auto& point = ledger.points[i];
+    const std::string prefix = "ledger.points." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".index", point.index);
+    AppendField(&payload, prefix + ".label", point.label);
+    AppendIntField(&payload, prefix + ".approved_packets", point.approved_packets);
+    AppendIntField(&payload, prefix + ".blocked_packets", point.blocked_packets);
+    AppendIntField(&payload, prefix + ".average_risk_score", point.average_risk_score);
+    AppendIntField(&payload, prefix + ".average_decision_score", point.average_decision_score);
+    AppendIntField(&payload, prefix + ".average_confidence_bps", point.average_confidence_bps);
+    AppendField(&payload, prefix + ".summary", point.summary);
+  }
+  AppendField(&payload, "ledger.summary", ledger.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationCabinetTimelineLedger(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineValidationReport* out_report) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationCabinetTimelineHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger ledger;
+  ledger.snapshots = ClampNonNegative(GetIntOrDefault(fields, "ledger.snapshots", 0));
+  ledger.points_exported = ClampNonNegative(GetIntOrDefault(fields, "ledger.points_exported", 0));
+  ledger.approved_points = ClampNonNegative(GetIntOrDefault(fields, "ledger.approved_points", 0));
+  ledger.blocked_points = ClampNonNegative(GetIntOrDefault(fields, "ledger.blocked_points", 0));
+  ledger.risk_floor = ClampNonNegative(GetIntOrDefault(fields, "ledger.risk_floor", 0));
+  ledger.risk_ceiling = ClampNonNegative(GetIntOrDefault(fields, "ledger.risk_ceiling", 0));
+  ledger.confidence_floor_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.confidence_floor_bps", 0), 0, 10000);
+  ledger.confidence_ceiling_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.confidence_ceiling_bps", 0), 0, 10000);
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "ledger.points.count", 0));
+  ledger.points.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "ledger.points." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelinePoint point;
+    point.index = GetIntOrDefault(fields, prefix + ".index", i);
+    point.label = GetStringOrDefault(fields, prefix + ".label", "snapshot_" + std::to_string(i));
+    point.approved_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".approved_packets", 0));
+    point.blocked_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocked_packets", 0));
+    point.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    point.average_decision_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_decision_score", 0));
+    point.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    point.summary = GetStringOrDefault(fields, prefix + ".summary");
+    ledger.points.push_back(std::move(point));
+  }
+  ledger.summary = GetStringOrDefault(fields, "ledger.summary");
+  if (ledger.points_exported != static_cast<int>(ledger.points.size())) {
+    ledger.points_exported = static_cast<int>(ledger.points.size());
+    ++report.fixed_fields;
+  }
+  if (ledger.summary.empty()) {
+    std::ostringstream summary;
+    summary << "snapshots=" << ledger.snapshots
+            << ",points_exported=" << ledger.points_exported
+            << ",approved_points=" << ledger.approved_points
+            << ",blocked_points=" << ledger.blocked_points
+            << ",risk_floor=" << ledger.risk_floor
+            << ",risk_ceiling=" << ledger.risk_ceiling
+            << ",confidence_floor_bps=" << ledger.confidence_floor_bps
+            << ",confidence_ceiling_bps=" << ledger.confidence_ceiling_bps;
+    ledger.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_ledger = std::move(ledger);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationCabinetTimelineLedgerToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger& ledger,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationCabinetTimelineLedger(ledger, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationCabinetTimelineLedgerFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineValidationReport* out_report) const {
+  if (path.empty() || out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationCabinetTimelineLedger(
+      ss.str(), out_ledger, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationCabinetPacket(
+    const std::string& packet_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& board,
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision& decision,
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan& action_plan,
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger& timeline,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket* out_packet) const {
+  if (out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket packet;
+  packet.packet_name = packet_name.empty() ? "federation_cabinet_packet" : packet_name;
+  packet.board = board;
+  packet.decision = decision;
+  packet.action_plan = action_plan;
+  packet.timeline = timeline;
+  std::ostringstream digest;
+  digest << packet.packet_name << "|"
+         << packet.board.summary << "|"
+         << packet.decision.summary << "|"
+         << packet.action_plan.summary << "|"
+         << packet.timeline.summary;
+  const std::string digest_text = digest.str();
+  packet.checksum.algorithm = "fnv1a64";
+  packet.checksum.value = Fnv1a64(digest_text);
+  packet.checksum.bytes = static_cast<int>(digest_text.size());
+  std::ostringstream summary;
+  summary << "packet_name=" << packet.packet_name
+          << ",seats_selected=" << packet.board.seats_selected
+          << ",approved_packets=" << packet.board.approved_packets
+          << ",blocked_packets=" << packet.board.blocked_packets
+          << ",decision=" << packet.decision.decision
+          << ",actions_selected=" << packet.action_plan.actions_selected
+          << ",timeline_points=" << packet.timeline.points_exported
+          << ",checksum=" << packet.checksum.value;
+  packet.summary = summary.str();
+  *out_packet = std::move(packet);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationCabinetPacketJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket& packet,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packet_name\":\"" << EscapeJson(packet.packet_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"board\":{"
+     << "\"seats_selected\":" << packet.board.seats_selected
+     << ",\"approved_packets\":" << packet.board.approved_packets
+     << ",\"blocked_packets\":" << packet.board.blocked_packets
+     << ",\"average_risk_score\":" << packet.board.average_risk_score
+     << ",\"average_decision_score\":" << packet.board.average_decision_score
+     << ",\"total_blocking_actions\":" << packet.board.total_blocking_actions
+     << ",\"average_confidence_bps\":" << packet.board.average_confidence_bps
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"decision\":{"
+     << "\"approved\":" << (packet.decision.approved ? "true" : "false")
+     << ",\"score\":" << packet.decision.score
+     << ",\"decision\":\"" << EscapeJson(packet.decision.decision) << "\""
+     << ",\"blockers\":" << packet.decision.blockers.size()
+     << ",\"warnings\":" << packet.decision.warnings.size()
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"action_plan\":{"
+     << "\"actions_selected\":" << packet.action_plan.actions_selected
+     << ",\"blocking_actions\":" << packet.action_plan.blocking_actions
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"timeline\":{"
+     << "\"points_exported\":" << packet.timeline.points_exported
+     << ",\"approved_points\":" << packet.timeline.approved_points
+     << ",\"blocked_points\":" << packet.timeline.blocked_points
+     << ",\"risk_floor\":" << packet.timeline.risk_floor
+     << ",\"risk_ceiling\":" << packet.timeline.risk_ceiling
+     << ",\"confidence_floor_bps\":" << packet.timeline.confidence_floor_bps
+     << ",\"confidence_ceiling_bps\":" << packet.timeline.confidence_ceiling_bps
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"checksum\":{"
+     << "\"algorithm\":\"" << EscapeJson(packet.checksum.algorithm) << "\""
+     << ",\"value\":\"" << packet.checksum.value << "\""
+     << ",\"bytes\":" << packet.checksum.bytes
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(packet.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationCabinetPacket(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket& packet,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationCabinetPacketHeader);
+  payload.push_back('\n');
+  AppendField(&payload, "packet.name", packet.packet_name);
+  AppendField(&payload, "packet.summary", packet.summary);
+  AppendIntField(&payload, "packet.board.seats_selected", packet.board.seats_selected);
+  AppendIntField(&payload, "packet.board.approved_packets", packet.board.approved_packets);
+  AppendIntField(&payload, "packet.board.blocked_packets", packet.board.blocked_packets);
+  AppendIntField(&payload, "packet.board.average_risk_score", packet.board.average_risk_score);
+  AppendIntField(
+      &payload, "packet.board.average_decision_score", packet.board.average_decision_score);
+  AppendIntField(
+      &payload, "packet.board.total_blocking_actions", packet.board.total_blocking_actions);
+  AppendIntField(
+      &payload, "packet.board.average_confidence_bps", packet.board.average_confidence_bps);
+  AppendField(&payload, "packet.board.summary", packet.board.summary);
+  AppendBoolField(&payload, "packet.decision.approved", packet.decision.approved);
+  AppendIntField(&payload, "packet.decision.score", packet.decision.score);
+  AppendField(&payload, "packet.decision.decision", packet.decision.decision);
+  AppendField(&payload, "packet.decision.summary", packet.decision.summary);
+  AppendIntField(
+      &payload, "packet.decision.blockers.count", static_cast<int>(packet.decision.blockers.size()));
+  for (size_t i = 0; i < packet.decision.blockers.size(); ++i) {
+    AppendField(
+        &payload, "packet.decision.blockers." + std::to_string(i), packet.decision.blockers[i]);
+  }
+  AppendIntField(
+      &payload, "packet.decision.warnings.count", static_cast<int>(packet.decision.warnings.size()));
+  for (size_t i = 0; i < packet.decision.warnings.size(); ++i) {
+    AppendField(
+        &payload, "packet.decision.warnings." + std::to_string(i), packet.decision.warnings[i]);
+  }
+  AppendIntField(&payload, "packet.action_plan.seats_considered", packet.action_plan.seats_considered);
+  AppendIntField(&payload, "packet.action_plan.actions_selected", packet.action_plan.actions_selected);
+  AppendIntField(&payload, "packet.action_plan.blocking_actions", packet.action_plan.blocking_actions);
+  AppendField(&payload, "packet.action_plan.summary", packet.action_plan.summary);
+  AppendIntField(&payload, "packet.timeline.snapshots", packet.timeline.snapshots);
+  AppendIntField(&payload, "packet.timeline.points_exported", packet.timeline.points_exported);
+  AppendIntField(&payload, "packet.timeline.approved_points", packet.timeline.approved_points);
+  AppendIntField(&payload, "packet.timeline.blocked_points", packet.timeline.blocked_points);
+  AppendIntField(&payload, "packet.timeline.risk_floor", packet.timeline.risk_floor);
+  AppendIntField(&payload, "packet.timeline.risk_ceiling", packet.timeline.risk_ceiling);
+  AppendIntField(
+      &payload, "packet.timeline.confidence_floor_bps", packet.timeline.confidence_floor_bps);
+  AppendIntField(
+      &payload, "packet.timeline.confidence_ceiling_bps", packet.timeline.confidence_ceiling_bps);
+  AppendField(&payload, "packet.timeline.summary", packet.timeline.summary);
+  AppendField(&payload, "packet.checksum.algorithm", packet.checksum.algorithm);
+  AppendField(&payload, "packet.checksum.value", std::to_string(packet.checksum.value));
+  AppendIntField(&payload, "packet.checksum.bytes", packet.checksum.bytes);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationCabinetPacket(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket* out_packet,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetPacketValidationReport* out_report) const {
+  if (out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  bool used_legacy_header = false;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationCabinetPacketHeader, &fields)) {
+    if (!ParseFieldMap(payload, kRuntimeGovernanceFederationDirectoratePacketHeader, &fields)) {
+      return preprocess::StatusCode::kInvalidArgument;
+    }
+    used_legacy_header = true;
+  }
+  auto parse_u64 = [](const std::string& text, uint64_t* out_value) {
+    if (out_value == nullptr) {
+      return false;
+    }
+    try {
+      size_t consumed = 0;
+      const unsigned long long parsed = std::stoull(text, &consumed, 10);
+      if (consumed != text.size() ||
+          parsed > static_cast<unsigned long long>(std::numeric_limits<uint64_t>::max())) {
+        return false;
+      }
+      *out_value = static_cast<uint64_t>(parsed);
+      return true;
+    } catch (...) {
+      return false;
+    }
+  };
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetPacketValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket packet;
+  packet.packet_name = GetStringOrDefault(fields, "packet.name", "federation_cabinet_packet");
+  if (packet.packet_name.empty()) {
+    packet.packet_name = "federation_cabinet_packet";
+    ++report.fixed_fields;
+  }
+  packet.summary = GetStringOrDefault(fields, "packet.summary");
+  packet.board.seats_selected = ClampNonNegative(GetIntOrDefault(
+      fields, "packet.board.seats_selected", GetIntOrDefault(fields, "packet.board.seats_selected", 0)));
+  packet.board.approved_packets = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.approved_packets",
+      GetIntOrDefault(fields, "packet.board.approved_packets", 0)));
+  packet.board.blocked_packets = ClampNonNegative(GetIntOrDefault(
+      fields, "packet.board.blocked_packets", GetIntOrDefault(fields, "packet.board.blocked_packets", 0)));
+  packet.board.average_risk_score = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.average_risk_score",
+      GetIntOrDefault(fields, "packet.board.average_risk_score", 0)));
+  packet.board.average_decision_score = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.average_decision_score",
+      GetIntOrDefault(fields, "packet.board.average_decision_score", 0)));
+  packet.board.total_blocking_actions = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.total_blocking_actions",
+      GetIntOrDefault(fields, "packet.board.total_blocking_actions", 0)));
+  packet.board.average_confidence_bps = std::clamp(
+      GetIntOrDefault(
+          fields,
+          "packet.board.average_confidence_bps",
+          GetIntOrDefault(fields, "packet.board.average_confidence_bps", 0)),
+      0,
+      10000);
+  packet.board.summary =
+      GetStringOrDefault(fields, "packet.board.summary", GetStringOrDefault(fields, "packet.board.summary"));
+  packet.decision.approved = GetBoolOrDefault(fields, "packet.decision.approved", false);
+  packet.decision.score = ClampNonNegative(GetIntOrDefault(fields, "packet.decision.score", 0));
+  packet.decision.decision = GetStringOrDefault(fields, "packet.decision.decision");
+  packet.decision.summary = GetStringOrDefault(fields, "packet.decision.summary");
+  const int blockers_count =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.decision.blockers.count", 0));
+  for (int i = 0; i < blockers_count; ++i) {
+    packet.decision.blockers.push_back(
+        GetStringOrDefault(fields, "packet.decision.blockers." + std::to_string(i)));
+  }
+  const int warnings_count =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.decision.warnings.count", 0));
+  for (int i = 0; i < warnings_count; ++i) {
+    packet.decision.warnings.push_back(
+        GetStringOrDefault(fields, "packet.decision.warnings." + std::to_string(i)));
+  }
+  packet.action_plan.seats_considered =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.seats_considered", 0));
+  packet.action_plan.actions_selected =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.actions_selected", 0));
+  packet.action_plan.blocking_actions =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.blocking_actions", 0));
+  packet.action_plan.summary = GetStringOrDefault(fields, "packet.action_plan.summary");
+  packet.timeline.snapshots = ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.snapshots", 0));
+  packet.timeline.points_exported =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.points_exported", 0));
+  packet.timeline.approved_points =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.approved_points", 0));
+  packet.timeline.blocked_points =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.blocked_points", 0));
+  packet.timeline.risk_floor = ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.risk_floor", 0));
+  packet.timeline.risk_ceiling =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.risk_ceiling", 0));
+  packet.timeline.confidence_floor_bps =
+      std::clamp(GetIntOrDefault(fields, "packet.timeline.confidence_floor_bps", 0), 0, 10000);
+  packet.timeline.confidence_ceiling_bps =
+      std::clamp(GetIntOrDefault(fields, "packet.timeline.confidence_ceiling_bps", 0), 0, 10000);
+  packet.timeline.summary = GetStringOrDefault(fields, "packet.timeline.summary");
+  packet.checksum.algorithm = GetStringOrDefault(fields, "packet.checksum.algorithm", "fnv1a64");
+  uint64_t checksum_value = 0;
+  if (!parse_u64(GetStringOrDefault(fields, "packet.checksum.value", "0"), &checksum_value)) {
+    ++report.fixed_fields;
+  }
+  packet.checksum.value = checksum_value;
+  packet.checksum.bytes = ClampNonNegative(GetIntOrDefault(fields, "packet.checksum.bytes", 0));
+  if (packet.summary.empty()) {
+    std::ostringstream summary;
+    summary << "packet_name=" << packet.packet_name
+            << ",seats_selected=" << packet.board.seats_selected
+            << ",approved_packets=" << packet.board.approved_packets
+            << ",blocked_packets=" << packet.board.blocked_packets
+            << ",decision=" << packet.decision.decision
+            << ",actions_selected=" << packet.action_plan.actions_selected
+            << ",timeline_points=" << packet.timeline.points_exported;
+    packet.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  if (used_legacy_header) {
+    ++report.fixed_fields;
+    report.message = "normalized";
+  }
+  *out_packet = std::move(packet);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationCabinetPacketToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket& packet,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationCabinetPacket(packet, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationCabinetPacketFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket* out_packet,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetPacketValidationReport* out_report) const {
+  if (path.empty() || out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationCabinetPacket(ss.str(), out_packet, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationCabinetSimulationReport(
+    const std::string& board_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& board,
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetCompareReport* compare_report,
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationScenario>& scenarios,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport* out_report,
+    int max_points) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport report;
+  report.board_name = board_name.empty() ? "cabinet_board" : board_name;
+  report.scenarios_evaluated = static_cast<int>(scenarios.size());
+
+  const int seats = std::max(0, board.seats_selected);
+  const int approval_rate_bps =
+      (seats > 0) ? ((std::max(0, board.approved_packets) * 10000) / seats) : 0;
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationPoint> points;
+  points.reserve(scenarios.size());
+  for (size_t i = 0; i < scenarios.size(); ++i) {
+    const auto& scenario = scenarios[i];
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision decision;
+    const preprocess::StatusCode status =
+        EvaluateReplayArchiveGovernanceFederationCabinetPolicy(
+            board, compare_report, scenario.policy, &decision);
+    if (status != preprocess::StatusCode::kOk) {
+      return status;
+    }
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationPoint point;
+    point.rank = static_cast<int>(i + 1);
+    point.scenario_name = scenario.scenario_name.empty()
+                              ? ("scenario_" + std::to_string(i))
+                              : scenario.scenario_name;
+    point.policy = scenario.policy;
+    point.decision = std::move(decision);
+    point.approval_rate_bps = approval_rate_bps;
+    point.blocked_packets = std::max(0, board.blocked_packets);
+    point.average_risk_score = std::max(0, board.average_risk_score);
+    point.average_confidence_bps = std::clamp(board.average_confidence_bps, 0, 10000);
+    std::ostringstream summary;
+    summary << "scenario_name=" << point.scenario_name
+            << ",decision=" << point.decision.decision
+            << ",score=" << point.decision.score
+            << ",approval_rate_bps=" << point.approval_rate_bps
+            << ",blocked_packets=" << point.blocked_packets
+            << ",average_risk_score=" << point.average_risk_score
+            << ",average_confidence_bps=" << point.average_confidence_bps
+            << ",blockers=" << point.decision.blockers.size()
+            << ",warnings=" << point.decision.warnings.size();
+    point.summary = summary.str();
+    points.push_back(std::move(point));
+  }
+
+  std::sort(
+      points.begin(),
+      points.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationPoint& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationPoint& rhs) {
+        if (lhs.decision.approved != rhs.decision.approved) {
+          return lhs.decision.approved && !rhs.decision.approved;
+        }
+        if (lhs.decision.score != rhs.decision.score) {
+          return lhs.decision.score > rhs.decision.score;
+        }
+        if (lhs.blocked_packets != rhs.blocked_packets) {
+          return lhs.blocked_packets < rhs.blocked_packets;
+        }
+        if (lhs.average_risk_score != rhs.average_risk_score) {
+          return lhs.average_risk_score < rhs.average_risk_score;
+        }
+        if (lhs.average_confidence_bps != rhs.average_confidence_bps) {
+          return lhs.average_confidence_bps > rhs.average_confidence_bps;
+        }
+        return lhs.scenario_name < rhs.scenario_name;
+      });
+
+  const int limit = (max_points <= 0)
+                        ? static_cast<int>(points.size())
+                        : std::max(1, std::min(max_points, static_cast<int>(points.size())));
+  if (static_cast<int>(points.size()) > limit) {
+    points.resize(static_cast<size_t>(limit));
+  }
+  report.points = std::move(points);
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    auto& point = report.points[i];
+    point.rank = static_cast<int>(i + 1);
+    if (point.decision.approved) {
+      ++report.approvals;
+    } else {
+      ++report.blocks;
+    }
+    if (i == 0) {
+      report.best_score = point.decision.score;
+      report.worst_score = point.decision.score;
+    } else {
+      report.best_score = std::max(report.best_score, point.decision.score);
+      report.worst_score = std::min(report.worst_score, point.decision.score);
+    }
+  }
+
+  std::ostringstream summary;
+  summary << "board_name=" << report.board_name
+          << ",scenarios_evaluated=" << report.scenarios_evaluated
+          << ",points_retained=" << report.points.size()
+          << ",approvals=" << report.approvals
+          << ",blocks=" << report.blocks
+          << ",best_score=" << report.best_score
+          << ",worst_score=" << report.worst_score;
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationCabinetSimulationReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"board_name\":\"" << EscapeJson(report.board_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_evaluated\":" << report.scenarios_evaluated << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approvals\":" << report.approvals << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocks\":" << report.blocks << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"best_score\":" << report.best_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"worst_score\":" << report.worst_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    const auto& point = report.points[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"rank\":" << point.rank
+       << ",\"scenario_name\":\"" << EscapeJson(point.scenario_name) << "\""
+       << ",\"decision\":\"" << EscapeJson(point.decision.decision) << "\""
+       << ",\"score\":" << point.decision.score
+       << ",\"approved\":" << (point.decision.approved ? "true" : "false")
+       << ",\"approval_rate_bps\":" << point.approval_rate_bps
+       << ",\"blocked_packets\":" << point.blocked_packets
+       << ",\"average_risk_score\":" << point.average_risk_score
+       << ",\"average_confidence_bps\":" << point.average_confidence_bps
+       << ",\"blockers\":" << point.decision.blockers.size()
+       << ",\"warnings\":" << point.decision.warnings.size()
+       << ",\"summary\":\"" << EscapeJson(point.summary) << "\"}";
+    if (i + 1 < report.points.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationCabinetSimulationReport(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport& report,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(16384);
+  payload.append(kRuntimeGovernanceFederationCabinetSimulationHeader);
+  payload.push_back('\n');
+  AppendField(&payload, "report.board_name", report.board_name);
+  AppendIntField(&payload, "report.scenarios_evaluated", report.scenarios_evaluated);
+  AppendIntField(&payload, "report.approvals", report.approvals);
+  AppendIntField(&payload, "report.blocks", report.blocks);
+  AppendIntField(&payload, "report.best_score", report.best_score);
+  AppendIntField(&payload, "report.worst_score", report.worst_score);
+  AppendField(&payload, "report.summary", report.summary);
+  AppendIntField(&payload, "report.points.count", static_cast<int>(report.points.size()));
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    const auto& point = report.points[i];
+    const std::string prefix = "report.points." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".rank", point.rank);
+    AppendField(&payload, prefix + ".scenario_name", point.scenario_name);
+    AppendIntField(&payload, prefix + ".policy.max_blocked_packets", point.policy.max_blocked_packets);
+    AppendIntField(
+        &payload, prefix + ".policy.max_average_risk_score", point.policy.max_average_risk_score);
+    AppendIntField(&payload, prefix + ".policy.min_approval_rate_bps", point.policy.min_approval_rate_bps);
+    AppendIntField(
+        &payload, prefix + ".policy.max_total_blocking_actions", point.policy.max_total_blocking_actions);
+    AppendIntField(
+        &payload,
+        prefix + ".policy.min_average_confidence_bps",
+        point.policy.min_average_confidence_bps);
+    AppendBoolField(
+        &payload,
+        prefix + ".policy.block_on_regressive_trend",
+        point.policy.block_on_regressive_trend);
+    AppendBoolField(&payload, prefix + ".decision.approved", point.decision.approved);
+    AppendIntField(&payload, prefix + ".decision.score", point.decision.score);
+    AppendField(&payload, prefix + ".decision.decision", point.decision.decision);
+    AppendField(&payload, prefix + ".decision.summary", point.decision.summary);
+    AppendIntField(
+        &payload,
+        prefix + ".decision.blockers.count",
+        static_cast<int>(point.decision.blockers.size()));
+    for (size_t j = 0; j < point.decision.blockers.size(); ++j) {
+      AppendField(
+          &payload,
+          prefix + ".decision.blockers." + std::to_string(j),
+          point.decision.blockers[j]);
+    }
+    AppendIntField(
+        &payload,
+        prefix + ".decision.warnings.count",
+        static_cast<int>(point.decision.warnings.size()));
+    for (size_t j = 0; j < point.decision.warnings.size(); ++j) {
+      AppendField(
+          &payload,
+          prefix + ".decision.warnings." + std::to_string(j),
+          point.decision.warnings[j]);
+    }
+    AppendIntField(&payload, prefix + ".approval_rate_bps", point.approval_rate_bps);
+    AppendIntField(&payload, prefix + ".blocked_packets", point.blocked_packets);
+    AppendIntField(&payload, prefix + ".average_risk_score", point.average_risk_score);
+    AppendIntField(
+        &payload, prefix + ".average_confidence_bps", point.average_confidence_bps);
+    AppendField(&payload, prefix + ".summary", point.summary);
+  }
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationCabinetSimulationReport(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport* out_report,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationValidationReport* out_validation) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationCabinetSimulationHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationValidationReport validation;
+  validation.ok = true;
+  validation.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport report;
+  report.board_name = GetStringOrDefault(fields, "report.board_name", "cabinet_board");
+  report.scenarios_evaluated = ClampNonNegative(GetIntOrDefault(fields, "report.scenarios_evaluated", 0));
+  report.approvals = ClampNonNegative(GetIntOrDefault(fields, "report.approvals", 0));
+  report.blocks = ClampNonNegative(GetIntOrDefault(fields, "report.blocks", 0));
+  report.best_score = ClampNonNegative(GetIntOrDefault(fields, "report.best_score", 0));
+  report.worst_score = ClampNonNegative(GetIntOrDefault(fields, "report.worst_score", 0));
+  report.summary = GetStringOrDefault(fields, "report.summary");
+
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "report.points.count", 0));
+  report.points.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "report.points." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationPoint point;
+    point.rank = ClampNonNegative(GetIntOrDefault(fields, prefix + ".rank", i + 1));
+    point.scenario_name =
+        GetStringOrDefault(fields, prefix + ".scenario_name", "scenario_" + std::to_string(i));
+    point.policy.max_blocked_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".policy.max_blocked_packets", 0));
+    point.policy.max_average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".policy.max_average_risk_score", 260));
+    point.policy.min_approval_rate_bps = std::clamp(
+        GetIntOrDefault(fields, prefix + ".policy.min_approval_rate_bps", 9400), 0, 10000);
+    point.policy.max_total_blocking_actions = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".policy.max_total_blocking_actions", 5));
+    point.policy.min_average_confidence_bps = std::clamp(
+        GetIntOrDefault(fields, prefix + ".policy.min_average_confidence_bps", 7800), 0, 10000);
+    point.policy.block_on_regressive_trend =
+        GetBoolOrDefault(fields, prefix + ".policy.block_on_regressive_trend", true);
+
+    point.decision.approved = GetBoolOrDefault(fields, prefix + ".decision.approved", false);
+    point.decision.score = ClampNonNegative(GetIntOrDefault(fields, prefix + ".decision.score", 0));
+    point.decision.decision = GetStringOrDefault(
+        fields, prefix + ".decision.decision", point.decision.approved ? "approve" : "block");
+    point.decision.summary = GetStringOrDefault(fields, prefix + ".decision.summary");
+    const int blockers_count = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".decision.blockers.count", 0));
+    for (int j = 0; j < blockers_count; ++j) {
+      point.decision.blockers.push_back(
+          GetStringOrDefault(fields, prefix + ".decision.blockers." + std::to_string(j)));
+    }
+    const int warnings_count = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".decision.warnings.count", 0));
+    for (int j = 0; j < warnings_count; ++j) {
+      point.decision.warnings.push_back(
+          GetStringOrDefault(fields, prefix + ".decision.warnings." + std::to_string(j)));
+    }
+
+    point.approval_rate_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".approval_rate_bps", 0), 0, 10000);
+    point.blocked_packets = ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocked_packets", 0));
+    point.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    point.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    point.summary = GetStringOrDefault(fields, prefix + ".summary");
+
+    if (point.summary.empty()) {
+      std::ostringstream summary;
+      summary << "scenario_name=" << point.scenario_name
+              << ",decision=" << point.decision.decision
+              << ",score=" << point.decision.score
+              << ",approval_rate_bps=" << point.approval_rate_bps
+              << ",blocked_packets=" << point.blocked_packets
+              << ",average_risk_score=" << point.average_risk_score
+              << ",average_confidence_bps=" << point.average_confidence_bps
+              << ",blockers=" << point.decision.blockers.size()
+              << ",warnings=" << point.decision.warnings.size();
+      point.summary = summary.str();
+      ++validation.fixed_fields;
+    }
+    report.points.push_back(std::move(point));
+  }
+
+  if (report.scenarios_evaluated != static_cast<int>(report.points.size())) {
+    report.scenarios_evaluated = static_cast<int>(report.points.size());
+    ++validation.fixed_fields;
+  }
+  int approvals = 0;
+  int blocks = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  bool first = true;
+  for (const auto& point : report.points) {
+    if (point.decision.approved) {
+      ++approvals;
+    } else {
+      ++blocks;
+    }
+    if (first) {
+      best_score = point.decision.score;
+      worst_score = point.decision.score;
+      first = false;
+    } else {
+      best_score = std::max(best_score, point.decision.score);
+      worst_score = std::min(worst_score, point.decision.score);
+    }
+  }
+  if (report.approvals != approvals) {
+    report.approvals = approvals;
+    ++validation.fixed_fields;
+  }
+  if (report.blocks != blocks) {
+    report.blocks = blocks;
+    ++validation.fixed_fields;
+  }
+  if (!report.points.empty()) {
+    if (report.best_score != best_score) {
+      report.best_score = best_score;
+      ++validation.fixed_fields;
+    }
+    if (report.worst_score != worst_score) {
+      report.worst_score = worst_score;
+      ++validation.fixed_fields;
+    }
+  } else {
+    if (report.best_score != 0) {
+      report.best_score = 0;
+      ++validation.fixed_fields;
+    }
+    if (report.worst_score != 0) {
+      report.worst_score = 0;
+      ++validation.fixed_fields;
+    }
+  }
+  if (report.summary.empty()) {
+    std::ostringstream summary;
+    summary << "board_name=" << report.board_name
+            << ",scenarios_evaluated=" << report.scenarios_evaluated
+            << ",points_retained=" << report.points.size()
+            << ",approvals=" << report.approvals
+            << ",blocks=" << report.blocks
+            << ",best_score=" << report.best_score
+            << ",worst_score=" << report.worst_score;
+    report.summary = summary.str();
+    ++validation.fixed_fields;
+  }
+  if (validation.fixed_fields > 0) {
+    validation.message = "normalized";
+  }
+  *out_report = std::move(report);
+  if (out_validation != nullptr) {
+    *out_validation = validation;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationCabinetSimulationReportToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport& report,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationCabinetSimulationReport(report, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationCabinetSimulationReportFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport* out_report,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationValidationReport* out_validation) const {
+  if (path.empty() || out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationCabinetSimulationReport(
+      ss.str(), out_report, out_validation);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationCabinetSimulationCompareReport(
+    const std::string& baseline_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport& baseline,
+    const std::string& current_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport& current,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationCompareReport* out_report,
+    int max_deltas) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationCompareReport report;
+  report.baseline_name = baseline_name.empty() ? "baseline" : baseline_name;
+  report.current_name = current_name.empty() ? "current" : current_name;
+
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationPoint>
+      baseline_map;
+  for (size_t i = 0; i < baseline.points.size(); ++i) {
+    const auto& point = baseline.points[i];
+    const std::string key =
+        point.scenario_name.empty() ? ("scenario_" + std::to_string(i)) : point.scenario_name;
+    baseline_map.emplace(key, point);
+  }
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationPoint>
+      current_map;
+  for (size_t i = 0; i < current.points.size(); ++i) {
+    const auto& point = current.points[i];
+    const std::string key =
+        point.scenario_name.empty() ? ("scenario_" + std::to_string(i)) : point.scenario_name;
+    current_map.emplace(key, point);
+  }
+  std::set<std::string> names;
+  for (const auto& it : baseline_map) {
+    names.insert(it.first);
+  }
+  for (const auto& it : current_map) {
+    names.insert(it.first);
+  }
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationDiffEntry> deltas;
+  deltas.reserve(names.size());
+  for (const auto& name : names) {
+    const auto baseline_it = baseline_map.find(name);
+    const auto current_it = current_map.find(name);
+    const bool in_baseline = baseline_it != baseline_map.end();
+    const bool in_current = current_it != current_map.end();
+
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationDiffEntry delta;
+    delta.scenario_name = name;
+    delta.present_in_baseline = in_baseline;
+    delta.present_in_current = in_current;
+    if (!in_baseline && in_current) {
+      ++report.scenarios_added;
+    }
+    if (in_baseline && !in_current) {
+      ++report.scenarios_removed;
+    }
+    const bool baseline_approved = in_baseline ? baseline_it->second.decision.approved : false;
+    const bool current_approved = in_current ? current_it->second.decision.approved : false;
+    delta.approval_flipped = in_baseline && in_current && (baseline_approved != current_approved);
+    if (delta.approval_flipped) {
+      ++report.approval_flips;
+    }
+    const int baseline_score = in_baseline ? baseline_it->second.decision.score : 0;
+    const int current_score = in_current ? current_it->second.decision.score : 0;
+    const int baseline_blockers =
+        in_baseline ? static_cast<int>(baseline_it->second.decision.blockers.size()) : 0;
+    const int current_blockers =
+        in_current ? static_cast<int>(current_it->second.decision.blockers.size()) : 0;
+    const int baseline_warnings =
+        in_baseline ? static_cast<int>(baseline_it->second.decision.warnings.size()) : 0;
+    const int current_warnings =
+        in_current ? static_cast<int>(current_it->second.decision.warnings.size()) : 0;
+
+    delta.score_delta = current_score - baseline_score;
+    delta.blockers_delta = current_blockers - baseline_blockers;
+    delta.warnings_delta = current_warnings - baseline_warnings;
+    report.score_delta_total += delta.score_delta;
+    report.blockers_delta_total += delta.blockers_delta;
+    report.warnings_delta_total += delta.warnings_delta;
+
+    std::ostringstream summary;
+    summary << "scenario_name=" << delta.scenario_name
+            << ",present_in_baseline=" << (delta.present_in_baseline ? 1 : 0)
+            << ",present_in_current=" << (delta.present_in_current ? 1 : 0)
+            << ",approval_flipped=" << (delta.approval_flipped ? 1 : 0)
+            << ",score_delta=" << delta.score_delta
+            << ",blockers_delta=" << delta.blockers_delta
+            << ",warnings_delta=" << delta.warnings_delta;
+    delta.summary = summary.str();
+    deltas.push_back(std::move(delta));
+  }
+
+  std::sort(
+      deltas.begin(),
+      deltas.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationDiffEntry& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationDiffEntry& rhs) {
+        const int lhs_severity = std::abs(lhs.score_delta) * 3 + std::abs(lhs.blockers_delta) * 120 +
+                                 std::abs(lhs.warnings_delta) * 80 +
+                                 (lhs.approval_flipped ? 600 : 0) +
+                                 ((lhs.present_in_baseline != lhs.present_in_current) ? 300 : 0);
+        const int rhs_severity = std::abs(rhs.score_delta) * 3 + std::abs(rhs.blockers_delta) * 120 +
+                                 std::abs(rhs.warnings_delta) * 80 +
+                                 (rhs.approval_flipped ? 600 : 0) +
+                                 ((rhs.present_in_baseline != rhs.present_in_current) ? 300 : 0);
+        if (lhs_severity != rhs_severity) {
+          return lhs_severity > rhs_severity;
+        }
+        return lhs.scenario_name < rhs.scenario_name;
+      });
+  const int limit = (max_deltas <= 0)
+                        ? static_cast<int>(deltas.size())
+                        : std::max(1, std::min(max_deltas, static_cast<int>(deltas.size())));
+  if (static_cast<int>(deltas.size()) > limit) {
+    deltas.resize(static_cast<size_t>(limit));
+  }
+  report.top_deltas = std::move(deltas);
+
+  std::ostringstream summary;
+  summary << "baseline_name=" << report.baseline_name
+          << ",current_name=" << report.current_name
+          << ",scenarios_added=" << report.scenarios_added
+          << ",scenarios_removed=" << report.scenarios_removed
+          << ",approval_flips=" << report.approval_flips
+          << ",score_delta_total=" << report.score_delta_total
+          << ",blockers_delta_total=" << report.blockers_delta_total
+          << ",warnings_delta_total=" << report.warnings_delta_total;
+  report.summary = summary.str();
+
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationCabinetSimulationCompareReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationCompareReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"baseline_name\":\"" << EscapeJson(report.baseline_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"current_name\":\"" << EscapeJson(report.current_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_added\":" << report.scenarios_added << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_removed\":" << report.scenarios_removed << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_flips\":" << report.approval_flips << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score_delta_total\":" << report.score_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blockers_delta_total\":" << report.blockers_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"warnings_delta_total\":" << report.warnings_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"top_deltas\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.top_deltas.size(); ++i) {
+    const auto& delta = report.top_deltas[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"scenario_name\":\"" << EscapeJson(delta.scenario_name) << "\""
+       << ",\"present_in_baseline\":" << (delta.present_in_baseline ? "true" : "false")
+       << ",\"present_in_current\":" << (delta.present_in_current ? "true" : "false")
+       << ",\"approval_flipped\":" << (delta.approval_flipped ? "true" : "false")
+       << ",\"score_delta\":" << delta.score_delta
+       << ",\"blockers_delta\":" << delta.blockers_delta
+       << ",\"warnings_delta\":" << delta.warnings_delta
+       << ",\"summary\":\"" << EscapeJson(delta.summary) << "\"}";
+    if (i + 1 < report.top_deltas.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationCabinetSimulationConsensusReport(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport& simulation,
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationConsensusReport* out_report) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationConsensusReport report;
+  report.scenarios_evaluated = std::max(
+      simulation.scenarios_evaluated, static_cast<int>(simulation.points.size()));
+  int score_sum = 0;
+  bool first = true;
+  for (const auto& point : simulation.points) {
+    if (point.decision.approved) {
+      ++report.approvals;
+    } else {
+      ++report.blocks;
+    }
+    score_sum += point.decision.score;
+    if (first) {
+      report.best_score = point.decision.score;
+      report.worst_score = point.decision.score;
+      first = false;
+    } else {
+      report.best_score = std::max(report.best_score, point.decision.score);
+      report.worst_score = std::min(report.worst_score, point.decision.score);
+    }
+  }
+  if (!simulation.points.empty()) {
+    report.average_score = score_sum / static_cast<int>(simulation.points.size());
+    report.approval_rate_bps =
+        (report.approvals * 10000) / static_cast<int>(simulation.points.size());
+  }
+  report.score_spread = std::max(0, report.best_score - report.worst_score);
+  report.stable = !simulation.points.empty() && report.score_spread <= 220 &&
+                  report.approval_rate_bps >= 4000 && report.approval_rate_bps <= 9500;
+
+  std::ostringstream summary;
+  summary << "scenarios_evaluated=" << report.scenarios_evaluated
+          << ",approvals=" << report.approvals
+          << ",blocks=" << report.blocks
+          << ",approval_rate_bps=" << report.approval_rate_bps
+          << ",best_score=" << report.best_score
+          << ",worst_score=" << report.worst_score
+          << ",score_spread=" << report.score_spread
+          << ",average_score=" << report.average_score
+          << ",stable=" << (report.stable ? 1 : 0);
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationCabinetSimulationConsensusReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationConsensusReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_evaluated\":" << report.scenarios_evaluated << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approvals\":" << report.approvals << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocks\":" << report.blocks << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_rate_bps\":" << report.approval_rate_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"best_score\":" << report.best_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"worst_score\":" << report.worst_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score_spread\":" << report.score_spread << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_score\":" << report.average_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"stable\":" << (report.stable ? "true" : "false") << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+
+
+
+
+
+
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationSecretariatBoard(
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket>& packets,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard* out_ledger,
+    int max_seats) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard ledger;
+  ledger.packets_considered = static_cast<int>(packets.size());
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatSeat> seats;
+  seats.reserve(packets.size());
+  for (size_t i = 0; i < packets.size(); ++i) {
+    const auto& packet = packets[i];
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatSeat seat;
+    seat.seat_id = static_cast<int>(i);
+    seat.packet_name = packet.packet_name.empty() ? ("packet_" + std::to_string(i)) : packet.packet_name;
+    seat.approved = packet.decision.approved;
+    seat.decision_score = std::max(0, packet.decision.score);
+    seat.seats_selected = std::max(0, packet.board.seats_selected);
+    seat.blocked_packets = std::max(0, packet.board.blocked_packets);
+    seat.blocking_actions = std::max(0, packet.action_plan.blocking_actions);
+    seat.average_risk_score = std::max(0, packet.board.average_risk_score);
+    seat.average_confidence_bps = std::clamp(packet.board.average_confidence_bps, 0, 10000);
+    const std::string trend =
+        (seat.blocked_packets <= 0 && seat.average_risk_score <= 240 &&
+         seat.blocking_actions <= 0 && seat.average_confidence_bps >= 8500)
+            ? "improved"
+            : ((seat.blocked_packets > 0 || seat.average_risk_score > 380 ||
+                seat.blocking_actions > 2 || seat.average_confidence_bps < 6500)
+                   ? "degraded"
+                   : "stable");
+    seat.trend = trend;
+    std::ostringstream summary;
+    summary << "packet_name=" << seat.packet_name
+            << ",approved=" << (seat.approved ? 1 : 0)
+            << ",decision_score=" << seat.decision_score
+            << ",seats_selected=" << seat.seats_selected
+            << ",blocked_packets=" << seat.blocked_packets
+            << ",blocking_actions=" << seat.blocking_actions
+            << ",average_risk_score=" << seat.average_risk_score
+            << ",average_confidence_bps=" << seat.average_confidence_bps
+            << ",trend=" << seat.trend;
+    seat.summary = summary.str();
+    seats.push_back(std::move(seat));
+  }
+
+  std::sort(
+      seats.begin(),
+      seats.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSeat& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSeat& rhs) {
+        if (lhs.approved != rhs.approved) {
+          return !lhs.approved && rhs.approved;
+        }
+        if (lhs.average_risk_score != rhs.average_risk_score) {
+          return lhs.average_risk_score > rhs.average_risk_score;
+        }
+        if (lhs.blocking_actions != rhs.blocking_actions) {
+          return lhs.blocking_actions > rhs.blocking_actions;
+        }
+        if (lhs.average_confidence_bps != rhs.average_confidence_bps) {
+          return lhs.average_confidence_bps < rhs.average_confidence_bps;
+        }
+        if (lhs.decision_score != rhs.decision_score) {
+          return lhs.decision_score < rhs.decision_score;
+        }
+        return lhs.packet_name < rhs.packet_name;
+      });
+
+  const int limit = (max_seats <= 0)
+                        ? static_cast<int>(seats.size())
+                        : std::max(1, std::min(max_seats, static_cast<int>(seats.size())));
+  if (static_cast<int>(seats.size()) > limit) {
+    seats.resize(static_cast<size_t>(limit));
+  }
+
+  int risk_sum = 0;
+  int score_sum = 0;
+  int blocking_sum = 0;
+  int confidence_sum = 0;
+  for (size_t i = 0; i < seats.size(); ++i) {
+    auto& seat = seats[i];
+    seat.priority_rank = static_cast<int>(i + 1);
+    risk_sum += seat.average_risk_score;
+    score_sum += seat.decision_score;
+    blocking_sum += seat.blocking_actions;
+    confidence_sum += seat.average_confidence_bps;
+    if (seat.approved) {
+      ++ledger.approved_packets;
+    } else {
+      ++ledger.blocked_packets;
+    }
+  }
+
+  ledger.seats = std::move(seats);
+  ledger.seats_selected = static_cast<int>(ledger.seats.size());
+  if (ledger.seats_selected > 0) {
+    ledger.average_risk_score = risk_sum / ledger.seats_selected;
+    ledger.average_decision_score = score_sum / ledger.seats_selected;
+    ledger.average_confidence_bps = confidence_sum / ledger.seats_selected;
+  }
+  ledger.total_blocking_actions = blocking_sum;
+
+  std::ostringstream summary;
+  summary << "packets_considered=" << ledger.packets_considered
+          << ",seats_selected=" << ledger.seats_selected
+          << ",approved_packets=" << ledger.approved_packets
+          << ",blocked_packets=" << ledger.blocked_packets
+          << ",average_risk_score=" << ledger.average_risk_score
+          << ",average_decision_score=" << ledger.average_decision_score
+          << ",total_blocking_actions=" << ledger.total_blocking_actions
+          << ",average_confidence_bps=" << ledger.average_confidence_bps;
+  ledger.summary = summary.str();
+
+  *out_ledger = std::move(ledger);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationSecretariatBoardJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& ledger,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_considered\":" << ledger.packets_considered << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats_selected\":" << ledger.seats_selected << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved_packets\":" << ledger.approved_packets << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocked_packets\":" << ledger.blocked_packets << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_risk_score\":" << ledger.average_risk_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_decision_score\":" << ledger.average_decision_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"total_blocking_actions\":" << ledger.total_blocking_actions << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_confidence_bps\":" << ledger.average_confidence_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < ledger.seats.size(); ++i) {
+    const auto& seat = ledger.seats[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"seat_id\":" << seat.seat_id
+       << ",\"packet_name\":\"" << EscapeJson(seat.packet_name) << "\""
+       << ",\"approved\":" << (seat.approved ? "true" : "false")
+       << ",\"decision_score\":" << seat.decision_score
+       << ",\"seats_selected\":" << seat.seats_selected
+       << ",\"blocked_packets\":" << seat.blocked_packets
+       << ",\"blocking_actions\":" << seat.blocking_actions
+       << ",\"average_risk_score\":" << seat.average_risk_score
+       << ",\"average_confidence_bps\":" << seat.average_confidence_bps
+       << ",\"trend\":\"" << EscapeJson(seat.trend) << "\""
+       << ",\"priority_rank\":" << seat.priority_rank
+       << ",\"summary\":\"" << EscapeJson(seat.summary) << "\"}";
+    if (i + 1 < ledger.seats.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(ledger.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationSecretariatBoard(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& ledger,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationSecretariatBoardHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "ledger.packets_considered", ledger.packets_considered);
+  AppendIntField(&payload, "ledger.seats_selected", ledger.seats_selected);
+  AppendIntField(&payload, "ledger.approved_packets", ledger.approved_packets);
+  AppendIntField(&payload, "ledger.blocked_packets", ledger.blocked_packets);
+  AppendIntField(&payload, "ledger.average_risk_score", ledger.average_risk_score);
+  AppendIntField(&payload, "ledger.average_decision_score", ledger.average_decision_score);
+  AppendIntField(&payload, "ledger.total_blocking_actions", ledger.total_blocking_actions);
+  AppendIntField(&payload, "ledger.average_confidence_bps", ledger.average_confidence_bps);
+  AppendIntField(&payload, "ledger.seats.count", static_cast<int>(ledger.seats.size()));
+  for (size_t i = 0; i < ledger.seats.size(); ++i) {
+    const auto& seat = ledger.seats[i];
+    const std::string prefix = "ledger.seats." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".seat_id", seat.seat_id);
+    AppendField(&payload, prefix + ".packet_name", seat.packet_name);
+    AppendBoolField(&payload, prefix + ".approved", seat.approved);
+    AppendIntField(&payload, prefix + ".decision_score", seat.decision_score);
+    AppendIntField(&payload, prefix + ".seats_selected", seat.seats_selected);
+    AppendIntField(&payload, prefix + ".blocked_packets", seat.blocked_packets);
+    AppendIntField(&payload, prefix + ".blocking_actions", seat.blocking_actions);
+    AppendIntField(&payload, prefix + ".average_risk_score", seat.average_risk_score);
+    AppendIntField(&payload, prefix + ".average_confidence_bps", seat.average_confidence_bps);
+    AppendField(&payload, prefix + ".trend", seat.trend);
+    AppendIntField(&payload, prefix + ".priority_rank", seat.priority_rank);
+    AppendField(&payload, prefix + ".summary", seat.summary);
+  }
+  AppendField(&payload, "ledger.summary", ledger.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationSecretariatBoard(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoardValidationReport* out_report) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationSecretariatBoardHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoardValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard ledger;
+  ledger.packets_considered = ClampNonNegative(GetIntOrDefault(fields, "ledger.packets_considered", 0));
+  ledger.seats_selected = ClampNonNegative(GetIntOrDefault(fields, "ledger.seats_selected", 0));
+  ledger.approved_packets = ClampNonNegative(GetIntOrDefault(fields, "ledger.approved_packets", 0));
+  ledger.blocked_packets = ClampNonNegative(GetIntOrDefault(fields, "ledger.blocked_packets", 0));
+  ledger.average_risk_score = ClampNonNegative(GetIntOrDefault(fields, "ledger.average_risk_score", 0));
+  ledger.average_decision_score =
+      ClampNonNegative(GetIntOrDefault(fields, "ledger.average_decision_score", 0));
+  ledger.total_blocking_actions =
+      ClampNonNegative(GetIntOrDefault(fields, "ledger.total_blocking_actions", 0));
+  ledger.average_confidence_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.average_confidence_bps", 0), 0, 10000);
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "ledger.seats.count", 0));
+  ledger.seats.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "ledger.seats." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatSeat seat;
+    seat.seat_id = GetIntOrDefault(fields, prefix + ".seat_id", i);
+    seat.packet_name = GetStringOrDefault(fields, prefix + ".packet_name", "packet_" + std::to_string(i));
+    seat.approved = GetBoolOrDefault(fields, prefix + ".approved", false);
+    seat.decision_score = ClampNonNegative(GetIntOrDefault(fields, prefix + ".decision_score", 0));
+    seat.seats_selected = ClampNonNegative(GetIntOrDefault(
+        fields, prefix + ".seats_selected", GetIntOrDefault(fields, prefix + ".members_selected", 0)));
+    seat.blocked_packets = ClampNonNegative(GetIntOrDefault(
+        fields, prefix + ".blocked_packets", GetIntOrDefault(fields, prefix + ".blocked_bundles", 0)));
+    seat.blocking_actions = ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocking_actions", 0));
+    seat.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    seat.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    seat.trend = GetStringOrDefault(fields, prefix + ".trend", "stable");
+    seat.priority_rank = ClampNonNegative(GetIntOrDefault(fields, prefix + ".priority_rank", i + 1));
+    seat.summary = GetStringOrDefault(fields, prefix + ".summary");
+    ledger.seats.push_back(std::move(seat));
+  }
+  ledger.summary = GetStringOrDefault(fields, "ledger.summary");
+  if (ledger.seats_selected != static_cast<int>(ledger.seats.size())) {
+    ledger.seats_selected = static_cast<int>(ledger.seats.size());
+    ++report.fixed_fields;
+  }
+  if (ledger.summary.empty()) {
+    std::ostringstream summary;
+    summary << "packets_considered=" << ledger.packets_considered
+            << ",seats_selected=" << ledger.seats_selected
+            << ",approved_packets=" << ledger.approved_packets
+            << ",blocked_packets=" << ledger.blocked_packets
+            << ",average_risk_score=" << ledger.average_risk_score
+            << ",average_decision_score=" << ledger.average_decision_score
+            << ",total_blocking_actions=" << ledger.total_blocking_actions
+            << ",average_confidence_bps=" << ledger.average_confidence_bps;
+    ledger.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_ledger = std::move(ledger);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationSecretariatBoardToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& ledger,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationSecretariatBoard(ledger, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationSecretariatBoardFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoardValidationReport* out_report) const {
+  if (path.empty() || out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationSecretariatBoard(ss.str(), out_ledger, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationSecretariatCompareReport(
+    const std::string& baseline_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& baseline,
+    const std::string& current_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& current,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatCompareReport* out_report,
+    int max_deltas) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatCompareReport report;
+  report.baseline_name = baseline_name.empty() ? "baseline" : baseline_name;
+  report.current_name = current_name.empty() ? "current" : current_name;
+
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationSecretariatSeat> baseline_map;
+  for (const auto& seat : baseline.seats) {
+    if (!seat.packet_name.empty()) {
+      baseline_map.emplace(seat.packet_name, seat);
+    }
+  }
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationSecretariatSeat> current_map;
+  for (const auto& seat : current.seats) {
+    if (!seat.packet_name.empty()) {
+      current_map.emplace(seat.packet_name, seat);
+    }
+  }
+
+  std::set<std::string> names;
+  for (const auto& it : baseline_map) {
+    names.insert(it.first);
+  }
+  for (const auto& it : current_map) {
+    names.insert(it.first);
+  }
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatDiffEntry> deltas;
+  deltas.reserve(names.size());
+  for (const std::string& name : names) {
+    const auto baseline_it = baseline_map.find(name);
+    const auto current_it = current_map.find(name);
+    const bool in_baseline = baseline_it != baseline_map.end();
+    const bool in_current = current_it != current_map.end();
+
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatDiffEntry delta;
+    delta.packet_name = name;
+    delta.present_in_baseline = in_baseline;
+    delta.present_in_current = in_current;
+    if (!in_baseline && in_current) {
+      ++report.packets_added;
+    }
+    if (in_baseline && !in_current) {
+      ++report.packets_removed;
+    }
+
+    const bool baseline_approved = in_baseline ? baseline_it->second.approved : false;
+    const bool current_approved = in_current ? current_it->second.approved : false;
+    delta.approval_flipped = in_baseline && in_current && (baseline_approved != current_approved);
+    if (delta.approval_flipped) {
+      ++report.approval_flips;
+    }
+
+    const int baseline_decision = in_baseline ? baseline_it->second.decision_score : 0;
+    const int current_decision = in_current ? current_it->second.decision_score : 0;
+    const int baseline_risk = in_baseline ? baseline_it->second.average_risk_score : 0;
+    const int current_risk = in_current ? current_it->second.average_risk_score : 0;
+    const int baseline_blocking = in_baseline ? baseline_it->second.blocking_actions : 0;
+    const int current_blocking = in_current ? current_it->second.blocking_actions : 0;
+    const int baseline_confidence = in_baseline ? baseline_it->second.average_confidence_bps : 0;
+    const int current_confidence = in_current ? current_it->second.average_confidence_bps : 0;
+
+    delta.decision_score_delta = current_decision - baseline_decision;
+    delta.risk_score_delta = current_risk - baseline_risk;
+    delta.blocking_actions_delta = current_blocking - baseline_blocking;
+    delta.confidence_delta_bps = current_confidence - baseline_confidence;
+    report.risk_delta_total += delta.risk_score_delta;
+    report.blocking_actions_delta_total += delta.blocking_actions_delta;
+    report.confidence_delta_total_bps += delta.confidence_delta_bps;
+
+    if (!in_baseline && in_current) {
+      delta.trend = "added";
+    } else if (in_baseline && !in_current) {
+      delta.trend = "removed";
+    } else if (delta.approval_flipped || delta.risk_score_delta > 0 ||
+               delta.blocking_actions_delta > 0 || delta.confidence_delta_bps < 0) {
+      delta.trend = "regressed";
+    } else if (delta.risk_score_delta < 0 && delta.blocking_actions_delta <= 0 &&
+               delta.confidence_delta_bps >= 0) {
+      delta.trend = "improved";
+    } else {
+      delta.trend = "stable";
+    }
+    std::ostringstream summary;
+    summary << "packet_name=" << delta.packet_name
+            << ",present_in_baseline=" << (delta.present_in_baseline ? 1 : 0)
+            << ",present_in_current=" << (delta.present_in_current ? 1 : 0)
+            << ",approval_flipped=" << (delta.approval_flipped ? 1 : 0)
+            << ",decision_score_delta=" << delta.decision_score_delta
+            << ",risk_score_delta=" << delta.risk_score_delta
+            << ",blocking_actions_delta=" << delta.blocking_actions_delta
+            << ",confidence_delta_bps=" << delta.confidence_delta_bps
+            << ",trend=" << delta.trend;
+    delta.summary = summary.str();
+    deltas.push_back(std::move(delta));
+  }
+
+  std::sort(
+      deltas.begin(),
+      deltas.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationSecretariatDiffEntry& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationSecretariatDiffEntry& rhs) {
+        const int lhs_severity = std::abs(lhs.risk_score_delta) * 3 +
+                                 std::abs(lhs.blocking_actions_delta) * 2 +
+                                 std::abs(lhs.decision_score_delta) +
+                                 std::abs(lhs.confidence_delta_bps) / 100;
+        const int rhs_severity = std::abs(rhs.risk_score_delta) * 3 +
+                                 std::abs(rhs.blocking_actions_delta) * 2 +
+                                 std::abs(rhs.decision_score_delta) +
+                                 std::abs(rhs.confidence_delta_bps) / 100;
+        if (lhs_severity != rhs_severity) {
+          return lhs_severity > rhs_severity;
+        }
+        return lhs.packet_name < rhs.packet_name;
+      });
+
+  const int limit = (max_deltas <= 0)
+                        ? static_cast<int>(deltas.size())
+                        : std::max(1, std::min(max_deltas, static_cast<int>(deltas.size())));
+  if (static_cast<int>(deltas.size()) > limit) {
+    deltas.resize(static_cast<size_t>(limit));
+  }
+  report.top_deltas = std::move(deltas);
+
+  std::ostringstream summary;
+  summary << "baseline_name=" << report.baseline_name
+          << ",current_name=" << report.current_name
+          << ",packets_added=" << report.packets_added
+          << ",packets_removed=" << report.packets_removed
+          << ",approval_flips=" << report.approval_flips
+          << ",risk_delta_total=" << report.risk_delta_total
+          << ",blocking_actions_delta_total=" << report.blocking_actions_delta_total
+          << ",confidence_delta_total_bps=" << report.confidence_delta_total_bps;
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationSecretariatCompareReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatCompareReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"baseline_name\":\"" << EscapeJson(report.baseline_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"current_name\":\"" << EscapeJson(report.current_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_added\":" << report.packets_added << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_removed\":" << report.packets_removed << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_flips\":" << report.approval_flips << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_delta_total\":" << report.risk_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocking_actions_delta_total\":" << report.blocking_actions_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_delta_total_bps\":" << report.confidence_delta_total_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"top_deltas\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.top_deltas.size(); ++i) {
+    const auto& delta = report.top_deltas[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"packet_name\":\"" << EscapeJson(delta.packet_name) << "\""
+       << ",\"present_in_baseline\":" << (delta.present_in_baseline ? "true" : "false")
+       << ",\"present_in_current\":" << (delta.present_in_current ? "true" : "false")
+       << ",\"approval_flipped\":" << (delta.approval_flipped ? "true" : "false")
+       << ",\"decision_score_delta\":" << delta.decision_score_delta
+       << ",\"risk_score_delta\":" << delta.risk_score_delta
+       << ",\"blocking_actions_delta\":" << delta.blocking_actions_delta
+       << ",\"confidence_delta_bps\":" << delta.confidence_delta_bps
+       << ",\"trend\":\"" << EscapeJson(delta.trend) << "\""
+       << ",\"summary\":\"" << EscapeJson(delta.summary) << "\"}";
+    if (i + 1 < report.top_deltas.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::EvaluateReplayArchiveGovernanceFederationSecretariatPolicy(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& ledger,
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatCompareReport* compare_report,
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatPolicy& policy,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision* out_decision) const {
+  if (out_decision == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision decision;
+  const int seats = std::max(0, ledger.seats_selected);
+  const int approval_rate_bps =
+      (seats > 0) ? ((std::max(0, ledger.approved_packets) * 10000) / seats) : 0;
+
+  if (ledger.blocked_packets > policy.max_blocked_packets) {
+    decision.blockers.push_back("blocked_packets_exceeded");
+  }
+  if (ledger.average_risk_score > policy.max_average_risk_score) {
+    decision.blockers.push_back("average_risk_exceeded");
+  }
+  if (approval_rate_bps < policy.min_approval_rate_bps) {
+    decision.blockers.push_back("approval_rate_below_minimum");
+  }
+  if (ledger.total_blocking_actions > policy.max_total_blocking_actions) {
+    decision.blockers.push_back("blocking_actions_exceeded");
+  }
+  if (ledger.average_confidence_bps < policy.min_average_confidence_bps) {
+    decision.blockers.push_back("average_confidence_below_minimum");
+  }
+
+  if (compare_report != nullptr) {
+    if (compare_report->packets_added > 0) {
+      decision.warnings.push_back("new_secretariat_packets_added");
+    }
+    if (compare_report->approval_flips > 0) {
+      decision.warnings.push_back("secretariat_approval_flips_detected");
+    }
+    if (compare_report->risk_delta_total > 0) {
+      decision.warnings.push_back("risk_regression_detected");
+    }
+    if (compare_report->confidence_delta_total_bps < 0) {
+      decision.warnings.push_back("confidence_regression_detected");
+    }
+    const bool regressive =
+        compare_report->risk_delta_total > 0 || compare_report->blocking_actions_delta_total > 0 ||
+        compare_report->confidence_delta_total_bps < 0;
+    if (policy.block_on_regressive_trend && regressive) {
+      decision.blockers.push_back("regressive_secretariat_trend");
+    }
+  }
+
+  int score = 1000;
+  score -= std::min(460, std::max(0, ledger.blocked_packets - policy.max_blocked_packets) * 180);
+  score -= std::min(300, std::max(0, ledger.average_risk_score - policy.max_average_risk_score) / 2);
+  score -= std::min(220, std::max(0, policy.min_approval_rate_bps - approval_rate_bps) / 20);
+  score -= std::min(
+      180, std::max(0, ledger.total_blocking_actions - policy.max_total_blocking_actions) * 30);
+  score -= std::min(
+      220, std::max(0, policy.min_average_confidence_bps - ledger.average_confidence_bps) / 15);
+  if (compare_report != nullptr) {
+    score -= std::min(100, std::max(0, compare_report->risk_delta_total));
+    score -= std::min(100, std::max(0, -compare_report->confidence_delta_total_bps) / 50);
+  }
+  score = std::max(0, score);
+
+  decision.approved = decision.blockers.empty();
+  decision.score = score;
+  decision.decision = decision.approved ? "approve" : "block";
+  std::ostringstream summary;
+  summary << "approved=" << (decision.approved ? 1 : 0)
+          << ",score=" << decision.score
+          << ",approval_rate_bps=" << approval_rate_bps
+          << ",blocked_packets=" << ledger.blocked_packets
+          << ",average_risk_score=" << ledger.average_risk_score
+          << ",average_confidence_bps=" << ledger.average_confidence_bps
+          << ",blockers=" << decision.blockers.size()
+          << ",warnings=" << decision.warnings.size();
+  decision.summary = summary.str();
+  *out_decision = std::move(decision);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationSecretariatDecisionJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision& decision,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved\":" << (decision.approved ? "true" : "false") << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score\":" << decision.score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"decision\":\"" << EscapeJson(decision.decision) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blockers\":[";
+  for (size_t i = 0; i < decision.blockers.size(); ++i) {
+    ss << "\"" << EscapeJson(decision.blockers[i]) << "\"";
+    if (i + 1 < decision.blockers.size()) {
+      ss << ",";
+    }
+  }
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"warnings\":[";
+  for (size_t i = 0; i < decision.warnings.size(); ++i) {
+    ss << "\"" << EscapeJson(decision.warnings[i]) << "\"";
+    if (i + 1 < decision.warnings.size()) {
+      ss << ",";
+    }
+  }
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(decision.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationSecretariatActionPlan(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& ledger,
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision& decision,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan* out_plan,
+    int max_actions) const {
+  if (out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan plan;
+  plan.seats_considered = std::max(0, ledger.seats_selected);
+
+  const int limit = (max_actions <= 0) ? 0 : max_actions;
+  auto add_item = [&](const std::string& packet_name,
+                      const std::string& action,
+                      const std::string& owner,
+                      const std::string& priority,
+                      bool blocking) {
+    if (limit > 0 && static_cast<int>(plan.items.size()) >= limit) {
+      return;
+    }
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionItem item;
+    item.item_id = static_cast<int>(plan.items.size());
+    item.packet_name = packet_name;
+    item.action = action;
+    item.owner = owner;
+    item.priority = priority;
+    item.blocking = blocking;
+    std::ostringstream summary;
+    summary << "packet_name=" << item.packet_name
+            << ",action=" << item.action
+            << ",owner=" << item.owner
+            << ",priority=" << item.priority
+            << ",blocking=" << (item.blocking ? 1 : 0);
+    item.summary = summary.str();
+    plan.items.push_back(std::move(item));
+  };
+
+  for (const auto& seat : ledger.seats) {
+    if (!seat.approved) {
+      add_item(seat.packet_name, "escalate_packet_gate", "secretariat_ops", "P0", true);
+    }
+    if (seat.blocked_packets > 0) {
+      add_item(seat.packet_name, "clear_blocked_packets", "federation_ops", "P0", true);
+    }
+    if (seat.average_risk_score > 360) {
+      add_item(seat.packet_name, "reduce_packet_risk", "risk_team", "P1", false);
+    }
+    if (seat.average_confidence_bps < 7600) {
+      const bool blocking = seat.average_confidence_bps < 6200;
+      add_item(
+          seat.packet_name, "raise_packet_confidence", "quality_team", blocking ? "P0" : "P1",
+          blocking);
+    }
+    if (limit > 0 && static_cast<int>(plan.items.size()) >= limit) {
+      break;
+    }
+  }
+
+  if (plan.items.empty() && decision.approved) {
+    add_item("secretariat", "monitor_secretariat_health", "release_ops", "P2", false);
+  }
+
+  plan.actions_selected = static_cast<int>(plan.items.size());
+  for (const auto& item : plan.items) {
+    if (item.blocking) {
+      ++plan.blocking_actions;
+    }
+  }
+  std::ostringstream summary;
+  summary << "seats_considered=" << plan.seats_considered
+          << ",actions_selected=" << plan.actions_selected
+          << ",blocking_actions=" << plan.blocking_actions;
+  plan.summary = summary.str();
+  *out_plan = std::move(plan);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationSecretariatActionPlanJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan& plan,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats_considered\":" << plan.seats_considered << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"actions_selected\":" << plan.actions_selected << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocking_actions\":" << plan.blocking_actions << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"items\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < plan.items.size(); ++i) {
+    const auto& item = plan.items[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"item_id\":" << item.item_id
+       << ",\"packet_name\":\"" << EscapeJson(item.packet_name) << "\""
+       << ",\"action\":\"" << EscapeJson(item.action) << "\""
+       << ",\"owner\":\"" << EscapeJson(item.owner) << "\""
+       << ",\"priority\":\"" << EscapeJson(item.priority) << "\""
+       << ",\"blocking\":" << (item.blocking ? "true" : "false")
+       << ",\"summary\":\"" << EscapeJson(item.summary) << "\"}";
+    if (i + 1 < plan.items.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(plan.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationSecretariatActionPlan(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan& plan,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationSecretariatActionPlanHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "plan.seats_considered", plan.seats_considered);
+  AppendIntField(&payload, "plan.actions_selected", plan.actions_selected);
+  AppendIntField(&payload, "plan.blocking_actions", plan.blocking_actions);
+  AppendIntField(&payload, "plan.items.count", static_cast<int>(plan.items.size()));
+  for (size_t i = 0; i < plan.items.size(); ++i) {
+    const auto& item = plan.items[i];
+    const std::string prefix = "plan.items." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".item_id", item.item_id);
+    AppendField(&payload, prefix + ".packet_name", item.packet_name);
+    AppendField(&payload, prefix + ".action", item.action);
+    AppendField(&payload, prefix + ".owner", item.owner);
+    AppendField(&payload, prefix + ".priority", item.priority);
+    AppendBoolField(&payload, prefix + ".blocking", item.blocking);
+    AppendField(&payload, prefix + ".summary", item.summary);
+  }
+  AppendField(&payload, "plan.summary", plan.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationSecretariatActionPlan(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan* out_plan,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlanValidationReport* out_report) const {
+  if (out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationSecretariatActionPlanHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlanValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan plan;
+  plan.seats_considered = ClampNonNegative(GetIntOrDefault(fields, "plan.seats_considered", 0));
+  plan.actions_selected = ClampNonNegative(GetIntOrDefault(fields, "plan.actions_selected", 0));
+  plan.blocking_actions = ClampNonNegative(GetIntOrDefault(fields, "plan.blocking_actions", 0));
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "plan.items.count", 0));
+  plan.items.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "plan.items." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionItem item;
+    item.item_id = GetIntOrDefault(fields, prefix + ".item_id", i);
+    item.packet_name = GetStringOrDefault(fields, prefix + ".packet_name", "packet_" + std::to_string(i));
+    item.action = GetStringOrDefault(fields, prefix + ".action");
+    item.owner = GetStringOrDefault(fields, prefix + ".owner");
+    item.priority = GetStringOrDefault(fields, prefix + ".priority");
+    item.blocking = GetBoolOrDefault(fields, prefix + ".blocking", false);
+    item.summary = GetStringOrDefault(fields, prefix + ".summary");
+    plan.items.push_back(std::move(item));
+  }
+  plan.summary = GetStringOrDefault(fields, "plan.summary");
+  if (plan.actions_selected != static_cast<int>(plan.items.size())) {
+    plan.actions_selected = static_cast<int>(plan.items.size());
+    ++report.fixed_fields;
+  }
+  int blocking_actions = 0;
+  for (const auto& item : plan.items) {
+    if (item.blocking) {
+      ++blocking_actions;
+    }
+  }
+  if (plan.blocking_actions != blocking_actions) {
+    plan.blocking_actions = blocking_actions;
+    ++report.fixed_fields;
+  }
+  if (plan.summary.empty()) {
+    std::ostringstream summary;
+    summary << "seats_considered=" << plan.seats_considered
+            << ",actions_selected=" << plan.actions_selected
+            << ",blocking_actions=" << plan.blocking_actions;
+    plan.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_plan = std::move(plan);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationSecretariatActionPlanToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan& plan,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationSecretariatActionPlan(plan, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationSecretariatActionPlanFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan* out_plan,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlanValidationReport* out_report) const {
+  if (path.empty() || out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationSecretariatActionPlan(ss.str(), out_plan, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationSecretariatTimelineLedger(
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard>& snapshots,
+    const std::vector<std::string>* labels,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger* out_ledger,
+    int max_points) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger ledger;
+  ledger.snapshots = static_cast<int>(snapshots.size());
+  const int limit = (max_points <= 0)
+                        ? static_cast<int>(snapshots.size())
+                        : std::max(1, std::min(max_points, static_cast<int>(snapshots.size())));
+  const int start = std::max(0, static_cast<int>(snapshots.size()) - limit);
+  ledger.points.reserve(static_cast<size_t>(limit));
+  bool first_point = true;
+  for (int i = start; i < static_cast<int>(snapshots.size()); ++i) {
+    const auto& snapshot = snapshots[static_cast<size_t>(i)];
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelinePoint point;
+    point.index = i - start;
+    point.label = (labels != nullptr && static_cast<size_t>(i) < labels->size() && !(*labels)[i].empty())
+                      ? (*labels)[i]
+                      : ("snapshot_" + std::to_string(i));
+    point.approved_packets = std::max(0, snapshot.approved_packets);
+    point.blocked_packets = std::max(0, snapshot.blocked_packets);
+    point.average_risk_score = std::max(0, snapshot.average_risk_score);
+    point.average_decision_score = std::max(0, snapshot.average_decision_score);
+    point.average_confidence_bps = std::clamp(snapshot.average_confidence_bps, 0, 10000);
+    std::ostringstream summary;
+    summary << "label=" << point.label
+            << ",approved_packets=" << point.approved_packets
+            << ",blocked_packets=" << point.blocked_packets
+            << ",average_risk_score=" << point.average_risk_score
+            << ",average_decision_score=" << point.average_decision_score
+            << ",average_confidence_bps=" << point.average_confidence_bps;
+    point.summary = summary.str();
+    if (point.blocked_packets <= 0) {
+      ++ledger.approved_points;
+    } else {
+      ++ledger.blocked_points;
+    }
+    if (first_point) {
+      ledger.risk_floor = point.average_risk_score;
+      ledger.risk_ceiling = point.average_risk_score;
+      ledger.confidence_floor_bps = point.average_confidence_bps;
+      ledger.confidence_ceiling_bps = point.average_confidence_bps;
+      first_point = false;
+    } else {
+      ledger.risk_floor = std::min(ledger.risk_floor, point.average_risk_score);
+      ledger.risk_ceiling = std::max(ledger.risk_ceiling, point.average_risk_score);
+      ledger.confidence_floor_bps = std::min(ledger.confidence_floor_bps, point.average_confidence_bps);
+      ledger.confidence_ceiling_bps =
+          std::max(ledger.confidence_ceiling_bps, point.average_confidence_bps);
+    }
+    ledger.points.push_back(std::move(point));
+  }
+  ledger.points_exported = static_cast<int>(ledger.points.size());
+  if (ledger.points.empty()) {
+    ledger.risk_floor = 0;
+    ledger.risk_ceiling = 0;
+    ledger.confidence_floor_bps = 0;
+    ledger.confidence_ceiling_bps = 0;
+  }
+  std::ostringstream summary;
+  summary << "snapshots=" << ledger.snapshots
+          << ",points_exported=" << ledger.points_exported
+          << ",approved_points=" << ledger.approved_points
+          << ",blocked_points=" << ledger.blocked_points
+          << ",risk_floor=" << ledger.risk_floor
+          << ",risk_ceiling=" << ledger.risk_ceiling
+          << ",confidence_floor_bps=" << ledger.confidence_floor_bps
+          << ",confidence_ceiling_bps=" << ledger.confidence_ceiling_bps;
+  ledger.summary = summary.str();
+  *out_ledger = std::move(ledger);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationSecretariatTimelineLedgerJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger& ledger,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"snapshots\":" << ledger.snapshots << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points_exported\":" << ledger.points_exported << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved_points\":" << ledger.approved_points << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocked_points\":" << ledger.blocked_points << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_floor\":" << ledger.risk_floor << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_ceiling\":" << ledger.risk_ceiling << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_floor_bps\":" << ledger.confidence_floor_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_ceiling_bps\":" << ledger.confidence_ceiling_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < ledger.points.size(); ++i) {
+    const auto& point = ledger.points[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"index\":" << point.index
+       << ",\"label\":\"" << EscapeJson(point.label) << "\""
+       << ",\"approved_packets\":" << point.approved_packets
+       << ",\"blocked_packets\":" << point.blocked_packets
+       << ",\"average_risk_score\":" << point.average_risk_score
+       << ",\"average_decision_score\":" << point.average_decision_score
+       << ",\"average_confidence_bps\":" << point.average_confidence_bps
+       << ",\"summary\":\"" << EscapeJson(point.summary) << "\"}";
+    if (i + 1 < ledger.points.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(ledger.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationSecretariatTimelineLedger(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger& ledger,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationSecretariatTimelineHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "ledger.snapshots", ledger.snapshots);
+  AppendIntField(&payload, "ledger.points_exported", ledger.points_exported);
+  AppendIntField(&payload, "ledger.approved_points", ledger.approved_points);
+  AppendIntField(&payload, "ledger.blocked_points", ledger.blocked_points);
+  AppendIntField(&payload, "ledger.risk_floor", ledger.risk_floor);
+  AppendIntField(&payload, "ledger.risk_ceiling", ledger.risk_ceiling);
+  AppendIntField(&payload, "ledger.confidence_floor_bps", ledger.confidence_floor_bps);
+  AppendIntField(&payload, "ledger.confidence_ceiling_bps", ledger.confidence_ceiling_bps);
+  AppendIntField(&payload, "ledger.points.count", static_cast<int>(ledger.points.size()));
+  for (size_t i = 0; i < ledger.points.size(); ++i) {
+    const auto& point = ledger.points[i];
+    const std::string prefix = "ledger.points." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".index", point.index);
+    AppendField(&payload, prefix + ".label", point.label);
+    AppendIntField(&payload, prefix + ".approved_packets", point.approved_packets);
+    AppendIntField(&payload, prefix + ".blocked_packets", point.blocked_packets);
+    AppendIntField(&payload, prefix + ".average_risk_score", point.average_risk_score);
+    AppendIntField(&payload, prefix + ".average_decision_score", point.average_decision_score);
+    AppendIntField(&payload, prefix + ".average_confidence_bps", point.average_confidence_bps);
+    AppendField(&payload, prefix + ".summary", point.summary);
+  }
+  AppendField(&payload, "ledger.summary", ledger.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationSecretariatTimelineLedger(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineValidationReport* out_report) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationSecretariatTimelineHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger ledger;
+  ledger.snapshots = ClampNonNegative(GetIntOrDefault(fields, "ledger.snapshots", 0));
+  ledger.points_exported = ClampNonNegative(GetIntOrDefault(fields, "ledger.points_exported", 0));
+  ledger.approved_points = ClampNonNegative(GetIntOrDefault(fields, "ledger.approved_points", 0));
+  ledger.blocked_points = ClampNonNegative(GetIntOrDefault(fields, "ledger.blocked_points", 0));
+  ledger.risk_floor = ClampNonNegative(GetIntOrDefault(fields, "ledger.risk_floor", 0));
+  ledger.risk_ceiling = ClampNonNegative(GetIntOrDefault(fields, "ledger.risk_ceiling", 0));
+  ledger.confidence_floor_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.confidence_floor_bps", 0), 0, 10000);
+  ledger.confidence_ceiling_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.confidence_ceiling_bps", 0), 0, 10000);
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "ledger.points.count", 0));
+  ledger.points.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "ledger.points." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelinePoint point;
+    point.index = GetIntOrDefault(fields, prefix + ".index", i);
+    point.label = GetStringOrDefault(fields, prefix + ".label", "snapshot_" + std::to_string(i));
+    point.approved_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".approved_packets", 0));
+    point.blocked_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocked_packets", 0));
+    point.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    point.average_decision_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_decision_score", 0));
+    point.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    point.summary = GetStringOrDefault(fields, prefix + ".summary");
+    ledger.points.push_back(std::move(point));
+  }
+  ledger.summary = GetStringOrDefault(fields, "ledger.summary");
+  if (ledger.points_exported != static_cast<int>(ledger.points.size())) {
+    ledger.points_exported = static_cast<int>(ledger.points.size());
+    ++report.fixed_fields;
+  }
+  if (ledger.summary.empty()) {
+    std::ostringstream summary;
+    summary << "snapshots=" << ledger.snapshots
+            << ",points_exported=" << ledger.points_exported
+            << ",approved_points=" << ledger.approved_points
+            << ",blocked_points=" << ledger.blocked_points
+            << ",risk_floor=" << ledger.risk_floor
+            << ",risk_ceiling=" << ledger.risk_ceiling
+            << ",confidence_floor_bps=" << ledger.confidence_floor_bps
+            << ",confidence_ceiling_bps=" << ledger.confidence_ceiling_bps;
+    ledger.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_ledger = std::move(ledger);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationSecretariatTimelineLedgerToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger& ledger,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationSecretariatTimelineLedger(ledger, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationSecretariatTimelineLedgerFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineValidationReport* out_report) const {
+  if (path.empty() || out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationSecretariatTimelineLedger(
+      ss.str(), out_ledger, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationSecretariatPacket(
+    const std::string& packet_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& board,
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision& decision,
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan& action_plan,
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger& timeline,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket* out_packet) const {
+  if (out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket packet;
+  packet.packet_name = packet_name.empty() ? "federation_secretariat_packet" : packet_name;
+  packet.board = board;
+  packet.decision = decision;
+  packet.action_plan = action_plan;
+  packet.timeline = timeline;
+  std::ostringstream digest;
+  digest << packet.packet_name << "|"
+         << packet.board.summary << "|"
+         << packet.decision.summary << "|"
+         << packet.action_plan.summary << "|"
+         << packet.timeline.summary;
+  const std::string digest_text = digest.str();
+  packet.checksum.algorithm = "fnv1a64";
+  packet.checksum.value = Fnv1a64(digest_text);
+  packet.checksum.bytes = static_cast<int>(digest_text.size());
+  std::ostringstream summary;
+  summary << "packet_name=" << packet.packet_name
+          << ",seats_selected=" << packet.board.seats_selected
+          << ",approved_packets=" << packet.board.approved_packets
+          << ",blocked_packets=" << packet.board.blocked_packets
+          << ",decision=" << packet.decision.decision
+          << ",actions_selected=" << packet.action_plan.actions_selected
+          << ",timeline_points=" << packet.timeline.points_exported
+          << ",checksum=" << packet.checksum.value;
+  packet.summary = summary.str();
+  *out_packet = std::move(packet);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationSecretariatPacketJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket& packet,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packet_name\":\"" << EscapeJson(packet.packet_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"board\":{"
+     << "\"seats_selected\":" << packet.board.seats_selected
+     << ",\"approved_packets\":" << packet.board.approved_packets
+     << ",\"blocked_packets\":" << packet.board.blocked_packets
+     << ",\"average_risk_score\":" << packet.board.average_risk_score
+     << ",\"average_decision_score\":" << packet.board.average_decision_score
+     << ",\"total_blocking_actions\":" << packet.board.total_blocking_actions
+     << ",\"average_confidence_bps\":" << packet.board.average_confidence_bps
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"decision\":{"
+     << "\"approved\":" << (packet.decision.approved ? "true" : "false")
+     << ",\"score\":" << packet.decision.score
+     << ",\"decision\":\"" << EscapeJson(packet.decision.decision) << "\""
+     << ",\"blockers\":" << packet.decision.blockers.size()
+     << ",\"warnings\":" << packet.decision.warnings.size()
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"action_plan\":{"
+     << "\"actions_selected\":" << packet.action_plan.actions_selected
+     << ",\"blocking_actions\":" << packet.action_plan.blocking_actions
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"timeline\":{"
+     << "\"points_exported\":" << packet.timeline.points_exported
+     << ",\"approved_points\":" << packet.timeline.approved_points
+     << ",\"blocked_points\":" << packet.timeline.blocked_points
+     << ",\"risk_floor\":" << packet.timeline.risk_floor
+     << ",\"risk_ceiling\":" << packet.timeline.risk_ceiling
+     << ",\"confidence_floor_bps\":" << packet.timeline.confidence_floor_bps
+     << ",\"confidence_ceiling_bps\":" << packet.timeline.confidence_ceiling_bps
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"checksum\":{"
+     << "\"algorithm\":\"" << EscapeJson(packet.checksum.algorithm) << "\""
+     << ",\"value\":\"" << packet.checksum.value << "\""
+     << ",\"bytes\":" << packet.checksum.bytes
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(packet.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationSecretariatPacket(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket& packet,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationSecretariatPacketHeader);
+  payload.push_back('\n');
+  AppendField(&payload, "packet.name", packet.packet_name);
+  AppendField(&payload, "packet.summary", packet.summary);
+  AppendIntField(&payload, "packet.board.seats_selected", packet.board.seats_selected);
+  AppendIntField(&payload, "packet.board.approved_packets", packet.board.approved_packets);
+  AppendIntField(&payload, "packet.board.blocked_packets", packet.board.blocked_packets);
+  AppendIntField(&payload, "packet.board.average_risk_score", packet.board.average_risk_score);
+  AppendIntField(
+      &payload, "packet.board.average_decision_score", packet.board.average_decision_score);
+  AppendIntField(
+      &payload, "packet.board.total_blocking_actions", packet.board.total_blocking_actions);
+  AppendIntField(
+      &payload, "packet.board.average_confidence_bps", packet.board.average_confidence_bps);
+  AppendField(&payload, "packet.board.summary", packet.board.summary);
+  AppendBoolField(&payload, "packet.decision.approved", packet.decision.approved);
+  AppendIntField(&payload, "packet.decision.score", packet.decision.score);
+  AppendField(&payload, "packet.decision.decision", packet.decision.decision);
+  AppendField(&payload, "packet.decision.summary", packet.decision.summary);
+  AppendIntField(
+      &payload, "packet.decision.blockers.count", static_cast<int>(packet.decision.blockers.size()));
+  for (size_t i = 0; i < packet.decision.blockers.size(); ++i) {
+    AppendField(
+        &payload, "packet.decision.blockers." + std::to_string(i), packet.decision.blockers[i]);
+  }
+  AppendIntField(
+      &payload, "packet.decision.warnings.count", static_cast<int>(packet.decision.warnings.size()));
+  for (size_t i = 0; i < packet.decision.warnings.size(); ++i) {
+    AppendField(
+        &payload, "packet.decision.warnings." + std::to_string(i), packet.decision.warnings[i]);
+  }
+  AppendIntField(&payload, "packet.action_plan.seats_considered", packet.action_plan.seats_considered);
+  AppendIntField(&payload, "packet.action_plan.actions_selected", packet.action_plan.actions_selected);
+  AppendIntField(&payload, "packet.action_plan.blocking_actions", packet.action_plan.blocking_actions);
+  AppendField(&payload, "packet.action_plan.summary", packet.action_plan.summary);
+  AppendIntField(&payload, "packet.timeline.snapshots", packet.timeline.snapshots);
+  AppendIntField(&payload, "packet.timeline.points_exported", packet.timeline.points_exported);
+  AppendIntField(&payload, "packet.timeline.approved_points", packet.timeline.approved_points);
+  AppendIntField(&payload, "packet.timeline.blocked_points", packet.timeline.blocked_points);
+  AppendIntField(&payload, "packet.timeline.risk_floor", packet.timeline.risk_floor);
+  AppendIntField(&payload, "packet.timeline.risk_ceiling", packet.timeline.risk_ceiling);
+  AppendIntField(
+      &payload, "packet.timeline.confidence_floor_bps", packet.timeline.confidence_floor_bps);
+  AppendIntField(
+      &payload, "packet.timeline.confidence_ceiling_bps", packet.timeline.confidence_ceiling_bps);
+  AppendField(&payload, "packet.timeline.summary", packet.timeline.summary);
+  AppendField(&payload, "packet.checksum.algorithm", packet.checksum.algorithm);
+  AppendField(&payload, "packet.checksum.value", std::to_string(packet.checksum.value));
+  AppendIntField(&payload, "packet.checksum.bytes", packet.checksum.bytes);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationSecretariatPacket(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket* out_packet,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacketValidationReport* out_report) const {
+  if (out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  bool used_legacy_header = false;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationSecretariatPacketHeader, &fields)) {
+    if (!ParseFieldMap(payload, kRuntimeGovernanceFederationCabinetPacketHeader, &fields)) {
+      return preprocess::StatusCode::kInvalidArgument;
+    }
+    used_legacy_header = true;
+  }
+  auto parse_u64 = [](const std::string& text, uint64_t* out_value) {
+    if (out_value == nullptr) {
+      return false;
+    }
+    try {
+      size_t consumed = 0;
+      const unsigned long long parsed = std::stoull(text, &consumed, 10);
+      if (consumed != text.size() ||
+          parsed > static_cast<unsigned long long>(std::numeric_limits<uint64_t>::max())) {
+        return false;
+      }
+      *out_value = static_cast<uint64_t>(parsed);
+      return true;
+    } catch (...) {
+      return false;
+    }
+  };
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacketValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket packet;
+  packet.packet_name = GetStringOrDefault(fields, "packet.name", "federation_secretariat_packet");
+  if (packet.packet_name.empty()) {
+    packet.packet_name = "federation_secretariat_packet";
+    ++report.fixed_fields;
+  }
+  packet.summary = GetStringOrDefault(fields, "packet.summary");
+  packet.board.seats_selected = ClampNonNegative(GetIntOrDefault(
+      fields, "packet.board.seats_selected", GetIntOrDefault(fields, "packet.board.seats_selected", 0)));
+  packet.board.approved_packets = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.approved_packets",
+      GetIntOrDefault(fields, "packet.board.approved_packets", 0)));
+  packet.board.blocked_packets = ClampNonNegative(GetIntOrDefault(
+      fields, "packet.board.blocked_packets", GetIntOrDefault(fields, "packet.board.blocked_packets", 0)));
+  packet.board.average_risk_score = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.average_risk_score",
+      GetIntOrDefault(fields, "packet.board.average_risk_score", 0)));
+  packet.board.average_decision_score = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.average_decision_score",
+      GetIntOrDefault(fields, "packet.board.average_decision_score", 0)));
+  packet.board.total_blocking_actions = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.total_blocking_actions",
+      GetIntOrDefault(fields, "packet.board.total_blocking_actions", 0)));
+  packet.board.average_confidence_bps = std::clamp(
+      GetIntOrDefault(
+          fields,
+          "packet.board.average_confidence_bps",
+          GetIntOrDefault(fields, "packet.board.average_confidence_bps", 0)),
+      0,
+      10000);
+  packet.board.summary =
+      GetStringOrDefault(fields, "packet.board.summary", GetStringOrDefault(fields, "packet.board.summary"));
+  packet.decision.approved = GetBoolOrDefault(fields, "packet.decision.approved", false);
+  packet.decision.score = ClampNonNegative(GetIntOrDefault(fields, "packet.decision.score", 0));
+  packet.decision.decision = GetStringOrDefault(fields, "packet.decision.decision");
+  packet.decision.summary = GetStringOrDefault(fields, "packet.decision.summary");
+  const int blockers_count =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.decision.blockers.count", 0));
+  for (int i = 0; i < blockers_count; ++i) {
+    packet.decision.blockers.push_back(
+        GetStringOrDefault(fields, "packet.decision.blockers." + std::to_string(i)));
+  }
+  const int warnings_count =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.decision.warnings.count", 0));
+  for (int i = 0; i < warnings_count; ++i) {
+    packet.decision.warnings.push_back(
+        GetStringOrDefault(fields, "packet.decision.warnings." + std::to_string(i)));
+  }
+  packet.action_plan.seats_considered =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.seats_considered", 0));
+  packet.action_plan.actions_selected =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.actions_selected", 0));
+  packet.action_plan.blocking_actions =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.blocking_actions", 0));
+  packet.action_plan.summary = GetStringOrDefault(fields, "packet.action_plan.summary");
+  packet.timeline.snapshots = ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.snapshots", 0));
+  packet.timeline.points_exported =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.points_exported", 0));
+  packet.timeline.approved_points =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.approved_points", 0));
+  packet.timeline.blocked_points =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.blocked_points", 0));
+  packet.timeline.risk_floor = ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.risk_floor", 0));
+  packet.timeline.risk_ceiling =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.risk_ceiling", 0));
+  packet.timeline.confidence_floor_bps =
+      std::clamp(GetIntOrDefault(fields, "packet.timeline.confidence_floor_bps", 0), 0, 10000);
+  packet.timeline.confidence_ceiling_bps =
+      std::clamp(GetIntOrDefault(fields, "packet.timeline.confidence_ceiling_bps", 0), 0, 10000);
+  packet.timeline.summary = GetStringOrDefault(fields, "packet.timeline.summary");
+  packet.checksum.algorithm = GetStringOrDefault(fields, "packet.checksum.algorithm", "fnv1a64");
+  uint64_t checksum_value = 0;
+  if (!parse_u64(GetStringOrDefault(fields, "packet.checksum.value", "0"), &checksum_value)) {
+    ++report.fixed_fields;
+  }
+  packet.checksum.value = checksum_value;
+  packet.checksum.bytes = ClampNonNegative(GetIntOrDefault(fields, "packet.checksum.bytes", 0));
+  if (packet.summary.empty()) {
+    std::ostringstream summary;
+    summary << "packet_name=" << packet.packet_name
+            << ",seats_selected=" << packet.board.seats_selected
+            << ",approved_packets=" << packet.board.approved_packets
+            << ",blocked_packets=" << packet.board.blocked_packets
+            << ",decision=" << packet.decision.decision
+            << ",actions_selected=" << packet.action_plan.actions_selected
+            << ",timeline_points=" << packet.timeline.points_exported;
+    packet.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  if (used_legacy_header) {
+    ++report.fixed_fields;
+    report.message = "normalized";
+  }
+  *out_packet = std::move(packet);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationSecretariatPacketToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket& packet,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationSecretariatPacket(packet, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationSecretariatPacketFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket* out_packet,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacketValidationReport* out_report) const {
+  if (path.empty() || out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationSecretariatPacket(ss.str(), out_packet, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationSecretariatSimulationReport(
+    const std::string& board_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& board,
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatCompareReport* compare_report,
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationScenario>& scenarios,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport* out_report,
+    int max_points) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport report;
+  report.board_name = board_name.empty() ? "secretariat_board" : board_name;
+  report.scenarios_evaluated = static_cast<int>(scenarios.size());
+
+  const int seats = std::max(0, board.seats_selected);
+  const int approval_rate_bps =
+      (seats > 0) ? ((std::max(0, board.approved_packets) * 10000) / seats) : 0;
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationPoint> points;
+  points.reserve(scenarios.size());
+  for (size_t i = 0; i < scenarios.size(); ++i) {
+    const auto& scenario = scenarios[i];
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision decision;
+    const preprocess::StatusCode status =
+        EvaluateReplayArchiveGovernanceFederationSecretariatPolicy(
+            board, compare_report, scenario.policy, &decision);
+    if (status != preprocess::StatusCode::kOk) {
+      return status;
+    }
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationPoint point;
+    point.rank = static_cast<int>(i + 1);
+    point.scenario_name = scenario.scenario_name.empty()
+                              ? ("scenario_" + std::to_string(i))
+                              : scenario.scenario_name;
+    point.policy = scenario.policy;
+    point.decision = std::move(decision);
+    point.approval_rate_bps = approval_rate_bps;
+    point.blocked_packets = std::max(0, board.blocked_packets);
+    point.average_risk_score = std::max(0, board.average_risk_score);
+    point.average_confidence_bps = std::clamp(board.average_confidence_bps, 0, 10000);
+    std::ostringstream summary;
+    summary << "scenario_name=" << point.scenario_name
+            << ",decision=" << point.decision.decision
+            << ",score=" << point.decision.score
+            << ",approval_rate_bps=" << point.approval_rate_bps
+            << ",blocked_packets=" << point.blocked_packets
+            << ",average_risk_score=" << point.average_risk_score
+            << ",average_confidence_bps=" << point.average_confidence_bps
+            << ",blockers=" << point.decision.blockers.size()
+            << ",warnings=" << point.decision.warnings.size();
+    point.summary = summary.str();
+    points.push_back(std::move(point));
+  }
+
+  std::sort(
+      points.begin(),
+      points.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationPoint& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationPoint& rhs) {
+        if (lhs.decision.approved != rhs.decision.approved) {
+          return lhs.decision.approved && !rhs.decision.approved;
+        }
+        if (lhs.decision.score != rhs.decision.score) {
+          return lhs.decision.score > rhs.decision.score;
+        }
+        if (lhs.blocked_packets != rhs.blocked_packets) {
+          return lhs.blocked_packets < rhs.blocked_packets;
+        }
+        if (lhs.average_risk_score != rhs.average_risk_score) {
+          return lhs.average_risk_score < rhs.average_risk_score;
+        }
+        if (lhs.average_confidence_bps != rhs.average_confidence_bps) {
+          return lhs.average_confidence_bps > rhs.average_confidence_bps;
+        }
+        return lhs.scenario_name < rhs.scenario_name;
+      });
+
+  const int limit = (max_points <= 0)
+                        ? static_cast<int>(points.size())
+                        : std::max(1, std::min(max_points, static_cast<int>(points.size())));
+  if (static_cast<int>(points.size()) > limit) {
+    points.resize(static_cast<size_t>(limit));
+  }
+  report.points = std::move(points);
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    auto& point = report.points[i];
+    point.rank = static_cast<int>(i + 1);
+    if (point.decision.approved) {
+      ++report.approvals;
+    } else {
+      ++report.blocks;
+    }
+    if (i == 0) {
+      report.best_score = point.decision.score;
+      report.worst_score = point.decision.score;
+    } else {
+      report.best_score = std::max(report.best_score, point.decision.score);
+      report.worst_score = std::min(report.worst_score, point.decision.score);
+    }
+  }
+
+  std::ostringstream summary;
+  summary << "board_name=" << report.board_name
+          << ",scenarios_evaluated=" << report.scenarios_evaluated
+          << ",points_retained=" << report.points.size()
+          << ",approvals=" << report.approvals
+          << ",blocks=" << report.blocks
+          << ",best_score=" << report.best_score
+          << ",worst_score=" << report.worst_score;
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationSecretariatSimulationReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"board_name\":\"" << EscapeJson(report.board_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_evaluated\":" << report.scenarios_evaluated << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approvals\":" << report.approvals << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocks\":" << report.blocks << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"best_score\":" << report.best_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"worst_score\":" << report.worst_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    const auto& point = report.points[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"rank\":" << point.rank
+       << ",\"scenario_name\":\"" << EscapeJson(point.scenario_name) << "\""
+       << ",\"decision\":\"" << EscapeJson(point.decision.decision) << "\""
+       << ",\"score\":" << point.decision.score
+       << ",\"approved\":" << (point.decision.approved ? "true" : "false")
+       << ",\"approval_rate_bps\":" << point.approval_rate_bps
+       << ",\"blocked_packets\":" << point.blocked_packets
+       << ",\"average_risk_score\":" << point.average_risk_score
+       << ",\"average_confidence_bps\":" << point.average_confidence_bps
+       << ",\"blockers\":" << point.decision.blockers.size()
+       << ",\"warnings\":" << point.decision.warnings.size()
+       << ",\"summary\":\"" << EscapeJson(point.summary) << "\"}";
+    if (i + 1 < report.points.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationSecretariatSimulationReport(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport& report,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(16384);
+  payload.append(kRuntimeGovernanceFederationSecretariatSimulationHeader);
+  payload.push_back('\n');
+  AppendField(&payload, "report.board_name", report.board_name);
+  AppendIntField(&payload, "report.scenarios_evaluated", report.scenarios_evaluated);
+  AppendIntField(&payload, "report.approvals", report.approvals);
+  AppendIntField(&payload, "report.blocks", report.blocks);
+  AppendIntField(&payload, "report.best_score", report.best_score);
+  AppendIntField(&payload, "report.worst_score", report.worst_score);
+  AppendField(&payload, "report.summary", report.summary);
+  AppendIntField(&payload, "report.points.count", static_cast<int>(report.points.size()));
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    const auto& point = report.points[i];
+    const std::string prefix = "report.points." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".rank", point.rank);
+    AppendField(&payload, prefix + ".scenario_name", point.scenario_name);
+    AppendIntField(&payload, prefix + ".policy.max_blocked_packets", point.policy.max_blocked_packets);
+    AppendIntField(
+        &payload, prefix + ".policy.max_average_risk_score", point.policy.max_average_risk_score);
+    AppendIntField(&payload, prefix + ".policy.min_approval_rate_bps", point.policy.min_approval_rate_bps);
+    AppendIntField(
+        &payload, prefix + ".policy.max_total_blocking_actions", point.policy.max_total_blocking_actions);
+    AppendIntField(
+        &payload,
+        prefix + ".policy.min_average_confidence_bps",
+        point.policy.min_average_confidence_bps);
+    AppendBoolField(
+        &payload,
+        prefix + ".policy.block_on_regressive_trend",
+        point.policy.block_on_regressive_trend);
+    AppendBoolField(&payload, prefix + ".decision.approved", point.decision.approved);
+    AppendIntField(&payload, prefix + ".decision.score", point.decision.score);
+    AppendField(&payload, prefix + ".decision.decision", point.decision.decision);
+    AppendField(&payload, prefix + ".decision.summary", point.decision.summary);
+    AppendIntField(
+        &payload,
+        prefix + ".decision.blockers.count",
+        static_cast<int>(point.decision.blockers.size()));
+    for (size_t j = 0; j < point.decision.blockers.size(); ++j) {
+      AppendField(
+          &payload,
+          prefix + ".decision.blockers." + std::to_string(j),
+          point.decision.blockers[j]);
+    }
+    AppendIntField(
+        &payload,
+        prefix + ".decision.warnings.count",
+        static_cast<int>(point.decision.warnings.size()));
+    for (size_t j = 0; j < point.decision.warnings.size(); ++j) {
+      AppendField(
+          &payload,
+          prefix + ".decision.warnings." + std::to_string(j),
+          point.decision.warnings[j]);
+    }
+    AppendIntField(&payload, prefix + ".approval_rate_bps", point.approval_rate_bps);
+    AppendIntField(&payload, prefix + ".blocked_packets", point.blocked_packets);
+    AppendIntField(&payload, prefix + ".average_risk_score", point.average_risk_score);
+    AppendIntField(
+        &payload, prefix + ".average_confidence_bps", point.average_confidence_bps);
+    AppendField(&payload, prefix + ".summary", point.summary);
+  }
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationSecretariatSimulationReport(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport* out_report,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationValidationReport* out_validation) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationSecretariatSimulationHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationValidationReport validation;
+  validation.ok = true;
+  validation.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport report;
+  report.board_name = GetStringOrDefault(fields, "report.board_name", "secretariat_board");
+  report.scenarios_evaluated = ClampNonNegative(GetIntOrDefault(fields, "report.scenarios_evaluated", 0));
+  report.approvals = ClampNonNegative(GetIntOrDefault(fields, "report.approvals", 0));
+  report.blocks = ClampNonNegative(GetIntOrDefault(fields, "report.blocks", 0));
+  report.best_score = ClampNonNegative(GetIntOrDefault(fields, "report.best_score", 0));
+  report.worst_score = ClampNonNegative(GetIntOrDefault(fields, "report.worst_score", 0));
+  report.summary = GetStringOrDefault(fields, "report.summary");
+
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "report.points.count", 0));
+  report.points.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "report.points." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationPoint point;
+    point.rank = ClampNonNegative(GetIntOrDefault(fields, prefix + ".rank", i + 1));
+    point.scenario_name =
+        GetStringOrDefault(fields, prefix + ".scenario_name", "scenario_" + std::to_string(i));
+    point.policy.max_blocked_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".policy.max_blocked_packets", 0));
+    point.policy.max_average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".policy.max_average_risk_score", 260));
+    point.policy.min_approval_rate_bps = std::clamp(
+        GetIntOrDefault(fields, prefix + ".policy.min_approval_rate_bps", 9400), 0, 10000);
+    point.policy.max_total_blocking_actions = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".policy.max_total_blocking_actions", 5));
+    point.policy.min_average_confidence_bps = std::clamp(
+        GetIntOrDefault(fields, prefix + ".policy.min_average_confidence_bps", 7800), 0, 10000);
+    point.policy.block_on_regressive_trend =
+        GetBoolOrDefault(fields, prefix + ".policy.block_on_regressive_trend", true);
+
+    point.decision.approved = GetBoolOrDefault(fields, prefix + ".decision.approved", false);
+    point.decision.score = ClampNonNegative(GetIntOrDefault(fields, prefix + ".decision.score", 0));
+    point.decision.decision = GetStringOrDefault(
+        fields, prefix + ".decision.decision", point.decision.approved ? "approve" : "block");
+    point.decision.summary = GetStringOrDefault(fields, prefix + ".decision.summary");
+    const int blockers_count = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".decision.blockers.count", 0));
+    for (int j = 0; j < blockers_count; ++j) {
+      point.decision.blockers.push_back(
+          GetStringOrDefault(fields, prefix + ".decision.blockers." + std::to_string(j)));
+    }
+    const int warnings_count = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".decision.warnings.count", 0));
+    for (int j = 0; j < warnings_count; ++j) {
+      point.decision.warnings.push_back(
+          GetStringOrDefault(fields, prefix + ".decision.warnings." + std::to_string(j)));
+    }
+
+    point.approval_rate_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".approval_rate_bps", 0), 0, 10000);
+    point.blocked_packets = ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocked_packets", 0));
+    point.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    point.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    point.summary = GetStringOrDefault(fields, prefix + ".summary");
+
+    if (point.summary.empty()) {
+      std::ostringstream summary;
+      summary << "scenario_name=" << point.scenario_name
+              << ",decision=" << point.decision.decision
+              << ",score=" << point.decision.score
+              << ",approval_rate_bps=" << point.approval_rate_bps
+              << ",blocked_packets=" << point.blocked_packets
+              << ",average_risk_score=" << point.average_risk_score
+              << ",average_confidence_bps=" << point.average_confidence_bps
+              << ",blockers=" << point.decision.blockers.size()
+              << ",warnings=" << point.decision.warnings.size();
+      point.summary = summary.str();
+      ++validation.fixed_fields;
+    }
+    report.points.push_back(std::move(point));
+  }
+
+  if (report.scenarios_evaluated != static_cast<int>(report.points.size())) {
+    report.scenarios_evaluated = static_cast<int>(report.points.size());
+    ++validation.fixed_fields;
+  }
+  int approvals = 0;
+  int blocks = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  bool first = true;
+  for (const auto& point : report.points) {
+    if (point.decision.approved) {
+      ++approvals;
+    } else {
+      ++blocks;
+    }
+    if (first) {
+      best_score = point.decision.score;
+      worst_score = point.decision.score;
+      first = false;
+    } else {
+      best_score = std::max(best_score, point.decision.score);
+      worst_score = std::min(worst_score, point.decision.score);
+    }
+  }
+  if (report.approvals != approvals) {
+    report.approvals = approvals;
+    ++validation.fixed_fields;
+  }
+  if (report.blocks != blocks) {
+    report.blocks = blocks;
+    ++validation.fixed_fields;
+  }
+  if (!report.points.empty()) {
+    if (report.best_score != best_score) {
+      report.best_score = best_score;
+      ++validation.fixed_fields;
+    }
+    if (report.worst_score != worst_score) {
+      report.worst_score = worst_score;
+      ++validation.fixed_fields;
+    }
+  } else {
+    if (report.best_score != 0) {
+      report.best_score = 0;
+      ++validation.fixed_fields;
+    }
+    if (report.worst_score != 0) {
+      report.worst_score = 0;
+      ++validation.fixed_fields;
+    }
+  }
+  if (report.summary.empty()) {
+    std::ostringstream summary;
+    summary << "board_name=" << report.board_name
+            << ",scenarios_evaluated=" << report.scenarios_evaluated
+            << ",points_retained=" << report.points.size()
+            << ",approvals=" << report.approvals
+            << ",blocks=" << report.blocks
+            << ",best_score=" << report.best_score
+            << ",worst_score=" << report.worst_score;
+    report.summary = summary.str();
+    ++validation.fixed_fields;
+  }
+  if (validation.fixed_fields > 0) {
+    validation.message = "normalized";
+  }
+  *out_report = std::move(report);
+  if (out_validation != nullptr) {
+    *out_validation = validation;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationSecretariatSimulationReportToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport& report,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationSecretariatSimulationReport(report, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationSecretariatSimulationReportFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport* out_report,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationValidationReport* out_validation) const {
+  if (path.empty() || out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationSecretariatSimulationReport(
+      ss.str(), out_report, out_validation);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationSecretariatSimulationCompareReport(
+    const std::string& baseline_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport& baseline,
+    const std::string& current_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport& current,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationCompareReport* out_report,
+    int max_deltas) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationCompareReport report;
+  report.baseline_name = baseline_name.empty() ? "baseline" : baseline_name;
+  report.current_name = current_name.empty() ? "current" : current_name;
+
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationPoint>
+      baseline_map;
+  for (size_t i = 0; i < baseline.points.size(); ++i) {
+    const auto& point = baseline.points[i];
+    const std::string key =
+        point.scenario_name.empty() ? ("scenario_" + std::to_string(i)) : point.scenario_name;
+    baseline_map.emplace(key, point);
+  }
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationPoint>
+      current_map;
+  for (size_t i = 0; i < current.points.size(); ++i) {
+    const auto& point = current.points[i];
+    const std::string key =
+        point.scenario_name.empty() ? ("scenario_" + std::to_string(i)) : point.scenario_name;
+    current_map.emplace(key, point);
+  }
+  std::set<std::string> names;
+  for (const auto& it : baseline_map) {
+    names.insert(it.first);
+  }
+  for (const auto& it : current_map) {
+    names.insert(it.first);
+  }
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationDiffEntry> deltas;
+  deltas.reserve(names.size());
+  for (const auto& name : names) {
+    const auto baseline_it = baseline_map.find(name);
+    const auto current_it = current_map.find(name);
+    const bool in_baseline = baseline_it != baseline_map.end();
+    const bool in_current = current_it != current_map.end();
+
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationDiffEntry delta;
+    delta.scenario_name = name;
+    delta.present_in_baseline = in_baseline;
+    delta.present_in_current = in_current;
+    if (!in_baseline && in_current) {
+      ++report.scenarios_added;
+    }
+    if (in_baseline && !in_current) {
+      ++report.scenarios_removed;
+    }
+    const bool baseline_approved = in_baseline ? baseline_it->second.decision.approved : false;
+    const bool current_approved = in_current ? current_it->second.decision.approved : false;
+    delta.approval_flipped = in_baseline && in_current && (baseline_approved != current_approved);
+    if (delta.approval_flipped) {
+      ++report.approval_flips;
+    }
+    const int baseline_score = in_baseline ? baseline_it->second.decision.score : 0;
+    const int current_score = in_current ? current_it->second.decision.score : 0;
+    const int baseline_blockers =
+        in_baseline ? static_cast<int>(baseline_it->second.decision.blockers.size()) : 0;
+    const int current_blockers =
+        in_current ? static_cast<int>(current_it->second.decision.blockers.size()) : 0;
+    const int baseline_warnings =
+        in_baseline ? static_cast<int>(baseline_it->second.decision.warnings.size()) : 0;
+    const int current_warnings =
+        in_current ? static_cast<int>(current_it->second.decision.warnings.size()) : 0;
+
+    delta.score_delta = current_score - baseline_score;
+    delta.blockers_delta = current_blockers - baseline_blockers;
+    delta.warnings_delta = current_warnings - baseline_warnings;
+    report.score_delta_total += delta.score_delta;
+    report.blockers_delta_total += delta.blockers_delta;
+    report.warnings_delta_total += delta.warnings_delta;
+
+    std::ostringstream summary;
+    summary << "scenario_name=" << delta.scenario_name
+            << ",present_in_baseline=" << (delta.present_in_baseline ? 1 : 0)
+            << ",present_in_current=" << (delta.present_in_current ? 1 : 0)
+            << ",approval_flipped=" << (delta.approval_flipped ? 1 : 0)
+            << ",score_delta=" << delta.score_delta
+            << ",blockers_delta=" << delta.blockers_delta
+            << ",warnings_delta=" << delta.warnings_delta;
+    delta.summary = summary.str();
+    deltas.push_back(std::move(delta));
+  }
+
+  std::sort(
+      deltas.begin(),
+      deltas.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationDiffEntry& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationDiffEntry& rhs) {
+        const int lhs_severity = std::abs(lhs.score_delta) * 3 + std::abs(lhs.blockers_delta) * 120 +
+                                 std::abs(lhs.warnings_delta) * 80 +
+                                 (lhs.approval_flipped ? 600 : 0) +
+                                 ((lhs.present_in_baseline != lhs.present_in_current) ? 300 : 0);
+        const int rhs_severity = std::abs(rhs.score_delta) * 3 + std::abs(rhs.blockers_delta) * 120 +
+                                 std::abs(rhs.warnings_delta) * 80 +
+                                 (rhs.approval_flipped ? 600 : 0) +
+                                 ((rhs.present_in_baseline != rhs.present_in_current) ? 300 : 0);
+        if (lhs_severity != rhs_severity) {
+          return lhs_severity > rhs_severity;
+        }
+        return lhs.scenario_name < rhs.scenario_name;
+      });
+  const int limit = (max_deltas <= 0)
+                        ? static_cast<int>(deltas.size())
+                        : std::max(1, std::min(max_deltas, static_cast<int>(deltas.size())));
+  if (static_cast<int>(deltas.size()) > limit) {
+    deltas.resize(static_cast<size_t>(limit));
+  }
+  report.top_deltas = std::move(deltas);
+
+  std::ostringstream summary;
+  summary << "baseline_name=" << report.baseline_name
+          << ",current_name=" << report.current_name
+          << ",scenarios_added=" << report.scenarios_added
+          << ",scenarios_removed=" << report.scenarios_removed
+          << ",approval_flips=" << report.approval_flips
+          << ",score_delta_total=" << report.score_delta_total
+          << ",blockers_delta_total=" << report.blockers_delta_total
+          << ",warnings_delta_total=" << report.warnings_delta_total;
+  report.summary = summary.str();
+
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationSecretariatSimulationCompareReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationCompareReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"baseline_name\":\"" << EscapeJson(report.baseline_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"current_name\":\"" << EscapeJson(report.current_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_added\":" << report.scenarios_added << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_removed\":" << report.scenarios_removed << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_flips\":" << report.approval_flips << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score_delta_total\":" << report.score_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blockers_delta_total\":" << report.blockers_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"warnings_delta_total\":" << report.warnings_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"top_deltas\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.top_deltas.size(); ++i) {
+    const auto& delta = report.top_deltas[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"scenario_name\":\"" << EscapeJson(delta.scenario_name) << "\""
+       << ",\"present_in_baseline\":" << (delta.present_in_baseline ? "true" : "false")
+       << ",\"present_in_current\":" << (delta.present_in_current ? "true" : "false")
+       << ",\"approval_flipped\":" << (delta.approval_flipped ? "true" : "false")
+       << ",\"score_delta\":" << delta.score_delta
+       << ",\"blockers_delta\":" << delta.blockers_delta
+       << ",\"warnings_delta\":" << delta.warnings_delta
+       << ",\"summary\":\"" << EscapeJson(delta.summary) << "\"}";
+    if (i + 1 < report.top_deltas.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationSecretariatSimulationConsensusReport(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport& simulation,
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationConsensusReport* out_report) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationConsensusReport report;
+  report.scenarios_evaluated = std::max(
+      simulation.scenarios_evaluated, static_cast<int>(simulation.points.size()));
+  int score_sum = 0;
+  bool first = true;
+  for (const auto& point : simulation.points) {
+    if (point.decision.approved) {
+      ++report.approvals;
+    } else {
+      ++report.blocks;
+    }
+    score_sum += point.decision.score;
+    if (first) {
+      report.best_score = point.decision.score;
+      report.worst_score = point.decision.score;
+      first = false;
+    } else {
+      report.best_score = std::max(report.best_score, point.decision.score);
+      report.worst_score = std::min(report.worst_score, point.decision.score);
+    }
+  }
+  if (!simulation.points.empty()) {
+    report.average_score = score_sum / static_cast<int>(simulation.points.size());
+    report.approval_rate_bps =
+        (report.approvals * 10000) / static_cast<int>(simulation.points.size());
+  }
+  report.score_spread = std::max(0, report.best_score - report.worst_score);
+  report.stable = !simulation.points.empty() && report.score_spread <= 220 &&
+                  report.approval_rate_bps >= 4000 && report.approval_rate_bps <= 9500;
+
+  std::ostringstream summary;
+  summary << "scenarios_evaluated=" << report.scenarios_evaluated
+          << ",approvals=" << report.approvals
+          << ",blocks=" << report.blocks
+          << ",approval_rate_bps=" << report.approval_rate_bps
+          << ",best_score=" << report.best_score
+          << ",worst_score=" << report.worst_score
+          << ",score_spread=" << report.score_spread
+          << ",average_score=" << report.average_score
+          << ",stable=" << (report.stable ? 1 : 0);
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationSecretariatSimulationConsensusReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationConsensusReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_evaluated\":" << report.scenarios_evaluated << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approvals\":" << report.approvals << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocks\":" << report.blocks << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_rate_bps\":" << report.approval_rate_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"best_score\":" << report.best_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"worst_score\":" << report.worst_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score_spread\":" << report.score_spread << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_score\":" << report.average_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"stable\":" << (report.stable ? "true" : "false") << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+
+
+
+
+
+
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationPresidiumBoard(
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket>& packets,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard* out_ledger,
+    int max_seats) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard ledger;
+  ledger.packets_considered = static_cast<int>(packets.size());
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumSeat> seats;
+  seats.reserve(packets.size());
+  for (size_t i = 0; i < packets.size(); ++i) {
+    const auto& packet = packets[i];
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumSeat seat;
+    seat.seat_id = static_cast<int>(i);
+    seat.packet_name = packet.packet_name.empty() ? ("packet_" + std::to_string(i)) : packet.packet_name;
+    seat.approved = packet.decision.approved;
+    seat.decision_score = std::max(0, packet.decision.score);
+    seat.seats_selected = std::max(0, packet.board.seats_selected);
+    seat.blocked_packets = std::max(0, packet.board.blocked_packets);
+    seat.blocking_actions = std::max(0, packet.action_plan.blocking_actions);
+    seat.average_risk_score = std::max(0, packet.board.average_risk_score);
+    seat.average_confidence_bps = std::clamp(packet.board.average_confidence_bps, 0, 10000);
+    const std::string trend =
+        (seat.blocked_packets <= 0 && seat.average_risk_score <= 240 &&
+         seat.blocking_actions <= 0 && seat.average_confidence_bps >= 8500)
+            ? "improved"
+            : ((seat.blocked_packets > 0 || seat.average_risk_score > 380 ||
+                seat.blocking_actions > 2 || seat.average_confidence_bps < 6500)
+                   ? "degraded"
+                   : "stable");
+    seat.trend = trend;
+    std::ostringstream summary;
+    summary << "packet_name=" << seat.packet_name
+            << ",approved=" << (seat.approved ? 1 : 0)
+            << ",decision_score=" << seat.decision_score
+            << ",seats_selected=" << seat.seats_selected
+            << ",blocked_packets=" << seat.blocked_packets
+            << ",blocking_actions=" << seat.blocking_actions
+            << ",average_risk_score=" << seat.average_risk_score
+            << ",average_confidence_bps=" << seat.average_confidence_bps
+            << ",trend=" << seat.trend;
+    seat.summary = summary.str();
+    seats.push_back(std::move(seat));
+  }
+
+  std::sort(
+      seats.begin(),
+      seats.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSeat& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSeat& rhs) {
+        if (lhs.approved != rhs.approved) {
+          return !lhs.approved && rhs.approved;
+        }
+        if (lhs.average_risk_score != rhs.average_risk_score) {
+          return lhs.average_risk_score > rhs.average_risk_score;
+        }
+        if (lhs.blocking_actions != rhs.blocking_actions) {
+          return lhs.blocking_actions > rhs.blocking_actions;
+        }
+        if (lhs.average_confidence_bps != rhs.average_confidence_bps) {
+          return lhs.average_confidence_bps < rhs.average_confidence_bps;
+        }
+        if (lhs.decision_score != rhs.decision_score) {
+          return lhs.decision_score < rhs.decision_score;
+        }
+        return lhs.packet_name < rhs.packet_name;
+      });
+
+  const int limit = (max_seats <= 0)
+                        ? static_cast<int>(seats.size())
+                        : std::max(1, std::min(max_seats, static_cast<int>(seats.size())));
+  if (static_cast<int>(seats.size()) > limit) {
+    seats.resize(static_cast<size_t>(limit));
+  }
+
+  int risk_sum = 0;
+  int score_sum = 0;
+  int blocking_sum = 0;
+  int confidence_sum = 0;
+  for (size_t i = 0; i < seats.size(); ++i) {
+    auto& seat = seats[i];
+    seat.priority_rank = static_cast<int>(i + 1);
+    risk_sum += seat.average_risk_score;
+    score_sum += seat.decision_score;
+    blocking_sum += seat.blocking_actions;
+    confidence_sum += seat.average_confidence_bps;
+    if (seat.approved) {
+      ++ledger.approved_packets;
+    } else {
+      ++ledger.blocked_packets;
+    }
+  }
+
+  ledger.seats = std::move(seats);
+  ledger.seats_selected = static_cast<int>(ledger.seats.size());
+  if (ledger.seats_selected > 0) {
+    ledger.average_risk_score = risk_sum / ledger.seats_selected;
+    ledger.average_decision_score = score_sum / ledger.seats_selected;
+    ledger.average_confidence_bps = confidence_sum / ledger.seats_selected;
+  }
+  ledger.total_blocking_actions = blocking_sum;
+
+  std::ostringstream summary;
+  summary << "packets_considered=" << ledger.packets_considered
+          << ",seats_selected=" << ledger.seats_selected
+          << ",approved_packets=" << ledger.approved_packets
+          << ",blocked_packets=" << ledger.blocked_packets
+          << ",average_risk_score=" << ledger.average_risk_score
+          << ",average_decision_score=" << ledger.average_decision_score
+          << ",total_blocking_actions=" << ledger.total_blocking_actions
+          << ",average_confidence_bps=" << ledger.average_confidence_bps;
+  ledger.summary = summary.str();
+
+  *out_ledger = std::move(ledger);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationPresidiumBoardJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& ledger,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_considered\":" << ledger.packets_considered << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats_selected\":" << ledger.seats_selected << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved_packets\":" << ledger.approved_packets << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocked_packets\":" << ledger.blocked_packets << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_risk_score\":" << ledger.average_risk_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_decision_score\":" << ledger.average_decision_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"total_blocking_actions\":" << ledger.total_blocking_actions << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_confidence_bps\":" << ledger.average_confidence_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < ledger.seats.size(); ++i) {
+    const auto& seat = ledger.seats[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"seat_id\":" << seat.seat_id
+       << ",\"packet_name\":\"" << EscapeJson(seat.packet_name) << "\""
+       << ",\"approved\":" << (seat.approved ? "true" : "false")
+       << ",\"decision_score\":" << seat.decision_score
+       << ",\"seats_selected\":" << seat.seats_selected
+       << ",\"blocked_packets\":" << seat.blocked_packets
+       << ",\"blocking_actions\":" << seat.blocking_actions
+       << ",\"average_risk_score\":" << seat.average_risk_score
+       << ",\"average_confidence_bps\":" << seat.average_confidence_bps
+       << ",\"trend\":\"" << EscapeJson(seat.trend) << "\""
+       << ",\"priority_rank\":" << seat.priority_rank
+       << ",\"summary\":\"" << EscapeJson(seat.summary) << "\"}";
+    if (i + 1 < ledger.seats.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(ledger.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationPresidiumBoard(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& ledger,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationPresidiumBoardHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "ledger.packets_considered", ledger.packets_considered);
+  AppendIntField(&payload, "ledger.seats_selected", ledger.seats_selected);
+  AppendIntField(&payload, "ledger.approved_packets", ledger.approved_packets);
+  AppendIntField(&payload, "ledger.blocked_packets", ledger.blocked_packets);
+  AppendIntField(&payload, "ledger.average_risk_score", ledger.average_risk_score);
+  AppendIntField(&payload, "ledger.average_decision_score", ledger.average_decision_score);
+  AppendIntField(&payload, "ledger.total_blocking_actions", ledger.total_blocking_actions);
+  AppendIntField(&payload, "ledger.average_confidence_bps", ledger.average_confidence_bps);
+  AppendIntField(&payload, "ledger.seats.count", static_cast<int>(ledger.seats.size()));
+  for (size_t i = 0; i < ledger.seats.size(); ++i) {
+    const auto& seat = ledger.seats[i];
+    const std::string prefix = "ledger.seats." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".seat_id", seat.seat_id);
+    AppendField(&payload, prefix + ".packet_name", seat.packet_name);
+    AppendBoolField(&payload, prefix + ".approved", seat.approved);
+    AppendIntField(&payload, prefix + ".decision_score", seat.decision_score);
+    AppendIntField(&payload, prefix + ".seats_selected", seat.seats_selected);
+    AppendIntField(&payload, prefix + ".blocked_packets", seat.blocked_packets);
+    AppendIntField(&payload, prefix + ".blocking_actions", seat.blocking_actions);
+    AppendIntField(&payload, prefix + ".average_risk_score", seat.average_risk_score);
+    AppendIntField(&payload, prefix + ".average_confidence_bps", seat.average_confidence_bps);
+    AppendField(&payload, prefix + ".trend", seat.trend);
+    AppendIntField(&payload, prefix + ".priority_rank", seat.priority_rank);
+    AppendField(&payload, prefix + ".summary", seat.summary);
+  }
+  AppendField(&payload, "ledger.summary", ledger.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationPresidiumBoard(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoardValidationReport* out_report) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationPresidiumBoardHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoardValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard ledger;
+  ledger.packets_considered = ClampNonNegative(GetIntOrDefault(fields, "ledger.packets_considered", 0));
+  ledger.seats_selected = ClampNonNegative(GetIntOrDefault(fields, "ledger.seats_selected", 0));
+  ledger.approved_packets = ClampNonNegative(GetIntOrDefault(fields, "ledger.approved_packets", 0));
+  ledger.blocked_packets = ClampNonNegative(GetIntOrDefault(fields, "ledger.blocked_packets", 0));
+  ledger.average_risk_score = ClampNonNegative(GetIntOrDefault(fields, "ledger.average_risk_score", 0));
+  ledger.average_decision_score =
+      ClampNonNegative(GetIntOrDefault(fields, "ledger.average_decision_score", 0));
+  ledger.total_blocking_actions =
+      ClampNonNegative(GetIntOrDefault(fields, "ledger.total_blocking_actions", 0));
+  ledger.average_confidence_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.average_confidence_bps", 0), 0, 10000);
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "ledger.seats.count", 0));
+  ledger.seats.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "ledger.seats." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumSeat seat;
+    seat.seat_id = GetIntOrDefault(fields, prefix + ".seat_id", i);
+    seat.packet_name = GetStringOrDefault(fields, prefix + ".packet_name", "packet_" + std::to_string(i));
+    seat.approved = GetBoolOrDefault(fields, prefix + ".approved", false);
+    seat.decision_score = ClampNonNegative(GetIntOrDefault(fields, prefix + ".decision_score", 0));
+    seat.seats_selected = ClampNonNegative(GetIntOrDefault(
+        fields, prefix + ".seats_selected", GetIntOrDefault(fields, prefix + ".members_selected", 0)));
+    seat.blocked_packets = ClampNonNegative(GetIntOrDefault(
+        fields, prefix + ".blocked_packets", GetIntOrDefault(fields, prefix + ".blocked_bundles", 0)));
+    seat.blocking_actions = ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocking_actions", 0));
+    seat.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    seat.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    seat.trend = GetStringOrDefault(fields, prefix + ".trend", "stable");
+    seat.priority_rank = ClampNonNegative(GetIntOrDefault(fields, prefix + ".priority_rank", i + 1));
+    seat.summary = GetStringOrDefault(fields, prefix + ".summary");
+    ledger.seats.push_back(std::move(seat));
+  }
+  ledger.summary = GetStringOrDefault(fields, "ledger.summary");
+  if (ledger.seats_selected != static_cast<int>(ledger.seats.size())) {
+    ledger.seats_selected = static_cast<int>(ledger.seats.size());
+    ++report.fixed_fields;
+  }
+  if (ledger.summary.empty()) {
+    std::ostringstream summary;
+    summary << "packets_considered=" << ledger.packets_considered
+            << ",seats_selected=" << ledger.seats_selected
+            << ",approved_packets=" << ledger.approved_packets
+            << ",blocked_packets=" << ledger.blocked_packets
+            << ",average_risk_score=" << ledger.average_risk_score
+            << ",average_decision_score=" << ledger.average_decision_score
+            << ",total_blocking_actions=" << ledger.total_blocking_actions
+            << ",average_confidence_bps=" << ledger.average_confidence_bps;
+    ledger.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_ledger = std::move(ledger);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationPresidiumBoardToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& ledger,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationPresidiumBoard(ledger, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationPresidiumBoardFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoardValidationReport* out_report) const {
+  if (path.empty() || out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationPresidiumBoard(ss.str(), out_ledger, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationPresidiumCompareReport(
+    const std::string& baseline_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& baseline,
+    const std::string& current_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& current,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumCompareReport* out_report,
+    int max_deltas) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumCompareReport report;
+  report.baseline_name = baseline_name.empty() ? "baseline" : baseline_name;
+  report.current_name = current_name.empty() ? "current" : current_name;
+
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationPresidiumSeat> baseline_map;
+  for (const auto& seat : baseline.seats) {
+    if (!seat.packet_name.empty()) {
+      baseline_map.emplace(seat.packet_name, seat);
+    }
+  }
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationPresidiumSeat> current_map;
+  for (const auto& seat : current.seats) {
+    if (!seat.packet_name.empty()) {
+      current_map.emplace(seat.packet_name, seat);
+    }
+  }
+
+  std::set<std::string> names;
+  for (const auto& it : baseline_map) {
+    names.insert(it.first);
+  }
+  for (const auto& it : current_map) {
+    names.insert(it.first);
+  }
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumDiffEntry> deltas;
+  deltas.reserve(names.size());
+  for (const std::string& name : names) {
+    const auto baseline_it = baseline_map.find(name);
+    const auto current_it = current_map.find(name);
+    const bool in_baseline = baseline_it != baseline_map.end();
+    const bool in_current = current_it != current_map.end();
+
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumDiffEntry delta;
+    delta.packet_name = name;
+    delta.present_in_baseline = in_baseline;
+    delta.present_in_current = in_current;
+    if (!in_baseline && in_current) {
+      ++report.packets_added;
+    }
+    if (in_baseline && !in_current) {
+      ++report.packets_removed;
+    }
+
+    const bool baseline_approved = in_baseline ? baseline_it->second.approved : false;
+    const bool current_approved = in_current ? current_it->second.approved : false;
+    delta.approval_flipped = in_baseline && in_current && (baseline_approved != current_approved);
+    if (delta.approval_flipped) {
+      ++report.approval_flips;
+    }
+
+    const int baseline_decision = in_baseline ? baseline_it->second.decision_score : 0;
+    const int current_decision = in_current ? current_it->second.decision_score : 0;
+    const int baseline_risk = in_baseline ? baseline_it->second.average_risk_score : 0;
+    const int current_risk = in_current ? current_it->second.average_risk_score : 0;
+    const int baseline_blocking = in_baseline ? baseline_it->second.blocking_actions : 0;
+    const int current_blocking = in_current ? current_it->second.blocking_actions : 0;
+    const int baseline_confidence = in_baseline ? baseline_it->second.average_confidence_bps : 0;
+    const int current_confidence = in_current ? current_it->second.average_confidence_bps : 0;
+
+    delta.decision_score_delta = current_decision - baseline_decision;
+    delta.risk_score_delta = current_risk - baseline_risk;
+    delta.blocking_actions_delta = current_blocking - baseline_blocking;
+    delta.confidence_delta_bps = current_confidence - baseline_confidence;
+    report.risk_delta_total += delta.risk_score_delta;
+    report.blocking_actions_delta_total += delta.blocking_actions_delta;
+    report.confidence_delta_total_bps += delta.confidence_delta_bps;
+
+    if (!in_baseline && in_current) {
+      delta.trend = "added";
+    } else if (in_baseline && !in_current) {
+      delta.trend = "removed";
+    } else if (delta.approval_flipped || delta.risk_score_delta > 0 ||
+               delta.blocking_actions_delta > 0 || delta.confidence_delta_bps < 0) {
+      delta.trend = "regressed";
+    } else if (delta.risk_score_delta < 0 && delta.blocking_actions_delta <= 0 &&
+               delta.confidence_delta_bps >= 0) {
+      delta.trend = "improved";
+    } else {
+      delta.trend = "stable";
+    }
+    std::ostringstream summary;
+    summary << "packet_name=" << delta.packet_name
+            << ",present_in_baseline=" << (delta.present_in_baseline ? 1 : 0)
+            << ",present_in_current=" << (delta.present_in_current ? 1 : 0)
+            << ",approval_flipped=" << (delta.approval_flipped ? 1 : 0)
+            << ",decision_score_delta=" << delta.decision_score_delta
+            << ",risk_score_delta=" << delta.risk_score_delta
+            << ",blocking_actions_delta=" << delta.blocking_actions_delta
+            << ",confidence_delta_bps=" << delta.confidence_delta_bps
+            << ",trend=" << delta.trend;
+    delta.summary = summary.str();
+    deltas.push_back(std::move(delta));
+  }
+
+  std::sort(
+      deltas.begin(),
+      deltas.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationPresidiumDiffEntry& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationPresidiumDiffEntry& rhs) {
+        const int lhs_severity = std::abs(lhs.risk_score_delta) * 3 +
+                                 std::abs(lhs.blocking_actions_delta) * 2 +
+                                 std::abs(lhs.decision_score_delta) +
+                                 std::abs(lhs.confidence_delta_bps) / 100;
+        const int rhs_severity = std::abs(rhs.risk_score_delta) * 3 +
+                                 std::abs(rhs.blocking_actions_delta) * 2 +
+                                 std::abs(rhs.decision_score_delta) +
+                                 std::abs(rhs.confidence_delta_bps) / 100;
+        if (lhs_severity != rhs_severity) {
+          return lhs_severity > rhs_severity;
+        }
+        return lhs.packet_name < rhs.packet_name;
+      });
+
+  const int limit = (max_deltas <= 0)
+                        ? static_cast<int>(deltas.size())
+                        : std::max(1, std::min(max_deltas, static_cast<int>(deltas.size())));
+  if (static_cast<int>(deltas.size()) > limit) {
+    deltas.resize(static_cast<size_t>(limit));
+  }
+  report.top_deltas = std::move(deltas);
+
+  std::ostringstream summary;
+  summary << "baseline_name=" << report.baseline_name
+          << ",current_name=" << report.current_name
+          << ",packets_added=" << report.packets_added
+          << ",packets_removed=" << report.packets_removed
+          << ",approval_flips=" << report.approval_flips
+          << ",risk_delta_total=" << report.risk_delta_total
+          << ",blocking_actions_delta_total=" << report.blocking_actions_delta_total
+          << ",confidence_delta_total_bps=" << report.confidence_delta_total_bps;
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationPresidiumCompareReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumCompareReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"baseline_name\":\"" << EscapeJson(report.baseline_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"current_name\":\"" << EscapeJson(report.current_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_added\":" << report.packets_added << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_removed\":" << report.packets_removed << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_flips\":" << report.approval_flips << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_delta_total\":" << report.risk_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocking_actions_delta_total\":" << report.blocking_actions_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_delta_total_bps\":" << report.confidence_delta_total_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"top_deltas\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.top_deltas.size(); ++i) {
+    const auto& delta = report.top_deltas[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"packet_name\":\"" << EscapeJson(delta.packet_name) << "\""
+       << ",\"present_in_baseline\":" << (delta.present_in_baseline ? "true" : "false")
+       << ",\"present_in_current\":" << (delta.present_in_current ? "true" : "false")
+       << ",\"approval_flipped\":" << (delta.approval_flipped ? "true" : "false")
+       << ",\"decision_score_delta\":" << delta.decision_score_delta
+       << ",\"risk_score_delta\":" << delta.risk_score_delta
+       << ",\"blocking_actions_delta\":" << delta.blocking_actions_delta
+       << ",\"confidence_delta_bps\":" << delta.confidence_delta_bps
+       << ",\"trend\":\"" << EscapeJson(delta.trend) << "\""
+       << ",\"summary\":\"" << EscapeJson(delta.summary) << "\"}";
+    if (i + 1 < report.top_deltas.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::EvaluateReplayArchiveGovernanceFederationPresidiumPolicy(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& ledger,
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumCompareReport* compare_report,
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumPolicy& policy,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision* out_decision) const {
+  if (out_decision == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision decision;
+  const int seats = std::max(0, ledger.seats_selected);
+  const int approval_rate_bps =
+      (seats > 0) ? ((std::max(0, ledger.approved_packets) * 10000) / seats) : 0;
+
+  if (ledger.blocked_packets > policy.max_blocked_packets) {
+    decision.blockers.push_back("blocked_packets_exceeded");
+  }
+  if (ledger.average_risk_score > policy.max_average_risk_score) {
+    decision.blockers.push_back("average_risk_exceeded");
+  }
+  if (approval_rate_bps < policy.min_approval_rate_bps) {
+    decision.blockers.push_back("approval_rate_below_minimum");
+  }
+  if (ledger.total_blocking_actions > policy.max_total_blocking_actions) {
+    decision.blockers.push_back("blocking_actions_exceeded");
+  }
+  if (ledger.average_confidence_bps < policy.min_average_confidence_bps) {
+    decision.blockers.push_back("average_confidence_below_minimum");
+  }
+
+  if (compare_report != nullptr) {
+    if (compare_report->packets_added > 0) {
+      decision.warnings.push_back("new_secretariat_packets_added");
+    }
+    if (compare_report->approval_flips > 0) {
+      decision.warnings.push_back("secretariat_approval_flips_detected");
+    }
+    if (compare_report->risk_delta_total > 0) {
+      decision.warnings.push_back("risk_regression_detected");
+    }
+    if (compare_report->confidence_delta_total_bps < 0) {
+      decision.warnings.push_back("confidence_regression_detected");
+    }
+    const bool regressive =
+        compare_report->risk_delta_total > 0 || compare_report->blocking_actions_delta_total > 0 ||
+        compare_report->confidence_delta_total_bps < 0;
+    if (policy.block_on_regressive_trend && regressive) {
+      decision.blockers.push_back("regressive_secretariat_trend");
+    }
+  }
+
+  int score = 1000;
+  score -= std::min(460, std::max(0, ledger.blocked_packets - policy.max_blocked_packets) * 180);
+  score -= std::min(300, std::max(0, ledger.average_risk_score - policy.max_average_risk_score) / 2);
+  score -= std::min(220, std::max(0, policy.min_approval_rate_bps - approval_rate_bps) / 20);
+  score -= std::min(
+      180, std::max(0, ledger.total_blocking_actions - policy.max_total_blocking_actions) * 30);
+  score -= std::min(
+      220, std::max(0, policy.min_average_confidence_bps - ledger.average_confidence_bps) / 15);
+  if (compare_report != nullptr) {
+    score -= std::min(100, std::max(0, compare_report->risk_delta_total));
+    score -= std::min(100, std::max(0, -compare_report->confidence_delta_total_bps) / 50);
+  }
+  score = std::max(0, score);
+
+  decision.approved = decision.blockers.empty();
+  decision.score = score;
+  decision.decision = decision.approved ? "approve" : "block";
+  std::ostringstream summary;
+  summary << "approved=" << (decision.approved ? 1 : 0)
+          << ",score=" << decision.score
+          << ",approval_rate_bps=" << approval_rate_bps
+          << ",blocked_packets=" << ledger.blocked_packets
+          << ",average_risk_score=" << ledger.average_risk_score
+          << ",average_confidence_bps=" << ledger.average_confidence_bps
+          << ",blockers=" << decision.blockers.size()
+          << ",warnings=" << decision.warnings.size();
+  decision.summary = summary.str();
+  *out_decision = std::move(decision);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationPresidiumDecisionJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision& decision,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved\":" << (decision.approved ? "true" : "false") << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score\":" << decision.score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"decision\":\"" << EscapeJson(decision.decision) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blockers\":[";
+  for (size_t i = 0; i < decision.blockers.size(); ++i) {
+    ss << "\"" << EscapeJson(decision.blockers[i]) << "\"";
+    if (i + 1 < decision.blockers.size()) {
+      ss << ",";
+    }
+  }
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"warnings\":[";
+  for (size_t i = 0; i < decision.warnings.size(); ++i) {
+    ss << "\"" << EscapeJson(decision.warnings[i]) << "\"";
+    if (i + 1 < decision.warnings.size()) {
+      ss << ",";
+    }
+  }
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(decision.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationPresidiumActionPlan(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& ledger,
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision& decision,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan* out_plan,
+    int max_actions) const {
+  if (out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan plan;
+  plan.seats_considered = std::max(0, ledger.seats_selected);
+
+  const int limit = (max_actions <= 0) ? 0 : max_actions;
+  auto add_item = [&](const std::string& packet_name,
+                      const std::string& action,
+                      const std::string& owner,
+                      const std::string& priority,
+                      bool blocking) {
+    if (limit > 0 && static_cast<int>(plan.items.size()) >= limit) {
+      return;
+    }
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionItem item;
+    item.item_id = static_cast<int>(plan.items.size());
+    item.packet_name = packet_name;
+    item.action = action;
+    item.owner = owner;
+    item.priority = priority;
+    item.blocking = blocking;
+    std::ostringstream summary;
+    summary << "packet_name=" << item.packet_name
+            << ",action=" << item.action
+            << ",owner=" << item.owner
+            << ",priority=" << item.priority
+            << ",blocking=" << (item.blocking ? 1 : 0);
+    item.summary = summary.str();
+    plan.items.push_back(std::move(item));
+  };
+
+  for (const auto& seat : ledger.seats) {
+    if (!seat.approved) {
+      add_item(seat.packet_name, "escalate_packet_gate", "secretariat_ops", "P0", true);
+    }
+    if (seat.blocked_packets > 0) {
+      add_item(seat.packet_name, "clear_blocked_packets", "federation_ops", "P0", true);
+    }
+    if (seat.average_risk_score > 360) {
+      add_item(seat.packet_name, "reduce_packet_risk", "risk_team", "P1", false);
+    }
+    if (seat.average_confidence_bps < 7600) {
+      const bool blocking = seat.average_confidence_bps < 6200;
+      add_item(
+          seat.packet_name, "raise_packet_confidence", "quality_team", blocking ? "P0" : "P1",
+          blocking);
+    }
+    if (limit > 0 && static_cast<int>(plan.items.size()) >= limit) {
+      break;
+    }
+  }
+
+  if (plan.items.empty() && decision.approved) {
+    add_item("secretariat", "monitor_secretariat_health", "release_ops", "P2", false);
+  }
+
+  plan.actions_selected = static_cast<int>(plan.items.size());
+  for (const auto& item : plan.items) {
+    if (item.blocking) {
+      ++plan.blocking_actions;
+    }
+  }
+  std::ostringstream summary;
+  summary << "seats_considered=" << plan.seats_considered
+          << ",actions_selected=" << plan.actions_selected
+          << ",blocking_actions=" << plan.blocking_actions;
+  plan.summary = summary.str();
+  *out_plan = std::move(plan);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationPresidiumActionPlanJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan& plan,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats_considered\":" << plan.seats_considered << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"actions_selected\":" << plan.actions_selected << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocking_actions\":" << plan.blocking_actions << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"items\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < plan.items.size(); ++i) {
+    const auto& item = plan.items[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"item_id\":" << item.item_id
+       << ",\"packet_name\":\"" << EscapeJson(item.packet_name) << "\""
+       << ",\"action\":\"" << EscapeJson(item.action) << "\""
+       << ",\"owner\":\"" << EscapeJson(item.owner) << "\""
+       << ",\"priority\":\"" << EscapeJson(item.priority) << "\""
+       << ",\"blocking\":" << (item.blocking ? "true" : "false")
+       << ",\"summary\":\"" << EscapeJson(item.summary) << "\"}";
+    if (i + 1 < plan.items.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(plan.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationPresidiumActionPlan(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan& plan,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationPresidiumActionPlanHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "plan.seats_considered", plan.seats_considered);
+  AppendIntField(&payload, "plan.actions_selected", plan.actions_selected);
+  AppendIntField(&payload, "plan.blocking_actions", plan.blocking_actions);
+  AppendIntField(&payload, "plan.items.count", static_cast<int>(plan.items.size()));
+  for (size_t i = 0; i < plan.items.size(); ++i) {
+    const auto& item = plan.items[i];
+    const std::string prefix = "plan.items." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".item_id", item.item_id);
+    AppendField(&payload, prefix + ".packet_name", item.packet_name);
+    AppendField(&payload, prefix + ".action", item.action);
+    AppendField(&payload, prefix + ".owner", item.owner);
+    AppendField(&payload, prefix + ".priority", item.priority);
+    AppendBoolField(&payload, prefix + ".blocking", item.blocking);
+    AppendField(&payload, prefix + ".summary", item.summary);
+  }
+  AppendField(&payload, "plan.summary", plan.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationPresidiumActionPlan(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan* out_plan,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlanValidationReport* out_report) const {
+  if (out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationPresidiumActionPlanHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlanValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan plan;
+  plan.seats_considered = ClampNonNegative(GetIntOrDefault(fields, "plan.seats_considered", 0));
+  plan.actions_selected = ClampNonNegative(GetIntOrDefault(fields, "plan.actions_selected", 0));
+  plan.blocking_actions = ClampNonNegative(GetIntOrDefault(fields, "plan.blocking_actions", 0));
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "plan.items.count", 0));
+  plan.items.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "plan.items." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionItem item;
+    item.item_id = GetIntOrDefault(fields, prefix + ".item_id", i);
+    item.packet_name = GetStringOrDefault(fields, prefix + ".packet_name", "packet_" + std::to_string(i));
+    item.action = GetStringOrDefault(fields, prefix + ".action");
+    item.owner = GetStringOrDefault(fields, prefix + ".owner");
+    item.priority = GetStringOrDefault(fields, prefix + ".priority");
+    item.blocking = GetBoolOrDefault(fields, prefix + ".blocking", false);
+    item.summary = GetStringOrDefault(fields, prefix + ".summary");
+    plan.items.push_back(std::move(item));
+  }
+  plan.summary = GetStringOrDefault(fields, "plan.summary");
+  if (plan.actions_selected != static_cast<int>(plan.items.size())) {
+    plan.actions_selected = static_cast<int>(plan.items.size());
+    ++report.fixed_fields;
+  }
+  int blocking_actions = 0;
+  for (const auto& item : plan.items) {
+    if (item.blocking) {
+      ++blocking_actions;
+    }
+  }
+  if (plan.blocking_actions != blocking_actions) {
+    plan.blocking_actions = blocking_actions;
+    ++report.fixed_fields;
+  }
+  if (plan.summary.empty()) {
+    std::ostringstream summary;
+    summary << "seats_considered=" << plan.seats_considered
+            << ",actions_selected=" << plan.actions_selected
+            << ",blocking_actions=" << plan.blocking_actions;
+    plan.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_plan = std::move(plan);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationPresidiumActionPlanToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan& plan,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationPresidiumActionPlan(plan, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationPresidiumActionPlanFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan* out_plan,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlanValidationReport* out_report) const {
+  if (path.empty() || out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationPresidiumActionPlan(ss.str(), out_plan, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationPresidiumTimelineLedger(
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard>& snapshots,
+    const std::vector<std::string>* labels,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger* out_ledger,
+    int max_points) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger ledger;
+  ledger.snapshots = static_cast<int>(snapshots.size());
+  const int limit = (max_points <= 0)
+                        ? static_cast<int>(snapshots.size())
+                        : std::max(1, std::min(max_points, static_cast<int>(snapshots.size())));
+  const int start = std::max(0, static_cast<int>(snapshots.size()) - limit);
+  ledger.points.reserve(static_cast<size_t>(limit));
+  bool first_point = true;
+  for (int i = start; i < static_cast<int>(snapshots.size()); ++i) {
+    const auto& snapshot = snapshots[static_cast<size_t>(i)];
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelinePoint point;
+    point.index = i - start;
+    point.label = (labels != nullptr && static_cast<size_t>(i) < labels->size() && !(*labels)[i].empty())
+                      ? (*labels)[i]
+                      : ("snapshot_" + std::to_string(i));
+    point.approved_packets = std::max(0, snapshot.approved_packets);
+    point.blocked_packets = std::max(0, snapshot.blocked_packets);
+    point.average_risk_score = std::max(0, snapshot.average_risk_score);
+    point.average_decision_score = std::max(0, snapshot.average_decision_score);
+    point.average_confidence_bps = std::clamp(snapshot.average_confidence_bps, 0, 10000);
+    std::ostringstream summary;
+    summary << "label=" << point.label
+            << ",approved_packets=" << point.approved_packets
+            << ",blocked_packets=" << point.blocked_packets
+            << ",average_risk_score=" << point.average_risk_score
+            << ",average_decision_score=" << point.average_decision_score
+            << ",average_confidence_bps=" << point.average_confidence_bps;
+    point.summary = summary.str();
+    if (point.blocked_packets <= 0) {
+      ++ledger.approved_points;
+    } else {
+      ++ledger.blocked_points;
+    }
+    if (first_point) {
+      ledger.risk_floor = point.average_risk_score;
+      ledger.risk_ceiling = point.average_risk_score;
+      ledger.confidence_floor_bps = point.average_confidence_bps;
+      ledger.confidence_ceiling_bps = point.average_confidence_bps;
+      first_point = false;
+    } else {
+      ledger.risk_floor = std::min(ledger.risk_floor, point.average_risk_score);
+      ledger.risk_ceiling = std::max(ledger.risk_ceiling, point.average_risk_score);
+      ledger.confidence_floor_bps = std::min(ledger.confidence_floor_bps, point.average_confidence_bps);
+      ledger.confidence_ceiling_bps =
+          std::max(ledger.confidence_ceiling_bps, point.average_confidence_bps);
+    }
+    ledger.points.push_back(std::move(point));
+  }
+  ledger.points_exported = static_cast<int>(ledger.points.size());
+  if (ledger.points.empty()) {
+    ledger.risk_floor = 0;
+    ledger.risk_ceiling = 0;
+    ledger.confidence_floor_bps = 0;
+    ledger.confidence_ceiling_bps = 0;
+  }
+  std::ostringstream summary;
+  summary << "snapshots=" << ledger.snapshots
+          << ",points_exported=" << ledger.points_exported
+          << ",approved_points=" << ledger.approved_points
+          << ",blocked_points=" << ledger.blocked_points
+          << ",risk_floor=" << ledger.risk_floor
+          << ",risk_ceiling=" << ledger.risk_ceiling
+          << ",confidence_floor_bps=" << ledger.confidence_floor_bps
+          << ",confidence_ceiling_bps=" << ledger.confidence_ceiling_bps;
+  ledger.summary = summary.str();
+  *out_ledger = std::move(ledger);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationPresidiumTimelineLedgerJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger& ledger,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"snapshots\":" << ledger.snapshots << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points_exported\":" << ledger.points_exported << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved_points\":" << ledger.approved_points << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocked_points\":" << ledger.blocked_points << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_floor\":" << ledger.risk_floor << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_ceiling\":" << ledger.risk_ceiling << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_floor_bps\":" << ledger.confidence_floor_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_ceiling_bps\":" << ledger.confidence_ceiling_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < ledger.points.size(); ++i) {
+    const auto& point = ledger.points[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"index\":" << point.index
+       << ",\"label\":\"" << EscapeJson(point.label) << "\""
+       << ",\"approved_packets\":" << point.approved_packets
+       << ",\"blocked_packets\":" << point.blocked_packets
+       << ",\"average_risk_score\":" << point.average_risk_score
+       << ",\"average_decision_score\":" << point.average_decision_score
+       << ",\"average_confidence_bps\":" << point.average_confidence_bps
+       << ",\"summary\":\"" << EscapeJson(point.summary) << "\"}";
+    if (i + 1 < ledger.points.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(ledger.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationPresidiumTimelineLedger(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger& ledger,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationPresidiumTimelineHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "ledger.snapshots", ledger.snapshots);
+  AppendIntField(&payload, "ledger.points_exported", ledger.points_exported);
+  AppendIntField(&payload, "ledger.approved_points", ledger.approved_points);
+  AppendIntField(&payload, "ledger.blocked_points", ledger.blocked_points);
+  AppendIntField(&payload, "ledger.risk_floor", ledger.risk_floor);
+  AppendIntField(&payload, "ledger.risk_ceiling", ledger.risk_ceiling);
+  AppendIntField(&payload, "ledger.confidence_floor_bps", ledger.confidence_floor_bps);
+  AppendIntField(&payload, "ledger.confidence_ceiling_bps", ledger.confidence_ceiling_bps);
+  AppendIntField(&payload, "ledger.points.count", static_cast<int>(ledger.points.size()));
+  for (size_t i = 0; i < ledger.points.size(); ++i) {
+    const auto& point = ledger.points[i];
+    const std::string prefix = "ledger.points." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".index", point.index);
+    AppendField(&payload, prefix + ".label", point.label);
+    AppendIntField(&payload, prefix + ".approved_packets", point.approved_packets);
+    AppendIntField(&payload, prefix + ".blocked_packets", point.blocked_packets);
+    AppendIntField(&payload, prefix + ".average_risk_score", point.average_risk_score);
+    AppendIntField(&payload, prefix + ".average_decision_score", point.average_decision_score);
+    AppendIntField(&payload, prefix + ".average_confidence_bps", point.average_confidence_bps);
+    AppendField(&payload, prefix + ".summary", point.summary);
+  }
+  AppendField(&payload, "ledger.summary", ledger.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationPresidiumTimelineLedger(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineValidationReport* out_report) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationPresidiumTimelineHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger ledger;
+  ledger.snapshots = ClampNonNegative(GetIntOrDefault(fields, "ledger.snapshots", 0));
+  ledger.points_exported = ClampNonNegative(GetIntOrDefault(fields, "ledger.points_exported", 0));
+  ledger.approved_points = ClampNonNegative(GetIntOrDefault(fields, "ledger.approved_points", 0));
+  ledger.blocked_points = ClampNonNegative(GetIntOrDefault(fields, "ledger.blocked_points", 0));
+  ledger.risk_floor = ClampNonNegative(GetIntOrDefault(fields, "ledger.risk_floor", 0));
+  ledger.risk_ceiling = ClampNonNegative(GetIntOrDefault(fields, "ledger.risk_ceiling", 0));
+  ledger.confidence_floor_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.confidence_floor_bps", 0), 0, 10000);
+  ledger.confidence_ceiling_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.confidence_ceiling_bps", 0), 0, 10000);
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "ledger.points.count", 0));
+  ledger.points.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "ledger.points." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelinePoint point;
+    point.index = GetIntOrDefault(fields, prefix + ".index", i);
+    point.label = GetStringOrDefault(fields, prefix + ".label", "snapshot_" + std::to_string(i));
+    point.approved_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".approved_packets", 0));
+    point.blocked_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocked_packets", 0));
+    point.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    point.average_decision_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_decision_score", 0));
+    point.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    point.summary = GetStringOrDefault(fields, prefix + ".summary");
+    ledger.points.push_back(std::move(point));
+  }
+  ledger.summary = GetStringOrDefault(fields, "ledger.summary");
+  if (ledger.points_exported != static_cast<int>(ledger.points.size())) {
+    ledger.points_exported = static_cast<int>(ledger.points.size());
+    ++report.fixed_fields;
+  }
+  if (ledger.summary.empty()) {
+    std::ostringstream summary;
+    summary << "snapshots=" << ledger.snapshots
+            << ",points_exported=" << ledger.points_exported
+            << ",approved_points=" << ledger.approved_points
+            << ",blocked_points=" << ledger.blocked_points
+            << ",risk_floor=" << ledger.risk_floor
+            << ",risk_ceiling=" << ledger.risk_ceiling
+            << ",confidence_floor_bps=" << ledger.confidence_floor_bps
+            << ",confidence_ceiling_bps=" << ledger.confidence_ceiling_bps;
+    ledger.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_ledger = std::move(ledger);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationPresidiumTimelineLedgerToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger& ledger,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationPresidiumTimelineLedger(ledger, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationPresidiumTimelineLedgerFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineValidationReport* out_report) const {
+  if (path.empty() || out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationPresidiumTimelineLedger(
+      ss.str(), out_ledger, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationPresidiumPacket(
+    const std::string& packet_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& board,
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision& decision,
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan& action_plan,
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger& timeline,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket* out_packet) const {
+  if (out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket packet;
+  packet.packet_name = packet_name.empty() ? "federation_secretariat_packet" : packet_name;
+  packet.board = board;
+  packet.decision = decision;
+  packet.action_plan = action_plan;
+  packet.timeline = timeline;
+  std::ostringstream digest;
+  digest << packet.packet_name << "|"
+         << packet.board.summary << "|"
+         << packet.decision.summary << "|"
+         << packet.action_plan.summary << "|"
+         << packet.timeline.summary;
+  const std::string digest_text = digest.str();
+  packet.checksum.algorithm = "fnv1a64";
+  packet.checksum.value = Fnv1a64(digest_text);
+  packet.checksum.bytes = static_cast<int>(digest_text.size());
+  std::ostringstream summary;
+  summary << "packet_name=" << packet.packet_name
+          << ",seats_selected=" << packet.board.seats_selected
+          << ",approved_packets=" << packet.board.approved_packets
+          << ",blocked_packets=" << packet.board.blocked_packets
+          << ",decision=" << packet.decision.decision
+          << ",actions_selected=" << packet.action_plan.actions_selected
+          << ",timeline_points=" << packet.timeline.points_exported
+          << ",checksum=" << packet.checksum.value;
+  packet.summary = summary.str();
+  *out_packet = std::move(packet);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationPresidiumPacketJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket& packet,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packet_name\":\"" << EscapeJson(packet.packet_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"board\":{"
+     << "\"seats_selected\":" << packet.board.seats_selected
+     << ",\"approved_packets\":" << packet.board.approved_packets
+     << ",\"blocked_packets\":" << packet.board.blocked_packets
+     << ",\"average_risk_score\":" << packet.board.average_risk_score
+     << ",\"average_decision_score\":" << packet.board.average_decision_score
+     << ",\"total_blocking_actions\":" << packet.board.total_blocking_actions
+     << ",\"average_confidence_bps\":" << packet.board.average_confidence_bps
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"decision\":{"
+     << "\"approved\":" << (packet.decision.approved ? "true" : "false")
+     << ",\"score\":" << packet.decision.score
+     << ",\"decision\":\"" << EscapeJson(packet.decision.decision) << "\""
+     << ",\"blockers\":" << packet.decision.blockers.size()
+     << ",\"warnings\":" << packet.decision.warnings.size()
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"action_plan\":{"
+     << "\"actions_selected\":" << packet.action_plan.actions_selected
+     << ",\"blocking_actions\":" << packet.action_plan.blocking_actions
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"timeline\":{"
+     << "\"points_exported\":" << packet.timeline.points_exported
+     << ",\"approved_points\":" << packet.timeline.approved_points
+     << ",\"blocked_points\":" << packet.timeline.blocked_points
+     << ",\"risk_floor\":" << packet.timeline.risk_floor
+     << ",\"risk_ceiling\":" << packet.timeline.risk_ceiling
+     << ",\"confidence_floor_bps\":" << packet.timeline.confidence_floor_bps
+     << ",\"confidence_ceiling_bps\":" << packet.timeline.confidence_ceiling_bps
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"checksum\":{"
+     << "\"algorithm\":\"" << EscapeJson(packet.checksum.algorithm) << "\""
+     << ",\"value\":\"" << packet.checksum.value << "\""
+     << ",\"bytes\":" << packet.checksum.bytes
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(packet.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationPresidiumPacket(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket& packet,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationPresidiumPacketHeader);
+  payload.push_back('\n');
+  AppendField(&payload, "packet.name", packet.packet_name);
+  AppendField(&payload, "packet.summary", packet.summary);
+  AppendIntField(&payload, "packet.board.seats_selected", packet.board.seats_selected);
+  AppendIntField(&payload, "packet.board.approved_packets", packet.board.approved_packets);
+  AppendIntField(&payload, "packet.board.blocked_packets", packet.board.blocked_packets);
+  AppendIntField(&payload, "packet.board.average_risk_score", packet.board.average_risk_score);
+  AppendIntField(
+      &payload, "packet.board.average_decision_score", packet.board.average_decision_score);
+  AppendIntField(
+      &payload, "packet.board.total_blocking_actions", packet.board.total_blocking_actions);
+  AppendIntField(
+      &payload, "packet.board.average_confidence_bps", packet.board.average_confidence_bps);
+  AppendField(&payload, "packet.board.summary", packet.board.summary);
+  AppendBoolField(&payload, "packet.decision.approved", packet.decision.approved);
+  AppendIntField(&payload, "packet.decision.score", packet.decision.score);
+  AppendField(&payload, "packet.decision.decision", packet.decision.decision);
+  AppendField(&payload, "packet.decision.summary", packet.decision.summary);
+  AppendIntField(
+      &payload, "packet.decision.blockers.count", static_cast<int>(packet.decision.blockers.size()));
+  for (size_t i = 0; i < packet.decision.blockers.size(); ++i) {
+    AppendField(
+        &payload, "packet.decision.blockers." + std::to_string(i), packet.decision.blockers[i]);
+  }
+  AppendIntField(
+      &payload, "packet.decision.warnings.count", static_cast<int>(packet.decision.warnings.size()));
+  for (size_t i = 0; i < packet.decision.warnings.size(); ++i) {
+    AppendField(
+        &payload, "packet.decision.warnings." + std::to_string(i), packet.decision.warnings[i]);
+  }
+  AppendIntField(&payload, "packet.action_plan.seats_considered", packet.action_plan.seats_considered);
+  AppendIntField(&payload, "packet.action_plan.actions_selected", packet.action_plan.actions_selected);
+  AppendIntField(&payload, "packet.action_plan.blocking_actions", packet.action_plan.blocking_actions);
+  AppendField(&payload, "packet.action_plan.summary", packet.action_plan.summary);
+  AppendIntField(&payload, "packet.timeline.snapshots", packet.timeline.snapshots);
+  AppendIntField(&payload, "packet.timeline.points_exported", packet.timeline.points_exported);
+  AppendIntField(&payload, "packet.timeline.approved_points", packet.timeline.approved_points);
+  AppendIntField(&payload, "packet.timeline.blocked_points", packet.timeline.blocked_points);
+  AppendIntField(&payload, "packet.timeline.risk_floor", packet.timeline.risk_floor);
+  AppendIntField(&payload, "packet.timeline.risk_ceiling", packet.timeline.risk_ceiling);
+  AppendIntField(
+      &payload, "packet.timeline.confidence_floor_bps", packet.timeline.confidence_floor_bps);
+  AppendIntField(
+      &payload, "packet.timeline.confidence_ceiling_bps", packet.timeline.confidence_ceiling_bps);
+  AppendField(&payload, "packet.timeline.summary", packet.timeline.summary);
+  AppendField(&payload, "packet.checksum.algorithm", packet.checksum.algorithm);
+  AppendField(&payload, "packet.checksum.value", std::to_string(packet.checksum.value));
+  AppendIntField(&payload, "packet.checksum.bytes", packet.checksum.bytes);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationPresidiumPacket(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket* out_packet,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacketValidationReport* out_report) const {
+  if (out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  bool used_legacy_header = false;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationPresidiumPacketHeader, &fields)) {
+    if (!ParseFieldMap(payload, kRuntimeGovernanceFederationSecretariatPacketHeader, &fields)) {
+      return preprocess::StatusCode::kInvalidArgument;
+    }
+    used_legacy_header = true;
+  }
+  auto parse_u64 = [](const std::string& text, uint64_t* out_value) {
+    if (out_value == nullptr) {
+      return false;
+    }
+    try {
+      size_t consumed = 0;
+      const unsigned long long parsed = std::stoull(text, &consumed, 10);
+      if (consumed != text.size() ||
+          parsed > static_cast<unsigned long long>(std::numeric_limits<uint64_t>::max())) {
+        return false;
+      }
+      *out_value = static_cast<uint64_t>(parsed);
+      return true;
+    } catch (...) {
+      return false;
+    }
+  };
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacketValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket packet;
+  packet.packet_name = GetStringOrDefault(fields, "packet.name", "federation_secretariat_packet");
+  if (packet.packet_name.empty()) {
+    packet.packet_name = "federation_secretariat_packet";
+    ++report.fixed_fields;
+  }
+  packet.summary = GetStringOrDefault(fields, "packet.summary");
+  packet.board.seats_selected = ClampNonNegative(GetIntOrDefault(
+      fields, "packet.board.seats_selected", GetIntOrDefault(fields, "packet.board.seats_selected", 0)));
+  packet.board.approved_packets = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.approved_packets",
+      GetIntOrDefault(fields, "packet.board.approved_packets", 0)));
+  packet.board.blocked_packets = ClampNonNegative(GetIntOrDefault(
+      fields, "packet.board.blocked_packets", GetIntOrDefault(fields, "packet.board.blocked_packets", 0)));
+  packet.board.average_risk_score = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.average_risk_score",
+      GetIntOrDefault(fields, "packet.board.average_risk_score", 0)));
+  packet.board.average_decision_score = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.average_decision_score",
+      GetIntOrDefault(fields, "packet.board.average_decision_score", 0)));
+  packet.board.total_blocking_actions = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.total_blocking_actions",
+      GetIntOrDefault(fields, "packet.board.total_blocking_actions", 0)));
+  packet.board.average_confidence_bps = std::clamp(
+      GetIntOrDefault(
+          fields,
+          "packet.board.average_confidence_bps",
+          GetIntOrDefault(fields, "packet.board.average_confidence_bps", 0)),
+      0,
+      10000);
+  packet.board.summary =
+      GetStringOrDefault(fields, "packet.board.summary", GetStringOrDefault(fields, "packet.board.summary"));
+  packet.decision.approved = GetBoolOrDefault(fields, "packet.decision.approved", false);
+  packet.decision.score = ClampNonNegative(GetIntOrDefault(fields, "packet.decision.score", 0));
+  packet.decision.decision = GetStringOrDefault(fields, "packet.decision.decision");
+  packet.decision.summary = GetStringOrDefault(fields, "packet.decision.summary");
+  const int blockers_count =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.decision.blockers.count", 0));
+  for (int i = 0; i < blockers_count; ++i) {
+    packet.decision.blockers.push_back(
+        GetStringOrDefault(fields, "packet.decision.blockers." + std::to_string(i)));
+  }
+  const int warnings_count =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.decision.warnings.count", 0));
+  for (int i = 0; i < warnings_count; ++i) {
+    packet.decision.warnings.push_back(
+        GetStringOrDefault(fields, "packet.decision.warnings." + std::to_string(i)));
+  }
+  packet.action_plan.seats_considered =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.seats_considered", 0));
+  packet.action_plan.actions_selected =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.actions_selected", 0));
+  packet.action_plan.blocking_actions =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.blocking_actions", 0));
+  packet.action_plan.summary = GetStringOrDefault(fields, "packet.action_plan.summary");
+  packet.timeline.snapshots = ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.snapshots", 0));
+  packet.timeline.points_exported =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.points_exported", 0));
+  packet.timeline.approved_points =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.approved_points", 0));
+  packet.timeline.blocked_points =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.blocked_points", 0));
+  packet.timeline.risk_floor = ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.risk_floor", 0));
+  packet.timeline.risk_ceiling =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.risk_ceiling", 0));
+  packet.timeline.confidence_floor_bps =
+      std::clamp(GetIntOrDefault(fields, "packet.timeline.confidence_floor_bps", 0), 0, 10000);
+  packet.timeline.confidence_ceiling_bps =
+      std::clamp(GetIntOrDefault(fields, "packet.timeline.confidence_ceiling_bps", 0), 0, 10000);
+  packet.timeline.summary = GetStringOrDefault(fields, "packet.timeline.summary");
+  packet.checksum.algorithm = GetStringOrDefault(fields, "packet.checksum.algorithm", "fnv1a64");
+  uint64_t checksum_value = 0;
+  if (!parse_u64(GetStringOrDefault(fields, "packet.checksum.value", "0"), &checksum_value)) {
+    ++report.fixed_fields;
+  }
+  packet.checksum.value = checksum_value;
+  packet.checksum.bytes = ClampNonNegative(GetIntOrDefault(fields, "packet.checksum.bytes", 0));
+  if (packet.summary.empty()) {
+    std::ostringstream summary;
+    summary << "packet_name=" << packet.packet_name
+            << ",seats_selected=" << packet.board.seats_selected
+            << ",approved_packets=" << packet.board.approved_packets
+            << ",blocked_packets=" << packet.board.blocked_packets
+            << ",decision=" << packet.decision.decision
+            << ",actions_selected=" << packet.action_plan.actions_selected
+            << ",timeline_points=" << packet.timeline.points_exported;
+    packet.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  if (used_legacy_header) {
+    ++report.fixed_fields;
+    report.message = "normalized";
+  }
+  *out_packet = std::move(packet);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationPresidiumPacketToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket& packet,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationPresidiumPacket(packet, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationPresidiumPacketFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket* out_packet,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacketValidationReport* out_report) const {
+  if (path.empty() || out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationPresidiumPacket(ss.str(), out_packet, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationPresidiumSimulationReport(
+    const std::string& board_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& board,
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumCompareReport* compare_report,
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationScenario>& scenarios,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport* out_report,
+    int max_points) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport report;
+  report.board_name = board_name.empty() ? "secretariat_board" : board_name;
+  report.scenarios_evaluated = static_cast<int>(scenarios.size());
+
+  const int seats = std::max(0, board.seats_selected);
+  const int approval_rate_bps =
+      (seats > 0) ? ((std::max(0, board.approved_packets) * 10000) / seats) : 0;
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationPoint> points;
+  points.reserve(scenarios.size());
+  for (size_t i = 0; i < scenarios.size(); ++i) {
+    const auto& scenario = scenarios[i];
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision decision;
+    const preprocess::StatusCode status =
+        EvaluateReplayArchiveGovernanceFederationPresidiumPolicy(
+            board, compare_report, scenario.policy, &decision);
+    if (status != preprocess::StatusCode::kOk) {
+      return status;
+    }
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationPoint point;
+    point.rank = static_cast<int>(i + 1);
+    point.scenario_name = scenario.scenario_name.empty()
+                              ? ("scenario_" + std::to_string(i))
+                              : scenario.scenario_name;
+    point.policy = scenario.policy;
+    point.decision = std::move(decision);
+    point.approval_rate_bps = approval_rate_bps;
+    point.blocked_packets = std::max(0, board.blocked_packets);
+    point.average_risk_score = std::max(0, board.average_risk_score);
+    point.average_confidence_bps = std::clamp(board.average_confidence_bps, 0, 10000);
+    std::ostringstream summary;
+    summary << "scenario_name=" << point.scenario_name
+            << ",decision=" << point.decision.decision
+            << ",score=" << point.decision.score
+            << ",approval_rate_bps=" << point.approval_rate_bps
+            << ",blocked_packets=" << point.blocked_packets
+            << ",average_risk_score=" << point.average_risk_score
+            << ",average_confidence_bps=" << point.average_confidence_bps
+            << ",blockers=" << point.decision.blockers.size()
+            << ",warnings=" << point.decision.warnings.size();
+    point.summary = summary.str();
+    points.push_back(std::move(point));
+  }
+
+  std::sort(
+      points.begin(),
+      points.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationPoint& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationPoint& rhs) {
+        if (lhs.decision.approved != rhs.decision.approved) {
+          return lhs.decision.approved && !rhs.decision.approved;
+        }
+        if (lhs.decision.score != rhs.decision.score) {
+          return lhs.decision.score > rhs.decision.score;
+        }
+        if (lhs.blocked_packets != rhs.blocked_packets) {
+          return lhs.blocked_packets < rhs.blocked_packets;
+        }
+        if (lhs.average_risk_score != rhs.average_risk_score) {
+          return lhs.average_risk_score < rhs.average_risk_score;
+        }
+        if (lhs.average_confidence_bps != rhs.average_confidence_bps) {
+          return lhs.average_confidence_bps > rhs.average_confidence_bps;
+        }
+        return lhs.scenario_name < rhs.scenario_name;
+      });
+
+  const int limit = (max_points <= 0)
+                        ? static_cast<int>(points.size())
+                        : std::max(1, std::min(max_points, static_cast<int>(points.size())));
+  if (static_cast<int>(points.size()) > limit) {
+    points.resize(static_cast<size_t>(limit));
+  }
+  report.points = std::move(points);
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    auto& point = report.points[i];
+    point.rank = static_cast<int>(i + 1);
+    if (point.decision.approved) {
+      ++report.approvals;
+    } else {
+      ++report.blocks;
+    }
+    if (i == 0) {
+      report.best_score = point.decision.score;
+      report.worst_score = point.decision.score;
+    } else {
+      report.best_score = std::max(report.best_score, point.decision.score);
+      report.worst_score = std::min(report.worst_score, point.decision.score);
+    }
+  }
+
+  std::ostringstream summary;
+  summary << "board_name=" << report.board_name
+          << ",scenarios_evaluated=" << report.scenarios_evaluated
+          << ",points_retained=" << report.points.size()
+          << ",approvals=" << report.approvals
+          << ",blocks=" << report.blocks
+          << ",best_score=" << report.best_score
+          << ",worst_score=" << report.worst_score;
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationPresidiumSimulationReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"board_name\":\"" << EscapeJson(report.board_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_evaluated\":" << report.scenarios_evaluated << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approvals\":" << report.approvals << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocks\":" << report.blocks << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"best_score\":" << report.best_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"worst_score\":" << report.worst_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    const auto& point = report.points[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"rank\":" << point.rank
+       << ",\"scenario_name\":\"" << EscapeJson(point.scenario_name) << "\""
+       << ",\"decision\":\"" << EscapeJson(point.decision.decision) << "\""
+       << ",\"score\":" << point.decision.score
+       << ",\"approved\":" << (point.decision.approved ? "true" : "false")
+       << ",\"approval_rate_bps\":" << point.approval_rate_bps
+       << ",\"blocked_packets\":" << point.blocked_packets
+       << ",\"average_risk_score\":" << point.average_risk_score
+       << ",\"average_confidence_bps\":" << point.average_confidence_bps
+       << ",\"blockers\":" << point.decision.blockers.size()
+       << ",\"warnings\":" << point.decision.warnings.size()
+       << ",\"summary\":\"" << EscapeJson(point.summary) << "\"}";
+    if (i + 1 < report.points.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationPresidiumSimulationReport(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport& report,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(16384);
+  payload.append(kRuntimeGovernanceFederationPresidiumSimulationHeader);
+  payload.push_back('\n');
+  AppendField(&payload, "report.board_name", report.board_name);
+  AppendIntField(&payload, "report.scenarios_evaluated", report.scenarios_evaluated);
+  AppendIntField(&payload, "report.approvals", report.approvals);
+  AppendIntField(&payload, "report.blocks", report.blocks);
+  AppendIntField(&payload, "report.best_score", report.best_score);
+  AppendIntField(&payload, "report.worst_score", report.worst_score);
+  AppendField(&payload, "report.summary", report.summary);
+  AppendIntField(&payload, "report.points.count", static_cast<int>(report.points.size()));
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    const auto& point = report.points[i];
+    const std::string prefix = "report.points." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".rank", point.rank);
+    AppendField(&payload, prefix + ".scenario_name", point.scenario_name);
+    AppendIntField(&payload, prefix + ".policy.max_blocked_packets", point.policy.max_blocked_packets);
+    AppendIntField(
+        &payload, prefix + ".policy.max_average_risk_score", point.policy.max_average_risk_score);
+    AppendIntField(&payload, prefix + ".policy.min_approval_rate_bps", point.policy.min_approval_rate_bps);
+    AppendIntField(
+        &payload, prefix + ".policy.max_total_blocking_actions", point.policy.max_total_blocking_actions);
+    AppendIntField(
+        &payload,
+        prefix + ".policy.min_average_confidence_bps",
+        point.policy.min_average_confidence_bps);
+    AppendBoolField(
+        &payload,
+        prefix + ".policy.block_on_regressive_trend",
+        point.policy.block_on_regressive_trend);
+    AppendBoolField(&payload, prefix + ".decision.approved", point.decision.approved);
+    AppendIntField(&payload, prefix + ".decision.score", point.decision.score);
+    AppendField(&payload, prefix + ".decision.decision", point.decision.decision);
+    AppendField(&payload, prefix + ".decision.summary", point.decision.summary);
+    AppendIntField(
+        &payload,
+        prefix + ".decision.blockers.count",
+        static_cast<int>(point.decision.blockers.size()));
+    for (size_t j = 0; j < point.decision.blockers.size(); ++j) {
+      AppendField(
+          &payload,
+          prefix + ".decision.blockers." + std::to_string(j),
+          point.decision.blockers[j]);
+    }
+    AppendIntField(
+        &payload,
+        prefix + ".decision.warnings.count",
+        static_cast<int>(point.decision.warnings.size()));
+    for (size_t j = 0; j < point.decision.warnings.size(); ++j) {
+      AppendField(
+          &payload,
+          prefix + ".decision.warnings." + std::to_string(j),
+          point.decision.warnings[j]);
+    }
+    AppendIntField(&payload, prefix + ".approval_rate_bps", point.approval_rate_bps);
+    AppendIntField(&payload, prefix + ".blocked_packets", point.blocked_packets);
+    AppendIntField(&payload, prefix + ".average_risk_score", point.average_risk_score);
+    AppendIntField(
+        &payload, prefix + ".average_confidence_bps", point.average_confidence_bps);
+    AppendField(&payload, prefix + ".summary", point.summary);
+  }
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationPresidiumSimulationReport(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport* out_report,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationValidationReport* out_validation) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationPresidiumSimulationHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationValidationReport validation;
+  validation.ok = true;
+  validation.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport report;
+  report.board_name = GetStringOrDefault(fields, "report.board_name", "secretariat_board");
+  report.scenarios_evaluated = ClampNonNegative(GetIntOrDefault(fields, "report.scenarios_evaluated", 0));
+  report.approvals = ClampNonNegative(GetIntOrDefault(fields, "report.approvals", 0));
+  report.blocks = ClampNonNegative(GetIntOrDefault(fields, "report.blocks", 0));
+  report.best_score = ClampNonNegative(GetIntOrDefault(fields, "report.best_score", 0));
+  report.worst_score = ClampNonNegative(GetIntOrDefault(fields, "report.worst_score", 0));
+  report.summary = GetStringOrDefault(fields, "report.summary");
+
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "report.points.count", 0));
+  report.points.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "report.points." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationPoint point;
+    point.rank = ClampNonNegative(GetIntOrDefault(fields, prefix + ".rank", i + 1));
+    point.scenario_name =
+        GetStringOrDefault(fields, prefix + ".scenario_name", "scenario_" + std::to_string(i));
+    point.policy.max_blocked_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".policy.max_blocked_packets", 0));
+    point.policy.max_average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".policy.max_average_risk_score", 260));
+    point.policy.min_approval_rate_bps = std::clamp(
+        GetIntOrDefault(fields, prefix + ".policy.min_approval_rate_bps", 9400), 0, 10000);
+    point.policy.max_total_blocking_actions = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".policy.max_total_blocking_actions", 5));
+    point.policy.min_average_confidence_bps = std::clamp(
+        GetIntOrDefault(fields, prefix + ".policy.min_average_confidence_bps", 7800), 0, 10000);
+    point.policy.block_on_regressive_trend =
+        GetBoolOrDefault(fields, prefix + ".policy.block_on_regressive_trend", true);
+
+    point.decision.approved = GetBoolOrDefault(fields, prefix + ".decision.approved", false);
+    point.decision.score = ClampNonNegative(GetIntOrDefault(fields, prefix + ".decision.score", 0));
+    point.decision.decision = GetStringOrDefault(
+        fields, prefix + ".decision.decision", point.decision.approved ? "approve" : "block");
+    point.decision.summary = GetStringOrDefault(fields, prefix + ".decision.summary");
+    const int blockers_count = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".decision.blockers.count", 0));
+    for (int j = 0; j < blockers_count; ++j) {
+      point.decision.blockers.push_back(
+          GetStringOrDefault(fields, prefix + ".decision.blockers." + std::to_string(j)));
+    }
+    const int warnings_count = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".decision.warnings.count", 0));
+    for (int j = 0; j < warnings_count; ++j) {
+      point.decision.warnings.push_back(
+          GetStringOrDefault(fields, prefix + ".decision.warnings." + std::to_string(j)));
+    }
+
+    point.approval_rate_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".approval_rate_bps", 0), 0, 10000);
+    point.blocked_packets = ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocked_packets", 0));
+    point.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    point.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    point.summary = GetStringOrDefault(fields, prefix + ".summary");
+
+    if (point.summary.empty()) {
+      std::ostringstream summary;
+      summary << "scenario_name=" << point.scenario_name
+              << ",decision=" << point.decision.decision
+              << ",score=" << point.decision.score
+              << ",approval_rate_bps=" << point.approval_rate_bps
+              << ",blocked_packets=" << point.blocked_packets
+              << ",average_risk_score=" << point.average_risk_score
+              << ",average_confidence_bps=" << point.average_confidence_bps
+              << ",blockers=" << point.decision.blockers.size()
+              << ",warnings=" << point.decision.warnings.size();
+      point.summary = summary.str();
+      ++validation.fixed_fields;
+    }
+    report.points.push_back(std::move(point));
+  }
+
+  if (report.scenarios_evaluated != static_cast<int>(report.points.size())) {
+    report.scenarios_evaluated = static_cast<int>(report.points.size());
+    ++validation.fixed_fields;
+  }
+  int approvals = 0;
+  int blocks = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  bool first = true;
+  for (const auto& point : report.points) {
+    if (point.decision.approved) {
+      ++approvals;
+    } else {
+      ++blocks;
+    }
+    if (first) {
+      best_score = point.decision.score;
+      worst_score = point.decision.score;
+      first = false;
+    } else {
+      best_score = std::max(best_score, point.decision.score);
+      worst_score = std::min(worst_score, point.decision.score);
+    }
+  }
+  if (report.approvals != approvals) {
+    report.approvals = approvals;
+    ++validation.fixed_fields;
+  }
+  if (report.blocks != blocks) {
+    report.blocks = blocks;
+    ++validation.fixed_fields;
+  }
+  if (!report.points.empty()) {
+    if (report.best_score != best_score) {
+      report.best_score = best_score;
+      ++validation.fixed_fields;
+    }
+    if (report.worst_score != worst_score) {
+      report.worst_score = worst_score;
+      ++validation.fixed_fields;
+    }
+  } else {
+    if (report.best_score != 0) {
+      report.best_score = 0;
+      ++validation.fixed_fields;
+    }
+    if (report.worst_score != 0) {
+      report.worst_score = 0;
+      ++validation.fixed_fields;
+    }
+  }
+  if (report.summary.empty()) {
+    std::ostringstream summary;
+    summary << "board_name=" << report.board_name
+            << ",scenarios_evaluated=" << report.scenarios_evaluated
+            << ",points_retained=" << report.points.size()
+            << ",approvals=" << report.approvals
+            << ",blocks=" << report.blocks
+            << ",best_score=" << report.best_score
+            << ",worst_score=" << report.worst_score;
+    report.summary = summary.str();
+    ++validation.fixed_fields;
+  }
+  if (validation.fixed_fields > 0) {
+    validation.message = "normalized";
+  }
+  *out_report = std::move(report);
+  if (out_validation != nullptr) {
+    *out_validation = validation;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationPresidiumSimulationReportToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport& report,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationPresidiumSimulationReport(report, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationPresidiumSimulationReportFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport* out_report,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationValidationReport* out_validation) const {
+  if (path.empty() || out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationPresidiumSimulationReport(
+      ss.str(), out_report, out_validation);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationPresidiumSimulationCompareReport(
+    const std::string& baseline_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport& baseline,
+    const std::string& current_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport& current,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationCompareReport* out_report,
+    int max_deltas) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationCompareReport report;
+  report.baseline_name = baseline_name.empty() ? "baseline" : baseline_name;
+  report.current_name = current_name.empty() ? "current" : current_name;
+
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationPoint>
+      baseline_map;
+  for (size_t i = 0; i < baseline.points.size(); ++i) {
+    const auto& point = baseline.points[i];
+    const std::string key =
+        point.scenario_name.empty() ? ("scenario_" + std::to_string(i)) : point.scenario_name;
+    baseline_map.emplace(key, point);
+  }
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationPoint>
+      current_map;
+  for (size_t i = 0; i < current.points.size(); ++i) {
+    const auto& point = current.points[i];
+    const std::string key =
+        point.scenario_name.empty() ? ("scenario_" + std::to_string(i)) : point.scenario_name;
+    current_map.emplace(key, point);
+  }
+  std::set<std::string> names;
+  for (const auto& it : baseline_map) {
+    names.insert(it.first);
+  }
+  for (const auto& it : current_map) {
+    names.insert(it.first);
+  }
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationDiffEntry> deltas;
+  deltas.reserve(names.size());
+  for (const auto& name : names) {
+    const auto baseline_it = baseline_map.find(name);
+    const auto current_it = current_map.find(name);
+    const bool in_baseline = baseline_it != baseline_map.end();
+    const bool in_current = current_it != current_map.end();
+
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationDiffEntry delta;
+    delta.scenario_name = name;
+    delta.present_in_baseline = in_baseline;
+    delta.present_in_current = in_current;
+    if (!in_baseline && in_current) {
+      ++report.scenarios_added;
+    }
+    if (in_baseline && !in_current) {
+      ++report.scenarios_removed;
+    }
+    const bool baseline_approved = in_baseline ? baseline_it->second.decision.approved : false;
+    const bool current_approved = in_current ? current_it->second.decision.approved : false;
+    delta.approval_flipped = in_baseline && in_current && (baseline_approved != current_approved);
+    if (delta.approval_flipped) {
+      ++report.approval_flips;
+    }
+    const int baseline_score = in_baseline ? baseline_it->second.decision.score : 0;
+    const int current_score = in_current ? current_it->second.decision.score : 0;
+    const int baseline_blockers =
+        in_baseline ? static_cast<int>(baseline_it->second.decision.blockers.size()) : 0;
+    const int current_blockers =
+        in_current ? static_cast<int>(current_it->second.decision.blockers.size()) : 0;
+    const int baseline_warnings =
+        in_baseline ? static_cast<int>(baseline_it->second.decision.warnings.size()) : 0;
+    const int current_warnings =
+        in_current ? static_cast<int>(current_it->second.decision.warnings.size()) : 0;
+
+    delta.score_delta = current_score - baseline_score;
+    delta.blockers_delta = current_blockers - baseline_blockers;
+    delta.warnings_delta = current_warnings - baseline_warnings;
+    report.score_delta_total += delta.score_delta;
+    report.blockers_delta_total += delta.blockers_delta;
+    report.warnings_delta_total += delta.warnings_delta;
+
+    std::ostringstream summary;
+    summary << "scenario_name=" << delta.scenario_name
+            << ",present_in_baseline=" << (delta.present_in_baseline ? 1 : 0)
+            << ",present_in_current=" << (delta.present_in_current ? 1 : 0)
+            << ",approval_flipped=" << (delta.approval_flipped ? 1 : 0)
+            << ",score_delta=" << delta.score_delta
+            << ",blockers_delta=" << delta.blockers_delta
+            << ",warnings_delta=" << delta.warnings_delta;
+    delta.summary = summary.str();
+    deltas.push_back(std::move(delta));
+  }
+
+  std::sort(
+      deltas.begin(),
+      deltas.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationDiffEntry& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationDiffEntry& rhs) {
+        const int lhs_severity = std::abs(lhs.score_delta) * 3 + std::abs(lhs.blockers_delta) * 120 +
+                                 std::abs(lhs.warnings_delta) * 80 +
+                                 (lhs.approval_flipped ? 600 : 0) +
+                                 ((lhs.present_in_baseline != lhs.present_in_current) ? 300 : 0);
+        const int rhs_severity = std::abs(rhs.score_delta) * 3 + std::abs(rhs.blockers_delta) * 120 +
+                                 std::abs(rhs.warnings_delta) * 80 +
+                                 (rhs.approval_flipped ? 600 : 0) +
+                                 ((rhs.present_in_baseline != rhs.present_in_current) ? 300 : 0);
+        if (lhs_severity != rhs_severity) {
+          return lhs_severity > rhs_severity;
+        }
+        return lhs.scenario_name < rhs.scenario_name;
+      });
+  const int limit = (max_deltas <= 0)
+                        ? static_cast<int>(deltas.size())
+                        : std::max(1, std::min(max_deltas, static_cast<int>(deltas.size())));
+  if (static_cast<int>(deltas.size()) > limit) {
+    deltas.resize(static_cast<size_t>(limit));
+  }
+  report.top_deltas = std::move(deltas);
+
+  std::ostringstream summary;
+  summary << "baseline_name=" << report.baseline_name
+          << ",current_name=" << report.current_name
+          << ",scenarios_added=" << report.scenarios_added
+          << ",scenarios_removed=" << report.scenarios_removed
+          << ",approval_flips=" << report.approval_flips
+          << ",score_delta_total=" << report.score_delta_total
+          << ",blockers_delta_total=" << report.blockers_delta_total
+          << ",warnings_delta_total=" << report.warnings_delta_total;
+  report.summary = summary.str();
+
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationPresidiumSimulationCompareReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationCompareReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"baseline_name\":\"" << EscapeJson(report.baseline_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"current_name\":\"" << EscapeJson(report.current_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_added\":" << report.scenarios_added << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_removed\":" << report.scenarios_removed << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_flips\":" << report.approval_flips << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score_delta_total\":" << report.score_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blockers_delta_total\":" << report.blockers_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"warnings_delta_total\":" << report.warnings_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"top_deltas\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.top_deltas.size(); ++i) {
+    const auto& delta = report.top_deltas[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"scenario_name\":\"" << EscapeJson(delta.scenario_name) << "\""
+       << ",\"present_in_baseline\":" << (delta.present_in_baseline ? "true" : "false")
+       << ",\"present_in_current\":" << (delta.present_in_current ? "true" : "false")
+       << ",\"approval_flipped\":" << (delta.approval_flipped ? "true" : "false")
+       << ",\"score_delta\":" << delta.score_delta
+       << ",\"blockers_delta\":" << delta.blockers_delta
+       << ",\"warnings_delta\":" << delta.warnings_delta
+       << ",\"summary\":\"" << EscapeJson(delta.summary) << "\"}";
+    if (i + 1 < report.top_deltas.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationPresidiumSimulationConsensusReport(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport& simulation,
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationConsensusReport* out_report) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationConsensusReport report;
+  report.scenarios_evaluated = std::max(
+      simulation.scenarios_evaluated, static_cast<int>(simulation.points.size()));
+  int score_sum = 0;
+  bool first = true;
+  for (const auto& point : simulation.points) {
+    if (point.decision.approved) {
+      ++report.approvals;
+    } else {
+      ++report.blocks;
+    }
+    score_sum += point.decision.score;
+    if (first) {
+      report.best_score = point.decision.score;
+      report.worst_score = point.decision.score;
+      first = false;
+    } else {
+      report.best_score = std::max(report.best_score, point.decision.score);
+      report.worst_score = std::min(report.worst_score, point.decision.score);
+    }
+  }
+  if (!simulation.points.empty()) {
+    report.average_score = score_sum / static_cast<int>(simulation.points.size());
+    report.approval_rate_bps =
+        (report.approvals * 10000) / static_cast<int>(simulation.points.size());
+  }
+  report.score_spread = std::max(0, report.best_score - report.worst_score);
+  report.stable = !simulation.points.empty() && report.score_spread <= 220 &&
+                  report.approval_rate_bps >= 4000 && report.approval_rate_bps <= 9500;
+
+  std::ostringstream summary;
+  summary << "scenarios_evaluated=" << report.scenarios_evaluated
+          << ",approvals=" << report.approvals
+          << ",blocks=" << report.blocks
+          << ",approval_rate_bps=" << report.approval_rate_bps
+          << ",best_score=" << report.best_score
+          << ",worst_score=" << report.worst_score
+          << ",score_spread=" << report.score_spread
+          << ",average_score=" << report.average_score
+          << ",stable=" << (report.stable ? 1 : 0);
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationPresidiumSimulationConsensusReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationConsensusReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_evaluated\":" << report.scenarios_evaluated << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approvals\":" << report.approvals << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocks\":" << report.blocks << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_rate_bps\":" << report.approval_rate_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"best_score\":" << report.best_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"worst_score\":" << report.worst_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score_spread\":" << report.score_spread << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_score\":" << report.average_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"stable\":" << (report.stable ? "true" : "false") << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationChancelleryBoard(
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket>& packets,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard* out_ledger,
+    int max_seats) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard ledger;
+  ledger.packets_considered = static_cast<int>(packets.size());
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancellerySeat> seats;
+  seats.reserve(packets.size());
+  for (size_t i = 0; i < packets.size(); ++i) {
+    const auto& packet = packets[i];
+    OcrRuntimeReplayArchiveGovernanceFederationChancellerySeat seat;
+    seat.seat_id = static_cast<int>(i);
+    seat.packet_name = packet.packet_name.empty() ? ("packet_" + std::to_string(i)) : packet.packet_name;
+    seat.approved = packet.decision.approved;
+    seat.decision_score = std::max(0, packet.decision.score);
+    seat.seats_selected = std::max(0, packet.board.seats_selected);
+    seat.blocked_packets = std::max(0, packet.board.blocked_packets);
+    seat.blocking_actions = std::max(0, packet.action_plan.blocking_actions);
+    seat.average_risk_score = std::max(0, packet.board.average_risk_score);
+    seat.average_confidence_bps = std::clamp(packet.board.average_confidence_bps, 0, 10000);
+    const std::string trend =
+        (seat.blocked_packets <= 0 && seat.average_risk_score <= 240 &&
+         seat.blocking_actions <= 0 && seat.average_confidence_bps >= 8500)
+            ? "improved"
+            : ((seat.blocked_packets > 0 || seat.average_risk_score > 380 ||
+                seat.blocking_actions > 2 || seat.average_confidence_bps < 6500)
+                   ? "degraded"
+                   : "stable");
+    seat.trend = trend;
+    std::ostringstream summary;
+    summary << "packet_name=" << seat.packet_name
+            << ",approved=" << (seat.approved ? 1 : 0)
+            << ",decision_score=" << seat.decision_score
+            << ",seats_selected=" << seat.seats_selected
+            << ",blocked_packets=" << seat.blocked_packets
+            << ",blocking_actions=" << seat.blocking_actions
+            << ",average_risk_score=" << seat.average_risk_score
+            << ",average_confidence_bps=" << seat.average_confidence_bps
+            << ",trend=" << seat.trend;
+    seat.summary = summary.str();
+    seats.push_back(std::move(seat));
+  }
+
+  std::sort(
+      seats.begin(),
+      seats.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationChancellerySeat& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationChancellerySeat& rhs) {
+        if (lhs.approved != rhs.approved) {
+          return !lhs.approved && rhs.approved;
+        }
+        if (lhs.average_risk_score != rhs.average_risk_score) {
+          return lhs.average_risk_score > rhs.average_risk_score;
+        }
+        if (lhs.blocking_actions != rhs.blocking_actions) {
+          return lhs.blocking_actions > rhs.blocking_actions;
+        }
+        if (lhs.average_confidence_bps != rhs.average_confidence_bps) {
+          return lhs.average_confidence_bps < rhs.average_confidence_bps;
+        }
+        if (lhs.decision_score != rhs.decision_score) {
+          return lhs.decision_score < rhs.decision_score;
+        }
+        return lhs.packet_name < rhs.packet_name;
+      });
+
+  const int limit = (max_seats <= 0)
+                        ? static_cast<int>(seats.size())
+                        : std::max(1, std::min(max_seats, static_cast<int>(seats.size())));
+  if (static_cast<int>(seats.size()) > limit) {
+    seats.resize(static_cast<size_t>(limit));
+  }
+
+  int risk_sum = 0;
+  int score_sum = 0;
+  int blocking_sum = 0;
+  int confidence_sum = 0;
+  for (size_t i = 0; i < seats.size(); ++i) {
+    auto& seat = seats[i];
+    seat.priority_rank = static_cast<int>(i + 1);
+    risk_sum += seat.average_risk_score;
+    score_sum += seat.decision_score;
+    blocking_sum += seat.blocking_actions;
+    confidence_sum += seat.average_confidence_bps;
+    if (seat.approved) {
+      ++ledger.approved_packets;
+    } else {
+      ++ledger.blocked_packets;
+    }
+  }
+
+  ledger.seats = std::move(seats);
+  ledger.seats_selected = static_cast<int>(ledger.seats.size());
+  if (ledger.seats_selected > 0) {
+    ledger.average_risk_score = risk_sum / ledger.seats_selected;
+    ledger.average_decision_score = score_sum / ledger.seats_selected;
+    ledger.average_confidence_bps = confidence_sum / ledger.seats_selected;
+  }
+  ledger.total_blocking_actions = blocking_sum;
+
+  std::ostringstream summary;
+  summary << "packets_considered=" << ledger.packets_considered
+          << ",seats_selected=" << ledger.seats_selected
+          << ",approved_packets=" << ledger.approved_packets
+          << ",blocked_packets=" << ledger.blocked_packets
+          << ",average_risk_score=" << ledger.average_risk_score
+          << ",average_decision_score=" << ledger.average_decision_score
+          << ",total_blocking_actions=" << ledger.total_blocking_actions
+          << ",average_confidence_bps=" << ledger.average_confidence_bps;
+  ledger.summary = summary.str();
+
+  *out_ledger = std::move(ledger);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationChancelleryBoardJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& ledger,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_considered\":" << ledger.packets_considered << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats_selected\":" << ledger.seats_selected << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved_packets\":" << ledger.approved_packets << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocked_packets\":" << ledger.blocked_packets << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_risk_score\":" << ledger.average_risk_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_decision_score\":" << ledger.average_decision_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"total_blocking_actions\":" << ledger.total_blocking_actions << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_confidence_bps\":" << ledger.average_confidence_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < ledger.seats.size(); ++i) {
+    const auto& seat = ledger.seats[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"seat_id\":" << seat.seat_id
+       << ",\"packet_name\":\"" << EscapeJson(seat.packet_name) << "\""
+       << ",\"approved\":" << (seat.approved ? "true" : "false")
+       << ",\"decision_score\":" << seat.decision_score
+       << ",\"seats_selected\":" << seat.seats_selected
+       << ",\"blocked_packets\":" << seat.blocked_packets
+       << ",\"blocking_actions\":" << seat.blocking_actions
+       << ",\"average_risk_score\":" << seat.average_risk_score
+       << ",\"average_confidence_bps\":" << seat.average_confidence_bps
+       << ",\"trend\":\"" << EscapeJson(seat.trend) << "\""
+       << ",\"priority_rank\":" << seat.priority_rank
+       << ",\"summary\":\"" << EscapeJson(seat.summary) << "\"}";
+    if (i + 1 < ledger.seats.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(ledger.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationChancelleryBoard(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& ledger,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationChancelleryBoardHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "ledger.packets_considered", ledger.packets_considered);
+  AppendIntField(&payload, "ledger.seats_selected", ledger.seats_selected);
+  AppendIntField(&payload, "ledger.approved_packets", ledger.approved_packets);
+  AppendIntField(&payload, "ledger.blocked_packets", ledger.blocked_packets);
+  AppendIntField(&payload, "ledger.average_risk_score", ledger.average_risk_score);
+  AppendIntField(&payload, "ledger.average_decision_score", ledger.average_decision_score);
+  AppendIntField(&payload, "ledger.total_blocking_actions", ledger.total_blocking_actions);
+  AppendIntField(&payload, "ledger.average_confidence_bps", ledger.average_confidence_bps);
+  AppendIntField(&payload, "ledger.seats.count", static_cast<int>(ledger.seats.size()));
+  for (size_t i = 0; i < ledger.seats.size(); ++i) {
+    const auto& seat = ledger.seats[i];
+    const std::string prefix = "ledger.seats." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".seat_id", seat.seat_id);
+    AppendField(&payload, prefix + ".packet_name", seat.packet_name);
+    AppendBoolField(&payload, prefix + ".approved", seat.approved);
+    AppendIntField(&payload, prefix + ".decision_score", seat.decision_score);
+    AppendIntField(&payload, prefix + ".seats_selected", seat.seats_selected);
+    AppendIntField(&payload, prefix + ".blocked_packets", seat.blocked_packets);
+    AppendIntField(&payload, prefix + ".blocking_actions", seat.blocking_actions);
+    AppendIntField(&payload, prefix + ".average_risk_score", seat.average_risk_score);
+    AppendIntField(&payload, prefix + ".average_confidence_bps", seat.average_confidence_bps);
+    AppendField(&payload, prefix + ".trend", seat.trend);
+    AppendIntField(&payload, prefix + ".priority_rank", seat.priority_rank);
+    AppendField(&payload, prefix + ".summary", seat.summary);
+  }
+  AppendField(&payload, "ledger.summary", ledger.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationChancelleryBoard(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoardValidationReport* out_report) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationChancelleryBoardHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoardValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard ledger;
+  ledger.packets_considered = ClampNonNegative(GetIntOrDefault(fields, "ledger.packets_considered", 0));
+  ledger.seats_selected = ClampNonNegative(GetIntOrDefault(fields, "ledger.seats_selected", 0));
+  ledger.approved_packets = ClampNonNegative(GetIntOrDefault(fields, "ledger.approved_packets", 0));
+  ledger.blocked_packets = ClampNonNegative(GetIntOrDefault(fields, "ledger.blocked_packets", 0));
+  ledger.average_risk_score = ClampNonNegative(GetIntOrDefault(fields, "ledger.average_risk_score", 0));
+  ledger.average_decision_score =
+      ClampNonNegative(GetIntOrDefault(fields, "ledger.average_decision_score", 0));
+  ledger.total_blocking_actions =
+      ClampNonNegative(GetIntOrDefault(fields, "ledger.total_blocking_actions", 0));
+  ledger.average_confidence_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.average_confidence_bps", 0), 0, 10000);
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "ledger.seats.count", 0));
+  ledger.seats.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "ledger.seats." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationChancellerySeat seat;
+    seat.seat_id = GetIntOrDefault(fields, prefix + ".seat_id", i);
+    seat.packet_name = GetStringOrDefault(fields, prefix + ".packet_name", "packet_" + std::to_string(i));
+    seat.approved = GetBoolOrDefault(fields, prefix + ".approved", false);
+    seat.decision_score = ClampNonNegative(GetIntOrDefault(fields, prefix + ".decision_score", 0));
+    seat.seats_selected = ClampNonNegative(GetIntOrDefault(
+        fields, prefix + ".seats_selected", GetIntOrDefault(fields, prefix + ".members_selected", 0)));
+    seat.blocked_packets = ClampNonNegative(GetIntOrDefault(
+        fields, prefix + ".blocked_packets", GetIntOrDefault(fields, prefix + ".blocked_bundles", 0)));
+    seat.blocking_actions = ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocking_actions", 0));
+    seat.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    seat.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    seat.trend = GetStringOrDefault(fields, prefix + ".trend", "stable");
+    seat.priority_rank = ClampNonNegative(GetIntOrDefault(fields, prefix + ".priority_rank", i + 1));
+    seat.summary = GetStringOrDefault(fields, prefix + ".summary");
+    ledger.seats.push_back(std::move(seat));
+  }
+  ledger.summary = GetStringOrDefault(fields, "ledger.summary");
+  if (ledger.seats_selected != static_cast<int>(ledger.seats.size())) {
+    ledger.seats_selected = static_cast<int>(ledger.seats.size());
+    ++report.fixed_fields;
+  }
+  if (ledger.summary.empty()) {
+    std::ostringstream summary;
+    summary << "packets_considered=" << ledger.packets_considered
+            << ",seats_selected=" << ledger.seats_selected
+            << ",approved_packets=" << ledger.approved_packets
+            << ",blocked_packets=" << ledger.blocked_packets
+            << ",average_risk_score=" << ledger.average_risk_score
+            << ",average_decision_score=" << ledger.average_decision_score
+            << ",total_blocking_actions=" << ledger.total_blocking_actions
+            << ",average_confidence_bps=" << ledger.average_confidence_bps;
+    ledger.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_ledger = std::move(ledger);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationChancelleryBoardToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& ledger,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationChancelleryBoard(ledger, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationChancelleryBoardFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoardValidationReport* out_report) const {
+  if (path.empty() || out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationChancelleryBoard(ss.str(), out_ledger, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationChancelleryCompareReport(
+    const std::string& baseline_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& baseline,
+    const std::string& current_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& current,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryCompareReport* out_report,
+    int max_deltas) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryCompareReport report;
+  report.baseline_name = baseline_name.empty() ? "baseline" : baseline_name;
+  report.current_name = current_name.empty() ? "current" : current_name;
+
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationChancellerySeat> baseline_map;
+  for (const auto& seat : baseline.seats) {
+    if (!seat.packet_name.empty()) {
+      baseline_map.emplace(seat.packet_name, seat);
+    }
+  }
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationChancellerySeat> current_map;
+  for (const auto& seat : current.seats) {
+    if (!seat.packet_name.empty()) {
+      current_map.emplace(seat.packet_name, seat);
+    }
+  }
+
+  std::set<std::string> names;
+  for (const auto& it : baseline_map) {
+    names.insert(it.first);
+  }
+  for (const auto& it : current_map) {
+    names.insert(it.first);
+  }
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancelleryDiffEntry> deltas;
+  deltas.reserve(names.size());
+  for (const std::string& name : names) {
+    const auto baseline_it = baseline_map.find(name);
+    const auto current_it = current_map.find(name);
+    const bool in_baseline = baseline_it != baseline_map.end();
+    const bool in_current = current_it != current_map.end();
+
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryDiffEntry delta;
+    delta.packet_name = name;
+    delta.present_in_baseline = in_baseline;
+    delta.present_in_current = in_current;
+    if (!in_baseline && in_current) {
+      ++report.packets_added;
+    }
+    if (in_baseline && !in_current) {
+      ++report.packets_removed;
+    }
+
+    const bool baseline_approved = in_baseline ? baseline_it->second.approved : false;
+    const bool current_approved = in_current ? current_it->second.approved : false;
+    delta.approval_flipped = in_baseline && in_current && (baseline_approved != current_approved);
+    if (delta.approval_flipped) {
+      ++report.approval_flips;
+    }
+
+    const int baseline_decision = in_baseline ? baseline_it->second.decision_score : 0;
+    const int current_decision = in_current ? current_it->second.decision_score : 0;
+    const int baseline_risk = in_baseline ? baseline_it->second.average_risk_score : 0;
+    const int current_risk = in_current ? current_it->second.average_risk_score : 0;
+    const int baseline_blocking = in_baseline ? baseline_it->second.blocking_actions : 0;
+    const int current_blocking = in_current ? current_it->second.blocking_actions : 0;
+    const int baseline_confidence = in_baseline ? baseline_it->second.average_confidence_bps : 0;
+    const int current_confidence = in_current ? current_it->second.average_confidence_bps : 0;
+
+    delta.decision_score_delta = current_decision - baseline_decision;
+    delta.risk_score_delta = current_risk - baseline_risk;
+    delta.blocking_actions_delta = current_blocking - baseline_blocking;
+    delta.confidence_delta_bps = current_confidence - baseline_confidence;
+    report.risk_delta_total += delta.risk_score_delta;
+    report.blocking_actions_delta_total += delta.blocking_actions_delta;
+    report.confidence_delta_total_bps += delta.confidence_delta_bps;
+
+    if (!in_baseline && in_current) {
+      delta.trend = "added";
+    } else if (in_baseline && !in_current) {
+      delta.trend = "removed";
+    } else if (delta.approval_flipped || delta.risk_score_delta > 0 ||
+               delta.blocking_actions_delta > 0 || delta.confidence_delta_bps < 0) {
+      delta.trend = "regressed";
+    } else if (delta.risk_score_delta < 0 && delta.blocking_actions_delta <= 0 &&
+               delta.confidence_delta_bps >= 0) {
+      delta.trend = "improved";
+    } else {
+      delta.trend = "stable";
+    }
+    std::ostringstream summary;
+    summary << "packet_name=" << delta.packet_name
+            << ",present_in_baseline=" << (delta.present_in_baseline ? 1 : 0)
+            << ",present_in_current=" << (delta.present_in_current ? 1 : 0)
+            << ",approval_flipped=" << (delta.approval_flipped ? 1 : 0)
+            << ",decision_score_delta=" << delta.decision_score_delta
+            << ",risk_score_delta=" << delta.risk_score_delta
+            << ",blocking_actions_delta=" << delta.blocking_actions_delta
+            << ",confidence_delta_bps=" << delta.confidence_delta_bps
+            << ",trend=" << delta.trend;
+    delta.summary = summary.str();
+    deltas.push_back(std::move(delta));
+  }
+
+  std::sort(
+      deltas.begin(),
+      deltas.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationChancelleryDiffEntry& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationChancelleryDiffEntry& rhs) {
+        const int lhs_severity = std::abs(lhs.risk_score_delta) * 3 +
+                                 std::abs(lhs.blocking_actions_delta) * 2 +
+                                 std::abs(lhs.decision_score_delta) +
+                                 std::abs(lhs.confidence_delta_bps) / 100;
+        const int rhs_severity = std::abs(rhs.risk_score_delta) * 3 +
+                                 std::abs(rhs.blocking_actions_delta) * 2 +
+                                 std::abs(rhs.decision_score_delta) +
+                                 std::abs(rhs.confidence_delta_bps) / 100;
+        if (lhs_severity != rhs_severity) {
+          return lhs_severity > rhs_severity;
+        }
+        return lhs.packet_name < rhs.packet_name;
+      });
+
+  const int limit = (max_deltas <= 0)
+                        ? static_cast<int>(deltas.size())
+                        : std::max(1, std::min(max_deltas, static_cast<int>(deltas.size())));
+  if (static_cast<int>(deltas.size()) > limit) {
+    deltas.resize(static_cast<size_t>(limit));
+  }
+  report.top_deltas = std::move(deltas);
+
+  std::ostringstream summary;
+  summary << "baseline_name=" << report.baseline_name
+          << ",current_name=" << report.current_name
+          << ",packets_added=" << report.packets_added
+          << ",packets_removed=" << report.packets_removed
+          << ",approval_flips=" << report.approval_flips
+          << ",risk_delta_total=" << report.risk_delta_total
+          << ",blocking_actions_delta_total=" << report.blocking_actions_delta_total
+          << ",confidence_delta_total_bps=" << report.confidence_delta_total_bps;
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationChancelleryCompareReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryCompareReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"baseline_name\":\"" << EscapeJson(report.baseline_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"current_name\":\"" << EscapeJson(report.current_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_added\":" << report.packets_added << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_removed\":" << report.packets_removed << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_flips\":" << report.approval_flips << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_delta_total\":" << report.risk_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocking_actions_delta_total\":" << report.blocking_actions_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_delta_total_bps\":" << report.confidence_delta_total_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"top_deltas\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.top_deltas.size(); ++i) {
+    const auto& delta = report.top_deltas[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"packet_name\":\"" << EscapeJson(delta.packet_name) << "\""
+       << ",\"present_in_baseline\":" << (delta.present_in_baseline ? "true" : "false")
+       << ",\"present_in_current\":" << (delta.present_in_current ? "true" : "false")
+       << ",\"approval_flipped\":" << (delta.approval_flipped ? "true" : "false")
+       << ",\"decision_score_delta\":" << delta.decision_score_delta
+       << ",\"risk_score_delta\":" << delta.risk_score_delta
+       << ",\"blocking_actions_delta\":" << delta.blocking_actions_delta
+       << ",\"confidence_delta_bps\":" << delta.confidence_delta_bps
+       << ",\"trend\":\"" << EscapeJson(delta.trend) << "\""
+       << ",\"summary\":\"" << EscapeJson(delta.summary) << "\"}";
+    if (i + 1 < report.top_deltas.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::EvaluateReplayArchiveGovernanceFederationChancelleryPolicy(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& ledger,
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryCompareReport* compare_report,
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryPolicy& policy,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision* out_decision) const {
+  if (out_decision == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision decision;
+  const int seats = std::max(0, ledger.seats_selected);
+  const int approval_rate_bps =
+      (seats > 0) ? ((std::max(0, ledger.approved_packets) * 10000) / seats) : 0;
+
+  if (ledger.blocked_packets > policy.max_blocked_packets) {
+    decision.blockers.push_back("blocked_packets_exceeded");
+  }
+  if (ledger.average_risk_score > policy.max_average_risk_score) {
+    decision.blockers.push_back("average_risk_exceeded");
+  }
+  if (approval_rate_bps < policy.min_approval_rate_bps) {
+    decision.blockers.push_back("approval_rate_below_minimum");
+  }
+  if (ledger.total_blocking_actions > policy.max_total_blocking_actions) {
+    decision.blockers.push_back("blocking_actions_exceeded");
+  }
+  if (ledger.average_confidence_bps < policy.min_average_confidence_bps) {
+    decision.blockers.push_back("average_confidence_below_minimum");
+  }
+
+  if (compare_report != nullptr) {
+    if (compare_report->packets_added > 0) {
+      decision.warnings.push_back("new_secretariat_packets_added");
+    }
+    if (compare_report->approval_flips > 0) {
+      decision.warnings.push_back("secretariat_approval_flips_detected");
+    }
+    if (compare_report->risk_delta_total > 0) {
+      decision.warnings.push_back("risk_regression_detected");
+    }
+    if (compare_report->confidence_delta_total_bps < 0) {
+      decision.warnings.push_back("confidence_regression_detected");
+    }
+    const bool regressive =
+        compare_report->risk_delta_total > 0 || compare_report->blocking_actions_delta_total > 0 ||
+        compare_report->confidence_delta_total_bps < 0;
+    if (policy.block_on_regressive_trend && regressive) {
+      decision.blockers.push_back("regressive_secretariat_trend");
+    }
+  }
+
+  int score = 1000;
+  score -= std::min(460, std::max(0, ledger.blocked_packets - policy.max_blocked_packets) * 180);
+  score -= std::min(300, std::max(0, ledger.average_risk_score - policy.max_average_risk_score) / 2);
+  score -= std::min(220, std::max(0, policy.min_approval_rate_bps - approval_rate_bps) / 20);
+  score -= std::min(
+      180, std::max(0, ledger.total_blocking_actions - policy.max_total_blocking_actions) * 30);
+  score -= std::min(
+      220, std::max(0, policy.min_average_confidence_bps - ledger.average_confidence_bps) / 15);
+  if (compare_report != nullptr) {
+    score -= std::min(100, std::max(0, compare_report->risk_delta_total));
+    score -= std::min(100, std::max(0, -compare_report->confidence_delta_total_bps) / 50);
+  }
+  score = std::max(0, score);
+
+  decision.approved = decision.blockers.empty();
+  decision.score = score;
+  decision.decision = decision.approved ? "approve" : "block";
+  std::ostringstream summary;
+  summary << "approved=" << (decision.approved ? 1 : 0)
+          << ",score=" << decision.score
+          << ",approval_rate_bps=" << approval_rate_bps
+          << ",blocked_packets=" << ledger.blocked_packets
+          << ",average_risk_score=" << ledger.average_risk_score
+          << ",average_confidence_bps=" << ledger.average_confidence_bps
+          << ",blockers=" << decision.blockers.size()
+          << ",warnings=" << decision.warnings.size();
+  decision.summary = summary.str();
+  *out_decision = std::move(decision);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationChancelleryDecisionJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision& decision,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved\":" << (decision.approved ? "true" : "false") << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score\":" << decision.score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"decision\":\"" << EscapeJson(decision.decision) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blockers\":[";
+  for (size_t i = 0; i < decision.blockers.size(); ++i) {
+    ss << "\"" << EscapeJson(decision.blockers[i]) << "\"";
+    if (i + 1 < decision.blockers.size()) {
+      ss << ",";
+    }
+  }
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"warnings\":[";
+  for (size_t i = 0; i < decision.warnings.size(); ++i) {
+    ss << "\"" << EscapeJson(decision.warnings[i]) << "\"";
+    if (i + 1 < decision.warnings.size()) {
+      ss << ",";
+    }
+  }
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(decision.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationChancelleryActionPlan(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& ledger,
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision& decision,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan* out_plan,
+    int max_actions) const {
+  if (out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan plan;
+  plan.seats_considered = std::max(0, ledger.seats_selected);
+
+  const int limit = (max_actions <= 0) ? 0 : max_actions;
+  auto add_item = [&](const std::string& packet_name,
+                      const std::string& action,
+                      const std::string& owner,
+                      const std::string& priority,
+                      bool blocking) {
+    if (limit > 0 && static_cast<int>(plan.items.size()) >= limit) {
+      return;
+    }
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionItem item;
+    item.item_id = static_cast<int>(plan.items.size());
+    item.packet_name = packet_name;
+    item.action = action;
+    item.owner = owner;
+    item.priority = priority;
+    item.blocking = blocking;
+    std::ostringstream summary;
+    summary << "packet_name=" << item.packet_name
+            << ",action=" << item.action
+            << ",owner=" << item.owner
+            << ",priority=" << item.priority
+            << ",blocking=" << (item.blocking ? 1 : 0);
+    item.summary = summary.str();
+    plan.items.push_back(std::move(item));
+  };
+
+  for (const auto& seat : ledger.seats) {
+    if (!seat.approved) {
+      add_item(seat.packet_name, "escalate_packet_gate", "secretariat_ops", "P0", true);
+    }
+    if (seat.blocked_packets > 0) {
+      add_item(seat.packet_name, "clear_blocked_packets", "federation_ops", "P0", true);
+    }
+    if (seat.average_risk_score > 360) {
+      add_item(seat.packet_name, "reduce_packet_risk", "risk_team", "P1", false);
+    }
+    if (seat.average_confidence_bps < 7600) {
+      const bool blocking = seat.average_confidence_bps < 6200;
+      add_item(
+          seat.packet_name, "raise_packet_confidence", "quality_team", blocking ? "P0" : "P1",
+          blocking);
+    }
+    if (limit > 0 && static_cast<int>(plan.items.size()) >= limit) {
+      break;
+    }
+  }
+
+  if (plan.items.empty() && decision.approved) {
+    add_item("secretariat", "monitor_secretariat_health", "release_ops", "P2", false);
+  }
+
+  plan.actions_selected = static_cast<int>(plan.items.size());
+  for (const auto& item : plan.items) {
+    if (item.blocking) {
+      ++plan.blocking_actions;
+    }
+  }
+  std::ostringstream summary;
+  summary << "seats_considered=" << plan.seats_considered
+          << ",actions_selected=" << plan.actions_selected
+          << ",blocking_actions=" << plan.blocking_actions;
+  plan.summary = summary.str();
+  *out_plan = std::move(plan);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationChancelleryActionPlanJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan& plan,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats_considered\":" << plan.seats_considered << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"actions_selected\":" << plan.actions_selected << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocking_actions\":" << plan.blocking_actions << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"items\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < plan.items.size(); ++i) {
+    const auto& item = plan.items[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"item_id\":" << item.item_id
+       << ",\"packet_name\":\"" << EscapeJson(item.packet_name) << "\""
+       << ",\"action\":\"" << EscapeJson(item.action) << "\""
+       << ",\"owner\":\"" << EscapeJson(item.owner) << "\""
+       << ",\"priority\":\"" << EscapeJson(item.priority) << "\""
+       << ",\"blocking\":" << (item.blocking ? "true" : "false")
+       << ",\"summary\":\"" << EscapeJson(item.summary) << "\"}";
+    if (i + 1 < plan.items.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(plan.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationChancelleryActionPlan(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan& plan,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationChancelleryActionPlanHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "plan.seats_considered", plan.seats_considered);
+  AppendIntField(&payload, "plan.actions_selected", plan.actions_selected);
+  AppendIntField(&payload, "plan.blocking_actions", plan.blocking_actions);
+  AppendIntField(&payload, "plan.items.count", static_cast<int>(plan.items.size()));
+  for (size_t i = 0; i < plan.items.size(); ++i) {
+    const auto& item = plan.items[i];
+    const std::string prefix = "plan.items." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".item_id", item.item_id);
+    AppendField(&payload, prefix + ".packet_name", item.packet_name);
+    AppendField(&payload, prefix + ".action", item.action);
+    AppendField(&payload, prefix + ".owner", item.owner);
+    AppendField(&payload, prefix + ".priority", item.priority);
+    AppendBoolField(&payload, prefix + ".blocking", item.blocking);
+    AppendField(&payload, prefix + ".summary", item.summary);
+  }
+  AppendField(&payload, "plan.summary", plan.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationChancelleryActionPlan(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan* out_plan,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlanValidationReport* out_report) const {
+  if (out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationChancelleryActionPlanHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlanValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan plan;
+  plan.seats_considered = ClampNonNegative(GetIntOrDefault(fields, "plan.seats_considered", 0));
+  plan.actions_selected = ClampNonNegative(GetIntOrDefault(fields, "plan.actions_selected", 0));
+  plan.blocking_actions = ClampNonNegative(GetIntOrDefault(fields, "plan.blocking_actions", 0));
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "plan.items.count", 0));
+  plan.items.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "plan.items." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionItem item;
+    item.item_id = GetIntOrDefault(fields, prefix + ".item_id", i);
+    item.packet_name = GetStringOrDefault(fields, prefix + ".packet_name", "packet_" + std::to_string(i));
+    item.action = GetStringOrDefault(fields, prefix + ".action");
+    item.owner = GetStringOrDefault(fields, prefix + ".owner");
+    item.priority = GetStringOrDefault(fields, prefix + ".priority");
+    item.blocking = GetBoolOrDefault(fields, prefix + ".blocking", false);
+    item.summary = GetStringOrDefault(fields, prefix + ".summary");
+    plan.items.push_back(std::move(item));
+  }
+  plan.summary = GetStringOrDefault(fields, "plan.summary");
+  if (plan.actions_selected != static_cast<int>(plan.items.size())) {
+    plan.actions_selected = static_cast<int>(plan.items.size());
+    ++report.fixed_fields;
+  }
+  int blocking_actions = 0;
+  for (const auto& item : plan.items) {
+    if (item.blocking) {
+      ++blocking_actions;
+    }
+  }
+  if (plan.blocking_actions != blocking_actions) {
+    plan.blocking_actions = blocking_actions;
+    ++report.fixed_fields;
+  }
+  if (plan.summary.empty()) {
+    std::ostringstream summary;
+    summary << "seats_considered=" << plan.seats_considered
+            << ",actions_selected=" << plan.actions_selected
+            << ",blocking_actions=" << plan.blocking_actions;
+    plan.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_plan = std::move(plan);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationChancelleryActionPlanToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan& plan,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationChancelleryActionPlan(plan, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationChancelleryActionPlanFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan* out_plan,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlanValidationReport* out_report) const {
+  if (path.empty() || out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationChancelleryActionPlan(ss.str(), out_plan, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationChancelleryTimelineLedger(
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard>& snapshots,
+    const std::vector<std::string>* labels,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger* out_ledger,
+    int max_points) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger ledger;
+  ledger.snapshots = static_cast<int>(snapshots.size());
+  const int limit = (max_points <= 0)
+                        ? static_cast<int>(snapshots.size())
+                        : std::max(1, std::min(max_points, static_cast<int>(snapshots.size())));
+  const int start = std::max(0, static_cast<int>(snapshots.size()) - limit);
+  ledger.points.reserve(static_cast<size_t>(limit));
+  bool first_point = true;
+  for (int i = start; i < static_cast<int>(snapshots.size()); ++i) {
+    const auto& snapshot = snapshots[static_cast<size_t>(i)];
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelinePoint point;
+    point.index = i - start;
+    point.label = (labels != nullptr && static_cast<size_t>(i) < labels->size() && !(*labels)[i].empty())
+                      ? (*labels)[i]
+                      : ("snapshot_" + std::to_string(i));
+    point.approved_packets = std::max(0, snapshot.approved_packets);
+    point.blocked_packets = std::max(0, snapshot.blocked_packets);
+    point.average_risk_score = std::max(0, snapshot.average_risk_score);
+    point.average_decision_score = std::max(0, snapshot.average_decision_score);
+    point.average_confidence_bps = std::clamp(snapshot.average_confidence_bps, 0, 10000);
+    std::ostringstream summary;
+    summary << "label=" << point.label
+            << ",approved_packets=" << point.approved_packets
+            << ",blocked_packets=" << point.blocked_packets
+            << ",average_risk_score=" << point.average_risk_score
+            << ",average_decision_score=" << point.average_decision_score
+            << ",average_confidence_bps=" << point.average_confidence_bps;
+    point.summary = summary.str();
+    if (point.blocked_packets <= 0) {
+      ++ledger.approved_points;
+    } else {
+      ++ledger.blocked_points;
+    }
+    if (first_point) {
+      ledger.risk_floor = point.average_risk_score;
+      ledger.risk_ceiling = point.average_risk_score;
+      ledger.confidence_floor_bps = point.average_confidence_bps;
+      ledger.confidence_ceiling_bps = point.average_confidence_bps;
+      first_point = false;
+    } else {
+      ledger.risk_floor = std::min(ledger.risk_floor, point.average_risk_score);
+      ledger.risk_ceiling = std::max(ledger.risk_ceiling, point.average_risk_score);
+      ledger.confidence_floor_bps = std::min(ledger.confidence_floor_bps, point.average_confidence_bps);
+      ledger.confidence_ceiling_bps =
+          std::max(ledger.confidence_ceiling_bps, point.average_confidence_bps);
+    }
+    ledger.points.push_back(std::move(point));
+  }
+  ledger.points_exported = static_cast<int>(ledger.points.size());
+  if (ledger.points.empty()) {
+    ledger.risk_floor = 0;
+    ledger.risk_ceiling = 0;
+    ledger.confidence_floor_bps = 0;
+    ledger.confidence_ceiling_bps = 0;
+  }
+  std::ostringstream summary;
+  summary << "snapshots=" << ledger.snapshots
+          << ",points_exported=" << ledger.points_exported
+          << ",approved_points=" << ledger.approved_points
+          << ",blocked_points=" << ledger.blocked_points
+          << ",risk_floor=" << ledger.risk_floor
+          << ",risk_ceiling=" << ledger.risk_ceiling
+          << ",confidence_floor_bps=" << ledger.confidence_floor_bps
+          << ",confidence_ceiling_bps=" << ledger.confidence_ceiling_bps;
+  ledger.summary = summary.str();
+  *out_ledger = std::move(ledger);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationChancelleryTimelineLedgerJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger& ledger,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"snapshots\":" << ledger.snapshots << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points_exported\":" << ledger.points_exported << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved_points\":" << ledger.approved_points << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocked_points\":" << ledger.blocked_points << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_floor\":" << ledger.risk_floor << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_ceiling\":" << ledger.risk_ceiling << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_floor_bps\":" << ledger.confidence_floor_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_ceiling_bps\":" << ledger.confidence_ceiling_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < ledger.points.size(); ++i) {
+    const auto& point = ledger.points[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"index\":" << point.index
+       << ",\"label\":\"" << EscapeJson(point.label) << "\""
+       << ",\"approved_packets\":" << point.approved_packets
+       << ",\"blocked_packets\":" << point.blocked_packets
+       << ",\"average_risk_score\":" << point.average_risk_score
+       << ",\"average_decision_score\":" << point.average_decision_score
+       << ",\"average_confidence_bps\":" << point.average_confidence_bps
+       << ",\"summary\":\"" << EscapeJson(point.summary) << "\"}";
+    if (i + 1 < ledger.points.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(ledger.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationChancelleryTimelineLedger(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger& ledger,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationChancelleryTimelineHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "ledger.snapshots", ledger.snapshots);
+  AppendIntField(&payload, "ledger.points_exported", ledger.points_exported);
+  AppendIntField(&payload, "ledger.approved_points", ledger.approved_points);
+  AppendIntField(&payload, "ledger.blocked_points", ledger.blocked_points);
+  AppendIntField(&payload, "ledger.risk_floor", ledger.risk_floor);
+  AppendIntField(&payload, "ledger.risk_ceiling", ledger.risk_ceiling);
+  AppendIntField(&payload, "ledger.confidence_floor_bps", ledger.confidence_floor_bps);
+  AppendIntField(&payload, "ledger.confidence_ceiling_bps", ledger.confidence_ceiling_bps);
+  AppendIntField(&payload, "ledger.points.count", static_cast<int>(ledger.points.size()));
+  for (size_t i = 0; i < ledger.points.size(); ++i) {
+    const auto& point = ledger.points[i];
+    const std::string prefix = "ledger.points." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".index", point.index);
+    AppendField(&payload, prefix + ".label", point.label);
+    AppendIntField(&payload, prefix + ".approved_packets", point.approved_packets);
+    AppendIntField(&payload, prefix + ".blocked_packets", point.blocked_packets);
+    AppendIntField(&payload, prefix + ".average_risk_score", point.average_risk_score);
+    AppendIntField(&payload, prefix + ".average_decision_score", point.average_decision_score);
+    AppendIntField(&payload, prefix + ".average_confidence_bps", point.average_confidence_bps);
+    AppendField(&payload, prefix + ".summary", point.summary);
+  }
+  AppendField(&payload, "ledger.summary", ledger.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationChancelleryTimelineLedger(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineValidationReport* out_report) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationChancelleryTimelineHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger ledger;
+  ledger.snapshots = ClampNonNegative(GetIntOrDefault(fields, "ledger.snapshots", 0));
+  ledger.points_exported = ClampNonNegative(GetIntOrDefault(fields, "ledger.points_exported", 0));
+  ledger.approved_points = ClampNonNegative(GetIntOrDefault(fields, "ledger.approved_points", 0));
+  ledger.blocked_points = ClampNonNegative(GetIntOrDefault(fields, "ledger.blocked_points", 0));
+  ledger.risk_floor = ClampNonNegative(GetIntOrDefault(fields, "ledger.risk_floor", 0));
+  ledger.risk_ceiling = ClampNonNegative(GetIntOrDefault(fields, "ledger.risk_ceiling", 0));
+  ledger.confidence_floor_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.confidence_floor_bps", 0), 0, 10000);
+  ledger.confidence_ceiling_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.confidence_ceiling_bps", 0), 0, 10000);
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "ledger.points.count", 0));
+  ledger.points.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "ledger.points." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelinePoint point;
+    point.index = GetIntOrDefault(fields, prefix + ".index", i);
+    point.label = GetStringOrDefault(fields, prefix + ".label", "snapshot_" + std::to_string(i));
+    point.approved_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".approved_packets", 0));
+    point.blocked_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocked_packets", 0));
+    point.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    point.average_decision_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_decision_score", 0));
+    point.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    point.summary = GetStringOrDefault(fields, prefix + ".summary");
+    ledger.points.push_back(std::move(point));
+  }
+  ledger.summary = GetStringOrDefault(fields, "ledger.summary");
+  if (ledger.points_exported != static_cast<int>(ledger.points.size())) {
+    ledger.points_exported = static_cast<int>(ledger.points.size());
+    ++report.fixed_fields;
+  }
+  if (ledger.summary.empty()) {
+    std::ostringstream summary;
+    summary << "snapshots=" << ledger.snapshots
+            << ",points_exported=" << ledger.points_exported
+            << ",approved_points=" << ledger.approved_points
+            << ",blocked_points=" << ledger.blocked_points
+            << ",risk_floor=" << ledger.risk_floor
+            << ",risk_ceiling=" << ledger.risk_ceiling
+            << ",confidence_floor_bps=" << ledger.confidence_floor_bps
+            << ",confidence_ceiling_bps=" << ledger.confidence_ceiling_bps;
+    ledger.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_ledger = std::move(ledger);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationChancelleryTimelineLedgerToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger& ledger,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationChancelleryTimelineLedger(ledger, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationChancelleryTimelineLedgerFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineValidationReport* out_report) const {
+  if (path.empty() || out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationChancelleryTimelineLedger(
+      ss.str(), out_ledger, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationChancelleryPacket(
+    const std::string& packet_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& board,
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision& decision,
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan& action_plan,
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger& timeline,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket* out_packet) const {
+  if (out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket packet;
+  packet.packet_name = packet_name.empty() ? "federation_secretariat_packet" : packet_name;
+  packet.board = board;
+  packet.decision = decision;
+  packet.action_plan = action_plan;
+  packet.timeline = timeline;
+  std::ostringstream digest;
+  digest << packet.packet_name << "|"
+         << packet.board.summary << "|"
+         << packet.decision.summary << "|"
+         << packet.action_plan.summary << "|"
+         << packet.timeline.summary;
+  const std::string digest_text = digest.str();
+  packet.checksum.algorithm = "fnv1a64";
+  packet.checksum.value = Fnv1a64(digest_text);
+  packet.checksum.bytes = static_cast<int>(digest_text.size());
+  std::ostringstream summary;
+  summary << "packet_name=" << packet.packet_name
+          << ",seats_selected=" << packet.board.seats_selected
+          << ",approved_packets=" << packet.board.approved_packets
+          << ",blocked_packets=" << packet.board.blocked_packets
+          << ",decision=" << packet.decision.decision
+          << ",actions_selected=" << packet.action_plan.actions_selected
+          << ",timeline_points=" << packet.timeline.points_exported
+          << ",checksum=" << packet.checksum.value;
+  packet.summary = summary.str();
+  *out_packet = std::move(packet);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationChancelleryPacketJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket& packet,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packet_name\":\"" << EscapeJson(packet.packet_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"board\":{"
+     << "\"seats_selected\":" << packet.board.seats_selected
+     << ",\"approved_packets\":" << packet.board.approved_packets
+     << ",\"blocked_packets\":" << packet.board.blocked_packets
+     << ",\"average_risk_score\":" << packet.board.average_risk_score
+     << ",\"average_decision_score\":" << packet.board.average_decision_score
+     << ",\"total_blocking_actions\":" << packet.board.total_blocking_actions
+     << ",\"average_confidence_bps\":" << packet.board.average_confidence_bps
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"decision\":{"
+     << "\"approved\":" << (packet.decision.approved ? "true" : "false")
+     << ",\"score\":" << packet.decision.score
+     << ",\"decision\":\"" << EscapeJson(packet.decision.decision) << "\""
+     << ",\"blockers\":" << packet.decision.blockers.size()
+     << ",\"warnings\":" << packet.decision.warnings.size()
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"action_plan\":{"
+     << "\"actions_selected\":" << packet.action_plan.actions_selected
+     << ",\"blocking_actions\":" << packet.action_plan.blocking_actions
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"timeline\":{"
+     << "\"points_exported\":" << packet.timeline.points_exported
+     << ",\"approved_points\":" << packet.timeline.approved_points
+     << ",\"blocked_points\":" << packet.timeline.blocked_points
+     << ",\"risk_floor\":" << packet.timeline.risk_floor
+     << ",\"risk_ceiling\":" << packet.timeline.risk_ceiling
+     << ",\"confidence_floor_bps\":" << packet.timeline.confidence_floor_bps
+     << ",\"confidence_ceiling_bps\":" << packet.timeline.confidence_ceiling_bps
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"checksum\":{"
+     << "\"algorithm\":\"" << EscapeJson(packet.checksum.algorithm) << "\""
+     << ",\"value\":\"" << packet.checksum.value << "\""
+     << ",\"bytes\":" << packet.checksum.bytes
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(packet.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationChancelleryPacket(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket& packet,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationChancelleryPacketHeader);
+  payload.push_back('\n');
+  AppendField(&payload, "packet.name", packet.packet_name);
+  AppendField(&payload, "packet.summary", packet.summary);
+  AppendIntField(&payload, "packet.board.seats_selected", packet.board.seats_selected);
+  AppendIntField(&payload, "packet.board.approved_packets", packet.board.approved_packets);
+  AppendIntField(&payload, "packet.board.blocked_packets", packet.board.blocked_packets);
+  AppendIntField(&payload, "packet.board.average_risk_score", packet.board.average_risk_score);
+  AppendIntField(
+      &payload, "packet.board.average_decision_score", packet.board.average_decision_score);
+  AppendIntField(
+      &payload, "packet.board.total_blocking_actions", packet.board.total_blocking_actions);
+  AppendIntField(
+      &payload, "packet.board.average_confidence_bps", packet.board.average_confidence_bps);
+  AppendField(&payload, "packet.board.summary", packet.board.summary);
+  AppendBoolField(&payload, "packet.decision.approved", packet.decision.approved);
+  AppendIntField(&payload, "packet.decision.score", packet.decision.score);
+  AppendField(&payload, "packet.decision.decision", packet.decision.decision);
+  AppendField(&payload, "packet.decision.summary", packet.decision.summary);
+  AppendIntField(
+      &payload, "packet.decision.blockers.count", static_cast<int>(packet.decision.blockers.size()));
+  for (size_t i = 0; i < packet.decision.blockers.size(); ++i) {
+    AppendField(
+        &payload, "packet.decision.blockers." + std::to_string(i), packet.decision.blockers[i]);
+  }
+  AppendIntField(
+      &payload, "packet.decision.warnings.count", static_cast<int>(packet.decision.warnings.size()));
+  for (size_t i = 0; i < packet.decision.warnings.size(); ++i) {
+    AppendField(
+        &payload, "packet.decision.warnings." + std::to_string(i), packet.decision.warnings[i]);
+  }
+  AppendIntField(&payload, "packet.action_plan.seats_considered", packet.action_plan.seats_considered);
+  AppendIntField(&payload, "packet.action_plan.actions_selected", packet.action_plan.actions_selected);
+  AppendIntField(&payload, "packet.action_plan.blocking_actions", packet.action_plan.blocking_actions);
+  AppendField(&payload, "packet.action_plan.summary", packet.action_plan.summary);
+  AppendIntField(&payload, "packet.timeline.snapshots", packet.timeline.snapshots);
+  AppendIntField(&payload, "packet.timeline.points_exported", packet.timeline.points_exported);
+  AppendIntField(&payload, "packet.timeline.approved_points", packet.timeline.approved_points);
+  AppendIntField(&payload, "packet.timeline.blocked_points", packet.timeline.blocked_points);
+  AppendIntField(&payload, "packet.timeline.risk_floor", packet.timeline.risk_floor);
+  AppendIntField(&payload, "packet.timeline.risk_ceiling", packet.timeline.risk_ceiling);
+  AppendIntField(
+      &payload, "packet.timeline.confidence_floor_bps", packet.timeline.confidence_floor_bps);
+  AppendIntField(
+      &payload, "packet.timeline.confidence_ceiling_bps", packet.timeline.confidence_ceiling_bps);
+  AppendField(&payload, "packet.timeline.summary", packet.timeline.summary);
+  AppendField(&payload, "packet.checksum.algorithm", packet.checksum.algorithm);
+  AppendField(&payload, "packet.checksum.value", std::to_string(packet.checksum.value));
+  AppendIntField(&payload, "packet.checksum.bytes", packet.checksum.bytes);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationChancelleryPacket(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket* out_packet,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacketValidationReport* out_report) const {
+  if (out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  bool used_legacy_header = false;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationChancelleryPacketHeader, &fields)) {
+    if (!ParseFieldMap(payload, kRuntimeGovernanceFederationPresidiumPacketHeader, &fields)) {
+      return preprocess::StatusCode::kInvalidArgument;
+    }
+    used_legacy_header = true;
+  }
+  auto parse_u64 = [](const std::string& text, uint64_t* out_value) {
+    if (out_value == nullptr) {
+      return false;
+    }
+    try {
+      size_t consumed = 0;
+      const unsigned long long parsed = std::stoull(text, &consumed, 10);
+      if (consumed != text.size() ||
+          parsed > static_cast<unsigned long long>(std::numeric_limits<uint64_t>::max())) {
+        return false;
+      }
+      *out_value = static_cast<uint64_t>(parsed);
+      return true;
+    } catch (...) {
+      return false;
+    }
+  };
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacketValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket packet;
+  packet.packet_name = GetStringOrDefault(fields, "packet.name", "federation_secretariat_packet");
+  if (packet.packet_name.empty()) {
+    packet.packet_name = "federation_secretariat_packet";
+    ++report.fixed_fields;
+  }
+  packet.summary = GetStringOrDefault(fields, "packet.summary");
+  packet.board.seats_selected = ClampNonNegative(GetIntOrDefault(
+      fields, "packet.board.seats_selected", GetIntOrDefault(fields, "packet.board.seats_selected", 0)));
+  packet.board.approved_packets = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.approved_packets",
+      GetIntOrDefault(fields, "packet.board.approved_packets", 0)));
+  packet.board.blocked_packets = ClampNonNegative(GetIntOrDefault(
+      fields, "packet.board.blocked_packets", GetIntOrDefault(fields, "packet.board.blocked_packets", 0)));
+  packet.board.average_risk_score = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.average_risk_score",
+      GetIntOrDefault(fields, "packet.board.average_risk_score", 0)));
+  packet.board.average_decision_score = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.average_decision_score",
+      GetIntOrDefault(fields, "packet.board.average_decision_score", 0)));
+  packet.board.total_blocking_actions = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.total_blocking_actions",
+      GetIntOrDefault(fields, "packet.board.total_blocking_actions", 0)));
+  packet.board.average_confidence_bps = std::clamp(
+      GetIntOrDefault(
+          fields,
+          "packet.board.average_confidence_bps",
+          GetIntOrDefault(fields, "packet.board.average_confidence_bps", 0)),
+      0,
+      10000);
+  packet.board.summary =
+      GetStringOrDefault(fields, "packet.board.summary", GetStringOrDefault(fields, "packet.board.summary"));
+  packet.decision.approved = GetBoolOrDefault(fields, "packet.decision.approved", false);
+  packet.decision.score = ClampNonNegative(GetIntOrDefault(fields, "packet.decision.score", 0));
+  packet.decision.decision = GetStringOrDefault(fields, "packet.decision.decision");
+  packet.decision.summary = GetStringOrDefault(fields, "packet.decision.summary");
+  const int blockers_count =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.decision.blockers.count", 0));
+  for (int i = 0; i < blockers_count; ++i) {
+    packet.decision.blockers.push_back(
+        GetStringOrDefault(fields, "packet.decision.blockers." + std::to_string(i)));
+  }
+  const int warnings_count =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.decision.warnings.count", 0));
+  for (int i = 0; i < warnings_count; ++i) {
+    packet.decision.warnings.push_back(
+        GetStringOrDefault(fields, "packet.decision.warnings." + std::to_string(i)));
+  }
+  packet.action_plan.seats_considered =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.seats_considered", 0));
+  packet.action_plan.actions_selected =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.actions_selected", 0));
+  packet.action_plan.blocking_actions =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.blocking_actions", 0));
+  packet.action_plan.summary = GetStringOrDefault(fields, "packet.action_plan.summary");
+  packet.timeline.snapshots = ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.snapshots", 0));
+  packet.timeline.points_exported =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.points_exported", 0));
+  packet.timeline.approved_points =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.approved_points", 0));
+  packet.timeline.blocked_points =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.blocked_points", 0));
+  packet.timeline.risk_floor = ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.risk_floor", 0));
+  packet.timeline.risk_ceiling =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.risk_ceiling", 0));
+  packet.timeline.confidence_floor_bps =
+      std::clamp(GetIntOrDefault(fields, "packet.timeline.confidence_floor_bps", 0), 0, 10000);
+  packet.timeline.confidence_ceiling_bps =
+      std::clamp(GetIntOrDefault(fields, "packet.timeline.confidence_ceiling_bps", 0), 0, 10000);
+  packet.timeline.summary = GetStringOrDefault(fields, "packet.timeline.summary");
+  packet.checksum.algorithm = GetStringOrDefault(fields, "packet.checksum.algorithm", "fnv1a64");
+  uint64_t checksum_value = 0;
+  if (!parse_u64(GetStringOrDefault(fields, "packet.checksum.value", "0"), &checksum_value)) {
+    ++report.fixed_fields;
+  }
+  packet.checksum.value = checksum_value;
+  packet.checksum.bytes = ClampNonNegative(GetIntOrDefault(fields, "packet.checksum.bytes", 0));
+  if (packet.summary.empty()) {
+    std::ostringstream summary;
+    summary << "packet_name=" << packet.packet_name
+            << ",seats_selected=" << packet.board.seats_selected
+            << ",approved_packets=" << packet.board.approved_packets
+            << ",blocked_packets=" << packet.board.blocked_packets
+            << ",decision=" << packet.decision.decision
+            << ",actions_selected=" << packet.action_plan.actions_selected
+            << ",timeline_points=" << packet.timeline.points_exported;
+    packet.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  if (used_legacy_header) {
+    ++report.fixed_fields;
+    report.message = "normalized";
+  }
+  *out_packet = std::move(packet);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationChancelleryPacketToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket& packet,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationChancelleryPacket(packet, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationChancelleryPacketFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket* out_packet,
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacketValidationReport* out_report) const {
+  if (path.empty() || out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationChancelleryPacket(ss.str(), out_packet, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationChancellerySimulationReport(
+    const std::string& board_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& board,
+    const OcrRuntimeReplayArchiveGovernanceFederationChancelleryCompareReport* compare_report,
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationScenario>& scenarios,
+    OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport* out_report,
+    int max_points) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport report;
+  report.board_name = board_name.empty() ? "secretariat_board" : board_name;
+  report.scenarios_evaluated = static_cast<int>(scenarios.size());
+
+  const int seats = std::max(0, board.seats_selected);
+  const int approval_rate_bps =
+      (seats > 0) ? ((std::max(0, board.approved_packets) * 10000) / seats) : 0;
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationPoint> points;
+  points.reserve(scenarios.size());
+  for (size_t i = 0; i < scenarios.size(); ++i) {
+    const auto& scenario = scenarios[i];
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision decision;
+    const preprocess::StatusCode status =
+        EvaluateReplayArchiveGovernanceFederationChancelleryPolicy(
+            board, compare_report, scenario.policy, &decision);
+    if (status != preprocess::StatusCode::kOk) {
+      return status;
+    }
+    OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationPoint point;
+    point.rank = static_cast<int>(i + 1);
+    point.scenario_name = scenario.scenario_name.empty()
+                              ? ("scenario_" + std::to_string(i))
+                              : scenario.scenario_name;
+    point.policy = scenario.policy;
+    point.decision = std::move(decision);
+    point.approval_rate_bps = approval_rate_bps;
+    point.blocked_packets = std::max(0, board.blocked_packets);
+    point.average_risk_score = std::max(0, board.average_risk_score);
+    point.average_confidence_bps = std::clamp(board.average_confidence_bps, 0, 10000);
+    std::ostringstream summary;
+    summary << "scenario_name=" << point.scenario_name
+            << ",decision=" << point.decision.decision
+            << ",score=" << point.decision.score
+            << ",approval_rate_bps=" << point.approval_rate_bps
+            << ",blocked_packets=" << point.blocked_packets
+            << ",average_risk_score=" << point.average_risk_score
+            << ",average_confidence_bps=" << point.average_confidence_bps
+            << ",blockers=" << point.decision.blockers.size()
+            << ",warnings=" << point.decision.warnings.size();
+    point.summary = summary.str();
+    points.push_back(std::move(point));
+  }
+
+  std::sort(
+      points.begin(),
+      points.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationPoint& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationPoint& rhs) {
+        if (lhs.decision.approved != rhs.decision.approved) {
+          return lhs.decision.approved && !rhs.decision.approved;
+        }
+        if (lhs.decision.score != rhs.decision.score) {
+          return lhs.decision.score > rhs.decision.score;
+        }
+        if (lhs.blocked_packets != rhs.blocked_packets) {
+          return lhs.blocked_packets < rhs.blocked_packets;
+        }
+        if (lhs.average_risk_score != rhs.average_risk_score) {
+          return lhs.average_risk_score < rhs.average_risk_score;
+        }
+        if (lhs.average_confidence_bps != rhs.average_confidence_bps) {
+          return lhs.average_confidence_bps > rhs.average_confidence_bps;
+        }
+        return lhs.scenario_name < rhs.scenario_name;
+      });
+
+  const int limit = (max_points <= 0)
+                        ? static_cast<int>(points.size())
+                        : std::max(1, std::min(max_points, static_cast<int>(points.size())));
+  if (static_cast<int>(points.size()) > limit) {
+    points.resize(static_cast<size_t>(limit));
+  }
+  report.points = std::move(points);
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    auto& point = report.points[i];
+    point.rank = static_cast<int>(i + 1);
+    if (point.decision.approved) {
+      ++report.approvals;
+    } else {
+      ++report.blocks;
+    }
+    if (i == 0) {
+      report.best_score = point.decision.score;
+      report.worst_score = point.decision.score;
+    } else {
+      report.best_score = std::max(report.best_score, point.decision.score);
+      report.worst_score = std::min(report.worst_score, point.decision.score);
+    }
+  }
+
+  std::ostringstream summary;
+  summary << "board_name=" << report.board_name
+          << ",scenarios_evaluated=" << report.scenarios_evaluated
+          << ",points_retained=" << report.points.size()
+          << ",approvals=" << report.approvals
+          << ",blocks=" << report.blocks
+          << ",best_score=" << report.best_score
+          << ",worst_score=" << report.worst_score;
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationChancellerySimulationReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"board_name\":\"" << EscapeJson(report.board_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_evaluated\":" << report.scenarios_evaluated << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approvals\":" << report.approvals << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocks\":" << report.blocks << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"best_score\":" << report.best_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"worst_score\":" << report.worst_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    const auto& point = report.points[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"rank\":" << point.rank
+       << ",\"scenario_name\":\"" << EscapeJson(point.scenario_name) << "\""
+       << ",\"decision\":\"" << EscapeJson(point.decision.decision) << "\""
+       << ",\"score\":" << point.decision.score
+       << ",\"approved\":" << (point.decision.approved ? "true" : "false")
+       << ",\"approval_rate_bps\":" << point.approval_rate_bps
+       << ",\"blocked_packets\":" << point.blocked_packets
+       << ",\"average_risk_score\":" << point.average_risk_score
+       << ",\"average_confidence_bps\":" << point.average_confidence_bps
+       << ",\"blockers\":" << point.decision.blockers.size()
+       << ",\"warnings\":" << point.decision.warnings.size()
+       << ",\"summary\":\"" << EscapeJson(point.summary) << "\"}";
+    if (i + 1 < report.points.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationChancellerySimulationReport(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport& report,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(16384);
+  payload.append(kRuntimeGovernanceFederationChancellerySimulationHeader);
+  payload.push_back('\n');
+  AppendField(&payload, "report.board_name", report.board_name);
+  AppendIntField(&payload, "report.scenarios_evaluated", report.scenarios_evaluated);
+  AppendIntField(&payload, "report.approvals", report.approvals);
+  AppendIntField(&payload, "report.blocks", report.blocks);
+  AppendIntField(&payload, "report.best_score", report.best_score);
+  AppendIntField(&payload, "report.worst_score", report.worst_score);
+  AppendField(&payload, "report.summary", report.summary);
+  AppendIntField(&payload, "report.points.count", static_cast<int>(report.points.size()));
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    const auto& point = report.points[i];
+    const std::string prefix = "report.points." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".rank", point.rank);
+    AppendField(&payload, prefix + ".scenario_name", point.scenario_name);
+    AppendIntField(&payload, prefix + ".policy.max_blocked_packets", point.policy.max_blocked_packets);
+    AppendIntField(
+        &payload, prefix + ".policy.max_average_risk_score", point.policy.max_average_risk_score);
+    AppendIntField(&payload, prefix + ".policy.min_approval_rate_bps", point.policy.min_approval_rate_bps);
+    AppendIntField(
+        &payload, prefix + ".policy.max_total_blocking_actions", point.policy.max_total_blocking_actions);
+    AppendIntField(
+        &payload,
+        prefix + ".policy.min_average_confidence_bps",
+        point.policy.min_average_confidence_bps);
+    AppendBoolField(
+        &payload,
+        prefix + ".policy.block_on_regressive_trend",
+        point.policy.block_on_regressive_trend);
+    AppendBoolField(&payload, prefix + ".decision.approved", point.decision.approved);
+    AppendIntField(&payload, prefix + ".decision.score", point.decision.score);
+    AppendField(&payload, prefix + ".decision.decision", point.decision.decision);
+    AppendField(&payload, prefix + ".decision.summary", point.decision.summary);
+    AppendIntField(
+        &payload,
+        prefix + ".decision.blockers.count",
+        static_cast<int>(point.decision.blockers.size()));
+    for (size_t j = 0; j < point.decision.blockers.size(); ++j) {
+      AppendField(
+          &payload,
+          prefix + ".decision.blockers." + std::to_string(j),
+          point.decision.blockers[j]);
+    }
+    AppendIntField(
+        &payload,
+        prefix + ".decision.warnings.count",
+        static_cast<int>(point.decision.warnings.size()));
+    for (size_t j = 0; j < point.decision.warnings.size(); ++j) {
+      AppendField(
+          &payload,
+          prefix + ".decision.warnings." + std::to_string(j),
+          point.decision.warnings[j]);
+    }
+    AppendIntField(&payload, prefix + ".approval_rate_bps", point.approval_rate_bps);
+    AppendIntField(&payload, prefix + ".blocked_packets", point.blocked_packets);
+    AppendIntField(&payload, prefix + ".average_risk_score", point.average_risk_score);
+    AppendIntField(
+        &payload, prefix + ".average_confidence_bps", point.average_confidence_bps);
+    AppendField(&payload, prefix + ".summary", point.summary);
+  }
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationChancellerySimulationReport(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport* out_report,
+    OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationValidationReport* out_validation) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationChancellerySimulationHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationValidationReport validation;
+  validation.ok = true;
+  validation.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport report;
+  report.board_name = GetStringOrDefault(fields, "report.board_name", "secretariat_board");
+  report.scenarios_evaluated = ClampNonNegative(GetIntOrDefault(fields, "report.scenarios_evaluated", 0));
+  report.approvals = ClampNonNegative(GetIntOrDefault(fields, "report.approvals", 0));
+  report.blocks = ClampNonNegative(GetIntOrDefault(fields, "report.blocks", 0));
+  report.best_score = ClampNonNegative(GetIntOrDefault(fields, "report.best_score", 0));
+  report.worst_score = ClampNonNegative(GetIntOrDefault(fields, "report.worst_score", 0));
+  report.summary = GetStringOrDefault(fields, "report.summary");
+
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "report.points.count", 0));
+  report.points.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "report.points." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationPoint point;
+    point.rank = ClampNonNegative(GetIntOrDefault(fields, prefix + ".rank", i + 1));
+    point.scenario_name =
+        GetStringOrDefault(fields, prefix + ".scenario_name", "scenario_" + std::to_string(i));
+    point.policy.max_blocked_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".policy.max_blocked_packets", 0));
+    point.policy.max_average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".policy.max_average_risk_score", 260));
+    point.policy.min_approval_rate_bps = std::clamp(
+        GetIntOrDefault(fields, prefix + ".policy.min_approval_rate_bps", 9400), 0, 10000);
+    point.policy.max_total_blocking_actions = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".policy.max_total_blocking_actions", 5));
+    point.policy.min_average_confidence_bps = std::clamp(
+        GetIntOrDefault(fields, prefix + ".policy.min_average_confidence_bps", 7800), 0, 10000);
+    point.policy.block_on_regressive_trend =
+        GetBoolOrDefault(fields, prefix + ".policy.block_on_regressive_trend", true);
+
+    point.decision.approved = GetBoolOrDefault(fields, prefix + ".decision.approved", false);
+    point.decision.score = ClampNonNegative(GetIntOrDefault(fields, prefix + ".decision.score", 0));
+    point.decision.decision = GetStringOrDefault(
+        fields, prefix + ".decision.decision", point.decision.approved ? "approve" : "block");
+    point.decision.summary = GetStringOrDefault(fields, prefix + ".decision.summary");
+    const int blockers_count = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".decision.blockers.count", 0));
+    for (int j = 0; j < blockers_count; ++j) {
+      point.decision.blockers.push_back(
+          GetStringOrDefault(fields, prefix + ".decision.blockers." + std::to_string(j)));
+    }
+    const int warnings_count = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".decision.warnings.count", 0));
+    for (int j = 0; j < warnings_count; ++j) {
+      point.decision.warnings.push_back(
+          GetStringOrDefault(fields, prefix + ".decision.warnings." + std::to_string(j)));
+    }
+
+    point.approval_rate_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".approval_rate_bps", 0), 0, 10000);
+    point.blocked_packets = ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocked_packets", 0));
+    point.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    point.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    point.summary = GetStringOrDefault(fields, prefix + ".summary");
+
+    if (point.summary.empty()) {
+      std::ostringstream summary;
+      summary << "scenario_name=" << point.scenario_name
+              << ",decision=" << point.decision.decision
+              << ",score=" << point.decision.score
+              << ",approval_rate_bps=" << point.approval_rate_bps
+              << ",blocked_packets=" << point.blocked_packets
+              << ",average_risk_score=" << point.average_risk_score
+              << ",average_confidence_bps=" << point.average_confidence_bps
+              << ",blockers=" << point.decision.blockers.size()
+              << ",warnings=" << point.decision.warnings.size();
+      point.summary = summary.str();
+      ++validation.fixed_fields;
+    }
+    report.points.push_back(std::move(point));
+  }
+
+  if (report.scenarios_evaluated != static_cast<int>(report.points.size())) {
+    report.scenarios_evaluated = static_cast<int>(report.points.size());
+    ++validation.fixed_fields;
+  }
+  int approvals = 0;
+  int blocks = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  bool first = true;
+  for (const auto& point : report.points) {
+    if (point.decision.approved) {
+      ++approvals;
+    } else {
+      ++blocks;
+    }
+    if (first) {
+      best_score = point.decision.score;
+      worst_score = point.decision.score;
+      first = false;
+    } else {
+      best_score = std::max(best_score, point.decision.score);
+      worst_score = std::min(worst_score, point.decision.score);
+    }
+  }
+  if (report.approvals != approvals) {
+    report.approvals = approvals;
+    ++validation.fixed_fields;
+  }
+  if (report.blocks != blocks) {
+    report.blocks = blocks;
+    ++validation.fixed_fields;
+  }
+  if (!report.points.empty()) {
+    if (report.best_score != best_score) {
+      report.best_score = best_score;
+      ++validation.fixed_fields;
+    }
+    if (report.worst_score != worst_score) {
+      report.worst_score = worst_score;
+      ++validation.fixed_fields;
+    }
+  } else {
+    if (report.best_score != 0) {
+      report.best_score = 0;
+      ++validation.fixed_fields;
+    }
+    if (report.worst_score != 0) {
+      report.worst_score = 0;
+      ++validation.fixed_fields;
+    }
+  }
+  if (report.summary.empty()) {
+    std::ostringstream summary;
+    summary << "board_name=" << report.board_name
+            << ",scenarios_evaluated=" << report.scenarios_evaluated
+            << ",points_retained=" << report.points.size()
+            << ",approvals=" << report.approvals
+            << ",blocks=" << report.blocks
+            << ",best_score=" << report.best_score
+            << ",worst_score=" << report.worst_score;
+    report.summary = summary.str();
+    ++validation.fixed_fields;
+  }
+  if (validation.fixed_fields > 0) {
+    validation.message = "normalized";
+  }
+  *out_report = std::move(report);
+  if (out_validation != nullptr) {
+    *out_validation = validation;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationChancellerySimulationReportToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport& report,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationChancellerySimulationReport(report, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationChancellerySimulationReportFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport* out_report,
+    OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationValidationReport* out_validation) const {
+  if (path.empty() || out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationChancellerySimulationReport(
+      ss.str(), out_report, out_validation);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationChancellerySimulationCompareReport(
+    const std::string& baseline_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport& baseline,
+    const std::string& current_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport& current,
+    OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationCompareReport* out_report,
+    int max_deltas) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationCompareReport report;
+  report.baseline_name = baseline_name.empty() ? "baseline" : baseline_name;
+  report.current_name = current_name.empty() ? "current" : current_name;
+
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationPoint>
+      baseline_map;
+  for (size_t i = 0; i < baseline.points.size(); ++i) {
+    const auto& point = baseline.points[i];
+    const std::string key =
+        point.scenario_name.empty() ? ("scenario_" + std::to_string(i)) : point.scenario_name;
+    baseline_map.emplace(key, point);
+  }
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationPoint>
+      current_map;
+  for (size_t i = 0; i < current.points.size(); ++i) {
+    const auto& point = current.points[i];
+    const std::string key =
+        point.scenario_name.empty() ? ("scenario_" + std::to_string(i)) : point.scenario_name;
+    current_map.emplace(key, point);
+  }
+  std::set<std::string> names;
+  for (const auto& it : baseline_map) {
+    names.insert(it.first);
+  }
+  for (const auto& it : current_map) {
+    names.insert(it.first);
+  }
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationDiffEntry> deltas;
+  deltas.reserve(names.size());
+  for (const auto& name : names) {
+    const auto baseline_it = baseline_map.find(name);
+    const auto current_it = current_map.find(name);
+    const bool in_baseline = baseline_it != baseline_map.end();
+    const bool in_current = current_it != current_map.end();
+
+    OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationDiffEntry delta;
+    delta.scenario_name = name;
+    delta.present_in_baseline = in_baseline;
+    delta.present_in_current = in_current;
+    if (!in_baseline && in_current) {
+      ++report.scenarios_added;
+    }
+    if (in_baseline && !in_current) {
+      ++report.scenarios_removed;
+    }
+    const bool baseline_approved = in_baseline ? baseline_it->second.decision.approved : false;
+    const bool current_approved = in_current ? current_it->second.decision.approved : false;
+    delta.approval_flipped = in_baseline && in_current && (baseline_approved != current_approved);
+    if (delta.approval_flipped) {
+      ++report.approval_flips;
+    }
+    const int baseline_score = in_baseline ? baseline_it->second.decision.score : 0;
+    const int current_score = in_current ? current_it->second.decision.score : 0;
+    const int baseline_blockers =
+        in_baseline ? static_cast<int>(baseline_it->second.decision.blockers.size()) : 0;
+    const int current_blockers =
+        in_current ? static_cast<int>(current_it->second.decision.blockers.size()) : 0;
+    const int baseline_warnings =
+        in_baseline ? static_cast<int>(baseline_it->second.decision.warnings.size()) : 0;
+    const int current_warnings =
+        in_current ? static_cast<int>(current_it->second.decision.warnings.size()) : 0;
+
+    delta.score_delta = current_score - baseline_score;
+    delta.blockers_delta = current_blockers - baseline_blockers;
+    delta.warnings_delta = current_warnings - baseline_warnings;
+    report.score_delta_total += delta.score_delta;
+    report.blockers_delta_total += delta.blockers_delta;
+    report.warnings_delta_total += delta.warnings_delta;
+
+    std::ostringstream summary;
+    summary << "scenario_name=" << delta.scenario_name
+            << ",present_in_baseline=" << (delta.present_in_baseline ? 1 : 0)
+            << ",present_in_current=" << (delta.present_in_current ? 1 : 0)
+            << ",approval_flipped=" << (delta.approval_flipped ? 1 : 0)
+            << ",score_delta=" << delta.score_delta
+            << ",blockers_delta=" << delta.blockers_delta
+            << ",warnings_delta=" << delta.warnings_delta;
+    delta.summary = summary.str();
+    deltas.push_back(std::move(delta));
+  }
+
+  std::sort(
+      deltas.begin(),
+      deltas.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationDiffEntry& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationDiffEntry& rhs) {
+        const int lhs_severity = std::abs(lhs.score_delta) * 3 + std::abs(lhs.blockers_delta) * 120 +
+                                 std::abs(lhs.warnings_delta) * 80 +
+                                 (lhs.approval_flipped ? 600 : 0) +
+                                 ((lhs.present_in_baseline != lhs.present_in_current) ? 300 : 0);
+        const int rhs_severity = std::abs(rhs.score_delta) * 3 + std::abs(rhs.blockers_delta) * 120 +
+                                 std::abs(rhs.warnings_delta) * 80 +
+                                 (rhs.approval_flipped ? 600 : 0) +
+                                 ((rhs.present_in_baseline != rhs.present_in_current) ? 300 : 0);
+        if (lhs_severity != rhs_severity) {
+          return lhs_severity > rhs_severity;
+        }
+        return lhs.scenario_name < rhs.scenario_name;
+      });
+  const int limit = (max_deltas <= 0)
+                        ? static_cast<int>(deltas.size())
+                        : std::max(1, std::min(max_deltas, static_cast<int>(deltas.size())));
+  if (static_cast<int>(deltas.size()) > limit) {
+    deltas.resize(static_cast<size_t>(limit));
+  }
+  report.top_deltas = std::move(deltas);
+
+  std::ostringstream summary;
+  summary << "baseline_name=" << report.baseline_name
+          << ",current_name=" << report.current_name
+          << ",scenarios_added=" << report.scenarios_added
+          << ",scenarios_removed=" << report.scenarios_removed
+          << ",approval_flips=" << report.approval_flips
+          << ",score_delta_total=" << report.score_delta_total
+          << ",blockers_delta_total=" << report.blockers_delta_total
+          << ",warnings_delta_total=" << report.warnings_delta_total;
+  report.summary = summary.str();
+
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationChancellerySimulationCompareReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationCompareReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"baseline_name\":\"" << EscapeJson(report.baseline_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"current_name\":\"" << EscapeJson(report.current_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_added\":" << report.scenarios_added << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_removed\":" << report.scenarios_removed << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_flips\":" << report.approval_flips << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score_delta_total\":" << report.score_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blockers_delta_total\":" << report.blockers_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"warnings_delta_total\":" << report.warnings_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"top_deltas\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.top_deltas.size(); ++i) {
+    const auto& delta = report.top_deltas[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"scenario_name\":\"" << EscapeJson(delta.scenario_name) << "\""
+       << ",\"present_in_baseline\":" << (delta.present_in_baseline ? "true" : "false")
+       << ",\"present_in_current\":" << (delta.present_in_current ? "true" : "false")
+       << ",\"approval_flipped\":" << (delta.approval_flipped ? "true" : "false")
+       << ",\"score_delta\":" << delta.score_delta
+       << ",\"blockers_delta\":" << delta.blockers_delta
+       << ",\"warnings_delta\":" << delta.warnings_delta
+       << ",\"summary\":\"" << EscapeJson(delta.summary) << "\"}";
+    if (i + 1 < report.top_deltas.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationChancellerySimulationConsensusReport(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport& simulation,
+    OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationConsensusReport* out_report) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationConsensusReport report;
+  report.scenarios_evaluated = std::max(
+      simulation.scenarios_evaluated, static_cast<int>(simulation.points.size()));
+  int score_sum = 0;
+  bool first = true;
+  for (const auto& point : simulation.points) {
+    if (point.decision.approved) {
+      ++report.approvals;
+    } else {
+      ++report.blocks;
+    }
+    score_sum += point.decision.score;
+    if (first) {
+      report.best_score = point.decision.score;
+      report.worst_score = point.decision.score;
+      first = false;
+    } else {
+      report.best_score = std::max(report.best_score, point.decision.score);
+      report.worst_score = std::min(report.worst_score, point.decision.score);
+    }
+  }
+  if (!simulation.points.empty()) {
+    report.average_score = score_sum / static_cast<int>(simulation.points.size());
+    report.approval_rate_bps =
+        (report.approvals * 10000) / static_cast<int>(simulation.points.size());
+  }
+  report.score_spread = std::max(0, report.best_score - report.worst_score);
+  report.stable = !simulation.points.empty() && report.score_spread <= 220 &&
+                  report.approval_rate_bps >= 4000 && report.approval_rate_bps <= 9500;
+
+  std::ostringstream summary;
+  summary << "scenarios_evaluated=" << report.scenarios_evaluated
+          << ",approvals=" << report.approvals
+          << ",blocks=" << report.blocks
+          << ",approval_rate_bps=" << report.approval_rate_bps
+          << ",best_score=" << report.best_score
+          << ",worst_score=" << report.worst_score
+          << ",score_spread=" << report.score_spread
+          << ",average_score=" << report.average_score
+          << ",stable=" << (report.stable ? 1 : 0);
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationChancellerySimulationConsensusReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationConsensusReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_evaluated\":" << report.scenarios_evaluated << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approvals\":" << report.approvals << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocks\":" << report.blocks << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_rate_bps\":" << report.approval_rate_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"best_score\":" << report.best_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"worst_score\":" << report.worst_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score_spread\":" << report.score_spread << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_score\":" << report.average_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"stable\":" << (report.stable ? "true" : "false") << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationBureauBoard(
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket>& packets,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauBoard* out_ledger,
+    int max_seats) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationBureauBoard ledger;
+  ledger.packets_considered = static_cast<int>(packets.size());
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauSeat> seats;
+  seats.reserve(packets.size());
+  for (size_t i = 0; i < packets.size(); ++i) {
+    const auto& packet = packets[i];
+    OcrRuntimeReplayArchiveGovernanceFederationBureauSeat seat;
+    seat.seat_id = static_cast<int>(i);
+    seat.packet_name = packet.packet_name.empty() ? ("packet_" + std::to_string(i)) : packet.packet_name;
+    seat.approved = packet.decision.approved;
+    seat.decision_score = std::max(0, packet.decision.score);
+    seat.seats_selected = std::max(0, packet.board.seats_selected);
+    seat.blocked_packets = std::max(0, packet.board.blocked_packets);
+    seat.blocking_actions = std::max(0, packet.action_plan.blocking_actions);
+    seat.average_risk_score = std::max(0, packet.board.average_risk_score);
+    seat.average_confidence_bps = std::clamp(packet.board.average_confidence_bps, 0, 10000);
+    const std::string trend =
+        (seat.blocked_packets <= 0 && seat.average_risk_score <= 240 &&
+         seat.blocking_actions <= 0 && seat.average_confidence_bps >= 8500)
+            ? "improved"
+            : ((seat.blocked_packets > 0 || seat.average_risk_score > 380 ||
+                seat.blocking_actions > 2 || seat.average_confidence_bps < 6500)
+                   ? "degraded"
+                   : "stable");
+    seat.trend = trend;
+    std::ostringstream summary;
+    summary << "packet_name=" << seat.packet_name
+            << ",approved=" << (seat.approved ? 1 : 0)
+            << ",decision_score=" << seat.decision_score
+            << ",seats_selected=" << seat.seats_selected
+            << ",blocked_packets=" << seat.blocked_packets
+            << ",blocking_actions=" << seat.blocking_actions
+            << ",average_risk_score=" << seat.average_risk_score
+            << ",average_confidence_bps=" << seat.average_confidence_bps
+            << ",trend=" << seat.trend;
+    seat.summary = summary.str();
+    seats.push_back(std::move(seat));
+  }
+
+  std::sort(
+      seats.begin(),
+      seats.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationBureauSeat& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationBureauSeat& rhs) {
+        if (lhs.approved != rhs.approved) {
+          return !lhs.approved && rhs.approved;
+        }
+        if (lhs.average_risk_score != rhs.average_risk_score) {
+          return lhs.average_risk_score > rhs.average_risk_score;
+        }
+        if (lhs.blocking_actions != rhs.blocking_actions) {
+          return lhs.blocking_actions > rhs.blocking_actions;
+        }
+        if (lhs.average_confidence_bps != rhs.average_confidence_bps) {
+          return lhs.average_confidence_bps < rhs.average_confidence_bps;
+        }
+        if (lhs.decision_score != rhs.decision_score) {
+          return lhs.decision_score < rhs.decision_score;
+        }
+        return lhs.packet_name < rhs.packet_name;
+      });
+
+  const int limit = (max_seats <= 0)
+                        ? static_cast<int>(seats.size())
+                        : std::max(1, std::min(max_seats, static_cast<int>(seats.size())));
+  if (static_cast<int>(seats.size()) > limit) {
+    seats.resize(static_cast<size_t>(limit));
+  }
+
+  int risk_sum = 0;
+  int score_sum = 0;
+  int blocking_sum = 0;
+  int confidence_sum = 0;
+  for (size_t i = 0; i < seats.size(); ++i) {
+    auto& seat = seats[i];
+    seat.priority_rank = static_cast<int>(i + 1);
+    risk_sum += seat.average_risk_score;
+    score_sum += seat.decision_score;
+    blocking_sum += seat.blocking_actions;
+    confidence_sum += seat.average_confidence_bps;
+    if (seat.approved) {
+      ++ledger.approved_packets;
+    } else {
+      ++ledger.blocked_packets;
+    }
+  }
+
+  ledger.seats = std::move(seats);
+  ledger.seats_selected = static_cast<int>(ledger.seats.size());
+  if (ledger.seats_selected > 0) {
+    ledger.average_risk_score = risk_sum / ledger.seats_selected;
+    ledger.average_decision_score = score_sum / ledger.seats_selected;
+    ledger.average_confidence_bps = confidence_sum / ledger.seats_selected;
+  }
+  ledger.total_blocking_actions = blocking_sum;
+
+  std::ostringstream summary;
+  summary << "packets_considered=" << ledger.packets_considered
+          << ",seats_selected=" << ledger.seats_selected
+          << ",approved_packets=" << ledger.approved_packets
+          << ",blocked_packets=" << ledger.blocked_packets
+          << ",average_risk_score=" << ledger.average_risk_score
+          << ",average_decision_score=" << ledger.average_decision_score
+          << ",total_blocking_actions=" << ledger.total_blocking_actions
+          << ",average_confidence_bps=" << ledger.average_confidence_bps;
+  ledger.summary = summary.str();
+
+  *out_ledger = std::move(ledger);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationBureauBoardJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& ledger,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_considered\":" << ledger.packets_considered << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats_selected\":" << ledger.seats_selected << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved_packets\":" << ledger.approved_packets << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocked_packets\":" << ledger.blocked_packets << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_risk_score\":" << ledger.average_risk_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_decision_score\":" << ledger.average_decision_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"total_blocking_actions\":" << ledger.total_blocking_actions << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_confidence_bps\":" << ledger.average_confidence_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < ledger.seats.size(); ++i) {
+    const auto& seat = ledger.seats[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"seat_id\":" << seat.seat_id
+       << ",\"packet_name\":\"" << EscapeJson(seat.packet_name) << "\""
+       << ",\"approved\":" << (seat.approved ? "true" : "false")
+       << ",\"decision_score\":" << seat.decision_score
+       << ",\"seats_selected\":" << seat.seats_selected
+       << ",\"blocked_packets\":" << seat.blocked_packets
+       << ",\"blocking_actions\":" << seat.blocking_actions
+       << ",\"average_risk_score\":" << seat.average_risk_score
+       << ",\"average_confidence_bps\":" << seat.average_confidence_bps
+       << ",\"trend\":\"" << EscapeJson(seat.trend) << "\""
+       << ",\"priority_rank\":" << seat.priority_rank
+       << ",\"summary\":\"" << EscapeJson(seat.summary) << "\"}";
+    if (i + 1 < ledger.seats.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(ledger.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationBureauBoard(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& ledger,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationBureauBoardHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "ledger.packets_considered", ledger.packets_considered);
+  AppendIntField(&payload, "ledger.seats_selected", ledger.seats_selected);
+  AppendIntField(&payload, "ledger.approved_packets", ledger.approved_packets);
+  AppendIntField(&payload, "ledger.blocked_packets", ledger.blocked_packets);
+  AppendIntField(&payload, "ledger.average_risk_score", ledger.average_risk_score);
+  AppendIntField(&payload, "ledger.average_decision_score", ledger.average_decision_score);
+  AppendIntField(&payload, "ledger.total_blocking_actions", ledger.total_blocking_actions);
+  AppendIntField(&payload, "ledger.average_confidence_bps", ledger.average_confidence_bps);
+  AppendIntField(&payload, "ledger.seats.count", static_cast<int>(ledger.seats.size()));
+  for (size_t i = 0; i < ledger.seats.size(); ++i) {
+    const auto& seat = ledger.seats[i];
+    const std::string prefix = "ledger.seats." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".seat_id", seat.seat_id);
+    AppendField(&payload, prefix + ".packet_name", seat.packet_name);
+    AppendBoolField(&payload, prefix + ".approved", seat.approved);
+    AppendIntField(&payload, prefix + ".decision_score", seat.decision_score);
+    AppendIntField(&payload, prefix + ".seats_selected", seat.seats_selected);
+    AppendIntField(&payload, prefix + ".blocked_packets", seat.blocked_packets);
+    AppendIntField(&payload, prefix + ".blocking_actions", seat.blocking_actions);
+    AppendIntField(&payload, prefix + ".average_risk_score", seat.average_risk_score);
+    AppendIntField(&payload, prefix + ".average_confidence_bps", seat.average_confidence_bps);
+    AppendField(&payload, prefix + ".trend", seat.trend);
+    AppendIntField(&payload, prefix + ".priority_rank", seat.priority_rank);
+    AppendField(&payload, prefix + ".summary", seat.summary);
+  }
+  AppendField(&payload, "ledger.summary", ledger.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationBureauBoard(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauBoard* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauBoardValidationReport* out_report) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationBureauBoardHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationBureauBoardValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauBoard ledger;
+  ledger.packets_considered = ClampNonNegative(GetIntOrDefault(fields, "ledger.packets_considered", 0));
+  ledger.seats_selected = ClampNonNegative(GetIntOrDefault(fields, "ledger.seats_selected", 0));
+  ledger.approved_packets = ClampNonNegative(GetIntOrDefault(fields, "ledger.approved_packets", 0));
+  ledger.blocked_packets = ClampNonNegative(GetIntOrDefault(fields, "ledger.blocked_packets", 0));
+  ledger.average_risk_score = ClampNonNegative(GetIntOrDefault(fields, "ledger.average_risk_score", 0));
+  ledger.average_decision_score =
+      ClampNonNegative(GetIntOrDefault(fields, "ledger.average_decision_score", 0));
+  ledger.total_blocking_actions =
+      ClampNonNegative(GetIntOrDefault(fields, "ledger.total_blocking_actions", 0));
+  ledger.average_confidence_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.average_confidence_bps", 0), 0, 10000);
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "ledger.seats.count", 0));
+  ledger.seats.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "ledger.seats." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationBureauSeat seat;
+    seat.seat_id = GetIntOrDefault(fields, prefix + ".seat_id", i);
+    seat.packet_name = GetStringOrDefault(fields, prefix + ".packet_name", "packet_" + std::to_string(i));
+    seat.approved = GetBoolOrDefault(fields, prefix + ".approved", false);
+    seat.decision_score = ClampNonNegative(GetIntOrDefault(fields, prefix + ".decision_score", 0));
+    seat.seats_selected = ClampNonNegative(GetIntOrDefault(
+        fields, prefix + ".seats_selected", GetIntOrDefault(fields, prefix + ".members_selected", 0)));
+    seat.blocked_packets = ClampNonNegative(GetIntOrDefault(
+        fields, prefix + ".blocked_packets", GetIntOrDefault(fields, prefix + ".blocked_bundles", 0)));
+    seat.blocking_actions = ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocking_actions", 0));
+    seat.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    seat.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    seat.trend = GetStringOrDefault(fields, prefix + ".trend", "stable");
+    seat.priority_rank = ClampNonNegative(GetIntOrDefault(fields, prefix + ".priority_rank", i + 1));
+    seat.summary = GetStringOrDefault(fields, prefix + ".summary");
+    ledger.seats.push_back(std::move(seat));
+  }
+  ledger.summary = GetStringOrDefault(fields, "ledger.summary");
+  if (ledger.seats_selected != static_cast<int>(ledger.seats.size())) {
+    ledger.seats_selected = static_cast<int>(ledger.seats.size());
+    ++report.fixed_fields;
+  }
+  if (ledger.summary.empty()) {
+    std::ostringstream summary;
+    summary << "packets_considered=" << ledger.packets_considered
+            << ",seats_selected=" << ledger.seats_selected
+            << ",approved_packets=" << ledger.approved_packets
+            << ",blocked_packets=" << ledger.blocked_packets
+            << ",average_risk_score=" << ledger.average_risk_score
+            << ",average_decision_score=" << ledger.average_decision_score
+            << ",total_blocking_actions=" << ledger.total_blocking_actions
+            << ",average_confidence_bps=" << ledger.average_confidence_bps;
+    ledger.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_ledger = std::move(ledger);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationBureauBoardToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& ledger,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationBureauBoard(ledger, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationBureauBoardFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauBoard* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauBoardValidationReport* out_report) const {
+  if (path.empty() || out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationBureauBoard(ss.str(), out_ledger, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationBureauCompareReport(
+    const std::string& baseline_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& baseline,
+    const std::string& current_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& current,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauCompareReport* out_report,
+    int max_deltas) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationBureauCompareReport report;
+  report.baseline_name = baseline_name.empty() ? "baseline" : baseline_name;
+  report.current_name = current_name.empty() ? "current" : current_name;
+
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationBureauSeat> baseline_map;
+  for (const auto& seat : baseline.seats) {
+    if (!seat.packet_name.empty()) {
+      baseline_map.emplace(seat.packet_name, seat);
+    }
+  }
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationBureauSeat> current_map;
+  for (const auto& seat : current.seats) {
+    if (!seat.packet_name.empty()) {
+      current_map.emplace(seat.packet_name, seat);
+    }
+  }
+
+  std::set<std::string> names;
+  for (const auto& it : baseline_map) {
+    names.insert(it.first);
+  }
+  for (const auto& it : current_map) {
+    names.insert(it.first);
+  }
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauDiffEntry> deltas;
+  deltas.reserve(names.size());
+  for (const std::string& name : names) {
+    const auto baseline_it = baseline_map.find(name);
+    const auto current_it = current_map.find(name);
+    const bool in_baseline = baseline_it != baseline_map.end();
+    const bool in_current = current_it != current_map.end();
+
+    OcrRuntimeReplayArchiveGovernanceFederationBureauDiffEntry delta;
+    delta.packet_name = name;
+    delta.present_in_baseline = in_baseline;
+    delta.present_in_current = in_current;
+    if (!in_baseline && in_current) {
+      ++report.packets_added;
+    }
+    if (in_baseline && !in_current) {
+      ++report.packets_removed;
+    }
+
+    const bool baseline_approved = in_baseline ? baseline_it->second.approved : false;
+    const bool current_approved = in_current ? current_it->second.approved : false;
+    delta.approval_flipped = in_baseline && in_current && (baseline_approved != current_approved);
+    if (delta.approval_flipped) {
+      ++report.approval_flips;
+    }
+
+    const int baseline_decision = in_baseline ? baseline_it->second.decision_score : 0;
+    const int current_decision = in_current ? current_it->second.decision_score : 0;
+    const int baseline_risk = in_baseline ? baseline_it->second.average_risk_score : 0;
+    const int current_risk = in_current ? current_it->second.average_risk_score : 0;
+    const int baseline_blocking = in_baseline ? baseline_it->second.blocking_actions : 0;
+    const int current_blocking = in_current ? current_it->second.blocking_actions : 0;
+    const int baseline_confidence = in_baseline ? baseline_it->second.average_confidence_bps : 0;
+    const int current_confidence = in_current ? current_it->second.average_confidence_bps : 0;
+
+    delta.decision_score_delta = current_decision - baseline_decision;
+    delta.risk_score_delta = current_risk - baseline_risk;
+    delta.blocking_actions_delta = current_blocking - baseline_blocking;
+    delta.confidence_delta_bps = current_confidence - baseline_confidence;
+    report.risk_delta_total += delta.risk_score_delta;
+    report.blocking_actions_delta_total += delta.blocking_actions_delta;
+    report.confidence_delta_total_bps += delta.confidence_delta_bps;
+
+    if (!in_baseline && in_current) {
+      delta.trend = "added";
+    } else if (in_baseline && !in_current) {
+      delta.trend = "removed";
+    } else if (delta.approval_flipped || delta.risk_score_delta > 0 ||
+               delta.blocking_actions_delta > 0 || delta.confidence_delta_bps < 0) {
+      delta.trend = "regressed";
+    } else if (delta.risk_score_delta < 0 && delta.blocking_actions_delta <= 0 &&
+               delta.confidence_delta_bps >= 0) {
+      delta.trend = "improved";
+    } else {
+      delta.trend = "stable";
+    }
+    std::ostringstream summary;
+    summary << "packet_name=" << delta.packet_name
+            << ",present_in_baseline=" << (delta.present_in_baseline ? 1 : 0)
+            << ",present_in_current=" << (delta.present_in_current ? 1 : 0)
+            << ",approval_flipped=" << (delta.approval_flipped ? 1 : 0)
+            << ",decision_score_delta=" << delta.decision_score_delta
+            << ",risk_score_delta=" << delta.risk_score_delta
+            << ",blocking_actions_delta=" << delta.blocking_actions_delta
+            << ",confidence_delta_bps=" << delta.confidence_delta_bps
+            << ",trend=" << delta.trend;
+    delta.summary = summary.str();
+    deltas.push_back(std::move(delta));
+  }
+
+  std::sort(
+      deltas.begin(),
+      deltas.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationBureauDiffEntry& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationBureauDiffEntry& rhs) {
+        const int lhs_severity = std::abs(lhs.risk_score_delta) * 3 +
+                                 std::abs(lhs.blocking_actions_delta) * 2 +
+                                 std::abs(lhs.decision_score_delta) +
+                                 std::abs(lhs.confidence_delta_bps) / 100;
+        const int rhs_severity = std::abs(rhs.risk_score_delta) * 3 +
+                                 std::abs(rhs.blocking_actions_delta) * 2 +
+                                 std::abs(rhs.decision_score_delta) +
+                                 std::abs(rhs.confidence_delta_bps) / 100;
+        if (lhs_severity != rhs_severity) {
+          return lhs_severity > rhs_severity;
+        }
+        return lhs.packet_name < rhs.packet_name;
+      });
+
+  const int limit = (max_deltas <= 0)
+                        ? static_cast<int>(deltas.size())
+                        : std::max(1, std::min(max_deltas, static_cast<int>(deltas.size())));
+  if (static_cast<int>(deltas.size()) > limit) {
+    deltas.resize(static_cast<size_t>(limit));
+  }
+  report.top_deltas = std::move(deltas);
+
+  std::ostringstream summary;
+  summary << "baseline_name=" << report.baseline_name
+          << ",current_name=" << report.current_name
+          << ",packets_added=" << report.packets_added
+          << ",packets_removed=" << report.packets_removed
+          << ",approval_flips=" << report.approval_flips
+          << ",risk_delta_total=" << report.risk_delta_total
+          << ",blocking_actions_delta_total=" << report.blocking_actions_delta_total
+          << ",confidence_delta_total_bps=" << report.confidence_delta_total_bps;
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationBureauCompareReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauCompareReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"baseline_name\":\"" << EscapeJson(report.baseline_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"current_name\":\"" << EscapeJson(report.current_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_added\":" << report.packets_added << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packets_removed\":" << report.packets_removed << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_flips\":" << report.approval_flips << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_delta_total\":" << report.risk_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocking_actions_delta_total\":" << report.blocking_actions_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_delta_total_bps\":" << report.confidence_delta_total_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"top_deltas\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.top_deltas.size(); ++i) {
+    const auto& delta = report.top_deltas[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"packet_name\":\"" << EscapeJson(delta.packet_name) << "\""
+       << ",\"present_in_baseline\":" << (delta.present_in_baseline ? "true" : "false")
+       << ",\"present_in_current\":" << (delta.present_in_current ? "true" : "false")
+       << ",\"approval_flipped\":" << (delta.approval_flipped ? "true" : "false")
+       << ",\"decision_score_delta\":" << delta.decision_score_delta
+       << ",\"risk_score_delta\":" << delta.risk_score_delta
+       << ",\"blocking_actions_delta\":" << delta.blocking_actions_delta
+       << ",\"confidence_delta_bps\":" << delta.confidence_delta_bps
+       << ",\"trend\":\"" << EscapeJson(delta.trend) << "\""
+       << ",\"summary\":\"" << EscapeJson(delta.summary) << "\"}";
+    if (i + 1 < report.top_deltas.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::EvaluateReplayArchiveGovernanceFederationBureauPolicy(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& ledger,
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauCompareReport* compare_report,
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauPolicy& policy,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauDecision* out_decision) const {
+  if (out_decision == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationBureauDecision decision;
+  const int seats = std::max(0, ledger.seats_selected);
+  const int approval_rate_bps =
+      (seats > 0) ? ((std::max(0, ledger.approved_packets) * 10000) / seats) : 0;
+
+  if (ledger.blocked_packets > policy.max_blocked_packets) {
+    decision.blockers.push_back("blocked_packets_exceeded");
+  }
+  if (ledger.average_risk_score > policy.max_average_risk_score) {
+    decision.blockers.push_back("average_risk_exceeded");
+  }
+  if (approval_rate_bps < policy.min_approval_rate_bps) {
+    decision.blockers.push_back("approval_rate_below_minimum");
+  }
+  if (ledger.total_blocking_actions > policy.max_total_blocking_actions) {
+    decision.blockers.push_back("blocking_actions_exceeded");
+  }
+  if (ledger.average_confidence_bps < policy.min_average_confidence_bps) {
+    decision.blockers.push_back("average_confidence_below_minimum");
+  }
+
+  if (compare_report != nullptr) {
+    if (compare_report->packets_added > 0) {
+      decision.warnings.push_back("new_secretariat_packets_added");
+    }
+    if (compare_report->approval_flips > 0) {
+      decision.warnings.push_back("secretariat_approval_flips_detected");
+    }
+    if (compare_report->risk_delta_total > 0) {
+      decision.warnings.push_back("risk_regression_detected");
+    }
+    if (compare_report->confidence_delta_total_bps < 0) {
+      decision.warnings.push_back("confidence_regression_detected");
+    }
+    const bool regressive =
+        compare_report->risk_delta_total > 0 || compare_report->blocking_actions_delta_total > 0 ||
+        compare_report->confidence_delta_total_bps < 0;
+    if (policy.block_on_regressive_trend && regressive) {
+      decision.blockers.push_back("regressive_secretariat_trend");
+    }
+  }
+
+  int score = 1000;
+  score -= std::min(460, std::max(0, ledger.blocked_packets - policy.max_blocked_packets) * 180);
+  score -= std::min(300, std::max(0, ledger.average_risk_score - policy.max_average_risk_score) / 2);
+  score -= std::min(220, std::max(0, policy.min_approval_rate_bps - approval_rate_bps) / 20);
+  score -= std::min(
+      180, std::max(0, ledger.total_blocking_actions - policy.max_total_blocking_actions) * 30);
+  score -= std::min(
+      220, std::max(0, policy.min_average_confidence_bps - ledger.average_confidence_bps) / 15);
+  if (compare_report != nullptr) {
+    score -= std::min(100, std::max(0, compare_report->risk_delta_total));
+    score -= std::min(100, std::max(0, -compare_report->confidence_delta_total_bps) / 50);
+  }
+  score = std::max(0, score);
+
+  decision.approved = decision.blockers.empty();
+  decision.score = score;
+  decision.decision = decision.approved ? "approve" : "block";
+  std::ostringstream summary;
+  summary << "approved=" << (decision.approved ? 1 : 0)
+          << ",score=" << decision.score
+          << ",approval_rate_bps=" << approval_rate_bps
+          << ",blocked_packets=" << ledger.blocked_packets
+          << ",average_risk_score=" << ledger.average_risk_score
+          << ",average_confidence_bps=" << ledger.average_confidence_bps
+          << ",blockers=" << decision.blockers.size()
+          << ",warnings=" << decision.warnings.size();
+  decision.summary = summary.str();
+  *out_decision = std::move(decision);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationBureauDecisionJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauDecision& decision,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved\":" << (decision.approved ? "true" : "false") << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score\":" << decision.score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"decision\":\"" << EscapeJson(decision.decision) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blockers\":[";
+  for (size_t i = 0; i < decision.blockers.size(); ++i) {
+    ss << "\"" << EscapeJson(decision.blockers[i]) << "\"";
+    if (i + 1 < decision.blockers.size()) {
+      ss << ",";
+    }
+  }
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"warnings\":[";
+  for (size_t i = 0; i < decision.warnings.size(); ++i) {
+    ss << "\"" << EscapeJson(decision.warnings[i]) << "\"";
+    if (i + 1 < decision.warnings.size()) {
+      ss << ",";
+    }
+  }
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(decision.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationBureauActionPlan(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& ledger,
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauDecision& decision,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan* out_plan,
+    int max_actions) const {
+  if (out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan plan;
+  plan.seats_considered = std::max(0, ledger.seats_selected);
+
+  const int limit = (max_actions <= 0) ? 0 : max_actions;
+  auto add_item = [&](const std::string& packet_name,
+                      const std::string& action,
+                      const std::string& owner,
+                      const std::string& priority,
+                      bool blocking) {
+    if (limit > 0 && static_cast<int>(plan.items.size()) >= limit) {
+      return;
+    }
+    OcrRuntimeReplayArchiveGovernanceFederationBureauActionItem item;
+    item.item_id = static_cast<int>(plan.items.size());
+    item.packet_name = packet_name;
+    item.action = action;
+    item.owner = owner;
+    item.priority = priority;
+    item.blocking = blocking;
+    std::ostringstream summary;
+    summary << "packet_name=" << item.packet_name
+            << ",action=" << item.action
+            << ",owner=" << item.owner
+            << ",priority=" << item.priority
+            << ",blocking=" << (item.blocking ? 1 : 0);
+    item.summary = summary.str();
+    plan.items.push_back(std::move(item));
+  };
+
+  for (const auto& seat : ledger.seats) {
+    if (!seat.approved) {
+      add_item(seat.packet_name, "escalate_packet_gate", "secretariat_ops", "P0", true);
+    }
+    if (seat.blocked_packets > 0) {
+      add_item(seat.packet_name, "clear_blocked_packets", "federation_ops", "P0", true);
+    }
+    if (seat.average_risk_score > 360) {
+      add_item(seat.packet_name, "reduce_packet_risk", "risk_team", "P1", false);
+    }
+    if (seat.average_confidence_bps < 7600) {
+      const bool blocking = seat.average_confidence_bps < 6200;
+      add_item(
+          seat.packet_name, "raise_packet_confidence", "quality_team", blocking ? "P0" : "P1",
+          blocking);
+    }
+    if (limit > 0 && static_cast<int>(plan.items.size()) >= limit) {
+      break;
+    }
+  }
+
+  if (plan.items.empty() && decision.approved) {
+    add_item("secretariat", "monitor_secretariat_health", "release_ops", "P2", false);
+  }
+
+  plan.actions_selected = static_cast<int>(plan.items.size());
+  for (const auto& item : plan.items) {
+    if (item.blocking) {
+      ++plan.blocking_actions;
+    }
+  }
+  std::ostringstream summary;
+  summary << "seats_considered=" << plan.seats_considered
+          << ",actions_selected=" << plan.actions_selected
+          << ",blocking_actions=" << plan.blocking_actions;
+  plan.summary = summary.str();
+  *out_plan = std::move(plan);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationBureauActionPlanJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan& plan,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"seats_considered\":" << plan.seats_considered << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"actions_selected\":" << plan.actions_selected << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocking_actions\":" << plan.blocking_actions << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"items\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < plan.items.size(); ++i) {
+    const auto& item = plan.items[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"item_id\":" << item.item_id
+       << ",\"packet_name\":\"" << EscapeJson(item.packet_name) << "\""
+       << ",\"action\":\"" << EscapeJson(item.action) << "\""
+       << ",\"owner\":\"" << EscapeJson(item.owner) << "\""
+       << ",\"priority\":\"" << EscapeJson(item.priority) << "\""
+       << ",\"blocking\":" << (item.blocking ? "true" : "false")
+       << ",\"summary\":\"" << EscapeJson(item.summary) << "\"}";
+    if (i + 1 < plan.items.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(plan.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationBureauActionPlan(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan& plan,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationBureauActionPlanHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "plan.seats_considered", plan.seats_considered);
+  AppendIntField(&payload, "plan.actions_selected", plan.actions_selected);
+  AppendIntField(&payload, "plan.blocking_actions", plan.blocking_actions);
+  AppendIntField(&payload, "plan.items.count", static_cast<int>(plan.items.size()));
+  for (size_t i = 0; i < plan.items.size(); ++i) {
+    const auto& item = plan.items[i];
+    const std::string prefix = "plan.items." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".item_id", item.item_id);
+    AppendField(&payload, prefix + ".packet_name", item.packet_name);
+    AppendField(&payload, prefix + ".action", item.action);
+    AppendField(&payload, prefix + ".owner", item.owner);
+    AppendField(&payload, prefix + ".priority", item.priority);
+    AppendBoolField(&payload, prefix + ".blocking", item.blocking);
+    AppendField(&payload, prefix + ".summary", item.summary);
+  }
+  AppendField(&payload, "plan.summary", plan.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationBureauActionPlan(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan* out_plan,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlanValidationReport* out_report) const {
+  if (out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationBureauActionPlanHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlanValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan plan;
+  plan.seats_considered = ClampNonNegative(GetIntOrDefault(fields, "plan.seats_considered", 0));
+  plan.actions_selected = ClampNonNegative(GetIntOrDefault(fields, "plan.actions_selected", 0));
+  plan.blocking_actions = ClampNonNegative(GetIntOrDefault(fields, "plan.blocking_actions", 0));
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "plan.items.count", 0));
+  plan.items.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "plan.items." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationBureauActionItem item;
+    item.item_id = GetIntOrDefault(fields, prefix + ".item_id", i);
+    item.packet_name = GetStringOrDefault(fields, prefix + ".packet_name", "packet_" + std::to_string(i));
+    item.action = GetStringOrDefault(fields, prefix + ".action");
+    item.owner = GetStringOrDefault(fields, prefix + ".owner");
+    item.priority = GetStringOrDefault(fields, prefix + ".priority");
+    item.blocking = GetBoolOrDefault(fields, prefix + ".blocking", false);
+    item.summary = GetStringOrDefault(fields, prefix + ".summary");
+    plan.items.push_back(std::move(item));
+  }
+  plan.summary = GetStringOrDefault(fields, "plan.summary");
+  if (plan.actions_selected != static_cast<int>(plan.items.size())) {
+    plan.actions_selected = static_cast<int>(plan.items.size());
+    ++report.fixed_fields;
+  }
+  int blocking_actions = 0;
+  for (const auto& item : plan.items) {
+    if (item.blocking) {
+      ++blocking_actions;
+    }
+  }
+  if (plan.blocking_actions != blocking_actions) {
+    plan.blocking_actions = blocking_actions;
+    ++report.fixed_fields;
+  }
+  if (plan.summary.empty()) {
+    std::ostringstream summary;
+    summary << "seats_considered=" << plan.seats_considered
+            << ",actions_selected=" << plan.actions_selected
+            << ",blocking_actions=" << plan.blocking_actions;
+    plan.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_plan = std::move(plan);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationBureauActionPlanToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan& plan,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationBureauActionPlan(plan, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationBureauActionPlanFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan* out_plan,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlanValidationReport* out_report) const {
+  if (path.empty() || out_plan == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationBureauActionPlan(ss.str(), out_plan, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationBureauTimelineLedger(
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauBoard>& snapshots,
+    const std::vector<std::string>* labels,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger* out_ledger,
+    int max_points) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger ledger;
+  ledger.snapshots = static_cast<int>(snapshots.size());
+  const int limit = (max_points <= 0)
+                        ? static_cast<int>(snapshots.size())
+                        : std::max(1, std::min(max_points, static_cast<int>(snapshots.size())));
+  const int start = std::max(0, static_cast<int>(snapshots.size()) - limit);
+  ledger.points.reserve(static_cast<size_t>(limit));
+  bool first_point = true;
+  for (int i = start; i < static_cast<int>(snapshots.size()); ++i) {
+    const auto& snapshot = snapshots[static_cast<size_t>(i)];
+    OcrRuntimeReplayArchiveGovernanceFederationBureauTimelinePoint point;
+    point.index = i - start;
+    point.label = (labels != nullptr && static_cast<size_t>(i) < labels->size() && !(*labels)[i].empty())
+                      ? (*labels)[i]
+                      : ("snapshot_" + std::to_string(i));
+    point.approved_packets = std::max(0, snapshot.approved_packets);
+    point.blocked_packets = std::max(0, snapshot.blocked_packets);
+    point.average_risk_score = std::max(0, snapshot.average_risk_score);
+    point.average_decision_score = std::max(0, snapshot.average_decision_score);
+    point.average_confidence_bps = std::clamp(snapshot.average_confidence_bps, 0, 10000);
+    std::ostringstream summary;
+    summary << "label=" << point.label
+            << ",approved_packets=" << point.approved_packets
+            << ",blocked_packets=" << point.blocked_packets
+            << ",average_risk_score=" << point.average_risk_score
+            << ",average_decision_score=" << point.average_decision_score
+            << ",average_confidence_bps=" << point.average_confidence_bps;
+    point.summary = summary.str();
+    if (point.blocked_packets <= 0) {
+      ++ledger.approved_points;
+    } else {
+      ++ledger.blocked_points;
+    }
+    if (first_point) {
+      ledger.risk_floor = point.average_risk_score;
+      ledger.risk_ceiling = point.average_risk_score;
+      ledger.confidence_floor_bps = point.average_confidence_bps;
+      ledger.confidence_ceiling_bps = point.average_confidence_bps;
+      first_point = false;
+    } else {
+      ledger.risk_floor = std::min(ledger.risk_floor, point.average_risk_score);
+      ledger.risk_ceiling = std::max(ledger.risk_ceiling, point.average_risk_score);
+      ledger.confidence_floor_bps = std::min(ledger.confidence_floor_bps, point.average_confidence_bps);
+      ledger.confidence_ceiling_bps =
+          std::max(ledger.confidence_ceiling_bps, point.average_confidence_bps);
+    }
+    ledger.points.push_back(std::move(point));
+  }
+  ledger.points_exported = static_cast<int>(ledger.points.size());
+  if (ledger.points.empty()) {
+    ledger.risk_floor = 0;
+    ledger.risk_ceiling = 0;
+    ledger.confidence_floor_bps = 0;
+    ledger.confidence_ceiling_bps = 0;
+  }
+  std::ostringstream summary;
+  summary << "snapshots=" << ledger.snapshots
+          << ",points_exported=" << ledger.points_exported
+          << ",approved_points=" << ledger.approved_points
+          << ",blocked_points=" << ledger.blocked_points
+          << ",risk_floor=" << ledger.risk_floor
+          << ",risk_ceiling=" << ledger.risk_ceiling
+          << ",confidence_floor_bps=" << ledger.confidence_floor_bps
+          << ",confidence_ceiling_bps=" << ledger.confidence_ceiling_bps;
+  ledger.summary = summary.str();
+  *out_ledger = std::move(ledger);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationBureauTimelineLedgerJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger& ledger,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"snapshots\":" << ledger.snapshots << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points_exported\":" << ledger.points_exported << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approved_points\":" << ledger.approved_points << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocked_points\":" << ledger.blocked_points << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_floor\":" << ledger.risk_floor << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"risk_ceiling\":" << ledger.risk_ceiling << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_floor_bps\":" << ledger.confidence_floor_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"confidence_ceiling_bps\":" << ledger.confidence_ceiling_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < ledger.points.size(); ++i) {
+    const auto& point = ledger.points[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"index\":" << point.index
+       << ",\"label\":\"" << EscapeJson(point.label) << "\""
+       << ",\"approved_packets\":" << point.approved_packets
+       << ",\"blocked_packets\":" << point.blocked_packets
+       << ",\"average_risk_score\":" << point.average_risk_score
+       << ",\"average_decision_score\":" << point.average_decision_score
+       << ",\"average_confidence_bps\":" << point.average_confidence_bps
+       << ",\"summary\":\"" << EscapeJson(point.summary) << "\"}";
+    if (i + 1 < ledger.points.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(ledger.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationBureauTimelineLedger(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger& ledger,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationBureauTimelineHeader);
+  payload.push_back('\n');
+  AppendIntField(&payload, "ledger.snapshots", ledger.snapshots);
+  AppendIntField(&payload, "ledger.points_exported", ledger.points_exported);
+  AppendIntField(&payload, "ledger.approved_points", ledger.approved_points);
+  AppendIntField(&payload, "ledger.blocked_points", ledger.blocked_points);
+  AppendIntField(&payload, "ledger.risk_floor", ledger.risk_floor);
+  AppendIntField(&payload, "ledger.risk_ceiling", ledger.risk_ceiling);
+  AppendIntField(&payload, "ledger.confidence_floor_bps", ledger.confidence_floor_bps);
+  AppendIntField(&payload, "ledger.confidence_ceiling_bps", ledger.confidence_ceiling_bps);
+  AppendIntField(&payload, "ledger.points.count", static_cast<int>(ledger.points.size()));
+  for (size_t i = 0; i < ledger.points.size(); ++i) {
+    const auto& point = ledger.points[i];
+    const std::string prefix = "ledger.points." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".index", point.index);
+    AppendField(&payload, prefix + ".label", point.label);
+    AppendIntField(&payload, prefix + ".approved_packets", point.approved_packets);
+    AppendIntField(&payload, prefix + ".blocked_packets", point.blocked_packets);
+    AppendIntField(&payload, prefix + ".average_risk_score", point.average_risk_score);
+    AppendIntField(&payload, prefix + ".average_decision_score", point.average_decision_score);
+    AppendIntField(&payload, prefix + ".average_confidence_bps", point.average_confidence_bps);
+    AppendField(&payload, prefix + ".summary", point.summary);
+  }
+  AppendField(&payload, "ledger.summary", ledger.summary);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationBureauTimelineLedger(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineValidationReport* out_report) const {
+  if (out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationBureauTimelineHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger ledger;
+  ledger.snapshots = ClampNonNegative(GetIntOrDefault(fields, "ledger.snapshots", 0));
+  ledger.points_exported = ClampNonNegative(GetIntOrDefault(fields, "ledger.points_exported", 0));
+  ledger.approved_points = ClampNonNegative(GetIntOrDefault(fields, "ledger.approved_points", 0));
+  ledger.blocked_points = ClampNonNegative(GetIntOrDefault(fields, "ledger.blocked_points", 0));
+  ledger.risk_floor = ClampNonNegative(GetIntOrDefault(fields, "ledger.risk_floor", 0));
+  ledger.risk_ceiling = ClampNonNegative(GetIntOrDefault(fields, "ledger.risk_ceiling", 0));
+  ledger.confidence_floor_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.confidence_floor_bps", 0), 0, 10000);
+  ledger.confidence_ceiling_bps =
+      std::clamp(GetIntOrDefault(fields, "ledger.confidence_ceiling_bps", 0), 0, 10000);
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "ledger.points.count", 0));
+  ledger.points.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "ledger.points." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationBureauTimelinePoint point;
+    point.index = GetIntOrDefault(fields, prefix + ".index", i);
+    point.label = GetStringOrDefault(fields, prefix + ".label", "snapshot_" + std::to_string(i));
+    point.approved_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".approved_packets", 0));
+    point.blocked_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocked_packets", 0));
+    point.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    point.average_decision_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_decision_score", 0));
+    point.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    point.summary = GetStringOrDefault(fields, prefix + ".summary");
+    ledger.points.push_back(std::move(point));
+  }
+  ledger.summary = GetStringOrDefault(fields, "ledger.summary");
+  if (ledger.points_exported != static_cast<int>(ledger.points.size())) {
+    ledger.points_exported = static_cast<int>(ledger.points.size());
+    ++report.fixed_fields;
+  }
+  if (ledger.summary.empty()) {
+    std::ostringstream summary;
+    summary << "snapshots=" << ledger.snapshots
+            << ",points_exported=" << ledger.points_exported
+            << ",approved_points=" << ledger.approved_points
+            << ",blocked_points=" << ledger.blocked_points
+            << ",risk_floor=" << ledger.risk_floor
+            << ",risk_ceiling=" << ledger.risk_ceiling
+            << ",confidence_floor_bps=" << ledger.confidence_floor_bps
+            << ",confidence_ceiling_bps=" << ledger.confidence_ceiling_bps;
+    ledger.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  *out_ledger = std::move(ledger);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationBureauTimelineLedgerToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger& ledger,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationBureauTimelineLedger(ledger, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationBureauTimelineLedgerFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger* out_ledger,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineValidationReport* out_report) const {
+  if (path.empty() || out_ledger == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationBureauTimelineLedger(
+      ss.str(), out_ledger, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationBureauPacket(
+    const std::string& packet_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& board,
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauDecision& decision,
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan& action_plan,
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger& timeline,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauPacket* out_packet) const {
+  if (out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationBureauPacket packet;
+  packet.packet_name = packet_name.empty() ? "federation_secretariat_packet" : packet_name;
+  packet.board = board;
+  packet.decision = decision;
+  packet.action_plan = action_plan;
+  packet.timeline = timeline;
+  std::ostringstream digest;
+  digest << packet.packet_name << "|"
+         << packet.board.summary << "|"
+         << packet.decision.summary << "|"
+         << packet.action_plan.summary << "|"
+         << packet.timeline.summary;
+  const std::string digest_text = digest.str();
+  packet.checksum.algorithm = "fnv1a64";
+  packet.checksum.value = Fnv1a64(digest_text);
+  packet.checksum.bytes = static_cast<int>(digest_text.size());
+  std::ostringstream summary;
+  summary << "packet_name=" << packet.packet_name
+          << ",seats_selected=" << packet.board.seats_selected
+          << ",approved_packets=" << packet.board.approved_packets
+          << ",blocked_packets=" << packet.board.blocked_packets
+          << ",decision=" << packet.decision.decision
+          << ",actions_selected=" << packet.action_plan.actions_selected
+          << ",timeline_points=" << packet.timeline.points_exported
+          << ",checksum=" << packet.checksum.value;
+  packet.summary = summary.str();
+  *out_packet = std::move(packet);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationBureauPacketJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauPacket& packet,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"packet_name\":\"" << EscapeJson(packet.packet_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"board\":{"
+     << "\"seats_selected\":" << packet.board.seats_selected
+     << ",\"approved_packets\":" << packet.board.approved_packets
+     << ",\"blocked_packets\":" << packet.board.blocked_packets
+     << ",\"average_risk_score\":" << packet.board.average_risk_score
+     << ",\"average_decision_score\":" << packet.board.average_decision_score
+     << ",\"total_blocking_actions\":" << packet.board.total_blocking_actions
+     << ",\"average_confidence_bps\":" << packet.board.average_confidence_bps
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"decision\":{"
+     << "\"approved\":" << (packet.decision.approved ? "true" : "false")
+     << ",\"score\":" << packet.decision.score
+     << ",\"decision\":\"" << EscapeJson(packet.decision.decision) << "\""
+     << ",\"blockers\":" << packet.decision.blockers.size()
+     << ",\"warnings\":" << packet.decision.warnings.size()
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"action_plan\":{"
+     << "\"actions_selected\":" << packet.action_plan.actions_selected
+     << ",\"blocking_actions\":" << packet.action_plan.blocking_actions
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"timeline\":{"
+     << "\"points_exported\":" << packet.timeline.points_exported
+     << ",\"approved_points\":" << packet.timeline.approved_points
+     << ",\"blocked_points\":" << packet.timeline.blocked_points
+     << ",\"risk_floor\":" << packet.timeline.risk_floor
+     << ",\"risk_ceiling\":" << packet.timeline.risk_ceiling
+     << ",\"confidence_floor_bps\":" << packet.timeline.confidence_floor_bps
+     << ",\"confidence_ceiling_bps\":" << packet.timeline.confidence_ceiling_bps
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"checksum\":{"
+     << "\"algorithm\":\"" << EscapeJson(packet.checksum.algorithm) << "\""
+     << ",\"value\":\"" << packet.checksum.value << "\""
+     << ",\"bytes\":" << packet.checksum.bytes
+     << "},";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(packet.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationBureauPacket(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauPacket& packet,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(4096);
+  payload.append(kRuntimeGovernanceFederationBureauPacketHeader);
+  payload.push_back('\n');
+  AppendField(&payload, "packet.name", packet.packet_name);
+  AppendField(&payload, "packet.summary", packet.summary);
+  AppendIntField(&payload, "packet.board.seats_selected", packet.board.seats_selected);
+  AppendIntField(&payload, "packet.board.approved_packets", packet.board.approved_packets);
+  AppendIntField(&payload, "packet.board.blocked_packets", packet.board.blocked_packets);
+  AppendIntField(&payload, "packet.board.average_risk_score", packet.board.average_risk_score);
+  AppendIntField(
+      &payload, "packet.board.average_decision_score", packet.board.average_decision_score);
+  AppendIntField(
+      &payload, "packet.board.total_blocking_actions", packet.board.total_blocking_actions);
+  AppendIntField(
+      &payload, "packet.board.average_confidence_bps", packet.board.average_confidence_bps);
+  AppendField(&payload, "packet.board.summary", packet.board.summary);
+  AppendBoolField(&payload, "packet.decision.approved", packet.decision.approved);
+  AppendIntField(&payload, "packet.decision.score", packet.decision.score);
+  AppendField(&payload, "packet.decision.decision", packet.decision.decision);
+  AppendField(&payload, "packet.decision.summary", packet.decision.summary);
+  AppendIntField(
+      &payload, "packet.decision.blockers.count", static_cast<int>(packet.decision.blockers.size()));
+  for (size_t i = 0; i < packet.decision.blockers.size(); ++i) {
+    AppendField(
+        &payload, "packet.decision.blockers." + std::to_string(i), packet.decision.blockers[i]);
+  }
+  AppendIntField(
+      &payload, "packet.decision.warnings.count", static_cast<int>(packet.decision.warnings.size()));
+  for (size_t i = 0; i < packet.decision.warnings.size(); ++i) {
+    AppendField(
+        &payload, "packet.decision.warnings." + std::to_string(i), packet.decision.warnings[i]);
+  }
+  AppendIntField(&payload, "packet.action_plan.seats_considered", packet.action_plan.seats_considered);
+  AppendIntField(&payload, "packet.action_plan.actions_selected", packet.action_plan.actions_selected);
+  AppendIntField(&payload, "packet.action_plan.blocking_actions", packet.action_plan.blocking_actions);
+  AppendField(&payload, "packet.action_plan.summary", packet.action_plan.summary);
+  AppendIntField(&payload, "packet.timeline.snapshots", packet.timeline.snapshots);
+  AppendIntField(&payload, "packet.timeline.points_exported", packet.timeline.points_exported);
+  AppendIntField(&payload, "packet.timeline.approved_points", packet.timeline.approved_points);
+  AppendIntField(&payload, "packet.timeline.blocked_points", packet.timeline.blocked_points);
+  AppendIntField(&payload, "packet.timeline.risk_floor", packet.timeline.risk_floor);
+  AppendIntField(&payload, "packet.timeline.risk_ceiling", packet.timeline.risk_ceiling);
+  AppendIntField(
+      &payload, "packet.timeline.confidence_floor_bps", packet.timeline.confidence_floor_bps);
+  AppendIntField(
+      &payload, "packet.timeline.confidence_ceiling_bps", packet.timeline.confidence_ceiling_bps);
+  AppendField(&payload, "packet.timeline.summary", packet.timeline.summary);
+  AppendField(&payload, "packet.checksum.algorithm", packet.checksum.algorithm);
+  AppendField(&payload, "packet.checksum.value", std::to_string(packet.checksum.value));
+  AppendIntField(&payload, "packet.checksum.bytes", packet.checksum.bytes);
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationBureauPacket(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauPacket* out_packet,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauPacketValidationReport* out_report) const {
+  if (out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  bool used_legacy_header = false;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationBureauPacketHeader, &fields)) {
+    if (!ParseFieldMap(payload, kRuntimeGovernanceFederationChancelleryPacketHeader, &fields)) {
+      return preprocess::StatusCode::kInvalidArgument;
+    }
+    used_legacy_header = true;
+  }
+  auto parse_u64 = [](const std::string& text, uint64_t* out_value) {
+    if (out_value == nullptr) {
+      return false;
+    }
+    try {
+      size_t consumed = 0;
+      const unsigned long long parsed = std::stoull(text, &consumed, 10);
+      if (consumed != text.size() ||
+          parsed > static_cast<unsigned long long>(std::numeric_limits<uint64_t>::max())) {
+        return false;
+      }
+      *out_value = static_cast<uint64_t>(parsed);
+      return true;
+    } catch (...) {
+      return false;
+    }
+  };
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauPacketValidationReport report;
+  report.ok = true;
+  report.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauPacket packet;
+  packet.packet_name = GetStringOrDefault(fields, "packet.name", "federation_secretariat_packet");
+  if (packet.packet_name.empty()) {
+    packet.packet_name = "federation_secretariat_packet";
+    ++report.fixed_fields;
+  }
+  packet.summary = GetStringOrDefault(fields, "packet.summary");
+  packet.board.seats_selected = ClampNonNegative(GetIntOrDefault(
+      fields, "packet.board.seats_selected", GetIntOrDefault(fields, "packet.board.seats_selected", 0)));
+  packet.board.approved_packets = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.approved_packets",
+      GetIntOrDefault(fields, "packet.board.approved_packets", 0)));
+  packet.board.blocked_packets = ClampNonNegative(GetIntOrDefault(
+      fields, "packet.board.blocked_packets", GetIntOrDefault(fields, "packet.board.blocked_packets", 0)));
+  packet.board.average_risk_score = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.average_risk_score",
+      GetIntOrDefault(fields, "packet.board.average_risk_score", 0)));
+  packet.board.average_decision_score = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.average_decision_score",
+      GetIntOrDefault(fields, "packet.board.average_decision_score", 0)));
+  packet.board.total_blocking_actions = ClampNonNegative(GetIntOrDefault(
+      fields,
+      "packet.board.total_blocking_actions",
+      GetIntOrDefault(fields, "packet.board.total_blocking_actions", 0)));
+  packet.board.average_confidence_bps = std::clamp(
+      GetIntOrDefault(
+          fields,
+          "packet.board.average_confidence_bps",
+          GetIntOrDefault(fields, "packet.board.average_confidence_bps", 0)),
+      0,
+      10000);
+  packet.board.summary =
+      GetStringOrDefault(fields, "packet.board.summary", GetStringOrDefault(fields, "packet.board.summary"));
+  packet.decision.approved = GetBoolOrDefault(fields, "packet.decision.approved", false);
+  packet.decision.score = ClampNonNegative(GetIntOrDefault(fields, "packet.decision.score", 0));
+  packet.decision.decision = GetStringOrDefault(fields, "packet.decision.decision");
+  packet.decision.summary = GetStringOrDefault(fields, "packet.decision.summary");
+  const int blockers_count =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.decision.blockers.count", 0));
+  for (int i = 0; i < blockers_count; ++i) {
+    packet.decision.blockers.push_back(
+        GetStringOrDefault(fields, "packet.decision.blockers." + std::to_string(i)));
+  }
+  const int warnings_count =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.decision.warnings.count", 0));
+  for (int i = 0; i < warnings_count; ++i) {
+    packet.decision.warnings.push_back(
+        GetStringOrDefault(fields, "packet.decision.warnings." + std::to_string(i)));
+  }
+  packet.action_plan.seats_considered =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.seats_considered", 0));
+  packet.action_plan.actions_selected =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.actions_selected", 0));
+  packet.action_plan.blocking_actions =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.action_plan.blocking_actions", 0));
+  packet.action_plan.summary = GetStringOrDefault(fields, "packet.action_plan.summary");
+  packet.timeline.snapshots = ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.snapshots", 0));
+  packet.timeline.points_exported =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.points_exported", 0));
+  packet.timeline.approved_points =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.approved_points", 0));
+  packet.timeline.blocked_points =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.blocked_points", 0));
+  packet.timeline.risk_floor = ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.risk_floor", 0));
+  packet.timeline.risk_ceiling =
+      ClampNonNegative(GetIntOrDefault(fields, "packet.timeline.risk_ceiling", 0));
+  packet.timeline.confidence_floor_bps =
+      std::clamp(GetIntOrDefault(fields, "packet.timeline.confidence_floor_bps", 0), 0, 10000);
+  packet.timeline.confidence_ceiling_bps =
+      std::clamp(GetIntOrDefault(fields, "packet.timeline.confidence_ceiling_bps", 0), 0, 10000);
+  packet.timeline.summary = GetStringOrDefault(fields, "packet.timeline.summary");
+  packet.checksum.algorithm = GetStringOrDefault(fields, "packet.checksum.algorithm", "fnv1a64");
+  uint64_t checksum_value = 0;
+  if (!parse_u64(GetStringOrDefault(fields, "packet.checksum.value", "0"), &checksum_value)) {
+    ++report.fixed_fields;
+  }
+  packet.checksum.value = checksum_value;
+  packet.checksum.bytes = ClampNonNegative(GetIntOrDefault(fields, "packet.checksum.bytes", 0));
+  if (packet.summary.empty()) {
+    std::ostringstream summary;
+    summary << "packet_name=" << packet.packet_name
+            << ",seats_selected=" << packet.board.seats_selected
+            << ",approved_packets=" << packet.board.approved_packets
+            << ",blocked_packets=" << packet.board.blocked_packets
+            << ",decision=" << packet.decision.decision
+            << ",actions_selected=" << packet.action_plan.actions_selected
+            << ",timeline_points=" << packet.timeline.points_exported;
+    packet.summary = summary.str();
+    ++report.fixed_fields;
+  }
+  if (report.fixed_fields > 0) {
+    report.message = "normalized";
+  }
+  if (used_legacy_header) {
+    ++report.fixed_fields;
+    report.message = "normalized";
+  }
+  *out_packet = std::move(packet);
+  if (out_report != nullptr) {
+    *out_report = report;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationBureauPacketToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauPacket& packet,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationBureauPacket(packet, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationBureauPacketFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauPacket* out_packet,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauPacketValidationReport* out_report) const {
+  if (path.empty() || out_packet == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationBureauPacket(ss.str(), out_packet, out_report);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationBureauSimulationReport(
+    const std::string& board_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& board,
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauCompareReport* compare_report,
+    const std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationScenario>& scenarios,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport* out_report,
+    int max_points) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport report;
+  report.board_name = board_name.empty() ? "secretariat_board" : board_name;
+  report.scenarios_evaluated = static_cast<int>(scenarios.size());
+
+  const int seats = std::max(0, board.seats_selected);
+  const int approval_rate_bps =
+      (seats > 0) ? ((std::max(0, board.approved_packets) * 10000) / seats) : 0;
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationPoint> points;
+  points.reserve(scenarios.size());
+  for (size_t i = 0; i < scenarios.size(); ++i) {
+    const auto& scenario = scenarios[i];
+    OcrRuntimeReplayArchiveGovernanceFederationBureauDecision decision;
+    const preprocess::StatusCode status =
+        EvaluateReplayArchiveGovernanceFederationBureauPolicy(
+            board, compare_report, scenario.policy, &decision);
+    if (status != preprocess::StatusCode::kOk) {
+      return status;
+    }
+    OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationPoint point;
+    point.rank = static_cast<int>(i + 1);
+    point.scenario_name = scenario.scenario_name.empty()
+                              ? ("scenario_" + std::to_string(i))
+                              : scenario.scenario_name;
+    point.policy = scenario.policy;
+    point.decision = std::move(decision);
+    point.approval_rate_bps = approval_rate_bps;
+    point.blocked_packets = std::max(0, board.blocked_packets);
+    point.average_risk_score = std::max(0, board.average_risk_score);
+    point.average_confidence_bps = std::clamp(board.average_confidence_bps, 0, 10000);
+    std::ostringstream summary;
+    summary << "scenario_name=" << point.scenario_name
+            << ",decision=" << point.decision.decision
+            << ",score=" << point.decision.score
+            << ",approval_rate_bps=" << point.approval_rate_bps
+            << ",blocked_packets=" << point.blocked_packets
+            << ",average_risk_score=" << point.average_risk_score
+            << ",average_confidence_bps=" << point.average_confidence_bps
+            << ",blockers=" << point.decision.blockers.size()
+            << ",warnings=" << point.decision.warnings.size();
+    point.summary = summary.str();
+    points.push_back(std::move(point));
+  }
+
+  std::sort(
+      points.begin(),
+      points.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationPoint& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationPoint& rhs) {
+        if (lhs.decision.approved != rhs.decision.approved) {
+          return lhs.decision.approved && !rhs.decision.approved;
+        }
+        if (lhs.decision.score != rhs.decision.score) {
+          return lhs.decision.score > rhs.decision.score;
+        }
+        if (lhs.blocked_packets != rhs.blocked_packets) {
+          return lhs.blocked_packets < rhs.blocked_packets;
+        }
+        if (lhs.average_risk_score != rhs.average_risk_score) {
+          return lhs.average_risk_score < rhs.average_risk_score;
+        }
+        if (lhs.average_confidence_bps != rhs.average_confidence_bps) {
+          return lhs.average_confidence_bps > rhs.average_confidence_bps;
+        }
+        return lhs.scenario_name < rhs.scenario_name;
+      });
+
+  const int limit = (max_points <= 0)
+                        ? static_cast<int>(points.size())
+                        : std::max(1, std::min(max_points, static_cast<int>(points.size())));
+  if (static_cast<int>(points.size()) > limit) {
+    points.resize(static_cast<size_t>(limit));
+  }
+  report.points = std::move(points);
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    auto& point = report.points[i];
+    point.rank = static_cast<int>(i + 1);
+    if (point.decision.approved) {
+      ++report.approvals;
+    } else {
+      ++report.blocks;
+    }
+    if (i == 0) {
+      report.best_score = point.decision.score;
+      report.worst_score = point.decision.score;
+    } else {
+      report.best_score = std::max(report.best_score, point.decision.score);
+      report.worst_score = std::min(report.worst_score, point.decision.score);
+    }
+  }
+
+  std::ostringstream summary;
+  summary << "board_name=" << report.board_name
+          << ",scenarios_evaluated=" << report.scenarios_evaluated
+          << ",points_retained=" << report.points.size()
+          << ",approvals=" << report.approvals
+          << ",blocks=" << report.blocks
+          << ",best_score=" << report.best_score
+          << ",worst_score=" << report.worst_score;
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationBureauSimulationReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"board_name\":\"" << EscapeJson(report.board_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_evaluated\":" << report.scenarios_evaluated << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approvals\":" << report.approvals << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocks\":" << report.blocks << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"best_score\":" << report.best_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"worst_score\":" << report.worst_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"points\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    const auto& point = report.points[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"rank\":" << point.rank
+       << ",\"scenario_name\":\"" << EscapeJson(point.scenario_name) << "\""
+       << ",\"decision\":\"" << EscapeJson(point.decision.decision) << "\""
+       << ",\"score\":" << point.decision.score
+       << ",\"approved\":" << (point.decision.approved ? "true" : "false")
+       << ",\"approval_rate_bps\":" << point.approval_rate_bps
+       << ",\"blocked_packets\":" << point.blocked_packets
+       << ",\"average_risk_score\":" << point.average_risk_score
+       << ",\"average_confidence_bps\":" << point.average_confidence_bps
+       << ",\"blockers\":" << point.decision.blockers.size()
+       << ",\"warnings\":" << point.decision.warnings.size()
+       << ",\"summary\":\"" << EscapeJson(point.summary) << "\"}";
+    if (i + 1 < report.points.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SerializeReplayArchiveGovernanceFederationBureauSimulationReport(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport& report,
+    std::string* out_payload) const {
+  if (out_payload == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  payload.reserve(16384);
+  payload.append(kRuntimeGovernanceFederationBureauSimulationHeader);
+  payload.push_back('\n');
+  AppendField(&payload, "report.board_name", report.board_name);
+  AppendIntField(&payload, "report.scenarios_evaluated", report.scenarios_evaluated);
+  AppendIntField(&payload, "report.approvals", report.approvals);
+  AppendIntField(&payload, "report.blocks", report.blocks);
+  AppendIntField(&payload, "report.best_score", report.best_score);
+  AppendIntField(&payload, "report.worst_score", report.worst_score);
+  AppendField(&payload, "report.summary", report.summary);
+  AppendIntField(&payload, "report.points.count", static_cast<int>(report.points.size()));
+  for (size_t i = 0; i < report.points.size(); ++i) {
+    const auto& point = report.points[i];
+    const std::string prefix = "report.points." + std::to_string(i);
+    AppendIntField(&payload, prefix + ".rank", point.rank);
+    AppendField(&payload, prefix + ".scenario_name", point.scenario_name);
+    AppendIntField(&payload, prefix + ".policy.max_blocked_packets", point.policy.max_blocked_packets);
+    AppendIntField(
+        &payload, prefix + ".policy.max_average_risk_score", point.policy.max_average_risk_score);
+    AppendIntField(&payload, prefix + ".policy.min_approval_rate_bps", point.policy.min_approval_rate_bps);
+    AppendIntField(
+        &payload, prefix + ".policy.max_total_blocking_actions", point.policy.max_total_blocking_actions);
+    AppendIntField(
+        &payload,
+        prefix + ".policy.min_average_confidence_bps",
+        point.policy.min_average_confidence_bps);
+    AppendBoolField(
+        &payload,
+        prefix + ".policy.block_on_regressive_trend",
+        point.policy.block_on_regressive_trend);
+    AppendBoolField(&payload, prefix + ".decision.approved", point.decision.approved);
+    AppendIntField(&payload, prefix + ".decision.score", point.decision.score);
+    AppendField(&payload, prefix + ".decision.decision", point.decision.decision);
+    AppendField(&payload, prefix + ".decision.summary", point.decision.summary);
+    AppendIntField(
+        &payload,
+        prefix + ".decision.blockers.count",
+        static_cast<int>(point.decision.blockers.size()));
+    for (size_t j = 0; j < point.decision.blockers.size(); ++j) {
+      AppendField(
+          &payload,
+          prefix + ".decision.blockers." + std::to_string(j),
+          point.decision.blockers[j]);
+    }
+    AppendIntField(
+        &payload,
+        prefix + ".decision.warnings.count",
+        static_cast<int>(point.decision.warnings.size()));
+    for (size_t j = 0; j < point.decision.warnings.size(); ++j) {
+      AppendField(
+          &payload,
+          prefix + ".decision.warnings." + std::to_string(j),
+          point.decision.warnings[j]);
+    }
+    AppendIntField(&payload, prefix + ".approval_rate_bps", point.approval_rate_bps);
+    AppendIntField(&payload, prefix + ".blocked_packets", point.blocked_packets);
+    AppendIntField(&payload, prefix + ".average_risk_score", point.average_risk_score);
+    AppendIntField(
+        &payload, prefix + ".average_confidence_bps", point.average_confidence_bps);
+    AppendField(&payload, prefix + ".summary", point.summary);
+  }
+  *out_payload = std::move(payload);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::DeserializeReplayArchiveGovernanceFederationBureauSimulationReport(
+    const std::string& payload,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport* out_report,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationValidationReport* out_validation) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::unordered_map<std::string, std::string> fields;
+  if (!ParseFieldMap(payload, kRuntimeGovernanceFederationBureauSimulationHeader, &fields)) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationValidationReport validation;
+  validation.ok = true;
+  validation.message = "ok";
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport report;
+  report.board_name = GetStringOrDefault(fields, "report.board_name", "secretariat_board");
+  report.scenarios_evaluated = ClampNonNegative(GetIntOrDefault(fields, "report.scenarios_evaluated", 0));
+  report.approvals = ClampNonNegative(GetIntOrDefault(fields, "report.approvals", 0));
+  report.blocks = ClampNonNegative(GetIntOrDefault(fields, "report.blocks", 0));
+  report.best_score = ClampNonNegative(GetIntOrDefault(fields, "report.best_score", 0));
+  report.worst_score = ClampNonNegative(GetIntOrDefault(fields, "report.worst_score", 0));
+  report.summary = GetStringOrDefault(fields, "report.summary");
+
+  const int count = ClampNonNegative(GetIntOrDefault(fields, "report.points.count", 0));
+  report.points.reserve(static_cast<size_t>(count));
+  for (int i = 0; i < count; ++i) {
+    const std::string prefix = "report.points." + std::to_string(i);
+    OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationPoint point;
+    point.rank = ClampNonNegative(GetIntOrDefault(fields, prefix + ".rank", i + 1));
+    point.scenario_name =
+        GetStringOrDefault(fields, prefix + ".scenario_name", "scenario_" + std::to_string(i));
+    point.policy.max_blocked_packets =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".policy.max_blocked_packets", 0));
+    point.policy.max_average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".policy.max_average_risk_score", 260));
+    point.policy.min_approval_rate_bps = std::clamp(
+        GetIntOrDefault(fields, prefix + ".policy.min_approval_rate_bps", 9400), 0, 10000);
+    point.policy.max_total_blocking_actions = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".policy.max_total_blocking_actions", 5));
+    point.policy.min_average_confidence_bps = std::clamp(
+        GetIntOrDefault(fields, prefix + ".policy.min_average_confidence_bps", 7800), 0, 10000);
+    point.policy.block_on_regressive_trend =
+        GetBoolOrDefault(fields, prefix + ".policy.block_on_regressive_trend", true);
+
+    point.decision.approved = GetBoolOrDefault(fields, prefix + ".decision.approved", false);
+    point.decision.score = ClampNonNegative(GetIntOrDefault(fields, prefix + ".decision.score", 0));
+    point.decision.decision = GetStringOrDefault(
+        fields, prefix + ".decision.decision", point.decision.approved ? "approve" : "block");
+    point.decision.summary = GetStringOrDefault(fields, prefix + ".decision.summary");
+    const int blockers_count = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".decision.blockers.count", 0));
+    for (int j = 0; j < blockers_count; ++j) {
+      point.decision.blockers.push_back(
+          GetStringOrDefault(fields, prefix + ".decision.blockers." + std::to_string(j)));
+    }
+    const int warnings_count = ClampNonNegative(
+        GetIntOrDefault(fields, prefix + ".decision.warnings.count", 0));
+    for (int j = 0; j < warnings_count; ++j) {
+      point.decision.warnings.push_back(
+          GetStringOrDefault(fields, prefix + ".decision.warnings." + std::to_string(j)));
+    }
+
+    point.approval_rate_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".approval_rate_bps", 0), 0, 10000);
+    point.blocked_packets = ClampNonNegative(GetIntOrDefault(fields, prefix + ".blocked_packets", 0));
+    point.average_risk_score =
+        ClampNonNegative(GetIntOrDefault(fields, prefix + ".average_risk_score", 0));
+    point.average_confidence_bps =
+        std::clamp(GetIntOrDefault(fields, prefix + ".average_confidence_bps", 0), 0, 10000);
+    point.summary = GetStringOrDefault(fields, prefix + ".summary");
+
+    if (point.summary.empty()) {
+      std::ostringstream summary;
+      summary << "scenario_name=" << point.scenario_name
+              << ",decision=" << point.decision.decision
+              << ",score=" << point.decision.score
+              << ",approval_rate_bps=" << point.approval_rate_bps
+              << ",blocked_packets=" << point.blocked_packets
+              << ",average_risk_score=" << point.average_risk_score
+              << ",average_confidence_bps=" << point.average_confidence_bps
+              << ",blockers=" << point.decision.blockers.size()
+              << ",warnings=" << point.decision.warnings.size();
+      point.summary = summary.str();
+      ++validation.fixed_fields;
+    }
+    report.points.push_back(std::move(point));
+  }
+
+  if (report.scenarios_evaluated != static_cast<int>(report.points.size())) {
+    report.scenarios_evaluated = static_cast<int>(report.points.size());
+    ++validation.fixed_fields;
+  }
+  int approvals = 0;
+  int blocks = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  bool first = true;
+  for (const auto& point : report.points) {
+    if (point.decision.approved) {
+      ++approvals;
+    } else {
+      ++blocks;
+    }
+    if (first) {
+      best_score = point.decision.score;
+      worst_score = point.decision.score;
+      first = false;
+    } else {
+      best_score = std::max(best_score, point.decision.score);
+      worst_score = std::min(worst_score, point.decision.score);
+    }
+  }
+  if (report.approvals != approvals) {
+    report.approvals = approvals;
+    ++validation.fixed_fields;
+  }
+  if (report.blocks != blocks) {
+    report.blocks = blocks;
+    ++validation.fixed_fields;
+  }
+  if (!report.points.empty()) {
+    if (report.best_score != best_score) {
+      report.best_score = best_score;
+      ++validation.fixed_fields;
+    }
+    if (report.worst_score != worst_score) {
+      report.worst_score = worst_score;
+      ++validation.fixed_fields;
+    }
+  } else {
+    if (report.best_score != 0) {
+      report.best_score = 0;
+      ++validation.fixed_fields;
+    }
+    if (report.worst_score != 0) {
+      report.worst_score = 0;
+      ++validation.fixed_fields;
+    }
+  }
+  if (report.summary.empty()) {
+    std::ostringstream summary;
+    summary << "board_name=" << report.board_name
+            << ",scenarios_evaluated=" << report.scenarios_evaluated
+            << ",points_retained=" << report.points.size()
+            << ",approvals=" << report.approvals
+            << ",blocks=" << report.blocks
+            << ",best_score=" << report.best_score
+            << ",worst_score=" << report.worst_score;
+    report.summary = summary.str();
+    ++validation.fixed_fields;
+  }
+  if (validation.fixed_fields > 0) {
+    validation.message = "normalized";
+  }
+  *out_report = std::move(report);
+  if (out_validation != nullptr) {
+    *out_validation = validation;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::SaveReplayArchiveGovernanceFederationBureauSimulationReportToFile(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport& report,
+    const std::string& path) const {
+  if (path.empty()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::string payload;
+  const preprocess::StatusCode status =
+      SerializeReplayArchiveGovernanceFederationBureauSimulationReport(report, &payload);
+  if (status != preprocess::StatusCode::kOk) {
+    return status;
+  }
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  out.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+  if (!out.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::LoadReplayArchiveGovernanceFederationBureauSimulationReportFromFile(
+    const std::string& path,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport* out_report,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationValidationReport* out_validation) const {
+  if (path.empty() || out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ifstream in(path, std::ios::binary);
+  if (!in.good()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << in.rdbuf();
+  if (!in.good() && !in.eof()) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  return DeserializeReplayArchiveGovernanceFederationBureauSimulationReport(
+      ss.str(), out_report, out_validation);
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationBureauSimulationCompareReport(
+    const std::string& baseline_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport& baseline,
+    const std::string& current_name,
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport& current,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationCompareReport* out_report,
+    int max_deltas) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationCompareReport report;
+  report.baseline_name = baseline_name.empty() ? "baseline" : baseline_name;
+  report.current_name = current_name.empty() ? "current" : current_name;
+
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationPoint>
+      baseline_map;
+  for (size_t i = 0; i < baseline.points.size(); ++i) {
+    const auto& point = baseline.points[i];
+    const std::string key =
+        point.scenario_name.empty() ? ("scenario_" + std::to_string(i)) : point.scenario_name;
+    baseline_map.emplace(key, point);
+  }
+  std::unordered_map<std::string, OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationPoint>
+      current_map;
+  for (size_t i = 0; i < current.points.size(); ++i) {
+    const auto& point = current.points[i];
+    const std::string key =
+        point.scenario_name.empty() ? ("scenario_" + std::to_string(i)) : point.scenario_name;
+    current_map.emplace(key, point);
+  }
+  std::set<std::string> names;
+  for (const auto& it : baseline_map) {
+    names.insert(it.first);
+  }
+  for (const auto& it : current_map) {
+    names.insert(it.first);
+  }
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationDiffEntry> deltas;
+  deltas.reserve(names.size());
+  for (const auto& name : names) {
+    const auto baseline_it = baseline_map.find(name);
+    const auto current_it = current_map.find(name);
+    const bool in_baseline = baseline_it != baseline_map.end();
+    const bool in_current = current_it != current_map.end();
+
+    OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationDiffEntry delta;
+    delta.scenario_name = name;
+    delta.present_in_baseline = in_baseline;
+    delta.present_in_current = in_current;
+    if (!in_baseline && in_current) {
+      ++report.scenarios_added;
+    }
+    if (in_baseline && !in_current) {
+      ++report.scenarios_removed;
+    }
+    const bool baseline_approved = in_baseline ? baseline_it->second.decision.approved : false;
+    const bool current_approved = in_current ? current_it->second.decision.approved : false;
+    delta.approval_flipped = in_baseline && in_current && (baseline_approved != current_approved);
+    if (delta.approval_flipped) {
+      ++report.approval_flips;
+    }
+    const int baseline_score = in_baseline ? baseline_it->second.decision.score : 0;
+    const int current_score = in_current ? current_it->second.decision.score : 0;
+    const int baseline_blockers =
+        in_baseline ? static_cast<int>(baseline_it->second.decision.blockers.size()) : 0;
+    const int current_blockers =
+        in_current ? static_cast<int>(current_it->second.decision.blockers.size()) : 0;
+    const int baseline_warnings =
+        in_baseline ? static_cast<int>(baseline_it->second.decision.warnings.size()) : 0;
+    const int current_warnings =
+        in_current ? static_cast<int>(current_it->second.decision.warnings.size()) : 0;
+
+    delta.score_delta = current_score - baseline_score;
+    delta.blockers_delta = current_blockers - baseline_blockers;
+    delta.warnings_delta = current_warnings - baseline_warnings;
+    report.score_delta_total += delta.score_delta;
+    report.blockers_delta_total += delta.blockers_delta;
+    report.warnings_delta_total += delta.warnings_delta;
+
+    std::ostringstream summary;
+    summary << "scenario_name=" << delta.scenario_name
+            << ",present_in_baseline=" << (delta.present_in_baseline ? 1 : 0)
+            << ",present_in_current=" << (delta.present_in_current ? 1 : 0)
+            << ",approval_flipped=" << (delta.approval_flipped ? 1 : 0)
+            << ",score_delta=" << delta.score_delta
+            << ",blockers_delta=" << delta.blockers_delta
+            << ",warnings_delta=" << delta.warnings_delta;
+    delta.summary = summary.str();
+    deltas.push_back(std::move(delta));
+  }
+
+  std::sort(
+      deltas.begin(),
+      deltas.end(),
+      [](const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationDiffEntry& lhs,
+         const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationDiffEntry& rhs) {
+        const int lhs_severity = std::abs(lhs.score_delta) * 3 + std::abs(lhs.blockers_delta) * 120 +
+                                 std::abs(lhs.warnings_delta) * 80 +
+                                 (lhs.approval_flipped ? 600 : 0) +
+                                 ((lhs.present_in_baseline != lhs.present_in_current) ? 300 : 0);
+        const int rhs_severity = std::abs(rhs.score_delta) * 3 + std::abs(rhs.blockers_delta) * 120 +
+                                 std::abs(rhs.warnings_delta) * 80 +
+                                 (rhs.approval_flipped ? 600 : 0) +
+                                 ((rhs.present_in_baseline != rhs.present_in_current) ? 300 : 0);
+        if (lhs_severity != rhs_severity) {
+          return lhs_severity > rhs_severity;
+        }
+        return lhs.scenario_name < rhs.scenario_name;
+      });
+  const int limit = (max_deltas <= 0)
+                        ? static_cast<int>(deltas.size())
+                        : std::max(1, std::min(max_deltas, static_cast<int>(deltas.size())));
+  if (static_cast<int>(deltas.size()) > limit) {
+    deltas.resize(static_cast<size_t>(limit));
+  }
+  report.top_deltas = std::move(deltas);
+
+  std::ostringstream summary;
+  summary << "baseline_name=" << report.baseline_name
+          << ",current_name=" << report.current_name
+          << ",scenarios_added=" << report.scenarios_added
+          << ",scenarios_removed=" << report.scenarios_removed
+          << ",approval_flips=" << report.approval_flips
+          << ",score_delta_total=" << report.score_delta_total
+          << ",blockers_delta_total=" << report.blockers_delta_total
+          << ",warnings_delta_total=" << report.warnings_delta_total;
+  report.summary = summary.str();
+
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationBureauSimulationCompareReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationCompareReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"baseline_name\":\"" << EscapeJson(report.baseline_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"current_name\":\"" << EscapeJson(report.current_name) << "\",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_added\":" << report.scenarios_added << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_removed\":" << report.scenarios_removed << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_flips\":" << report.approval_flips << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score_delta_total\":" << report.score_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blockers_delta_total\":" << report.blockers_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"warnings_delta_total\":" << report.warnings_delta_total << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"top_deltas\":[";
+  AppendNewline(&ss, pretty);
+  for (size_t i = 0; i < report.top_deltas.size(); ++i) {
+    const auto& delta = report.top_deltas[i];
+    AppendIndent(&ss, 2, pretty);
+    ss << "{\"scenario_name\":\"" << EscapeJson(delta.scenario_name) << "\""
+       << ",\"present_in_baseline\":" << (delta.present_in_baseline ? "true" : "false")
+       << ",\"present_in_current\":" << (delta.present_in_current ? "true" : "false")
+       << ",\"approval_flipped\":" << (delta.approval_flipped ? "true" : "false")
+       << ",\"score_delta\":" << delta.score_delta
+       << ",\"blockers_delta\":" << delta.blockers_delta
+       << ",\"warnings_delta\":" << delta.warnings_delta
+       << ",\"summary\":\"" << EscapeJson(delta.summary) << "\"}";
+    if (i + 1 < report.top_deltas.size()) {
+      ss << ",";
+    }
+    AppendNewline(&ss, pretty);
+  }
+  AppendIndent(&ss, 1, pretty);
+  ss << "],";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::BuildReplayArchiveGovernanceFederationBureauSimulationConsensusReport(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport& simulation,
+    OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationConsensusReport* out_report) const {
+  if (out_report == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationConsensusReport report;
+  report.scenarios_evaluated = std::max(
+      simulation.scenarios_evaluated, static_cast<int>(simulation.points.size()));
+  int score_sum = 0;
+  bool first = true;
+  for (const auto& point : simulation.points) {
+    if (point.decision.approved) {
+      ++report.approvals;
+    } else {
+      ++report.blocks;
+    }
+    score_sum += point.decision.score;
+    if (first) {
+      report.best_score = point.decision.score;
+      report.worst_score = point.decision.score;
+      first = false;
+    } else {
+      report.best_score = std::max(report.best_score, point.decision.score);
+      report.worst_score = std::min(report.worst_score, point.decision.score);
+    }
+  }
+  if (!simulation.points.empty()) {
+    report.average_score = score_sum / static_cast<int>(simulation.points.size());
+    report.approval_rate_bps =
+        (report.approvals * 10000) / static_cast<int>(simulation.points.size());
+  }
+  report.score_spread = std::max(0, report.best_score - report.worst_score);
+  report.stable = !simulation.points.empty() && report.score_spread <= 220 &&
+                  report.approval_rate_bps >= 4000 && report.approval_rate_bps <= 9500;
+
+  std::ostringstream summary;
+  summary << "scenarios_evaluated=" << report.scenarios_evaluated
+          << ",approvals=" << report.approvals
+          << ",blocks=" << report.blocks
+          << ",approval_rate_bps=" << report.approval_rate_bps
+          << ",best_score=" << report.best_score
+          << ",worst_score=" << report.worst_score
+          << ",score_spread=" << report.score_spread
+          << ",average_score=" << report.average_score
+          << ",stable=" << (report.stable ? 1 : 0);
+  report.summary = summary.str();
+  *out_report = std::move(report);
+  return preprocess::StatusCode::kOk;
+}
+
+preprocess::StatusCode OcrRuntime::ExportReplayArchiveGovernanceFederationBureauSimulationConsensusReportJson(
+    const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationConsensusReport& report,
+    std::string* out_json,
+    bool pretty) const {
+  if (out_json == nullptr) {
+    return preprocess::StatusCode::kInvalidArgument;
+  }
+  std::ostringstream ss;
+  ss << "{";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"scenarios_evaluated\":" << report.scenarios_evaluated << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approvals\":" << report.approvals << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"blocks\":" << report.blocks << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"approval_rate_bps\":" << report.approval_rate_bps << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"best_score\":" << report.best_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"worst_score\":" << report.worst_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"score_spread\":" << report.score_spread << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"average_score\":" << report.average_score << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"stable\":" << (report.stable ? "true" : "false") << ",";
+  AppendNewline(&ss, pretty);
+  AppendIndent(&ss, 1, pretty);
+  ss << "\"summary\":\"" << EscapeJson(report.summary) << "\"";
+  AppendNewline(&ss, pretty);
+  ss << "}";
+  *out_json = ss.str();
+  return preprocess::StatusCode::kOk;
+}
 
 preprocess::StatusCode OcrRuntime::Close() {
   ocr_session_.CloseOcrSession();

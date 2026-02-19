@@ -874,6 +874,177 @@ bool TestLineReprocessMinGainGateToggle() {
   return true;
 }
 
+bool TestIsWholeLineToBeReprocessedApi() {
+  Line weak_line;
+  weak_line.bbox = {6, 6, 60, 10};
+  weak_line.confidence = 0.30f;
+  Word weak_word;
+  weak_word.bbox = {6, 6, 20, 10};
+  weak_word.text = "??";
+  weak_word.confidence = 0.35f;
+  weak_line.words.push_back(weak_word);
+  weak_line.text = "??";
+
+  Line stable_line;
+  stable_line.bbox = {6, 6, 60, 10};
+  stable_line.confidence = 0.85f;
+  Word stable_word_a;
+  stable_word_a.bbox = {6, 6, 20, 10};
+  stable_word_a.text = "alpha";
+  stable_word_a.confidence = 0.95f;
+  Word stable_word_b;
+  stable_word_b.bbox = {28, 6, 20, 10};
+  stable_word_b.text = "beta";
+  stable_word_b.confidence = 0.94f;
+  stable_line.words.push_back(stable_word_a);
+  stable_line.words.push_back(stable_word_b);
+  stable_line.text = "alpha beta";
+
+  PostprocessOptions options;
+  options.low_confidence_level = 0.80f;
+  options.word_confidence_level = 0.70f;
+  options.enable_line_reprocess_word_ratio_gate = true;
+  options.min_low_conf_words_for_line_reprocess = 1;
+  options.min_low_conf_word_ratio_for_line_reprocess = 0.25f;
+  options.force_line_reprocess_when_text_empty = false;
+
+  EXPECT_TRUE(Drs15PostprocessWithHqOcr::IsWholeLineToBeReprocessed(weak_line, options));
+  EXPECT_TRUE(!Drs15PostprocessWithHqOcr::IsWholeLineToBeReprocessed(stable_line, options));
+  return true;
+}
+
+bool TestConfidenceLevelLineAndNextLinesRanking() {
+  RecognitionResult result;
+  Zone zone;
+  zone.bbox = {0, 0, 140, 40};
+
+  Line line0;
+  line0.bbox = {4, 6, 60, 10};
+  line0.confidence = 0.60f;
+  Word l0w0;
+  l0w0.bbox = {4, 6, 16, 10};
+  l0w0.text = "?";
+  l0w0.confidence = 0.30f;
+  Word l0w1;
+  l0w1.bbox = {24, 6, 24, 10};
+  l0w1.text = "alpha";
+  l0w1.confidence = 0.91f;
+  line0.words.push_back(l0w0);
+  line0.words.push_back(l0w1);
+  line0.text = "? alpha";
+
+  Line line1;
+  line1.bbox = {4, 22, 60, 10};
+  line1.confidence = 0.62f;
+  Word l1w0;
+  l1w0.bbox = {4, 22, 22, 10};
+  l1w0.text = "beta";
+  l1w0.confidence = 0.55f;
+  line1.words.push_back(l1w0);
+  line1.text = "beta";
+
+  zone.lines.push_back(line0);
+  zone.lines.push_back(line1);
+  result.zones.push_back(zone);
+
+  std::vector<ocr::core::postprocess::WordConfidenceLevel> levels;
+  Drs15PostprocessWithHqOcr::PushConfidenceLevelLineAndNextLines(result, 0, 1, &levels);
+  EXPECT_EQ(levels.size(), 3u);
+  EXPECT_EQ(levels[0].line_index, 0);
+  EXPECT_EQ(levels[0].word_index, 0);
+  EXPECT_TRUE(levels[0].placeholder_like);
+  EXPECT_TRUE(levels[0].confidence <= levels[1].confidence + 1e-6f);
+  EXPECT_TRUE(levels[1].confidence <= levels[2].confidence + 1e-6f);
+  return true;
+}
+
+bool TestIsDrsStringToBeReplacedByRnnString() {
+  PostprocessOptions options;
+  EXPECT_TRUE(Drs15PostprocessWithHqOcr::IsDrsStringToBeReplacedByRnnString(
+      "?|", 0.55f, "hello", 0.49f, options));
+  EXPECT_TRUE(Drs15PostprocessWithHqOcr::IsDrsStringToBeReplacedByRnnString(
+      "abc", 0.50f, "abcd", 0.51f, options));
+  EXPECT_TRUE(!Drs15PostprocessWithHqOcr::IsDrsStringToBeReplacedByRnnString(
+      "value", 0.92f, "va1ue", 0.80f, options));
+  return true;
+}
+
+bool TestSelectAndMergeWordsApi() {
+  Line line;
+  line.bbox = {4, 6, 44, 10};
+  line.confidence = 0.58f;
+
+  Word left;
+  left.bbox = {6, 6, 16, 10};
+  left.text = "hy-";
+  left.confidence = 0.56f;
+  left.blobs.push_back(Blob{{6, 6, 8, 10}, 80, "hy", 0.56f, {}});
+
+  Word right;
+  right.bbox = {24, 6, 22, 10};
+  right.text = "phen";
+  right.confidence = 0.60f;
+  right.blobs.push_back(Blob{{24, 6, 10, 10}, 95, "phen", 0.60f, {}});
+
+  line.words.push_back(left);
+  line.words.push_back(right);
+  line.text = "hy- phen";
+
+  PostprocessOptions options;
+  options.max_fragment_gap_px = 4;
+  PostprocessStats stats;
+  Drs15PostprocessWithHqOcr::SelectAndMergeWords(&line, options, &stats);
+  EXPECT_EQ(line.words.size(), 1u);
+  EXPECT_TRUE(line.words[0].text == "hyphen");
+  EXPECT_TRUE(stats.word_fragments_merged > 0);
+  return true;
+}
+
+bool TestWordReplacementHeuristicInRun() {
+  RecognitionResult result;
+  Zone zone;
+  zone.bbox = {0, 0, 100, 24};
+  Line line;
+  line.bbox = {4, 6, 44, 10};
+  line.confidence = 0.30f;
+
+  Word word;
+  word.bbox = {4, 6, 40, 10};
+  word.text = "??";
+  word.confidence = 0.58f;
+  word.blobs.push_back(Blob{{4, 6, 10, 10}, 100, "re", 0.50f, {}});
+  word.blobs.push_back(Blob{{16, 6, 10, 10}, 100, "ad", 0.50f, {}});
+  line.words.push_back(word);
+  line.text = "??";
+  zone.lines.push_back(line);
+  result.zones.push_back(zone);
+  result.total_lines = 1;
+  result.total_words = 1;
+  result.total_blobs = 2;
+
+  PostprocessOptions options;
+  options.enable_latin_zone_reprocess = false;
+  options.enable_full_line_reprocess = false;
+  options.enable_word_reprocess = true;
+  options.enable_line_merge = false;
+  options.enable_text_zone_merge = false;
+  options.enable_lexical_fragment_merge = false;
+  options.enable_lexical_confidence_repair = false;
+  options.enable_line_dictionary_rescore = false;
+  options.enable_graph_aware_correction = false;
+  options.enable_alternative_merge_sort = false;
+  options.word_confidence_level = 0.80f;
+  options.min_word_improvement = 0.02f;
+
+  PostprocessStats stats;
+  EXPECT_EQ(
+      static_cast<int>(Drs15PostprocessWithHqOcr::Run(&result, options, &stats)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(result.zones[0].lines[0].words[0].text == "read");
+  EXPECT_TRUE(stats.words_replaced > 0);
+  return true;
+}
+
 bool TestPostprocessProvenanceDigest() {
   RecognitionResult result = BuildSampleResult();
 
@@ -968,6 +1139,21 @@ int main() {
     return 1;
   }
   if (!TestLineReprocessMinGainGateToggle()) {
+    return 1;
+  }
+  if (!TestIsWholeLineToBeReprocessedApi()) {
+    return 1;
+  }
+  if (!TestConfidenceLevelLineAndNextLinesRanking()) {
+    return 1;
+  }
+  if (!TestIsDrsStringToBeReplacedByRnnString()) {
+    return 1;
+  }
+  if (!TestSelectAndMergeWordsApi()) {
+    return 1;
+  }
+  if (!TestWordReplacementHeuristicInRun()) {
     return 1;
   }
   if (!TestPostprocessProvenanceDigest()) {

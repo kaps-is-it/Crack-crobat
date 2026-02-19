@@ -1,0 +1,3 @@
+batch_id,source_file,decompiled_function,rewritten_function,function_address,anchor,reason,suggested_action
+188A,PaperCapture(4).acroplugin/DRS15.c,reprocess_full_lines_with_low_confidence_level,reprocess_full_lines_with_low_confidence_level,0000773c,PaperCapture(4).acroplugin/DRS15.c:1717-1928,high_complexity,review_name_and_port_logic_in_subchunks
+188A,PaperCapture(4).acroplugin/DRS15.c,reprocess_words_with_low_confidence_level,reprocess_words_with_low_confidence_level,00007bf4,PaperCapture(4).acroplugin/DRS15.c:1942-2425,high_complexity|large_function,review_name_and_port_logic_in_subchunks

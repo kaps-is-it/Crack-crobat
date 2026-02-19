@@ -2382,6 +2382,1546 @@ struct OcrRuntimeReplayArchiveGovernanceFederationSenateSimulationConsensusRepor
   std::string summary;
 };
 
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblySeat {
+  int seat_id = -1;
+  std::string packet_name;
+  bool approved = false;
+  int decision_score = 0;
+  int seats_selected = 0;
+  int blocked_packets = 0;
+  int blocking_actions = 0;
+  int average_risk_score = 0;
+  int average_confidence_bps = 0;
+  std::string trend;
+  int priority_rank = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard {
+  int packets_considered = 0;
+  int seats_selected = 0;
+  int approved_packets = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_decision_score = 0;
+  int total_blocking_actions = 0;
+  int average_confidence_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblySeat> seats;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoardValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblyDiffEntry {
+  std::string packet_name;
+  bool present_in_baseline = false;
+  bool present_in_current = false;
+  bool approval_flipped = false;
+  int decision_score_delta = 0;
+  int risk_score_delta = 0;
+  int blocking_actions_delta = 0;
+  int confidence_delta_bps = 0;
+  std::string trend;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblyCompareReport {
+  std::string baseline_name;
+  std::string current_name;
+  int packets_added = 0;
+  int packets_removed = 0;
+  int approval_flips = 0;
+  int risk_delta_total = 0;
+  int blocking_actions_delta_total = 0;
+  int confidence_delta_total_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblyDiffEntry> top_deltas;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblyPolicy {
+  int max_blocked_packets = 0;
+  int max_average_risk_score = 260;
+  int min_approval_rate_bps = 9400;
+  int max_total_blocking_actions = 5;
+  int min_average_confidence_bps = 7800;
+  bool block_on_regressive_trend = true;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision {
+  bool approved = false;
+  int score = 0;
+  std::string decision;
+  std::vector<std::string> blockers;
+  std::vector<std::string> warnings;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionItem {
+  int item_id = -1;
+  std::string packet_name;
+  std::string action;
+  std::string owner;
+  std::string priority;
+  bool blocking = false;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan {
+  int seats_considered = 0;
+  int actions_selected = 0;
+  int blocking_actions = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionItem> items;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlanValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelinePoint {
+  int index = -1;
+  std::string label;
+  int approved_packets = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_decision_score = 0;
+  int average_confidence_bps = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger {
+  int snapshots = 0;
+  int points_exported = 0;
+  int approved_points = 0;
+  int blocked_points = 0;
+  int risk_floor = 0;
+  int risk_ceiling = 0;
+  int confidence_floor_bps = 0;
+  int confidence_ceiling_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelinePoint> points;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket {
+  std::string packet_name;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard board;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision decision;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan action_plan;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger timeline;
+  OcrRuntimeArtifactChecksum checksum;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacketValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationScenario {
+  std::string scenario_name;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyPolicy policy;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationPoint {
+  int rank = 0;
+  std::string scenario_name;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyPolicy policy;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision decision;
+  int approval_rate_bps = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_confidence_bps = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport {
+  std::string board_name;
+  int scenarios_evaluated = 0;
+  int approvals = 0;
+  int blocks = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationPoint> points;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationDiffEntry {
+  std::string scenario_name;
+  bool present_in_baseline = false;
+  bool present_in_current = false;
+  bool approval_flipped = false;
+  int score_delta = 0;
+  int blockers_delta = 0;
+  int warnings_delta = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationCompareReport {
+  std::string baseline_name;
+  std::string current_name;
+  int scenarios_added = 0;
+  int scenarios_removed = 0;
+  int approval_flips = 0;
+  int score_delta_total = 0;
+  int blockers_delta_total = 0;
+  int warnings_delta_total = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationDiffEntry> top_deltas;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationConsensusReport {
+  int scenarios_evaluated = 0;
+  int approvals = 0;
+  int blocks = 0;
+  int approval_rate_bps = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  int score_spread = 0;
+  int average_score = 0;
+  bool stable = false;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateSeat {
+  int seat_id = -1;
+  std::string packet_name;
+  bool approved = false;
+  int decision_score = 0;
+  int seats_selected = 0;
+  int blocked_packets = 0;
+  int blocking_actions = 0;
+  int average_risk_score = 0;
+  int average_confidence_bps = 0;
+  std::string trend;
+  int priority_rank = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard {
+  int packets_considered = 0;
+  int seats_selected = 0;
+  int approved_packets = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_decision_score = 0;
+  int total_blocking_actions = 0;
+  int average_confidence_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateSeat> seats;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoardValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateDiffEntry {
+  std::string packet_name;
+  bool present_in_baseline = false;
+  bool present_in_current = false;
+  bool approval_flipped = false;
+  int decision_score_delta = 0;
+  int risk_score_delta = 0;
+  int blocking_actions_delta = 0;
+  int confidence_delta_bps = 0;
+  std::string trend;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateCompareReport {
+  std::string baseline_name;
+  std::string current_name;
+  int packets_added = 0;
+  int packets_removed = 0;
+  int approval_flips = 0;
+  int risk_delta_total = 0;
+  int blocking_actions_delta_total = 0;
+  int confidence_delta_total_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateDiffEntry> top_deltas;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectoratePolicy {
+  int max_blocked_packets = 0;
+  int max_average_risk_score = 260;
+  int min_approval_rate_bps = 9400;
+  int max_total_blocking_actions = 5;
+  int min_average_confidence_bps = 7800;
+  bool block_on_regressive_trend = true;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision {
+  bool approved = false;
+  int score = 0;
+  std::string decision;
+  std::vector<std::string> blockers;
+  std::vector<std::string> warnings;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionItem {
+  int item_id = -1;
+  std::string packet_name;
+  std::string action;
+  std::string owner;
+  std::string priority;
+  bool blocking = false;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan {
+  int seats_considered = 0;
+  int actions_selected = 0;
+  int blocking_actions = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionItem> items;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlanValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelinePoint {
+  int index = -1;
+  std::string label;
+  int approved_packets = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_decision_score = 0;
+  int average_confidence_bps = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger {
+  int snapshots = 0;
+  int points_exported = 0;
+  int approved_points = 0;
+  int blocked_points = 0;
+  int risk_floor = 0;
+  int risk_ceiling = 0;
+  int confidence_floor_bps = 0;
+  int confidence_ceiling_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelinePoint> points;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket {
+  std::string packet_name;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard board;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision decision;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan action_plan;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger timeline;
+  OcrRuntimeArtifactChecksum checksum;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacketValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationScenario {
+  std::string scenario_name;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectoratePolicy policy;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationPoint {
+  int rank = 0;
+  std::string scenario_name;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectoratePolicy policy;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision decision;
+  int approval_rate_bps = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_confidence_bps = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport {
+  std::string board_name;
+  int scenarios_evaluated = 0;
+  int approvals = 0;
+  int blocks = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationPoint> points;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationDiffEntry {
+  std::string scenario_name;
+  bool present_in_baseline = false;
+  bool present_in_current = false;
+  bool approval_flipped = false;
+  int score_delta = 0;
+  int blockers_delta = 0;
+  int warnings_delta = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationCompareReport {
+  std::string baseline_name;
+  std::string current_name;
+  int scenarios_added = 0;
+  int scenarios_removed = 0;
+  int approval_flips = 0;
+  int score_delta_total = 0;
+  int blockers_delta_total = 0;
+  int warnings_delta_total = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationDiffEntry> top_deltas;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationConsensusReport {
+  int scenarios_evaluated = 0;
+  int approvals = 0;
+  int blocks = 0;
+  int approval_rate_bps = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  int score_spread = 0;
+  int average_score = 0;
+  bool stable = false;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetSeat {
+  int seat_id = -1;
+  std::string packet_name;
+  bool approved = false;
+  int decision_score = 0;
+  int seats_selected = 0;
+  int blocked_packets = 0;
+  int blocking_actions = 0;
+  int average_risk_score = 0;
+  int average_confidence_bps = 0;
+  std::string trend;
+  int priority_rank = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard {
+  int packets_considered = 0;
+  int seats_selected = 0;
+  int approved_packets = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_decision_score = 0;
+  int total_blocking_actions = 0;
+  int average_confidence_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetSeat> seats;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetBoardValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetDiffEntry {
+  std::string packet_name;
+  bool present_in_baseline = false;
+  bool present_in_current = false;
+  bool approval_flipped = false;
+  int decision_score_delta = 0;
+  int risk_score_delta = 0;
+  int blocking_actions_delta = 0;
+  int confidence_delta_bps = 0;
+  std::string trend;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetCompareReport {
+  std::string baseline_name;
+  std::string current_name;
+  int packets_added = 0;
+  int packets_removed = 0;
+  int approval_flips = 0;
+  int risk_delta_total = 0;
+  int blocking_actions_delta_total = 0;
+  int confidence_delta_total_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetDiffEntry> top_deltas;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetPolicy {
+  int max_blocked_packets = 0;
+  int max_average_risk_score = 260;
+  int min_approval_rate_bps = 9400;
+  int max_total_blocking_actions = 5;
+  int min_average_confidence_bps = 7800;
+  bool block_on_regressive_trend = true;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision {
+  bool approved = false;
+  int score = 0;
+  std::string decision;
+  std::vector<std::string> blockers;
+  std::vector<std::string> warnings;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetActionItem {
+  int item_id = -1;
+  std::string packet_name;
+  std::string action;
+  std::string owner;
+  std::string priority;
+  bool blocking = false;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan {
+  int seats_considered = 0;
+  int actions_selected = 0;
+  int blocking_actions = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetActionItem> items;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlanValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelinePoint {
+  int index = -1;
+  std::string label;
+  int approved_packets = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_decision_score = 0;
+  int average_confidence_bps = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger {
+  int snapshots = 0;
+  int points_exported = 0;
+  int approved_points = 0;
+  int blocked_points = 0;
+  int risk_floor = 0;
+  int risk_ceiling = 0;
+  int confidence_floor_bps = 0;
+  int confidence_ceiling_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelinePoint> points;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket {
+  std::string packet_name;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard board;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision decision;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan action_plan;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger timeline;
+  OcrRuntimeArtifactChecksum checksum;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetPacketValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationScenario {
+  std::string scenario_name;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetPolicy policy;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationPoint {
+  int rank = 0;
+  std::string scenario_name;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetPolicy policy;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision decision;
+  int approval_rate_bps = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_confidence_bps = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport {
+  std::string board_name;
+  int scenarios_evaluated = 0;
+  int approvals = 0;
+  int blocks = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationPoint> points;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationDiffEntry {
+  std::string scenario_name;
+  bool present_in_baseline = false;
+  bool present_in_current = false;
+  bool approval_flipped = false;
+  int score_delta = 0;
+  int blockers_delta = 0;
+  int warnings_delta = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationCompareReport {
+  std::string baseline_name;
+  std::string current_name;
+  int scenarios_added = 0;
+  int scenarios_removed = 0;
+  int approval_flips = 0;
+  int score_delta_total = 0;
+  int blockers_delta_total = 0;
+  int warnings_delta_total = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationDiffEntry> top_deltas;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationConsensusReport {
+  int scenarios_evaluated = 0;
+  int approvals = 0;
+  int blocks = 0;
+  int approval_rate_bps = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  int score_spread = 0;
+  int average_score = 0;
+  bool stable = false;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatSeat {
+  int seat_id = -1;
+  std::string packet_name;
+  bool approved = false;
+  int decision_score = 0;
+  int seats_selected = 0;
+  int blocked_packets = 0;
+  int blocking_actions = 0;
+  int average_risk_score = 0;
+  int average_confidence_bps = 0;
+  std::string trend;
+  int priority_rank = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard {
+  int packets_considered = 0;
+  int seats_selected = 0;
+  int approved_packets = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_decision_score = 0;
+  int total_blocking_actions = 0;
+  int average_confidence_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatSeat> seats;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoardValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatDiffEntry {
+  std::string packet_name;
+  bool present_in_baseline = false;
+  bool present_in_current = false;
+  bool approval_flipped = false;
+  int decision_score_delta = 0;
+  int risk_score_delta = 0;
+  int blocking_actions_delta = 0;
+  int confidence_delta_bps = 0;
+  std::string trend;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatCompareReport {
+  std::string baseline_name;
+  std::string current_name;
+  int packets_added = 0;
+  int packets_removed = 0;
+  int approval_flips = 0;
+  int risk_delta_total = 0;
+  int blocking_actions_delta_total = 0;
+  int confidence_delta_total_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatDiffEntry> top_deltas;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatPolicy {
+  int max_blocked_packets = 0;
+  int max_average_risk_score = 260;
+  int min_approval_rate_bps = 9400;
+  int max_total_blocking_actions = 5;
+  int min_average_confidence_bps = 7800;
+  bool block_on_regressive_trend = true;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision {
+  bool approved = false;
+  int score = 0;
+  std::string decision;
+  std::vector<std::string> blockers;
+  std::vector<std::string> warnings;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionItem {
+  int item_id = -1;
+  std::string packet_name;
+  std::string action;
+  std::string owner;
+  std::string priority;
+  bool blocking = false;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan {
+  int seats_considered = 0;
+  int actions_selected = 0;
+  int blocking_actions = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionItem> items;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlanValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelinePoint {
+  int index = -1;
+  std::string label;
+  int approved_packets = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_decision_score = 0;
+  int average_confidence_bps = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger {
+  int snapshots = 0;
+  int points_exported = 0;
+  int approved_points = 0;
+  int blocked_points = 0;
+  int risk_floor = 0;
+  int risk_ceiling = 0;
+  int confidence_floor_bps = 0;
+  int confidence_ceiling_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelinePoint> points;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket {
+  std::string packet_name;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard board;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision decision;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan action_plan;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger timeline;
+  OcrRuntimeArtifactChecksum checksum;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacketValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationScenario {
+  std::string scenario_name;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatPolicy policy;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationPoint {
+  int rank = 0;
+  std::string scenario_name;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatPolicy policy;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision decision;
+  int approval_rate_bps = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_confidence_bps = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport {
+  std::string board_name;
+  int scenarios_evaluated = 0;
+  int approvals = 0;
+  int blocks = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationPoint> points;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationDiffEntry {
+  std::string scenario_name;
+  bool present_in_baseline = false;
+  bool present_in_current = false;
+  bool approval_flipped = false;
+  int score_delta = 0;
+  int blockers_delta = 0;
+  int warnings_delta = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationCompareReport {
+  std::string baseline_name;
+  std::string current_name;
+  int scenarios_added = 0;
+  int scenarios_removed = 0;
+  int approval_flips = 0;
+  int score_delta_total = 0;
+  int blockers_delta_total = 0;
+  int warnings_delta_total = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationDiffEntry> top_deltas;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationConsensusReport {
+  int scenarios_evaluated = 0;
+  int approvals = 0;
+  int blocks = 0;
+  int approval_rate_bps = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  int score_spread = 0;
+  int average_score = 0;
+  bool stable = false;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumSeat {
+  int seat_id = -1;
+  std::string packet_name;
+  bool approved = false;
+  int decision_score = 0;
+  int seats_selected = 0;
+  int blocked_packets = 0;
+  int blocking_actions = 0;
+  int average_risk_score = 0;
+  int average_confidence_bps = 0;
+  std::string trend;
+  int priority_rank = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard {
+  int packets_considered = 0;
+  int seats_selected = 0;
+  int approved_packets = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_decision_score = 0;
+  int total_blocking_actions = 0;
+  int average_confidence_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumSeat> seats;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoardValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumDiffEntry {
+  std::string packet_name;
+  bool present_in_baseline = false;
+  bool present_in_current = false;
+  bool approval_flipped = false;
+  int decision_score_delta = 0;
+  int risk_score_delta = 0;
+  int blocking_actions_delta = 0;
+  int confidence_delta_bps = 0;
+  std::string trend;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumCompareReport {
+  std::string baseline_name;
+  std::string current_name;
+  int packets_added = 0;
+  int packets_removed = 0;
+  int approval_flips = 0;
+  int risk_delta_total = 0;
+  int blocking_actions_delta_total = 0;
+  int confidence_delta_total_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumDiffEntry> top_deltas;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumPolicy {
+  int max_blocked_packets = 0;
+  int max_average_risk_score = 260;
+  int min_approval_rate_bps = 9400;
+  int max_total_blocking_actions = 5;
+  int min_average_confidence_bps = 7800;
+  bool block_on_regressive_trend = true;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision {
+  bool approved = false;
+  int score = 0;
+  std::string decision;
+  std::vector<std::string> blockers;
+  std::vector<std::string> warnings;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionItem {
+  int item_id = -1;
+  std::string packet_name;
+  std::string action;
+  std::string owner;
+  std::string priority;
+  bool blocking = false;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan {
+  int seats_considered = 0;
+  int actions_selected = 0;
+  int blocking_actions = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionItem> items;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlanValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelinePoint {
+  int index = -1;
+  std::string label;
+  int approved_packets = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_decision_score = 0;
+  int average_confidence_bps = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger {
+  int snapshots = 0;
+  int points_exported = 0;
+  int approved_points = 0;
+  int blocked_points = 0;
+  int risk_floor = 0;
+  int risk_ceiling = 0;
+  int confidence_floor_bps = 0;
+  int confidence_ceiling_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelinePoint> points;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket {
+  std::string packet_name;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard board;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision decision;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan action_plan;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger timeline;
+  OcrRuntimeArtifactChecksum checksum;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacketValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationScenario {
+  std::string scenario_name;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumPolicy policy;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationPoint {
+  int rank = 0;
+  std::string scenario_name;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumPolicy policy;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision decision;
+  int approval_rate_bps = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_confidence_bps = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport {
+  std::string board_name;
+  int scenarios_evaluated = 0;
+  int approvals = 0;
+  int blocks = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationPoint> points;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationDiffEntry {
+  std::string scenario_name;
+  bool present_in_baseline = false;
+  bool present_in_current = false;
+  bool approval_flipped = false;
+  int score_delta = 0;
+  int blockers_delta = 0;
+  int warnings_delta = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationCompareReport {
+  std::string baseline_name;
+  std::string current_name;
+  int scenarios_added = 0;
+  int scenarios_removed = 0;
+  int approval_flips = 0;
+  int score_delta_total = 0;
+  int blockers_delta_total = 0;
+  int warnings_delta_total = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationDiffEntry> top_deltas;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationConsensusReport {
+  int scenarios_evaluated = 0;
+  int approvals = 0;
+  int blocks = 0;
+  int approval_rate_bps = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  int score_spread = 0;
+  int average_score = 0;
+  bool stable = false;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancellerySeat {
+  int seat_id = -1;
+  std::string packet_name;
+  bool approved = false;
+  int decision_score = 0;
+  int seats_selected = 0;
+  int blocked_packets = 0;
+  int blocking_actions = 0;
+  int average_risk_score = 0;
+  int average_confidence_bps = 0;
+  std::string trend;
+  int priority_rank = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard {
+  int packets_considered = 0;
+  int seats_selected = 0;
+  int approved_packets = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_decision_score = 0;
+  int total_blocking_actions = 0;
+  int average_confidence_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancellerySeat> seats;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoardValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancelleryDiffEntry {
+  std::string packet_name;
+  bool present_in_baseline = false;
+  bool present_in_current = false;
+  bool approval_flipped = false;
+  int decision_score_delta = 0;
+  int risk_score_delta = 0;
+  int blocking_actions_delta = 0;
+  int confidence_delta_bps = 0;
+  std::string trend;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancelleryCompareReport {
+  std::string baseline_name;
+  std::string current_name;
+  int packets_added = 0;
+  int packets_removed = 0;
+  int approval_flips = 0;
+  int risk_delta_total = 0;
+  int blocking_actions_delta_total = 0;
+  int confidence_delta_total_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancelleryDiffEntry> top_deltas;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancelleryPolicy {
+  int max_blocked_packets = 0;
+  int max_average_risk_score = 260;
+  int min_approval_rate_bps = 9400;
+  int max_total_blocking_actions = 5;
+  int min_average_confidence_bps = 7800;
+  bool block_on_regressive_trend = true;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision {
+  bool approved = false;
+  int score = 0;
+  std::string decision;
+  std::vector<std::string> blockers;
+  std::vector<std::string> warnings;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionItem {
+  int item_id = -1;
+  std::string packet_name;
+  std::string action;
+  std::string owner;
+  std::string priority;
+  bool blocking = false;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan {
+  int seats_considered = 0;
+  int actions_selected = 0;
+  int blocking_actions = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionItem> items;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlanValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelinePoint {
+  int index = -1;
+  std::string label;
+  int approved_packets = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_decision_score = 0;
+  int average_confidence_bps = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger {
+  int snapshots = 0;
+  int points_exported = 0;
+  int approved_points = 0;
+  int blocked_points = 0;
+  int risk_floor = 0;
+  int risk_ceiling = 0;
+  int confidence_floor_bps = 0;
+  int confidence_ceiling_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelinePoint> points;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket {
+  std::string packet_name;
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard board;
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision decision;
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan action_plan;
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger timeline;
+  OcrRuntimeArtifactChecksum checksum;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacketValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationScenario {
+  std::string scenario_name;
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryPolicy policy;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationPoint {
+  int rank = 0;
+  std::string scenario_name;
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryPolicy policy;
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision decision;
+  int approval_rate_bps = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_confidence_bps = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport {
+  std::string board_name;
+  int scenarios_evaluated = 0;
+  int approvals = 0;
+  int blocks = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationPoint> points;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationDiffEntry {
+  std::string scenario_name;
+  bool present_in_baseline = false;
+  bool present_in_current = false;
+  bool approval_flipped = false;
+  int score_delta = 0;
+  int blockers_delta = 0;
+  int warnings_delta = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationCompareReport {
+  std::string baseline_name;
+  std::string current_name;
+  int scenarios_added = 0;
+  int scenarios_removed = 0;
+  int approval_flips = 0;
+  int score_delta_total = 0;
+  int blockers_delta_total = 0;
+  int warnings_delta_total = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationDiffEntry> top_deltas;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationConsensusReport {
+  int scenarios_evaluated = 0;
+  int approvals = 0;
+  int blocks = 0;
+  int approval_rate_bps = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  int score_spread = 0;
+  int average_score = 0;
+  bool stable = false;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauSeat {
+  int seat_id = -1;
+  std::string packet_name;
+  bool approved = false;
+  int decision_score = 0;
+  int seats_selected = 0;
+  int blocked_packets = 0;
+  int blocking_actions = 0;
+  int average_risk_score = 0;
+  int average_confidence_bps = 0;
+  std::string trend;
+  int priority_rank = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauBoard {
+  int packets_considered = 0;
+  int seats_selected = 0;
+  int approved_packets = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_decision_score = 0;
+  int total_blocking_actions = 0;
+  int average_confidence_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauSeat> seats;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauBoardValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauDiffEntry {
+  std::string packet_name;
+  bool present_in_baseline = false;
+  bool present_in_current = false;
+  bool approval_flipped = false;
+  int decision_score_delta = 0;
+  int risk_score_delta = 0;
+  int blocking_actions_delta = 0;
+  int confidence_delta_bps = 0;
+  std::string trend;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauCompareReport {
+  std::string baseline_name;
+  std::string current_name;
+  int packets_added = 0;
+  int packets_removed = 0;
+  int approval_flips = 0;
+  int risk_delta_total = 0;
+  int blocking_actions_delta_total = 0;
+  int confidence_delta_total_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauDiffEntry> top_deltas;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauPolicy {
+  int max_blocked_packets = 0;
+  int max_average_risk_score = 260;
+  int min_approval_rate_bps = 9400;
+  int max_total_blocking_actions = 5;
+  int min_average_confidence_bps = 7800;
+  bool block_on_regressive_trend = true;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauDecision {
+  bool approved = false;
+  int score = 0;
+  std::string decision;
+  std::vector<std::string> blockers;
+  std::vector<std::string> warnings;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauActionItem {
+  int item_id = -1;
+  std::string packet_name;
+  std::string action;
+  std::string owner;
+  std::string priority;
+  bool blocking = false;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan {
+  int seats_considered = 0;
+  int actions_selected = 0;
+  int blocking_actions = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauActionItem> items;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlanValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauTimelinePoint {
+  int index = -1;
+  std::string label;
+  int approved_packets = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_decision_score = 0;
+  int average_confidence_bps = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger {
+  int snapshots = 0;
+  int points_exported = 0;
+  int approved_points = 0;
+  int blocked_points = 0;
+  int risk_floor = 0;
+  int risk_ceiling = 0;
+  int confidence_floor_bps = 0;
+  int confidence_ceiling_bps = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauTimelinePoint> points;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauPacket {
+  std::string packet_name;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauBoard board;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauDecision decision;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan action_plan;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger timeline;
+  OcrRuntimeArtifactChecksum checksum;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauPacketValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationScenario {
+  std::string scenario_name;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauPolicy policy;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationPoint {
+  int rank = 0;
+  std::string scenario_name;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauPolicy policy;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauDecision decision;
+  int approval_rate_bps = 0;
+  int blocked_packets = 0;
+  int average_risk_score = 0;
+  int average_confidence_bps = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport {
+  std::string board_name;
+  int scenarios_evaluated = 0;
+  int approvals = 0;
+  int blocks = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationPoint> points;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationValidationReport {
+  bool ok = true;
+  int fixed_fields = 0;
+  std::string message;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationDiffEntry {
+  std::string scenario_name;
+  bool present_in_baseline = false;
+  bool present_in_current = false;
+  bool approval_flipped = false;
+  int score_delta = 0;
+  int blockers_delta = 0;
+  int warnings_delta = 0;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationCompareReport {
+  std::string baseline_name;
+  std::string current_name;
+  int scenarios_added = 0;
+  int scenarios_removed = 0;
+  int approval_flips = 0;
+  int score_delta_total = 0;
+  int blockers_delta_total = 0;
+  int warnings_delta_total = 0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationDiffEntry> top_deltas;
+  std::string summary;
+};
+
+struct OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationConsensusReport {
+  int scenarios_evaluated = 0;
+  int approvals = 0;
+  int blocks = 0;
+  int approval_rate_bps = 0;
+  int best_score = 0;
+  int worst_score = 0;
+  int score_spread = 0;
+  int average_score = 0;
+  bool stable = false;
+  std::string summary;
+};
+
 struct OcrRuntimeResult {
   pipeline::PipelineResult pipeline_result;
   bool has_pipeline_snapshot = false;
@@ -4059,6 +5599,1182 @@ class OcrRuntime {
       OcrRuntimeReplayArchiveGovernanceFederationSenateSimulationConsensusReport* out_report) const;
   preprocess::StatusCode ExportReplayArchiveGovernanceFederationSenateSimulationConsensusReportJson(
       const OcrRuntimeReplayArchiveGovernanceFederationSenateSimulationConsensusReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationAssemblyBoard(
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationSenatePacket>& packets,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard* out_board,
+      int max_seats = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationAssemblyBoardJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& board,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationAssemblyBoard(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& board,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationAssemblyBoard(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard* out_board,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoardValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationAssemblyBoardToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& board,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationAssemblyBoardFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard* out_board,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoardValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationAssemblyCompareReport(
+      const std::string& baseline_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& baseline,
+      const std::string& current_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& current,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyCompareReport* out_report,
+      int max_deltas = 20) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationAssemblyCompareReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyCompareReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode EvaluateReplayArchiveGovernanceFederationAssemblyPolicy(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyCompareReport* compare_report,
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyPolicy& policy,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision* out_decision) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationAssemblyDecisionJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision& decision,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationAssemblyActionPlan(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision& decision,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan* out_plan,
+      int max_actions = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationAssemblyActionPlanJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan& plan,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationAssemblyActionPlan(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan& plan,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationAssemblyActionPlan(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan* out_plan,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlanValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationAssemblyActionPlanToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan& plan,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationAssemblyActionPlanFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan* out_plan,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlanValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationAssemblyTimelineLedger(
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard>& snapshots,
+      const std::vector<std::string>* labels,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger* out_ledger,
+      int max_points = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationAssemblyTimelineLedgerJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger& ledger,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationAssemblyTimelineLedger(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger& ledger,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationAssemblyTimelineLedger(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger* out_ledger,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationAssemblyTimelineLedgerToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger& ledger,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationAssemblyTimelineLedgerFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger* out_ledger,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationAssemblyPacket(
+      const std::string& packet_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision& decision,
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan& action_plan,
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger& timeline,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket* out_packet) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationAssemblyPacketJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket& packet,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationAssemblyPacket(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket& packet,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationAssemblyPacket(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket* out_packet,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacketValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationAssemblyPacketToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket& packet,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationAssemblyPacketFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket* out_packet,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacketValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationAssemblySimulationReport(
+      const std::string& board_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblyCompareReport* compare_report,
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationScenario>&
+          scenarios,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport* out_report,
+      int max_points = 32) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationAssemblySimulationReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationAssemblySimulationReport(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport& report,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationAssemblySimulationReport(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport* out_report,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationValidationReport* out_validation =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationAssemblySimulationReportToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport& report,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationAssemblySimulationReportFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport* out_report,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationValidationReport* out_validation =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationAssemblySimulationCompareReport(
+      const std::string& baseline_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport& baseline,
+      const std::string& current_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport& current,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationCompareReport* out_report,
+      int max_deltas = 20) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationAssemblySimulationCompareReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationCompareReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationAssemblySimulationConsensusReport(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport& simulation,
+      OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationConsensusReport* out_report) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationAssemblySimulationConsensusReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationConsensusReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationDirectorateBoard(
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket>& packets,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard* out_board,
+      int max_seats = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationDirectorateBoardJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& board,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationDirectorateBoard(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& board,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationDirectorateBoard(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard* out_board,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoardValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationDirectorateBoardToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& board,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationDirectorateBoardFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard* out_board,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoardValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationDirectorateCompareReport(
+      const std::string& baseline_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& baseline,
+      const std::string& current_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& current,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateCompareReport* out_report,
+      int max_deltas = 20) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationDirectorateCompareReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateCompareReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode EvaluateReplayArchiveGovernanceFederationDirectoratePolicy(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateCompareReport* compare_report,
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectoratePolicy& policy,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision* out_decision) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationDirectorateDecisionJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision& decision,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationDirectorateActionPlan(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision& decision,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan* out_plan,
+      int max_actions = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationDirectorateActionPlanJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan& plan,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationDirectorateActionPlan(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan& plan,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationDirectorateActionPlan(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan* out_plan,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlanValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationDirectorateActionPlanToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan& plan,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationDirectorateActionPlanFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan* out_plan,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlanValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationDirectorateTimelineLedger(
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard>& snapshots,
+      const std::vector<std::string>* labels,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger* out_ledger,
+      int max_points = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationDirectorateTimelineLedgerJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger& ledger,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationDirectorateTimelineLedger(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger& ledger,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationDirectorateTimelineLedger(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger* out_ledger,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationDirectorateTimelineLedgerToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger& ledger,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationDirectorateTimelineLedgerFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger* out_ledger,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationDirectoratePacket(
+      const std::string& packet_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision& decision,
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan& action_plan,
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger& timeline,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket* out_packet) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationDirectoratePacketJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket& packet,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationDirectoratePacket(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket& packet,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationDirectoratePacket(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket* out_packet,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacketValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationDirectoratePacketToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket& packet,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationDirectoratePacketFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket* out_packet,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacketValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationDirectorateSimulationReport(
+      const std::string& board_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateCompareReport* compare_report,
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationScenario>&
+          scenarios,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport* out_report,
+      int max_points = 32) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationDirectorateSimulationReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationDirectorateSimulationReport(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport& report,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationDirectorateSimulationReport(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport* out_report,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationValidationReport* out_validation =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationDirectorateSimulationReportToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport& report,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationDirectorateSimulationReportFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport* out_report,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationValidationReport* out_validation =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationDirectorateSimulationCompareReport(
+      const std::string& baseline_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport& baseline,
+      const std::string& current_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport& current,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationCompareReport* out_report,
+      int max_deltas = 20) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationDirectorateSimulationCompareReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationCompareReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationDirectorateSimulationConsensusReport(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport& simulation,
+      OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationConsensusReport* out_report) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationDirectorateSimulationConsensusReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationConsensusReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationCabinetBoard(
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket>& packets,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard* out_board,
+      int max_seats = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationCabinetBoardJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& board,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationCabinetBoard(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& board,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationCabinetBoard(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard* out_board,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetBoardValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationCabinetBoardToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& board,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationCabinetBoardFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard* out_board,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetBoardValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationCabinetCompareReport(
+      const std::string& baseline_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& baseline,
+      const std::string& current_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& current,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetCompareReport* out_report,
+      int max_deltas = 20) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationCabinetCompareReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetCompareReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode EvaluateReplayArchiveGovernanceFederationCabinetPolicy(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetCompareReport* compare_report,
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetPolicy& policy,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision* out_decision) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationCabinetDecisionJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision& decision,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationCabinetActionPlan(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision& decision,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan* out_plan,
+      int max_actions = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationCabinetActionPlanJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan& plan,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationCabinetActionPlan(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan& plan,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationCabinetActionPlan(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan* out_plan,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlanValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationCabinetActionPlanToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan& plan,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationCabinetActionPlanFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan* out_plan,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlanValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationCabinetTimelineLedger(
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard>& snapshots,
+      const std::vector<std::string>* labels,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger* out_ledger,
+      int max_points = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationCabinetTimelineLedgerJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger& ledger,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationCabinetTimelineLedger(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger& ledger,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationCabinetTimelineLedger(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger* out_ledger,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationCabinetTimelineLedgerToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger& ledger,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationCabinetTimelineLedgerFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger* out_ledger,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationCabinetPacket(
+      const std::string& packet_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision& decision,
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan& action_plan,
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger& timeline,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket* out_packet) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationCabinetPacketJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket& packet,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationCabinetPacket(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket& packet,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationCabinetPacket(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket* out_packet,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetPacketValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationCabinetPacketToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket& packet,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationCabinetPacketFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket* out_packet,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetPacketValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationCabinetSimulationReport(
+      const std::string& board_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetCompareReport* compare_report,
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationScenario>&
+          scenarios,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport* out_report,
+      int max_points = 32) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationCabinetSimulationReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationCabinetSimulationReport(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport& report,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationCabinetSimulationReport(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport* out_report,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationValidationReport* out_validation =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationCabinetSimulationReportToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport& report,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationCabinetSimulationReportFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport* out_report,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationValidationReport* out_validation =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationCabinetSimulationCompareReport(
+      const std::string& baseline_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport& baseline,
+      const std::string& current_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport& current,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationCompareReport* out_report,
+      int max_deltas = 20) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationCabinetSimulationCompareReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationCompareReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationCabinetSimulationConsensusReport(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport& simulation,
+      OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationConsensusReport* out_report) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationCabinetSimulationConsensusReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationConsensusReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationSecretariatBoard(
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket>& packets,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard* out_board,
+      int max_seats = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationSecretariatBoardJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& board,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationSecretariatBoard(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& board,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationSecretariatBoard(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard* out_board,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoardValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationSecretariatBoardToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& board,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationSecretariatBoardFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard* out_board,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoardValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationSecretariatCompareReport(
+      const std::string& baseline_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& baseline,
+      const std::string& current_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& current,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatCompareReport* out_report,
+      int max_deltas = 20) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationSecretariatCompareReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatCompareReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode EvaluateReplayArchiveGovernanceFederationSecretariatPolicy(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatCompareReport* compare_report,
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatPolicy& policy,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision* out_decision) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationSecretariatDecisionJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision& decision,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationSecretariatActionPlan(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision& decision,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan* out_plan,
+      int max_actions = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationSecretariatActionPlanJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan& plan,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationSecretariatActionPlan(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan& plan,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationSecretariatActionPlan(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan* out_plan,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlanValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationSecretariatActionPlanToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan& plan,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationSecretariatActionPlanFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan* out_plan,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlanValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationSecretariatTimelineLedger(
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard>& snapshots,
+      const std::vector<std::string>* labels,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger* out_ledger,
+      int max_points = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationSecretariatTimelineLedgerJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger& ledger,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationSecretariatTimelineLedger(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger& ledger,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationSecretariatTimelineLedger(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger* out_ledger,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationSecretariatTimelineLedgerToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger& ledger,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationSecretariatTimelineLedgerFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger* out_ledger,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationSecretariatPacket(
+      const std::string& packet_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision& decision,
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan& action_plan,
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger& timeline,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket* out_packet) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationSecretariatPacketJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket& packet,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationSecretariatPacket(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket& packet,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationSecretariatPacket(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket* out_packet,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacketValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationSecretariatPacketToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket& packet,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationSecretariatPacketFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket* out_packet,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacketValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationSecretariatSimulationReport(
+      const std::string& board_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatCompareReport* compare_report,
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationScenario>&
+          scenarios,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport* out_report,
+      int max_points = 32) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationSecretariatSimulationReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationSecretariatSimulationReport(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport& report,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationSecretariatSimulationReport(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport* out_report,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationValidationReport* out_validation =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationSecretariatSimulationReportToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport& report,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationSecretariatSimulationReportFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport* out_report,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationValidationReport* out_validation =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationSecretariatSimulationCompareReport(
+      const std::string& baseline_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport& baseline,
+      const std::string& current_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport& current,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationCompareReport* out_report,
+      int max_deltas = 20) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationSecretariatSimulationCompareReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationCompareReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationSecretariatSimulationConsensusReport(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport& simulation,
+      OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationConsensusReport* out_report) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationSecretariatSimulationConsensusReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationConsensusReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationPresidiumBoard(
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket>& packets,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard* out_board,
+      int max_seats = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationPresidiumBoardJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& board,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationPresidiumBoard(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& board,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationPresidiumBoard(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard* out_board,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoardValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationPresidiumBoardToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& board,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationPresidiumBoardFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard* out_board,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoardValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationPresidiumCompareReport(
+      const std::string& baseline_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& baseline,
+      const std::string& current_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& current,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumCompareReport* out_report,
+      int max_deltas = 20) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationPresidiumCompareReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumCompareReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode EvaluateReplayArchiveGovernanceFederationPresidiumPolicy(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumCompareReport* compare_report,
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumPolicy& policy,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision* out_decision) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationPresidiumDecisionJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision& decision,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationPresidiumActionPlan(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision& decision,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan* out_plan,
+      int max_actions = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationPresidiumActionPlanJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan& plan,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationPresidiumActionPlan(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan& plan,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationPresidiumActionPlan(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan* out_plan,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlanValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationPresidiumActionPlanToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan& plan,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationPresidiumActionPlanFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan* out_plan,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlanValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationPresidiumTimelineLedger(
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard>& snapshots,
+      const std::vector<std::string>* labels,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger* out_ledger,
+      int max_points = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationPresidiumTimelineLedgerJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger& ledger,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationPresidiumTimelineLedger(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger& ledger,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationPresidiumTimelineLedger(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger* out_ledger,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationPresidiumTimelineLedgerToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger& ledger,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationPresidiumTimelineLedgerFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger* out_ledger,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationPresidiumPacket(
+      const std::string& packet_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision& decision,
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan& action_plan,
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger& timeline,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket* out_packet) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationPresidiumPacketJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket& packet,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationPresidiumPacket(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket& packet,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationPresidiumPacket(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket* out_packet,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacketValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationPresidiumPacketToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket& packet,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationPresidiumPacketFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket* out_packet,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacketValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationPresidiumSimulationReport(
+      const std::string& board_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumCompareReport* compare_report,
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationScenario>&
+          scenarios,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport* out_report,
+      int max_points = 32) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationPresidiumSimulationReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationPresidiumSimulationReport(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport& report,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationPresidiumSimulationReport(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport* out_report,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationValidationReport* out_validation =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationPresidiumSimulationReportToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport& report,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationPresidiumSimulationReportFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport* out_report,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationValidationReport* out_validation =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationPresidiumSimulationCompareReport(
+      const std::string& baseline_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport& baseline,
+      const std::string& current_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport& current,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationCompareReport* out_report,
+      int max_deltas = 20) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationPresidiumSimulationCompareReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationCompareReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationPresidiumSimulationConsensusReport(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport& simulation,
+      OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationConsensusReport* out_report) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationPresidiumSimulationConsensusReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationConsensusReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationChancelleryBoard(
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket>& packets,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard* out_board,
+      int max_seats = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationChancelleryBoardJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& board,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationChancelleryBoard(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& board,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationChancelleryBoard(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard* out_board,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoardValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationChancelleryBoardToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& board,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationChancelleryBoardFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard* out_board,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoardValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationChancelleryCompareReport(
+      const std::string& baseline_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& baseline,
+      const std::string& current_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& current,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryCompareReport* out_report,
+      int max_deltas = 20) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationChancelleryCompareReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryCompareReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode EvaluateReplayArchiveGovernanceFederationChancelleryPolicy(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryCompareReport* compare_report,
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryPolicy& policy,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision* out_decision) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationChancelleryDecisionJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision& decision,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationChancelleryActionPlan(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision& decision,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan* out_plan,
+      int max_actions = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationChancelleryActionPlanJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan& plan,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationChancelleryActionPlan(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan& plan,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationChancelleryActionPlan(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan* out_plan,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlanValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationChancelleryActionPlanToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan& plan,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationChancelleryActionPlanFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan* out_plan,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlanValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationChancelleryTimelineLedger(
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard>& snapshots,
+      const std::vector<std::string>* labels,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger* out_ledger,
+      int max_points = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationChancelleryTimelineLedgerJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger& ledger,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationChancelleryTimelineLedger(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger& ledger,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationChancelleryTimelineLedger(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger* out_ledger,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationChancelleryTimelineLedgerToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger& ledger,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationChancelleryTimelineLedgerFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger* out_ledger,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationChancelleryPacket(
+      const std::string& packet_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision& decision,
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan& action_plan,
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger& timeline,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket* out_packet) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationChancelleryPacketJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket& packet,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationChancelleryPacket(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket& packet,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationChancelleryPacket(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket* out_packet,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacketValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationChancelleryPacketToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket& packet,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationChancelleryPacketFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket* out_packet,
+      OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacketValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationChancellerySimulationReport(
+      const std::string& board_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationChancelleryCompareReport* compare_report,
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationScenario>&
+          scenarios,
+      OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport* out_report,
+      int max_points = 32) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationChancellerySimulationReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationChancellerySimulationReport(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport& report,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationChancellerySimulationReport(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport* out_report,
+      OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationValidationReport* out_validation =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationChancellerySimulationReportToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport& report,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationChancellerySimulationReportFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport* out_report,
+      OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationValidationReport* out_validation =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationChancellerySimulationCompareReport(
+      const std::string& baseline_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport& baseline,
+      const std::string& current_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport& current,
+      OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationCompareReport* out_report,
+      int max_deltas = 20) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationChancellerySimulationCompareReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationCompareReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationChancellerySimulationConsensusReport(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport& simulation,
+      OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationConsensusReport* out_report) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationChancellerySimulationConsensusReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationConsensusReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationBureauBoard(
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket>& packets,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauBoard* out_board,
+      int max_seats = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationBureauBoardJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& board,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationBureauBoard(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& board,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationBureauBoard(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauBoard* out_board,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauBoardValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationBureauBoardToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& board,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationBureauBoardFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauBoard* out_board,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauBoardValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationBureauCompareReport(
+      const std::string& baseline_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& baseline,
+      const std::string& current_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& current,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauCompareReport* out_report,
+      int max_deltas = 20) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationBureauCompareReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauCompareReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode EvaluateReplayArchiveGovernanceFederationBureauPolicy(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauCompareReport* compare_report,
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauPolicy& policy,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauDecision* out_decision) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationBureauDecisionJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauDecision& decision,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationBureauActionPlan(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauDecision& decision,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan* out_plan,
+      int max_actions = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationBureauActionPlanJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan& plan,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationBureauActionPlan(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan& plan,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationBureauActionPlan(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan* out_plan,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlanValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationBureauActionPlanToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan& plan,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationBureauActionPlanFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan* out_plan,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlanValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationBureauTimelineLedger(
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauBoard>& snapshots,
+      const std::vector<std::string>* labels,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger* out_ledger,
+      int max_points = 64) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationBureauTimelineLedgerJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger& ledger,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationBureauTimelineLedger(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger& ledger,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationBureauTimelineLedger(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger* out_ledger,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationBureauTimelineLedgerToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger& ledger,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationBureauTimelineLedgerFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger* out_ledger,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationBureauPacket(
+      const std::string& packet_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauDecision& decision,
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan& action_plan,
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger& timeline,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauPacket* out_packet) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationBureauPacketJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauPacket& packet,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationBureauPacket(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauPacket& packet,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationBureauPacket(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauPacket* out_packet,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauPacketValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationBureauPacketToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauPacket& packet,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationBureauPacketFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauPacket* out_packet,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauPacketValidationReport* out_report =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationBureauSimulationReport(
+      const std::string& board_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauBoard& board,
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauCompareReport* compare_report,
+      const std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationScenario>&
+          scenarios,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport* out_report,
+      int max_points = 32) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationBureauSimulationReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode SerializeReplayArchiveGovernanceFederationBureauSimulationReport(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport& report,
+      std::string* out_payload) const;
+  preprocess::StatusCode DeserializeReplayArchiveGovernanceFederationBureauSimulationReport(
+      const std::string& payload,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport* out_report,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationValidationReport* out_validation =
+          nullptr) const;
+  preprocess::StatusCode SaveReplayArchiveGovernanceFederationBureauSimulationReportToFile(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport& report,
+      const std::string& path) const;
+  preprocess::StatusCode LoadReplayArchiveGovernanceFederationBureauSimulationReportFromFile(
+      const std::string& path,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport* out_report,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationValidationReport* out_validation =
+          nullptr) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationBureauSimulationCompareReport(
+      const std::string& baseline_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport& baseline,
+      const std::string& current_name,
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport& current,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationCompareReport* out_report,
+      int max_deltas = 20) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationBureauSimulationCompareReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationCompareReport& report,
+      std::string* out_json,
+      bool pretty = false) const;
+  preprocess::StatusCode BuildReplayArchiveGovernanceFederationBureauSimulationConsensusReport(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport& simulation,
+      OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationConsensusReport* out_report) const;
+  preprocess::StatusCode ExportReplayArchiveGovernanceFederationBureauSimulationConsensusReportJson(
+      const OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationConsensusReport& report,
       std::string* out_json,
       bool pretty = false) const;
 

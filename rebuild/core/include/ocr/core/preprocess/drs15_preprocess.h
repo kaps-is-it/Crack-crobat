@@ -169,6 +169,204 @@ class Drs15Preprocessor {
       int despeckle_min_component_area);
   static StatusCode Despeckle(BitImage* io_binary, int min_component_area);
 
+  // drs_gr_* bitmap logic/geometry parity APIs.
+  static StatusCode GrInvert(const BitImage& input, BitImage* out_binary);
+  static StatusCode GrAnd(
+      const BitImage& lhs,
+      const BitImage& rhs,
+      BitImage* out_binary);
+  static StatusCode GrAndNot(
+      const BitImage& lhs,
+      const BitImage& rhs,
+      BitImage* out_binary);
+  static StatusCode GrOr(
+      const BitImage& lhs,
+      const BitImage& rhs,
+      BitImage* out_binary);
+  static StatusCode GrXor(
+      const BitImage& lhs,
+      const BitImage& rhs,
+      BitImage* out_binary);
+  static StatusCode GrEdge(
+      const BitImage& lhs,
+      const BitImage& rhs,
+      BitImage* out_binary);
+  static StatusCode GrNbBlack(const BitImage& input, int* out_count);
+  static StatusCode GrNbBlackRect(
+      const BitImage& input,
+      int x,
+      int y,
+      int width,
+      int height,
+      int* out_count);
+  static StatusCode GrOrRect(
+      const BitImage& src,
+      BitImage* io_dst,
+      int dst_x,
+      int dst_y);
+  static StatusCode GrOrRect2(
+      const BitImage& src,
+      int src_x,
+      int src_y,
+      int width,
+      int height,
+      BitImage* io_dst,
+      int dst_x,
+      int dst_y);
+  static StatusCode GrResize(
+      const BitImage& input,
+      int out_width,
+      int out_height,
+      BitImage* out_binary);
+  static StatusCode GrSwapBitmap(const BitImage& input, BitImage* out_binary);
+  static StatusCode GrDespeckle(
+      const BitImage& input,
+      int min_component_area,
+      BitImage* out_binary);
+
+  // drs_gr_* morphology parity APIs.
+  static StatusCode GrDilate(const BitImage& input, BitImage* out_binary);
+  static StatusCode GrDilateX(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrDilateY(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrErode(const BitImage& input, BitImage* out_binary);
+  static StatusCode GrErodeX(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrErodeY(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrOpeningX(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrOpeningY(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrClosingX(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrClosingY(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrOpeningXY(
+      const BitImage& input,
+      int radius_x,
+      int radius_y,
+      BitImage* out_binary);
+  static StatusCode GrOpeningYX(
+      const BitImage& input,
+      int radius_x,
+      int radius_y,
+      BitImage* out_binary);
+  static StatusCode GrClosingXY(
+      const BitImage& input,
+      int radius_x,
+      int radius_y,
+      BitImage* out_binary);
+  static StatusCode GrClosingYX(
+      const BitImage& input,
+      int radius_x,
+      int radius_y,
+      BitImage* out_binary);
+  static StatusCode GrOpen8Y(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrClose8Y(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrRemove8Y(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+
+  // Legacy-name bridges for decompiled drs_gr_* variants.
+  static StatusCode GrOr2(
+      const BitImage& lhs,
+      const BitImage& rhs,
+      BitImage* out_binary);
+  static StatusCode GrClosex(const BitImage& input, BitImage* out_binary);
+  static StatusCode GrClosex4(const BitImage& input, BitImage* out_binary);
+  static StatusCode GrClosey(const BitImage& input, BitImage* out_binary);
+  static StatusCode GrClosey0(const BitImage& input, BitImage* out_binary);
+  static StatusCode GrClose_bar(const BitImage& input, BitImage* out_binary);
+  static StatusCode GrDilatingX(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrDilatingY(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrDilating1X(const BitImage& input, BitImage* out_binary);
+  static StatusCode GrDilating1Y(const BitImage& input, BitImage* out_binary);
+  static StatusCode GrErodingX(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrErodingY(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrRemovingX(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrRemovingY(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrDilate_8y(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrErode_8y(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrOpen_8y(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrClose_8y(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrRemove_8y(
+      const BitImage& input,
+      int radius,
+      BitImage* out_binary);
+  static StatusCode GrClosing_xy_s(
+      const BitImage& input,
+      int radius_x,
+      int radius_y,
+      BitImage* out_binary);
+  static StatusCode GrClosing_yx_s(
+      const BitImage& input,
+      int radius_x,
+      int radius_y,
+      BitImage* out_binary);
+  static StatusCode GrDespeckle_8(
+      const BitImage& input,
+      int min_component_area,
+      BitImage* out_binary);
+  static StatusCode GrDespeckle_32(
+      const BitImage& input,
+      int min_component_area,
+      BitImage* out_binary);
+
   static int ComputeOtsuThreshold(const GrayImage& gray);
   static bool InferDarkForeground(const GrayImage& gray, int threshold);
   static void FillUnknownThresholdMap(std::vector<uint8_t>* threshold_map, int width, int height);

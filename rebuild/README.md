@@ -4579,8 +4579,1706 @@ Current clean behavior:
   - ranks high-delta scenario regressions and emits consensus stability summaries
 
 
+## Batch 167 (runtime governance federation assembly board-policy-action parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- assembly board aggregation/ranking on top of senate packets
+- assembly compare/policy/action orchestration with deterministic persistence
+
+Current clean behavior:
+- Added assembly board/compare/policy/action schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblySeat`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoardValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblyDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblyCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblyPolicy`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionItem`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlanValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationAssemblyBoard`
+  - `ExportReplayArchiveGovernanceFederationAssemblyBoardJson`
+  - `SerializeReplayArchiveGovernanceFederationAssemblyBoard`
+  - `DeserializeReplayArchiveGovernanceFederationAssemblyBoard`
+  - `SaveReplayArchiveGovernanceFederationAssemblyBoardToFile`
+  - `LoadReplayArchiveGovernanceFederationAssemblyBoardFromFile`
+  - `BuildReplayArchiveGovernanceFederationAssemblyCompareReport`
+  - `ExportReplayArchiveGovernanceFederationAssemblyCompareReportJson`
+  - `EvaluateReplayArchiveGovernanceFederationAssemblyPolicy`
+  - `ExportReplayArchiveGovernanceFederationAssemblyDecisionJson`
+  - `BuildReplayArchiveGovernanceFederationAssemblyActionPlan`
+  - `ExportReplayArchiveGovernanceFederationAssemblyActionPlanJson`
+  - `SerializeReplayArchiveGovernanceFederationAssemblyActionPlan`
+  - `DeserializeReplayArchiveGovernanceFederationAssemblyActionPlan`
+  - `SaveReplayArchiveGovernanceFederationAssemblyActionPlanToFile`
+  - `LoadReplayArchiveGovernanceFederationAssemblyActionPlanFromFile`
+- Assembly board/policy/action behavior:
+  - ranks assembly seats using blocked-first risk/action/confidence ordering
+  - synthesizes baseline/current drift deltas and scored approve/block outcomes
+  - emits owner/priority remediation plans with payload/file roundtrip support
+
+
+## Batch 168 (runtime governance federation assembly timeline-packet parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- assembly timeline trend synthesis over multi-board snapshots
+- assembly packet assembly/export/persistence with compatibility fallback
+
+Current clean behavior:
+- Added assembly timeline/packet schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelinePoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacketValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationAssemblyTimelineLedger`
+  - `ExportReplayArchiveGovernanceFederationAssemblyTimelineLedgerJson`
+  - `SerializeReplayArchiveGovernanceFederationAssemblyTimelineLedger`
+  - `DeserializeReplayArchiveGovernanceFederationAssemblyTimelineLedger`
+  - `SaveReplayArchiveGovernanceFederationAssemblyTimelineLedgerToFile`
+  - `LoadReplayArchiveGovernanceFederationAssemblyTimelineLedgerFromFile`
+  - `BuildReplayArchiveGovernanceFederationAssemblyPacket`
+  - `ExportReplayArchiveGovernanceFederationAssemblyPacketJson`
+  - `SerializeReplayArchiveGovernanceFederationAssemblyPacket`
+  - `DeserializeReplayArchiveGovernanceFederationAssemblyPacket`
+  - `SaveReplayArchiveGovernanceFederationAssemblyPacketToFile`
+  - `LoadReplayArchiveGovernanceFederationAssemblyPacketFromFile`
+- Assembly timeline/packet behavior:
+  - compacts assembly snapshots into bounded timeline points with risk/confidence windows
+  - builds deterministic assembly packet checksums and JSON exports
+  - supports compatibility restore for legacy senate packet headers
+
+
+## Batch 169 (runtime governance federation assembly simulation compare-consensus parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- assembly scenario simulation persistence and drift diagnostics
+- assembly consensus/stability synthesis for governance approvals
+
+Current clean behavior:
+- Added assembly simulation schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationScenario`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationPoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationConsensusReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationAssemblySimulationReport`
+  - `ExportReplayArchiveGovernanceFederationAssemblySimulationReportJson`
+  - `SerializeReplayArchiveGovernanceFederationAssemblySimulationReport`
+  - `DeserializeReplayArchiveGovernanceFederationAssemblySimulationReport`
+  - `SaveReplayArchiveGovernanceFederationAssemblySimulationReportToFile`
+  - `LoadReplayArchiveGovernanceFederationAssemblySimulationReportFromFile`
+  - `BuildReplayArchiveGovernanceFederationAssemblySimulationCompareReport`
+  - `ExportReplayArchiveGovernanceFederationAssemblySimulationCompareReportJson`
+  - `BuildReplayArchiveGovernanceFederationAssemblySimulationConsensusReport`
+  - `ExportReplayArchiveGovernanceFederationAssemblySimulationConsensusReportJson`
+- Assembly simulation behavior:
+  - evaluates multi-policy scenarios against assembly board + compare context
+  - serializes/restores simulation payloads with normalization-safe defaults
+  - ranks high-delta scenario regressions and emits consensus stability summaries
+
+
+## Batch 170 (runtime governance federation directorate board-policy-action parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- directorate board aggregation/ranking on top of assembly packets
+- directorate compare/policy/action orchestration with deterministic persistence
+
+Current clean behavior:
+- Added directorate board/compare/policy/action schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateSeat`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoardValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectoratePolicy`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionItem`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlanValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationDirectorateBoard`
+  - `ExportReplayArchiveGovernanceFederationDirectorateBoardJson`
+  - `SerializeReplayArchiveGovernanceFederationDirectorateBoard`
+  - `DeserializeReplayArchiveGovernanceFederationDirectorateBoard`
+  - `SaveReplayArchiveGovernanceFederationDirectorateBoardToFile`
+  - `LoadReplayArchiveGovernanceFederationDirectorateBoardFromFile`
+  - `BuildReplayArchiveGovernanceFederationDirectorateCompareReport`
+  - `ExportReplayArchiveGovernanceFederationDirectorateCompareReportJson`
+  - `EvaluateReplayArchiveGovernanceFederationDirectoratePolicy`
+  - `ExportReplayArchiveGovernanceFederationDirectorateDecisionJson`
+  - `BuildReplayArchiveGovernanceFederationDirectorateActionPlan`
+  - `ExportReplayArchiveGovernanceFederationDirectorateActionPlanJson`
+  - `SerializeReplayArchiveGovernanceFederationDirectorateActionPlan`
+  - `DeserializeReplayArchiveGovernanceFederationDirectorateActionPlan`
+  - `SaveReplayArchiveGovernanceFederationDirectorateActionPlanToFile`
+  - `LoadReplayArchiveGovernanceFederationDirectorateActionPlanFromFile`
+- Directorate board/policy/action behavior:
+  - ranks directorate seats using blocked-first risk/action/confidence ordering
+  - synthesizes baseline/current drift deltas and scored approve/block outcomes
+  - emits owner/priority remediation plans with payload/file roundtrip support
+
+
+## Batch 171 (runtime governance federation directorate timeline-packet parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- directorate timeline trend synthesis over multi-board snapshots
+- directorate packet assembly/export/persistence with compatibility fallback
+
+Current clean behavior:
+- Added directorate timeline/packet schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelinePoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacketValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationDirectorateTimelineLedger`
+  - `ExportReplayArchiveGovernanceFederationDirectorateTimelineLedgerJson`
+  - `SerializeReplayArchiveGovernanceFederationDirectorateTimelineLedger`
+  - `DeserializeReplayArchiveGovernanceFederationDirectorateTimelineLedger`
+  - `SaveReplayArchiveGovernanceFederationDirectorateTimelineLedgerToFile`
+  - `LoadReplayArchiveGovernanceFederationDirectorateTimelineLedgerFromFile`
+  - `BuildReplayArchiveGovernanceFederationDirectoratePacket`
+  - `ExportReplayArchiveGovernanceFederationDirectoratePacketJson`
+  - `SerializeReplayArchiveGovernanceFederationDirectoratePacket`
+  - `DeserializeReplayArchiveGovernanceFederationDirectoratePacket`
+  - `SaveReplayArchiveGovernanceFederationDirectoratePacketToFile`
+  - `LoadReplayArchiveGovernanceFederationDirectoratePacketFromFile`
+- Directorate timeline/packet behavior:
+  - compacts directorate snapshots into bounded timeline points with risk/confidence windows
+  - builds deterministic directorate packet checksums and JSON exports
+  - supports compatibility restore for legacy assembly packet headers
+
+
+## Batch 172 (runtime governance federation directorate simulation compare-consensus parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- directorate scenario simulation persistence and drift diagnostics
+- directorate consensus/stability synthesis for governance approvals
+
+Current clean behavior:
+- Added directorate simulation schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationScenario`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationPoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationConsensusReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationDirectorateSimulationReport`
+  - `ExportReplayArchiveGovernanceFederationDirectorateSimulationReportJson`
+  - `SerializeReplayArchiveGovernanceFederationDirectorateSimulationReport`
+  - `DeserializeReplayArchiveGovernanceFederationDirectorateSimulationReport`
+  - `SaveReplayArchiveGovernanceFederationDirectorateSimulationReportToFile`
+  - `LoadReplayArchiveGovernanceFederationDirectorateSimulationReportFromFile`
+  - `BuildReplayArchiveGovernanceFederationDirectorateSimulationCompareReport`
+  - `ExportReplayArchiveGovernanceFederationDirectorateSimulationCompareReportJson`
+  - `BuildReplayArchiveGovernanceFederationDirectorateSimulationConsensusReport`
+  - `ExportReplayArchiveGovernanceFederationDirectorateSimulationConsensusReportJson`
+- Directorate simulation behavior:
+  - evaluates multi-policy scenarios against directorate board + compare context
+  - serializes/restores simulation payloads with normalization-safe defaults
+  - ranks high-delta scenario regressions and emits consensus stability summaries
+
+
+## Batch 173 (runtime governance federation cabinet board-policy-action parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- cabinet board aggregation/ranking on top of directorate packets
+- cabinet compare/policy/action orchestration with deterministic persistence
+
+Current clean behavior:
+- Added cabinet board/compare/policy/action schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetSeat`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetBoardValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetPolicy`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetActionItem`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlanValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationCabinetBoard`
+  - `ExportReplayArchiveGovernanceFederationCabinetBoardJson`
+  - `SerializeReplayArchiveGovernanceFederationCabinetBoard`
+  - `DeserializeReplayArchiveGovernanceFederationCabinetBoard`
+  - `SaveReplayArchiveGovernanceFederationCabinetBoardToFile`
+  - `LoadReplayArchiveGovernanceFederationCabinetBoardFromFile`
+  - `BuildReplayArchiveGovernanceFederationCabinetCompareReport`
+  - `ExportReplayArchiveGovernanceFederationCabinetCompareReportJson`
+  - `EvaluateReplayArchiveGovernanceFederationCabinetPolicy`
+  - `ExportReplayArchiveGovernanceFederationCabinetDecisionJson`
+  - `BuildReplayArchiveGovernanceFederationCabinetActionPlan`
+  - `ExportReplayArchiveGovernanceFederationCabinetActionPlanJson`
+  - `SerializeReplayArchiveGovernanceFederationCabinetActionPlan`
+  - `DeserializeReplayArchiveGovernanceFederationCabinetActionPlan`
+  - `SaveReplayArchiveGovernanceFederationCabinetActionPlanToFile`
+  - `LoadReplayArchiveGovernanceFederationCabinetActionPlanFromFile`
+- Cabinet board/policy/action behavior:
+  - ranks cabinet seats using blocked-first risk/action/confidence ordering
+  - synthesizes baseline/current drift deltas and scored approve/block outcomes
+  - emits owner/priority remediation plans with payload/file roundtrip support
+
+
+## Batch 174 (runtime governance federation cabinet timeline-packet parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- cabinet timeline trend synthesis over multi-board snapshots
+- cabinet packet assembly/export/persistence with compatibility fallback
+
+Current clean behavior:
+- Added cabinet timeline/packet schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelinePoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetPacketValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationCabinetTimelineLedger`
+  - `ExportReplayArchiveGovernanceFederationCabinetTimelineLedgerJson`
+  - `SerializeReplayArchiveGovernanceFederationCabinetTimelineLedger`
+  - `DeserializeReplayArchiveGovernanceFederationCabinetTimelineLedger`
+  - `SaveReplayArchiveGovernanceFederationCabinetTimelineLedgerToFile`
+  - `LoadReplayArchiveGovernanceFederationCabinetTimelineLedgerFromFile`
+  - `BuildReplayArchiveGovernanceFederationCabinetPacket`
+  - `ExportReplayArchiveGovernanceFederationCabinetPacketJson`
+  - `SerializeReplayArchiveGovernanceFederationCabinetPacket`
+  - `DeserializeReplayArchiveGovernanceFederationCabinetPacket`
+  - `SaveReplayArchiveGovernanceFederationCabinetPacketToFile`
+  - `LoadReplayArchiveGovernanceFederationCabinetPacketFromFile`
+- Cabinet timeline/packet behavior:
+  - compacts cabinet snapshots into bounded timeline points with risk/confidence windows
+  - builds deterministic cabinet packet checksums and JSON exports
+  - supports compatibility restore for legacy directorate packet headers
+
+
+## Batch 175 (runtime governance federation cabinet simulation compare-consensus parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- cabinet scenario simulation persistence and drift diagnostics
+- cabinet consensus/stability synthesis for governance approvals
+
+Current clean behavior:
+- Added cabinet simulation schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationScenario`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationPoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationConsensusReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationCabinetSimulationReport`
+  - `ExportReplayArchiveGovernanceFederationCabinetSimulationReportJson`
+  - `SerializeReplayArchiveGovernanceFederationCabinetSimulationReport`
+  - `DeserializeReplayArchiveGovernanceFederationCabinetSimulationReport`
+  - `SaveReplayArchiveGovernanceFederationCabinetSimulationReportToFile`
+  - `LoadReplayArchiveGovernanceFederationCabinetSimulationReportFromFile`
+  - `BuildReplayArchiveGovernanceFederationCabinetSimulationCompareReport`
+  - `ExportReplayArchiveGovernanceFederationCabinetSimulationCompareReportJson`
+  - `BuildReplayArchiveGovernanceFederationCabinetSimulationConsensusReport`
+  - `ExportReplayArchiveGovernanceFederationCabinetSimulationConsensusReportJson`
+- Cabinet simulation behavior:
+  - evaluates multi-policy scenarios against cabinet board + compare context
+  - serializes/restores simulation payloads with normalization-safe defaults
+  - ranks high-delta scenario regressions and emits consensus stability summaries
+
+
+## Batch 176 (runtime governance federation secretariat board-policy-action parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- secretariat board aggregation/ranking on top of cabinet packets
+- secretariat compare/policy/action orchestration with deterministic persistence
+
+Current clean behavior:
+- Added secretariat board/compare/policy/action schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatSeat`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoardValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatPolicy`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionItem`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlanValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationSecretariatBoard`
+  - `ExportReplayArchiveGovernanceFederationSecretariatBoardJson`
+  - `SerializeReplayArchiveGovernanceFederationSecretariatBoard`
+  - `DeserializeReplayArchiveGovernanceFederationSecretariatBoard`
+  - `SaveReplayArchiveGovernanceFederationSecretariatBoardToFile`
+  - `LoadReplayArchiveGovernanceFederationSecretariatBoardFromFile`
+  - `BuildReplayArchiveGovernanceFederationSecretariatCompareReport`
+  - `ExportReplayArchiveGovernanceFederationSecretariatCompareReportJson`
+  - `EvaluateReplayArchiveGovernanceFederationSecretariatPolicy`
+  - `ExportReplayArchiveGovernanceFederationSecretariatDecisionJson`
+  - `BuildReplayArchiveGovernanceFederationSecretariatActionPlan`
+  - `ExportReplayArchiveGovernanceFederationSecretariatActionPlanJson`
+  - `SerializeReplayArchiveGovernanceFederationSecretariatActionPlan`
+  - `DeserializeReplayArchiveGovernanceFederationSecretariatActionPlan`
+  - `SaveReplayArchiveGovernanceFederationSecretariatActionPlanToFile`
+  - `LoadReplayArchiveGovernanceFederationSecretariatActionPlanFromFile`
+- Secretariat board/policy/action behavior:
+  - ranks secretariat seats using blocked-first risk/action/confidence ordering
+  - synthesizes baseline/current drift deltas and scored approve/block outcomes
+  - emits owner/priority remediation plans with payload/file roundtrip support
+
+
+## Batch 177 (runtime governance federation secretariat timeline-packet parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- secretariat timeline trend synthesis over multi-board snapshots
+- secretariat packet assembly/export/persistence with compatibility fallback
+
+Current clean behavior:
+- Added secretariat timeline/packet schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelinePoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacketValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationSecretariatTimelineLedger`
+  - `ExportReplayArchiveGovernanceFederationSecretariatTimelineLedgerJson`
+  - `SerializeReplayArchiveGovernanceFederationSecretariatTimelineLedger`
+  - `DeserializeReplayArchiveGovernanceFederationSecretariatTimelineLedger`
+  - `SaveReplayArchiveGovernanceFederationSecretariatTimelineLedgerToFile`
+  - `LoadReplayArchiveGovernanceFederationSecretariatTimelineLedgerFromFile`
+  - `BuildReplayArchiveGovernanceFederationSecretariatPacket`
+  - `ExportReplayArchiveGovernanceFederationSecretariatPacketJson`
+  - `SerializeReplayArchiveGovernanceFederationSecretariatPacket`
+  - `DeserializeReplayArchiveGovernanceFederationSecretariatPacket`
+  - `SaveReplayArchiveGovernanceFederationSecretariatPacketToFile`
+  - `LoadReplayArchiveGovernanceFederationSecretariatPacketFromFile`
+- Secretariat timeline/packet behavior:
+  - compacts secretariat snapshots into bounded timeline points with risk/confidence windows
+  - builds deterministic secretariat packet checksums and JSON exports
+  - supports compatibility restore for legacy cabinet packet headers
+
+
+## Batch 178 (runtime governance federation secretariat simulation compare-consensus parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- secretariat scenario simulation persistence and drift diagnostics
+- secretariat consensus/stability synthesis for governance approvals
+
+Current clean behavior:
+- Added secretariat simulation schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationScenario`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationPoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationConsensusReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationSecretariatSimulationReport`
+  - `ExportReplayArchiveGovernanceFederationSecretariatSimulationReportJson`
+  - `SerializeReplayArchiveGovernanceFederationSecretariatSimulationReport`
+  - `DeserializeReplayArchiveGovernanceFederationSecretariatSimulationReport`
+  - `SaveReplayArchiveGovernanceFederationSecretariatSimulationReportToFile`
+  - `LoadReplayArchiveGovernanceFederationSecretariatSimulationReportFromFile`
+  - `BuildReplayArchiveGovernanceFederationSecretariatSimulationCompareReport`
+  - `ExportReplayArchiveGovernanceFederationSecretariatSimulationCompareReportJson`
+  - `BuildReplayArchiveGovernanceFederationSecretariatSimulationConsensusReport`
+  - `ExportReplayArchiveGovernanceFederationSecretariatSimulationConsensusReportJson`
+- Secretariat simulation behavior:
+  - evaluates multi-policy scenarios against secretariat board + compare context
+  - serializes/restores simulation payloads with normalization-safe defaults
+  - ranks high-delta scenario regressions and emits consensus stability summaries
+
+
+## Batch 179 (runtime governance federation presidium board-policy-action parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- presidium board aggregation/ranking on top of secretariat packets
+- presidium compare/policy/action orchestration with deterministic persistence
+
+Current clean behavior:
+- Added presidium board/compare/policy/action schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumSeat`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoardValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumPolicy`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionItem`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlanValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationPresidiumBoard`
+  - `ExportReplayArchiveGovernanceFederationPresidiumBoardJson`
+  - `SerializeReplayArchiveGovernanceFederationPresidiumBoard`
+  - `DeserializeReplayArchiveGovernanceFederationPresidiumBoard`
+  - `SaveReplayArchiveGovernanceFederationPresidiumBoardToFile`
+  - `LoadReplayArchiveGovernanceFederationPresidiumBoardFromFile`
+  - `BuildReplayArchiveGovernanceFederationPresidiumCompareReport`
+  - `ExportReplayArchiveGovernanceFederationPresidiumCompareReportJson`
+  - `EvaluateReplayArchiveGovernanceFederationPresidiumPolicy`
+  - `ExportReplayArchiveGovernanceFederationPresidiumDecisionJson`
+  - `BuildReplayArchiveGovernanceFederationPresidiumActionPlan`
+  - `ExportReplayArchiveGovernanceFederationPresidiumActionPlanJson`
+  - `SerializeReplayArchiveGovernanceFederationPresidiumActionPlan`
+  - `DeserializeReplayArchiveGovernanceFederationPresidiumActionPlan`
+  - `SaveReplayArchiveGovernanceFederationPresidiumActionPlanToFile`
+  - `LoadReplayArchiveGovernanceFederationPresidiumActionPlanFromFile`
+- Presidium board/policy/action behavior:
+  - ranks presidium seats using blocked-first risk/action/confidence ordering
+  - synthesizes baseline/current drift deltas and scored approve/block outcomes
+  - emits owner/priority remediation plans with payload/file roundtrip support
+
+
+## Batch 180 (runtime governance federation presidium timeline-packet parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- presidium timeline trend synthesis over multi-board snapshots
+- presidium packet assembly/export/persistence with compatibility fallback
+
+Current clean behavior:
+- Added presidium timeline/packet schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelinePoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacketValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationPresidiumTimelineLedger`
+  - `ExportReplayArchiveGovernanceFederationPresidiumTimelineLedgerJson`
+  - `SerializeReplayArchiveGovernanceFederationPresidiumTimelineLedger`
+  - `DeserializeReplayArchiveGovernanceFederationPresidiumTimelineLedger`
+  - `SaveReplayArchiveGovernanceFederationPresidiumTimelineLedgerToFile`
+  - `LoadReplayArchiveGovernanceFederationPresidiumTimelineLedgerFromFile`
+  - `BuildReplayArchiveGovernanceFederationPresidiumPacket`
+  - `ExportReplayArchiveGovernanceFederationPresidiumPacketJson`
+  - `SerializeReplayArchiveGovernanceFederationPresidiumPacket`
+  - `DeserializeReplayArchiveGovernanceFederationPresidiumPacket`
+  - `SaveReplayArchiveGovernanceFederationPresidiumPacketToFile`
+  - `LoadReplayArchiveGovernanceFederationPresidiumPacketFromFile`
+- Presidium timeline/packet behavior:
+  - compacts presidium snapshots into bounded timeline points with risk/confidence windows
+  - builds deterministic presidium packet checksums and JSON exports
+  - supports compatibility restore for legacy secretariat packet headers
+
+
+## Batch 181 (runtime governance federation presidium simulation compare-consensus parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- presidium scenario simulation persistence and drift diagnostics
+- presidium consensus/stability synthesis for governance approvals
+
+Current clean behavior:
+- Added presidium simulation schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationScenario`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationPoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationConsensusReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationPresidiumSimulationReport`
+  - `ExportReplayArchiveGovernanceFederationPresidiumSimulationReportJson`
+  - `SerializeReplayArchiveGovernanceFederationPresidiumSimulationReport`
+  - `DeserializeReplayArchiveGovernanceFederationPresidiumSimulationReport`
+  - `SaveReplayArchiveGovernanceFederationPresidiumSimulationReportToFile`
+  - `LoadReplayArchiveGovernanceFederationPresidiumSimulationReportFromFile`
+  - `BuildReplayArchiveGovernanceFederationPresidiumSimulationCompareReport`
+  - `ExportReplayArchiveGovernanceFederationPresidiumSimulationCompareReportJson`
+  - `BuildReplayArchiveGovernanceFederationPresidiumSimulationConsensusReport`
+  - `ExportReplayArchiveGovernanceFederationPresidiumSimulationConsensusReportJson`
+- Presidium simulation behavior:
+  - evaluates multi-policy scenarios against presidium board + compare context
+  - serializes/restores simulation payloads with normalization-safe defaults
+  - ranks high-delta scenario regressions and emits consensus stability summaries
+
+
+## Batch 182 (runtime governance federation chancellery board-policy-action parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- chancellery board aggregation/ranking on top of presidium packets
+- chancellery compare/policy/action orchestration with deterministic persistence
+
+Current clean behavior:
+- Added chancellery board/compare/policy/action schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancellerySeat`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoardValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancelleryDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancelleryCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancelleryPolicy`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionItem`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlanValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationChancelleryBoard`
+  - `ExportReplayArchiveGovernanceFederationChancelleryBoardJson`
+  - `SerializeReplayArchiveGovernanceFederationChancelleryBoard`
+  - `DeserializeReplayArchiveGovernanceFederationChancelleryBoard`
+  - `SaveReplayArchiveGovernanceFederationChancelleryBoardToFile`
+  - `LoadReplayArchiveGovernanceFederationChancelleryBoardFromFile`
+  - `BuildReplayArchiveGovernanceFederationChancelleryCompareReport`
+  - `ExportReplayArchiveGovernanceFederationChancelleryCompareReportJson`
+  - `EvaluateReplayArchiveGovernanceFederationChancelleryPolicy`
+  - `ExportReplayArchiveGovernanceFederationChancelleryDecisionJson`
+  - `BuildReplayArchiveGovernanceFederationChancelleryActionPlan`
+  - `ExportReplayArchiveGovernanceFederationChancelleryActionPlanJson`
+  - `SerializeReplayArchiveGovernanceFederationChancelleryActionPlan`
+  - `DeserializeReplayArchiveGovernanceFederationChancelleryActionPlan`
+  - `SaveReplayArchiveGovernanceFederationChancelleryActionPlanToFile`
+  - `LoadReplayArchiveGovernanceFederationChancelleryActionPlanFromFile`
+- Chancellery board/policy/action behavior:
+  - ranks chancellery seats using blocked-first risk/action/confidence ordering
+  - synthesizes baseline/current drift deltas and scored approve/block outcomes
+  - emits owner/priority remediation plans with payload/file roundtrip support
+
+
+## Batch 183 (runtime governance federation chancellery timeline-packet parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- chancellery timeline trend synthesis over multi-board snapshots
+- chancellery packet assembly/export/persistence with compatibility fallback
+
+Current clean behavior:
+- Added chancellery timeline/packet schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelinePoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacketValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationChancelleryTimelineLedger`
+  - `ExportReplayArchiveGovernanceFederationChancelleryTimelineLedgerJson`
+  - `SerializeReplayArchiveGovernanceFederationChancelleryTimelineLedger`
+  - `DeserializeReplayArchiveGovernanceFederationChancelleryTimelineLedger`
+  - `SaveReplayArchiveGovernanceFederationChancelleryTimelineLedgerToFile`
+  - `LoadReplayArchiveGovernanceFederationChancelleryTimelineLedgerFromFile`
+  - `BuildReplayArchiveGovernanceFederationChancelleryPacket`
+  - `ExportReplayArchiveGovernanceFederationChancelleryPacketJson`
+  - `SerializeReplayArchiveGovernanceFederationChancelleryPacket`
+  - `DeserializeReplayArchiveGovernanceFederationChancelleryPacket`
+  - `SaveReplayArchiveGovernanceFederationChancelleryPacketToFile`
+  - `LoadReplayArchiveGovernanceFederationChancelleryPacketFromFile`
+- Chancellery timeline/packet behavior:
+  - compacts chancellery snapshots into bounded timeline points with risk/confidence windows
+  - builds deterministic chancellery packet checksums and JSON exports
+  - supports compatibility restore for legacy presidium packet headers
+
+
+## Batch 184 (runtime governance federation chancellery simulation compare-consensus parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- chancellery scenario simulation persistence and drift diagnostics
+- chancellery consensus/stability synthesis for governance approvals
+
+Current clean behavior:
+- Added chancellery simulation schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationScenario`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationPoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationConsensusReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationChancellerySimulationReport`
+  - `ExportReplayArchiveGovernanceFederationChancellerySimulationReportJson`
+  - `SerializeReplayArchiveGovernanceFederationChancellerySimulationReport`
+  - `DeserializeReplayArchiveGovernanceFederationChancellerySimulationReport`
+  - `SaveReplayArchiveGovernanceFederationChancellerySimulationReportToFile`
+  - `LoadReplayArchiveGovernanceFederationChancellerySimulationReportFromFile`
+  - `BuildReplayArchiveGovernanceFederationChancellerySimulationCompareReport`
+  - `ExportReplayArchiveGovernanceFederationChancellerySimulationCompareReportJson`
+  - `BuildReplayArchiveGovernanceFederationChancellerySimulationConsensusReport`
+  - `ExportReplayArchiveGovernanceFederationChancellerySimulationConsensusReportJson`
+- Chancellery simulation behavior:
+  - evaluates multi-policy scenarios against chancellery board + compare context
+  - serializes/restores simulation payloads with normalization-safe defaults
+  - ranks high-delta scenario regressions and emits consensus stability summaries
+
+
+## Batch 185 (runtime governance federation bureau board-policy-action parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- bureau board aggregation/ranking on top of chancellery packets
+- bureau compare/policy/action orchestration with deterministic persistence
+
+Current clean behavior:
+- Added bureau board/compare/policy/action schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauSeat`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauBoard`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauBoardValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauPolicy`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauDecision`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauActionItem`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlanValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationBureauBoard`
+  - `ExportReplayArchiveGovernanceFederationBureauBoardJson`
+  - `SerializeReplayArchiveGovernanceFederationBureauBoard`
+  - `DeserializeReplayArchiveGovernanceFederationBureauBoard`
+  - `SaveReplayArchiveGovernanceFederationBureauBoardToFile`
+  - `LoadReplayArchiveGovernanceFederationBureauBoardFromFile`
+  - `BuildReplayArchiveGovernanceFederationBureauCompareReport`
+  - `ExportReplayArchiveGovernanceFederationBureauCompareReportJson`
+  - `EvaluateReplayArchiveGovernanceFederationBureauPolicy`
+  - `ExportReplayArchiveGovernanceFederationBureauDecisionJson`
+  - `BuildReplayArchiveGovernanceFederationBureauActionPlan`
+  - `ExportReplayArchiveGovernanceFederationBureauActionPlanJson`
+  - `SerializeReplayArchiveGovernanceFederationBureauActionPlan`
+  - `DeserializeReplayArchiveGovernanceFederationBureauActionPlan`
+  - `SaveReplayArchiveGovernanceFederationBureauActionPlanToFile`
+  - `LoadReplayArchiveGovernanceFederationBureauActionPlanFromFile`
+- Bureau board/policy/action behavior:
+  - ranks bureau seats using blocked-first risk/action/confidence ordering
+  - synthesizes baseline/current drift deltas and scored approve/block outcomes
+  - emits owner/priority remediation plans with payload/file roundtrip support
+
+
+## Batch 186 (runtime governance federation bureau timeline-packet parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- bureau timeline trend synthesis over multi-board snapshots
+- bureau packet assembly/export/persistence with compatibility fallback
+
+Current clean behavior:
+- Added bureau timeline/packet schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauTimelinePoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauPacket`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauPacketValidationReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationBureauTimelineLedger`
+  - `ExportReplayArchiveGovernanceFederationBureauTimelineLedgerJson`
+  - `SerializeReplayArchiveGovernanceFederationBureauTimelineLedger`
+  - `DeserializeReplayArchiveGovernanceFederationBureauTimelineLedger`
+  - `SaveReplayArchiveGovernanceFederationBureauTimelineLedgerToFile`
+  - `LoadReplayArchiveGovernanceFederationBureauTimelineLedgerFromFile`
+  - `BuildReplayArchiveGovernanceFederationBureauPacket`
+  - `ExportReplayArchiveGovernanceFederationBureauPacketJson`
+  - `SerializeReplayArchiveGovernanceFederationBureauPacket`
+  - `DeserializeReplayArchiveGovernanceFederationBureauPacket`
+  - `SaveReplayArchiveGovernanceFederationBureauPacketToFile`
+  - `LoadReplayArchiveGovernanceFederationBureauPacketFromFile`
+- Bureau timeline/packet behavior:
+  - compacts bureau snapshots into bounded timeline points with risk/confidence windows
+  - builds deterministic bureau packet checksums and JSON exports
+  - supports compatibility restore for legacy chancellery packet headers
+
+
+## Batch 187 (runtime governance federation bureau simulation compare-consensus parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/api/ocr_runtime.h`
+- `core/src/api/ocr_runtime.cpp`
+- `tests/test_ocr_runtime.cpp`
+
+This batch extends runtime parity around:
+- bureau scenario simulation persistence and drift diagnostics
+- bureau consensus/stability synthesis for governance approvals
+
+Current clean behavior:
+- Added bureau simulation schemas:
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationScenario`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationPoint`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationValidationReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationDiffEntry`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationCompareReport`
+  - `OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationConsensusReport`
+- Added runtime APIs:
+  - `BuildReplayArchiveGovernanceFederationBureauSimulationReport`
+  - `ExportReplayArchiveGovernanceFederationBureauSimulationReportJson`
+  - `SerializeReplayArchiveGovernanceFederationBureauSimulationReport`
+  - `DeserializeReplayArchiveGovernanceFederationBureauSimulationReport`
+  - `SaveReplayArchiveGovernanceFederationBureauSimulationReportToFile`
+  - `LoadReplayArchiveGovernanceFederationBureauSimulationReportFromFile`
+  - `BuildReplayArchiveGovernanceFederationBureauSimulationCompareReport`
+  - `ExportReplayArchiveGovernanceFederationBureauSimulationCompareReportJson`
+  - `BuildReplayArchiveGovernanceFederationBureauSimulationConsensusReport`
+  - `ExportReplayArchiveGovernanceFederationBureauSimulationConsensusReportJson`
+- Bureau simulation behavior:
+  - evaluates multi-policy scenarios against bureau board + compare context
+  - serializes/restores simulation payloads with normalization-safe defaults
+  - ranks high-delta scenario regressions and emits consensus stability summaries
+
+
 ## Next queued long-run batches
 
-- **Batch 167 (planned): federation senate successor layer parity**
-  - Target: continue the next governance aggregation layer above senate with full board/compare/policy/action surfaces.
+- **Batch 188 (planned): federation bureau successor layer parity**
+  - Target: continue the next governance aggregation layer above bureau with full board/compare/policy/action surfaces.
   - Scope: schema/build/export/payload/file APIs + integration coverage in `test_ocr_runtime.cpp`.
+
+
+## Batch 188A (autolift pipeline bootstrap for high-throughput parity intake)
+
+Implemented modules:
+- `autolift/bin/autolift_pipeline.py`
+- `autolift/bin/autolift_apply_names.py`
+- `autolift/name_map.csv`
+- `autolift/README.md`
+- `scripts/run_autolift_batch.sh`
+
+This batch adds:
+- marker-driven decompiled function extraction (`/* Function: ... @ ... */`)
+- compile-safe scaffold generation with preserved decompiled bodies in `#if 0` blocks
+- normalized raw dump generation for direct parity drafting
+- function-map CSV + review-queue CSV for rename/complexity triage
+- syntax-only compile log and batch markdown summary artifacts
+
+Sample checkpoint run:
+- Command:
+  - `./rebuild/scripts/run_autolift_batch.sh --batch-id 188A --source '/Users/kapilpatel/Desktop/OCR/PaperCapture(4).acroplugin/DRS15.c' --start-line 1 --end-line 2600 --max-functions 30 --max-lines 2500`
+- Output highlights:
+  - `rebuild/autolift/staging/autolift_b188a_DRS15_scaffold.cpp`
+  - `rebuild/autolift/staging/autolift_b188a_DRS15_raw.cpp`
+  - `rebuild/autolift/reports/autolift_b188a_DRS15_function_map.csv`
+  - `rebuild/autolift/reports/autolift_b188a_DRS15_review_queue.csv`
+  - `rebuild/autolift/logs/autolift_b188a_DRS15_compile.log`
+  - `rebuild/autolift/logs/autolift_b188a_DRS15_summary.md`
+- Validation status:
+  - compile check `pass` for staged scaffold
+
+
+## Batch 188B (autolift high-throughput intake block 1)
+
+Command:
+- `./rebuild/scripts/run_autolift_batch.sh --batch-id 188B --source '/Users/kapilpatel/Desktop/OCR/PaperCapture(4).acroplugin/DRS15.c' --start-line 2601 --end-line 9000 --max-functions 80 --max-lines 6000`
+
+Output:
+- `rebuild/autolift/staging/autolift_b188b_DRS15_scaffold.cpp`
+- `rebuild/autolift/staging/autolift_b188b_DRS15_raw.cpp`
+- `rebuild/autolift/reports/autolift_b188b_DRS15_function_map.csv`
+- `rebuild/autolift/reports/autolift_b188b_DRS15_review_queue.csv`
+- `rebuild/autolift/logs/autolift_b188b_DRS15_summary.md`
+- `rebuild/autolift/logs/autolift_b188b_DRS15_compile.log`
+
+Coverage:
+- functions staged: `58`
+- decompiled lines covered: `5372`
+- compile check: `pass`
+
+
+## Batch 188C (autolift high-throughput intake block 2)
+
+Command:
+- `./rebuild/scripts/run_autolift_batch.sh --batch-id 188C --source '/Users/kapilpatel/Desktop/OCR/PaperCapture(4).acroplugin/DRS15.c' --start-line 9001 --end-line 20000 --max-functions 120 --max-lines 7000`
+
+Output:
+- `rebuild/autolift/staging/autolift_b188c_DRS15_scaffold.cpp`
+- `rebuild/autolift/staging/autolift_b188c_DRS15_raw.cpp`
+- `rebuild/autolift/reports/autolift_b188c_DRS15_function_map.csv`
+- `rebuild/autolift/reports/autolift_b188c_DRS15_review_queue.csv`
+- `rebuild/autolift/logs/autolift_b188c_DRS15_summary.md`
+- `rebuild/autolift/logs/autolift_b188c_DRS15_compile.log`
+
+Coverage:
+- functions staged: `120`
+- decompiled lines covered: `3700`
+- compile check: `pass`
+
+
+## Batch 188D (autolift high-throughput intake block 3)
+
+Command:
+- `./rebuild/scripts/run_autolift_batch.sh --batch-id 188D --source '/Users/kapilpatel/Desktop/OCR/PaperCapture(4).acroplugin/DRS15.c' --start-line 20001 --end-line 50000 --max-functions 150 --max-lines 9000`
+
+Output:
+- `rebuild/autolift/staging/autolift_b188d_DRS15_scaffold.cpp`
+- `rebuild/autolift/staging/autolift_b188d_DRS15_raw.cpp`
+- `rebuild/autolift/reports/autolift_b188d_DRS15_function_map.csv`
+- `rebuild/autolift/reports/autolift_b188d_DRS15_review_queue.csv`
+- `rebuild/autolift/logs/autolift_b188d_DRS15_summary.md`
+- `rebuild/autolift/logs/autolift_b188d_DRS15_compile.log`
+
+Coverage:
+- functions staged: `150`
+- decompiled lines covered: `7291`
+- compile check: `pass`
+
+
+## Autolift intake totals (188A-188D)
+
+- total functions staged: `357`
+- total decompiled lines covered: `18694`
+- run manifest:
+  - `rebuild/autolift/reports/autolift_run_manifest.csv`
+
+
+## Batch 188E (autolift high-throughput intake block 4)
+
+Command:
+- `./rebuild/scripts/run_autolift_batch.sh --batch-id 188E --source '/Users/kapilpatel/Desktop/OCR/PaperCapture(4).acroplugin/DRS15.c' --start-line 50001 --end-line 120000 --max-functions 220 --max-lines 14000`
+
+Output:
+- `rebuild/autolift/staging/autolift_b188e_DRS15_scaffold.cpp`
+- `rebuild/autolift/staging/autolift_b188e_DRS15_raw.cpp`
+- `rebuild/autolift/reports/autolift_b188e_DRS15_function_map.csv`
+- `rebuild/autolift/reports/autolift_b188e_DRS15_review_queue.csv`
+- `rebuild/autolift/logs/autolift_b188e_DRS15_summary.md`
+- `rebuild/autolift/logs/autolift_b188e_DRS15_compile.log`
+
+Coverage:
+- functions staged: `208`
+- decompiled lines covered: `13774`
+- compile check: `pass`
+
+
+## Batch 188F (autolift high-throughput intake block 5)
+
+Command:
+- `./rebuild/scripts/run_autolift_batch.sh --batch-id 188F --source '/Users/kapilpatel/Desktop/OCR/PaperCapture(4).acroplugin/DRS15.c' --start-line 120001 --end-line 220000 --max-functions 240 --max-lines 16000`
+
+Output:
+- `rebuild/autolift/staging/autolift_b188f_DRS15_scaffold.cpp`
+- `rebuild/autolift/staging/autolift_b188f_DRS15_raw.cpp`
+- `rebuild/autolift/reports/autolift_b188f_DRS15_function_map.csv`
+- `rebuild/autolift/reports/autolift_b188f_DRS15_review_queue.csv`
+- `rebuild/autolift/logs/autolift_b188f_DRS15_summary.md`
+- `rebuild/autolift/logs/autolift_b188f_DRS15_compile.log`
+
+Coverage:
+- functions staged: `240`
+- decompiled lines covered: `15800`
+- compile check: `pass`
+
+
+## Batch 188G (autolift high-throughput intake block 6)
+
+Command:
+- `./rebuild/scripts/run_autolift_batch.sh --batch-id 188G --source '/Users/kapilpatel/Desktop/OCR/PaperCapture(4).acroplugin/DRS15.c' --start-line 220001 --end-line 360000 --max-functions 260 --max-lines 18000`
+
+Output:
+- `rebuild/autolift/staging/autolift_b188g_DRS15_scaffold.cpp`
+- `rebuild/autolift/staging/autolift_b188g_DRS15_raw.cpp`
+- `rebuild/autolift/reports/autolift_b188g_DRS15_function_map.csv`
+- `rebuild/autolift/reports/autolift_b188g_DRS15_review_queue.csv`
+- `rebuild/autolift/logs/autolift_b188g_DRS15_summary.md`
+- `rebuild/autolift/logs/autolift_b188g_DRS15_compile.log`
+
+Coverage:
+- functions staged: `138`
+- decompiled lines covered: `17809`
+- compile check: `pass`
+
+
+## Batch 188H (autolift high-throughput intake block 7)
+
+Command:
+- `./rebuild/scripts/run_autolift_batch.sh --batch-id 188H --source '/Users/kapilpatel/Desktop/OCR/PaperCapture(4).acroplugin/DRS15.c' --start-line 360001 --end-line 520000 --max-functions 280 --max-lines 20000`
+
+Output:
+- `rebuild/autolift/staging/autolift_b188h_DRS15_scaffold.cpp`
+- `rebuild/autolift/staging/autolift_b188h_DRS15_raw.cpp`
+- `rebuild/autolift/reports/autolift_b188h_DRS15_function_map.csv`
+- `rebuild/autolift/reports/autolift_b188h_DRS15_review_queue.csv`
+- `rebuild/autolift/logs/autolift_b188h_DRS15_summary.md`
+- `rebuild/autolift/logs/autolift_b188h_DRS15_compile.log`
+
+Coverage:
+- functions staged: `81`
+- decompiled lines covered: `15965`
+- compile check: `pass`
+
+
+## Autolift intake totals (188A-188H)
+
+- total functions staged: `1024`
+- total decompiled lines covered: `82042`
+- new chained block (`188E-188H`) contribution:
+  - functions staged: `667`
+  - decompiled lines covered: `63348`
+- run manifest:
+  - `rebuild/autolift/reports/autolift_run_manifest.csv`
+
+
+## Batch 188I (autolift high-throughput intake block 8)
+
+Command:
+- `./rebuild/scripts/run_autolift_batch.sh --batch-id 188I --source '/Users/kapilpatel/Desktop/OCR/PaperCapture(4).acroplugin/DRS15.c' --start-line 520001 --end-line 700000 --max-functions 320 --max-lines 22000`
+
+Output:
+- `rebuild/autolift/staging/autolift_b188i_DRS15_scaffold.cpp`
+- `rebuild/autolift/staging/autolift_b188i_DRS15_raw.cpp`
+- `rebuild/autolift/reports/autolift_b188i_DRS15_function_map.csv`
+- `rebuild/autolift/reports/autolift_b188i_DRS15_review_queue.csv`
+- `rebuild/autolift/logs/autolift_b188i_DRS15_summary.md`
+- `rebuild/autolift/logs/autolift_b188i_DRS15_compile.log`
+
+Coverage:
+- functions staged: `320`
+- decompiled lines covered: `17421`
+- compile check: `pass`
+
+
+## Batch 188J (autolift high-throughput intake block 9)
+
+Command:
+- `./rebuild/scripts/run_autolift_batch.sh --batch-id 188J --source '/Users/kapilpatel/Desktop/OCR/PaperCapture(4).acroplugin/DRS15.c' --start-line 700001 --end-line 900000 --max-functions 340 --max-lines 24000`
+
+Output:
+- `rebuild/autolift/staging/autolift_b188j_DRS15_scaffold.cpp`
+- `rebuild/autolift/staging/autolift_b188j_DRS15_raw.cpp`
+- `rebuild/autolift/reports/autolift_b188j_DRS15_function_map.csv`
+- `rebuild/autolift/reports/autolift_b188j_DRS15_review_queue.csv`
+- `rebuild/autolift/logs/autolift_b188j_DRS15_summary.md`
+- `rebuild/autolift/logs/autolift_b188j_DRS15_compile.log`
+
+Coverage:
+- functions staged: `340`
+- decompiled lines covered: `21896`
+- compile check: `pass`
+
+
+## Batch 188K (autolift high-throughput intake block 10)
+
+Command:
+- `./rebuild/scripts/run_autolift_batch.sh --batch-id 188K --source '/Users/kapilpatel/Desktop/OCR/PaperCapture(4).acroplugin/DRS15.c' --start-line 900001 --end-line 1200000 --max-functions 360 --max-lines 26000`
+
+Output:
+- `rebuild/autolift/staging/autolift_b188k_DRS15_scaffold.cpp`
+- `rebuild/autolift/staging/autolift_b188k_DRS15_raw.cpp`
+- `rebuild/autolift/reports/autolift_b188k_DRS15_function_map.csv`
+- `rebuild/autolift/reports/autolift_b188k_DRS15_review_queue.csv`
+- `rebuild/autolift/logs/autolift_b188k_DRS15_summary.md`
+- `rebuild/autolift/logs/autolift_b188k_DRS15_compile.log`
+
+Coverage:
+- functions staged: `360`
+- decompiled lines covered: `23607`
+- compile check: `pass`
+
+
+## Batch 188L (autolift high-throughput intake block 11)
+
+Command:
+- `./rebuild/scripts/run_autolift_batch.sh --batch-id 188L --source '/Users/kapilpatel/Desktop/OCR/PaperCapture(4).acroplugin/DRS15.c' --start-line 1200001 --end-line 1550000 --max-functions 380 --max-lines 28000`
+
+Output:
+- `rebuild/autolift/staging/autolift_b188l_DRS15_scaffold.cpp`
+- `rebuild/autolift/staging/autolift_b188l_DRS15_raw.cpp`
+- `rebuild/autolift/reports/autolift_b188l_DRS15_function_map.csv`
+- `rebuild/autolift/reports/autolift_b188l_DRS15_review_queue.csv`
+- `rebuild/autolift/logs/autolift_b188l_DRS15_summary.md`
+- `rebuild/autolift/logs/autolift_b188l_DRS15_compile.log`
+
+Coverage:
+- functions staged: `335`
+- decompiled lines covered: `27983`
+- compile check: `pass`
+
+
+## Autolift intake totals (188A-188L)
+
+- total functions staged: `2379`
+- total decompiled lines covered: `172949`
+- new chained block (`188I-188L`) contribution:
+  - functions staged: `1355`
+  - decompiled lines covered: `90907`
+- run manifest:
+  - `rebuild/autolift/reports/autolift_run_manifest.csv`
+
+
+## Batch 189 (postprocess parity conversion from staged decompiled slice)
+
+Implemented modules:
+- `core/include/ocr/core/postprocess/drs15_postprocess.h`
+- `core/src/postprocess/drs15_postprocess.cpp`
+- `tests/test_drs15_postprocess.cpp`
+
+This batch converts high-confidence staged decompiled functions into production postprocess code:
+- `push_confidence_level_line_and_next_lines` parity:
+  - Added explicit `WordConfidenceLevel` model.
+  - Added `GetConfidenceLevelForEachWord` and `PushConfidenceLevelLineAndNextLines`.
+  - Wired ranked confidence intake into low-confidence word reprocess selection.
+- `is_drs_string_to_be_replaced_by_rnn_string` parity:
+  - Added explicit replacement gate API `IsDrsStringToBeReplacedByRnnString`.
+  - Applied gate inside `ReprocessWordsAndUpdateResults` for deterministic DRS-vs-RNN substitution decisions.
+- `select_and_merge_words` parity:
+  - Added `SelectAndMergeWords` API and integrated it into word reprocess flow for geometry+heuristic fragment merges.
+
+Added integration tests:
+- `TestConfidenceLevelLineAndNextLinesRanking`
+- `TestIsDrsStringToBeReplacedByRnnString`
+- `TestSelectAndMergeWordsApi`
+- `TestWordReplacementHeuristicInRun`
+
+Validation:
+- `./rebuild/scripts/build_and_test.sh` (clang++) passed.
+- `CXX=g++ ./rebuild/scripts/build_and_test.sh` passed.
+
+## Batch 195 (recognition SG typography/font/color parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts SG typography and color accessor families from decompiled `drs_sg_get_*` APIs into production recognition APIs:
+- `drs_sg_get_typeface_*` / `drs_sg_get_glyph_*` parity:
+  - Added typeface traversal/metadata APIs and glyph traversal/unicode APIs.
+- `drs_sg_get_blob_font` / `drs_sg_get_font_*` parity:
+  - Added blob-to-font mapping and font catalog traversal APIs.
+- `drs_sg_get_blob_fcolor` / `drs_sg_get_blob_bcolor` / `drs_sg_get_color_*` parity:
+  - Added blob color reads plus palette traversal/rgb/type APIs.
+
+Implementation notes:
+- Added deterministic SG style catalog synthesis (`BuildSgStyleCatalog`) for typefaces, glyph chains, fonts, and colors derived from rebuilt recognition graph signals.
+- Added stable global blob-index bindings to SG font/color accessors.
+
+Added integration test coverage:
+- `TestSgStyleGraphApis` (typography/font/color sections)
+
+Validation:
+- `./rebuild/scripts/build_and_test.sh` (clang++) passed.
+- `CXX=g++ ./rebuild/scripts/build_and_test.sh` passed.
+
+## Batch 196 (recognition SG paragraph/style/list/cellstyle parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts SG paragraph/style/list/cellstyle accessor families into production APIs:
+- `drs_sg_get_zone_first_fparag` / `drs_sg_get_parag_*` parity:
+  - Added paragraph traversal/parent/list/type/style/coordinates APIs.
+- `drs_sg_get_pstyle_*` / `drs_sg_get_partab_*` parity:
+  - Added paragraph-style and tab-stop metrics APIs (flow, alignment, margins, line-height, font/color, tab metrics).
+- `drs_sg_get_list_*` parity:
+  - Added list traversal/style/numbering/coordinates APIs.
+- `drs_sg_get_cellstyle_*` parity:
+  - Added cell-style alignment/padding/border/font/color APIs.
+
+Implementation notes:
+- Extended `BuildSgStyleCatalog` to reconstruct SG paragraph/style/list/cellstyle graphs from zone/line/word/blob layout with deterministic ordering and synthetic defaults for missing legacy metadata.
+
+Added integration test coverage:
+- `TestSgStyleGraphApis` (paragraph/style/partab/list/cellstyle sections)
+
+Validation:
+- `./rebuild/scripts/build_and_test.sh` (clang++) passed.
+- `CXX=g++ ./rebuild/scripts/build_and_test.sh` passed.
+
+## Batch 193 (recognition SG tree accessor parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts SG tree accessor families from decompiled `drs_sg_get_*`/`drs_sg_read_*` APIs into explicit production recognition APIs:
+- `drs_sg_get_page_margin_*` parity:
+  - Added page-margin API surface (`SgGetPageMarginTop/Bottom/Left/Right`).
+- `drs_sg_get_zone_*` parity:
+  - Added zone traversal/type/order/coordinates/new-coordinates/text-direction/text-distance/overlap/table-dimension APIs.
+- `drs_sg_get_line_*` parity:
+  - Added global line traversal and parent-aware line navigation (`SgGetLineNextInParent`) plus geometry/origin readers.
+- `drs_sg_get_word_*` parity:
+  - Added word traversal/adjacency/line-link/coordinates/blob-link/hyperlink readers.
+- `drs_sg_read_one` / `drs_sg_write_one` / `drs_sg_write_all` parity:
+  - Added blob-level read/write APIs with deterministic recompute of word/line/result metadata after mutations.
+- `drs_sg_get_blob_*` parity:
+  - Added blob traversal, relation, language/direction, style-like flags, dropcap/pentab, coordinates/origin, and context-alternative APIs.
+
+Implementation notes:
+- Added robust global-index locators for line/word/blob access to mirror legacy SG index-based query semantics.
+- Added safety normalization for empty/sparse graph conditions and invalid indices.
+
+Added integration tests:
+- `TestSgZoneAndMarginApis`
+- `TestSgLineWordBlobTraversalApis`
+
+Validation:
+- `./rebuild/scripts/build_and_test.sh` (clang++) passed.
+- `CXX=g++ ./rebuild/scripts/build_and_test.sh` passed.
+
+## Batch 194 (recognition SG section/column layout parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts SG layout graph accessor families into production APIs:
+- `drs_sg_get_section_*` parity:
+  - Added section traversal/count/line-between/coordinates/first-column/first-zone APIs.
+- `drs_sg_get_column_*` parity:
+  - Added column traversal/coordinates/first-zone APIs.
+- `drs_sg_get_zone_next_in_section` / `drs_sg_get_zone_next_in_column` parity:
+  - Added section- and column-scoped zone iteration APIs.
+
+Implementation notes:
+- Added deterministic `BuildLayoutView` reconstruction that clusters zones into sections (row bands) and columns (x-overlap/center-gate grouping).
+- Added stable ordering and zone-to-section/zone-to-column index maps for reproducible traversal.
+
+Added integration test:
+- `TestSgSectionColumnApis`
+
+Validation:
+- `./rebuild/scripts/build_and_test.sh` (clang++) passed.
+- `CXX=g++ ./rebuild/scripts/build_and_test.sh` passed.
+
+
+## Batch 190 (recognition whole-image/zone one-line parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts staged high-confidence recognition entry points into explicit production APIs:
+- `recognize_whole_image_as_one_line` parity:
+  - Added `Drs15Recognizer::RecognizeWholeImageAsOneLine`.
+  - Added deterministic `FlattenResultToSingleLine` integration path (multi-zone/multi-line to one-line output).
+- `recognize_whole_zone_as_one_line` parity:
+  - Added `Drs15Recognizer::RecognizeWholeZoneAsOneLine` for ROI-scoped one-line flattening.
+
+Added integration tests:
+- `TestRecognizeWholeImageAsOneLine`
+- `TestRecognizeWholeZoneAsOneLine`
+
+Validation:
+- `./rebuild/scripts/build_and_test.sh` (clang++) passed.
+- `CXX=g++ ./rebuild/scripts/build_and_test.sh` passed.
+
+
+## Batch 191 (postprocess whole-line reprocess API parity exposure)
+
+Implemented modules:
+- `core/include/ocr/core/postprocess/drs15_postprocess.h`
+- `core/src/postprocess/drs15_postprocess.cpp`
+- `tests/test_drs15_postprocess.cpp`
+
+This batch converts internal line-reprocess gate behavior into an explicit production API:
+- `is_whole_line_to_be_reprocessed` parity:
+  - Added `Drs15PostprocessWithHqOcr::IsWholeLineToBeReprocessed`.
+  - Wired `ReprocessFullLinesWithLowConfidenceLevel` to consume the explicit API instead of only internal helper coupling.
+
+Added integration test:
+- `TestIsWholeLineToBeReprocessedApi`
+
+Validation:
+- `./rebuild/scripts/build_and_test.sh` (clang++) passed.
+- `CXX=g++ ./rebuild/scripts/build_and_test.sh` passed.
+
+## Batch 192 (recognition tabular-structure + thickness parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts the `drs_fo_tabul*` and `drs_fo_thickness*` decompiled table-structure family into production recognition logic:
+- `drs_fo_tabul_word_psize` / `drs_fo_tabul_psize` parity:
+  - Added explicit pitch estimators (`DrsFoTabulWordPsize`, `DrsFoTabulPsize`) to recover tabular spacing scale from words/lines.
+- `drs_fo_tabul_align_left|right|center` parity:
+  - Added dedicated alignment predicates used to bind words to stable column anchors.
+- `drs_fo_tabul_leader` parity:
+  - Added leader-token contribution scoring for tabular rows.
+- `drs_fo_tabul_sort` parity:
+  - Added anchor build + row-aware resort flow (`DrsFoTabulSort`) to stabilize column ordering and table-column recovery.
+- `drs_fo_thick_vert` / `drs_fo_thick_horz` / `drs_fo_thickness` parity:
+  - Added vertical/horizontal edge-consistency thickness estimators and fused thickness score.
+- Integrated parity into table-zone classification:
+  - `ApplyZoneSignificationAndTypeForZone` now fuses base signification + tabul score + thickness score and applies explicit structural gates.
+
+Added option-surface controls in `RecognitionOptions` for parity tuning:
+- `enable_tabul_structure_analysis`, `enable_tabul_word_resort`
+- `table_tabul_alignment_tolerance_px`, `table_tabul_max_columns`
+- `table_tabul_min_aligned_rows`, `table_tabul_min_aligned_ratio`
+- `table_tabul_leader_weight`
+- `enable_thickness_structure_analysis`
+- `table_thickness_edge_tolerance_px`, `table_thickness_min_edge_agreement`
+- `table_zone_min_tabul_score`, `table_zone_min_thickness_score`
+
+Added integration tests:
+- `TestTableZoneTabulSortResortsColumns`
+- `TestTableZoneThicknessStructureGate`
+
+Validation:
+- `./rebuild/scripts/build_and_test.sh` (clang++) passed.
+- `CXX=g++ ./rebuild/scripts/build_and_test.sh` passed.
+
+## Batch 197 (recognition SG zone-side-cell-square parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts SG structural table-graph families from decompiled `drs_sg_get_*` APIs into production recognition APIs:
+- `drs_sg_get_zone_skew` / `drs_sg_get_zone_first_child` / `drs_sg_get_zone_topleft_cell` / `drs_sg_get_zone_first_side` / `drs_sg_get_zone_first_square` parity:
+  - Added explicit zone-structure accessors and deterministic skew numerator/denominator output.
+- `drs_sg_get_side_*` parity:
+  - Added side traversal and compact/ext coordinate accessors.
+- `drs_sg_get_cell_*` parity:
+  - Added cell traversal, zone linkage, border/style metadata, row/col spans, geometry, and first-line linkage APIs.
+- `drs_sg_get_square_*` parity:
+  - Added square-grid traversal and row/col/cell/geometry query APIs.
+- Catalog synthesis:
+  - Added deterministic SG extended catalog builder for zone->cell->square->side graph reconstruction.
+
+## Batch 198 (recognition SG line-parag-partab-box parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts SG line/parag/partab/box families from decompiled `drs_sg_get_*` APIs:
+- `drs_sg_get_line_next_in_parag` / `drs_sg_get_line_parag` / `drs_sg_get_line_next_in_row` / `drs_sg_get_line_cell` parity:
+  - Added line->paragraph and line->row/cell relationship accessors.
+- `drs_sg_get_line_dubious` / `drs_sg_get_line_endpar` / `drs_sg_get_line_fendpar` parity:
+  - Added explicit line flag accessors.
+- `drs_sg_get_line_first_box` / `drs_sg_get_box_*` parity:
+  - Added line-first-box, per-box next/flags/coordinates accessors.
+- `drs_sg_get_parag_first_line` parity:
+  - Added paragraph->first-line accessor.
+- `drs_sg_get_word_npartabs` / `drs_sg_get_word_first_partab` parity:
+  - Added word->partab linkage APIs from reconstructed style graph.
+
+## Batch 199 (recognition SG blobcleanup-shape-barcode parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts SG alternative/cleanup/shape/barcode families from decompiled APIs:
+- `drs_sg_get_page_language` parity:
+  - Added page language accessor from recognized text/script inference.
+- `drs_sg_get_blob_next_in_word` / `drs_sg_get_blob_nbr_alternatives` / `drs_sg_get_blob_alternative` parity:
+  - Added next-in-word alias and fallback-aware alternative readers.
+- `drs_sg_read_nbr_alternatives` / `drs_sg_read_alternative` parity:
+  - Added SG read wrappers on top of blob alternative accessors.
+- `drs_sg_get_blob_first_blobcleanup` / `drs_sg_get_blobcleanup_next_in_blob` / `drs_sg_get_blobcleanup_coordinates` parity:
+  - Added blobcleanup-chain and geometry accessors with deterministic cleanup catalog synthesis.
+- `drs_sg_get_number_of_shapes` / `drs_sg_get_gshape_*` parity:
+  - Added shape count/traversal/metadata/geometry/skew/color accessors.
+- `drs_sg_get_barcode_decode` / `drs_sg_get_barcode_font` parity:
+  - Added barcode decode/font accessors wired to barcode zone text and first-zone-blob font binding.
+
+Added integration test coverage:
+- `TestSgExtendedGraphApis`
+  - Covers zone skew/child, side/cell/square, line-parag-row-cell flags, word-partab links, blob alternatives, blobcleanup, box traversal/flags, shape APIs, page language, and barcode decode/font accessors.
+
+Validation:
+- `clang++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic -I./core/include ./core/src/preprocess/drs15_preprocess.cpp ./core/src/recognition/drs15_recognition.cpp ./tests/test_drs15_recognition.cpp -o ./out/test_drs15_recognition` passed.
+- `./out/test_drs15_recognition` passed.
+- `g++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic -I./core/include ./core/src/preprocess/drs15_preprocess.cpp ./core/src/recognition/drs15_recognition.cpp ./tests/test_drs15_recognition.cpp -o ./out/test_drs15_recognition_gpp` passed.
+- `./out/test_drs15_recognition_gpp` passed.
+
+## Batch 200 (recognition SG mutation-link parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts SG mutation-link families from decompiled `drs_sg_*` APIs into explicit production APIs:
+- `drs_sg_read_number` / `drs_sg_write_weight` parity:
+  - Added `SgReadNumber` and `SgWriteWeight` blob-index mutation/read APIs with deterministic recompute of impacted graph state.
+- `drs_sg_add_links` parity:
+  - Added `SgAddLinks` API to rebuild line/word ids, reading order linkage, and zone-signification/type pass after SG mutations.
+- `drs_sg_concatenate_lines` parity:
+  - Added `SgConcatenateLines` API to merge line word chains and refresh geometry/text counters.
+- `drs_sg_add_underline` parity:
+  - Added `SgAddUnderline` API with explicit underline-marker propagation across targeted word/blob ranges.
+- `drs_sg_bidi` parity:
+  - Added `SgBidi` API with RTL-aware line word/blob reversal and graph refresh.
+
+Implementation notes:
+- Added SG mutation helpers for underline marker persistence and full-result geometry/text refresh.
+- Extended `SgGetBlobUnderline` to honor explicit SG underline markers in addition to punctuation-derived underline heuristics.
+
+## Batch 201 (recognition SG flip/deskew geometry parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts SG geometry-transform families from decompiled APIs:
+- `drs_sg_flip_lines` / `drs_sg_flip_boxes` / `drs_sg_flip_cells` / `drs_sg_flip_rows` / `drs_sg_flip_blocks` parity:
+  - Added explicit SG flip APIs for line/box/cell/row/block scopes with deterministic geometry reflection and refresh.
+- `drs_sg_deskew_zone` / `drs_sg_deskew_boxes` / `drs_sg_deskew_box` parity:
+  - Added deskew mutation APIs using integer skew ratio inputs and consistent shear-based bbox transforms.
+
+Implementation notes:
+- Added reusable geometry helpers (`MirrorRect`, `ShearRectX`) with normalization safeguards.
+- SG flip/deskew APIs refresh zones/lines/words/blobs and counters/text to keep the rebuilt graph coherent after transforms.
+
+## Batch 202 (recognition SG cleanup/pitch-break/fence parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts SG cleanup and analytical families from decompiled APIs:
+- `drs_sg_divide` / `drs_sg_cleanup` parity:
+  - Added explicit `SgDivide` and `SgCleanup` mutation APIs over words/blobs with deterministic graph pruning refresh.
+- `drs_sg_blobcleanup` / `drs_sg_cleanup_xtract` parity:
+  - Added extraction APIs with cleanup-candidate counting and conservative representative retention.
+- `drs_sg_find_pitch` / `drs_sg_find_break` parity:
+  - Added line-spacing diagnostics APIs using median-gap and max-gap heuristics.
+- `drs_sg_fence` parity:
+  - Added fence scoring API over grayscale strips between rect pairs.
+
+Added integration test coverage:
+- `TestSgMutationParityApis`
+  - Covers mutation-link (`read/write`, `add_links`, `concatenate_lines`, `add_underline`, `bidi`),
+    geometry (`flip*`, `deskew*`), cleanup (`divide`, `cleanup`, `blobcleanup`, `cleanup_xtract`),
+    and analysis (`find_pitch`, `find_break`, `fence`) families.
+
+Validation:
+- `clang++ -std=c++20 -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/core/src/recognition/drs15_recognition.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_recognition.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition` passed.
+- `g++ -std=c++20 -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/core/src/recognition/drs15_recognition.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_recognition.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition_gpp` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition_gpp` passed.
+
+## Batch 204 (recognition SG skew/reskew/rotate/mirror parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts SG geometric transform families from decompiled APIs:
+- `drs_sg_skew_max` / `drs_sg_skew_corr` parity:
+  - Added explicit skew-limit and skew-correction APIs (`SgSkewMax`, `SgSkewCorr`).
+- `drs_sg_reskew_point` / `drs_sg_reskew_box` / `drs_sg_reskew_boxes` / `drs_sg_reskew_zone` parity:
+  - Added point/box/zone/result-level reskew APIs with deterministic inverse-shear operations.
+- `drs_sg_rotate_boxes` parity:
+  - Added `SgRotateBoxes` for quarter-turn bbox rotation over rebuilt graph nodes.
+- `drs_sg_mirror_bitmap` parity:
+  - Added `SgMirrorBitmap` for in-place horizontal mirror on grayscale buffers.
+
+Implementation notes:
+- Added inverse-shear and quarter-rotation helpers (`ReshearRectX`, `RotateRectQuarter`) to keep transform logic consistent.
+
+## Batch 205 (recognition SG line/tab/speckle analytical parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts SG analytical families from decompiled APIs:
+- `drs_sg_line_hmean` parity:
+  - Added `SgLineHmean` using median blob-height over a reconstructed line.
+- `drs_sg_linei_eol` parity:
+  - Added `SgLineiEol` with punctuation-based end-of-line marker detection.
+- `drs_sg_tab_leader` parity:
+  - Added `SgTabLeader` as leader-glyph counter for specified line and codepoint.
+- `drs_sg_zone_speckle` parity:
+  - Added `SgZoneSpeckle` reporting tiny-blob ratio for zone speckle diagnostics.
+
+## Batch 206 (recognition SG add/free box mutation parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts SG box mutation families from decompiled APIs:
+- `drs_sg_add_box_in_block` parity:
+  - Added `SgAddBoxInBlock` to insert box/blob geometry into a target line block and return global blob index.
+- `drs_sg_free_box` parity:
+  - Added `SgFreeBox` to remove target blob/box and compact empty word/line/zone graph nodes.
+
+Added integration test coverage:
+- `TestSgMutationParityApis`
+  - Extended with add/free box assertions.
+  - Extended with skew/reskew/rotate/mirror assertions.
+  - Extended with line/tab/speckle analytical assertions.
+
+Validation:
+- `clang++ -std=c++20 -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/core/src/recognition/drs15_recognition.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_recognition.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition` passed.
+- `g++ -std=c++20 -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/core/src/recognition/drs15_recognition.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_recognition.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition_gpp` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition_gpp` passed.
+
+## Batch 203 (recognition SG section/column layout mutation parity conversion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch converts SG layout mutation families from decompiled APIs:
+- `drs_sg_new_section` / `drs_sg_new_column` / `drs_sg_add_column_in_section` parity:
+  - Added `SgNewSection`, `SgNewColumn`, and `SgAddColumnInSection` APIs for stateful section/column creation and insertion.
+- `drs_sg_add_zone_in_section` / `drs_sg_add_zone_in_column` parity:
+  - Added zone-layout membership mutation APIs that relocate existing zones into section/column frames.
+- `drs_sg_set_section_coordinates` / `drs_sg_set_column_coordinates` / `drs_sg_set_section_line_between` parity:
+  - Added explicit section/column coordinate-setter and line-between toggling APIs.
+
+Implementation notes:
+- Added affine layout-transform helpers (`AffineRectToFrame`, `TransformZoneToFrame`) to keep zone/line/word/blob geometry consistent during section/column mutations.
+- Added layout-target selectors (`FindBestSectionForRect`, `FindBestColumnForRect`) and integrated automatic SG link rebuild after every layout mutation.
+
+Added integration test coverage:
+- `TestSgMutationParityApis`
+  - Added section/column mutation assertions for `SgNewSection`, `SgNewColumn`, `SgAddZoneInSection`, `SgAddZoneInColumn`, `SgSetSectionCoordinates`, `SgSetColumnCoordinates`, and `SgSetSectionLineBetween`.
+
+Validation:
+- `clang++ -std=c++20 -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/core/src/recognition/drs15_recognition.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_recognition.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition` passed.
+- `g++ -std=c++20 -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/core/src/recognition/drs15_recognition.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_recognition.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition_gpp` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition_gpp` passed.
+
+## Batch 207 (recognition SG script/skew/dropcap wrapper closure)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch closes the large pending SG wrapper block from decompiled parity mapping:
+- `drs_sg_dropcap` / `drs_sg_photo` / `drs_sg_brokenv` / `drs_sg_dec_corr_dx` / `drs_sg_dec_correction_dx` parity:
+  - Added explicit wrappers for dropcap counting, zone photo/broken-vertical diagnostics, correction helpers, and SG logging helpers.
+- `drs_sg_skew*` / `drs_sg_slant*` / `drs_sg_reskew_{blocks,tables,graphics}` parity:
+  - Added skew/slant/orientation wrappers and zone-type-scoped reskew wrappers on top of existing geometry transforms.
+- `drs_sg_zone_remove_empty_lines` parity:
+  - Added exact wrapper alias to public zone-empty-line cleanup API.
+- `drs_sg_arab*` / `drs_sg_arabic*` / `drs_sg_asian*` / `drs_sg_autolang*` parity:
+  - Added script-specific wrapper families for line/zone OCR entrypoints, score/orientation/type helpers, and autolang blob decisions.
+
+Added integration coverage in `TestSgMutationParityApis`:
+- New assertions for dropcap/photo/brokenv/correction/log wrappers.
+- New assertions for skew/slant/reskew/zone-empty-line wrappers.
+- New assertions for arabic/asian/autolang entrypoint and helper wrappers.
+
+## Batch 208 (recognition SG exact-name legacy alias closure)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch adds exact-name bridge APIs for remaining decompiled symbol parity:
+- `drs_sg_blobs_bitmap` / `drs_sg_blobs_ocr_score` / `drs_sg_blobs_ocr_weight` /
+  `drs_sg_blobs_dropcap` / `drs_sg_blobs_dropcap_i` / `drs_sg_blobs_reject_sol` /
+  `drs_sg_linei_interval` / `drs_sg_blobs_pentabs` parity:
+  - Added explicit public SG bridge wrappers over existing internal SG quality/dropcap/pentab primitives.
+- `drs_sg_correction_2` / `drs_sg_correction_3` / `drs_sg_log_bbox` parity:
+  - Added exact-name alias wrappers (`SgCorrection_2`, `SgCorrection_3`, `SgLogBbox`) mapped to existing canonical implementations.
+
+Added integration coverage in `TestSgMutationParityApis`:
+- Added assertions for SG legacy-name blob-quality aliases.
+- Added assertions for exact-name correction/log aliases.
+
+Validation:
+- `clang++ -std=c++20 -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/core/src/recognition/drs15_recognition.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_recognition.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition` passed.
+- `g++ -std=c++20 -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/core/src/recognition/drs15_recognition.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_recognition.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition_gpp` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition_gpp` passed.
+- `./rebuild/scripts/build_and_test.sh` passed.
+- `CXX=g++ ./rebuild/scripts/build_and_test.sh` passed.
+
+## Batch 209 (preprocess `drs_gr_*` bitmap/morphology parity expansion)
+
+Implemented modules:
+- `core/include/ocr/core/preprocess/drs15_preprocess.h`
+- `core/src/preprocess/drs15_preprocess.cpp`
+- `tests/test_drs15_preprocess.cpp`
+
+This batch adds large preprocess parity coverage for decompiled `drs_gr_*` families:
+- Bitmap logic/count/geometry bridges:
+  - Added `GrInvert`, `GrAnd`, `GrAndNot`, `GrOr`, `GrXor`, `GrEdge`.
+  - Added `GrNbBlack`, `GrNbBlackRect`, `GrOrRect`, `GrOrRect2`, `GrResize`, `GrSwapBitmap`, `GrDespeckle`.
+- Morphology/open-close/remove bridges:
+  - Added `GrDilate`, `GrDilateX`, `GrDilateY`, `GrErode`, `GrErodeX`, `GrErodeY`.
+  - Added `GrOpeningX/Y/XY/YX`, `GrClosingX/Y/XY/YX`, `GrOpen8Y`, `GrClose8Y`, `GrRemove8Y`.
+
+Implementation notes:
+- Added shared internal kernel helpers for rectangular dilate/erode/open/close operations over `BitImage`.
+- Preserved deterministic behavior with explicit bounds handling and stable nearest-neighbor resize.
+
+Added integration coverage:
+- `TestGrBitmapLogicApis`
+- `TestGrMorphologyApis`
+
+## Batch 210 (recognition `drs_fo_*` tabular/style wrapper expansion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch adds public FO bridge APIs over existing tabular/thickness internals:
+- Tabular pitch/alignment/leader/sort:
+  - Added `FoTabulWordPsize`, `FoTabulPsize`, `FoTabulAlignLeft/Right/Center`, `FoTabulLeader`, `FoTabulSort`.
+- Thickness and zone/table orchestration:
+  - Added `FoThickVert`, `FoThickHorz`, `FoThickness`, `FoZonesDistance`, `FoZones`, `FoTable`.
+  - Added `FoTableAlignLeft/Right/Center` and generic `FoTableAlign` mode bridge.
+- Paragraph/list/style helper bridges:
+  - Added `FoParagEop`, `FoParagCapital`, `FoListItem`, `FoListItemCmp`, `FoStyle`.
+
+Added integration coverage:
+- `TestFoParityApis` in recognition test suite.
+
+Validation:
+- `clang++ -std=c++20 -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_preprocess.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_preprocess` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_preprocess` passed.
+- `g++ -std=c++20 -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_preprocess.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_preprocess_gpp` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_preprocess_gpp` passed.
+- `clang++ -std=c++20 -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/core/src/recognition/drs15_recognition.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_recognition.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition` passed.
+- `g++ -std=c++20 -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/core/src/recognition/drs15_recognition.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_recognition.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition_gpp` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition_gpp` passed.
+
+## Batch 211 (recognition `drs_fo_*` legacy wrapper closure)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch closes the remaining FO legacy bridge surface from decompiled `drs_fo_*` families:
+- Ambiguity + bidi wrappers:
+  - Added `FoAmbiguityVerify`, `FoAmbiguityGroupToTwo`, `FoBidi`, `FoBidiRtl`, `FoBidiType`.
+- Color wrappers:
+  - Added `FoColor`, `FoColorAdd`, `FoColorVert`, `FoColorHorz`,
+    `FoColorFgbgCreateForegroundAndBackgroundGrey`,
+    `FoColorFgbgCreateForegroundAndBackgroundColor`.
+- Font/typeface wrappers:
+  - Added `FoFont`, `FoFontBarcode`, `FoFontPrint`, `FoFontError`, `FoFontIsNotPunct`,
+    `FoFontShape`, `FoFontBody`, `FoFontXheight`, `FoFontSwm`, `FoFontWmPsize`,
+    `FoFontLineAscent`, `FoFontLineDescent`, `FoFontLineWmetric`,
+    `FoFontRemoveSubword`, `FoMergeFontsWithSimilarSize`, `FoFontRemoveSmallFamilies`, `FoTypeface`.
+- Paragraph/list/style/tabulation wrappers:
+  - Added `FoParag`, `FoParagMirror`, `FoParagStyle`, `FoStyleAbort`, `FoListLinkParag`,
+    `FoTabul`, `FoTabulAlign`, `FoTabulPartab`.
+- Zone-run/intersection/split wrappers:
+  - Added `FoZonesLines`, `FoZonesRuns`, `FoZonesTextRuns`, `FoZonesIntersect`, `FoZonesDivXm`.
+
+Added integration coverage:
+- `TestFoLegacyAliasApis`
+  - Exercises the new FO legacy wrapper families end-to-end.
+
+Validation:
+- `clang++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/core/src/recognition/drs15_recognition.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_recognition.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition` passed.
+- `g++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/core/src/recognition/drs15_recognition.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_recognition.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition_gpp` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition_gpp` passed.
+- `./rebuild/scripts/build_and_test.sh` passed.
+- `CXX=g++ ./rebuild/scripts/build_and_test.sh` passed.

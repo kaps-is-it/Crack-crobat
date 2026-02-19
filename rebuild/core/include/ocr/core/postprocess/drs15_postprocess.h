@@ -20,6 +20,15 @@ struct BlobProperties {
   int blob_index = -1;
 };
 
+struct WordConfidenceLevel {
+  int line_index = -1;
+  int word_index = -1;
+  float confidence = 0.0f;
+  int bbox_area = 0;
+  bool placeholder_like = false;
+  std::string text;
+};
+
 struct PostprocessStats {
   int total_lines_scanned = 0;
   int total_words_scanned = 0;
@@ -143,10 +152,26 @@ class Drs15PostprocessWithHqOcr {
       int line_span,
       std::vector<BlobProperties>* out_blobs);
 
+  static void GetConfidenceLevelForEachWord(
+      const recognition::RecognitionResult& result,
+      int line_index,
+      int line_span,
+      std::vector<WordConfidenceLevel>* out_levels);
+
+  static void PushConfidenceLevelLineAndNextLines(
+      const recognition::RecognitionResult& result,
+      int line_index,
+      int line_span,
+      std::vector<WordConfidenceLevel>* out_levels);
+
   static void ReprocessLatinZones(
       recognition::RecognitionResult* result,
       const PostprocessOptions& options,
       PostprocessStats* io_stats);
+
+  static bool IsWholeLineToBeReprocessed(
+      const recognition::Line& line,
+      const PostprocessOptions& options);
 
   static void ReprocessFullLinesWithLowConfidenceLevel(
       recognition::RecognitionResult* result,
@@ -173,6 +198,18 @@ class Drs15PostprocessWithHqOcr {
       recognition::RecognitionResult* result,
       int line_index,
       const std::unordered_map<int, std::vector<BlobProperties>>& line_to_blobs,
+      const PostprocessOptions& options,
+      PostprocessStats* io_stats);
+
+  static bool IsDrsStringToBeReplacedByRnnString(
+      const std::string& drs_text,
+      float drs_confidence,
+      const std::string& rnn_text,
+      float rnn_confidence,
+      const PostprocessOptions& options);
+
+  static void SelectAndMergeWords(
+      recognition::Line* line,
       const PostprocessOptions& options,
       PostprocessStats* io_stats);
 

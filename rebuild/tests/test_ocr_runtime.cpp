@@ -164,6 +164,118 @@ using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSenateSimulatio
 using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSenateSimulationValidationReport;
 using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSenateSimulationCompareReport;
 using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSenateSimulationConsensusReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoardValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblyCompareReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblyPolicy;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlanValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacketValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationScenario;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationCompareReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationConsensusReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoardValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectorateCompareReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectoratePolicy;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlanValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacketValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationScenario;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationCompareReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationConsensusReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetBoardValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetCompareReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetPolicy;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlanValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetPacketValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationScenario;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationCompareReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationConsensusReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoardValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatCompareReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatPolicy;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlanValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacketValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationScenario;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationCompareReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationConsensusReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoardValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumCompareReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumPolicy;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlanValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacketValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationScenario;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationCompareReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationConsensusReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoardValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancelleryCompareReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancelleryPolicy;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlanValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacketValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationScenario;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationCompareReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationConsensusReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauBoard;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauBoardValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauCompareReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauPolicy;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauDecision;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlanValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauPacket;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauPacketValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationScenario;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationValidationReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationCompareReport;
+using ocr::core::api::OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationConsensusReport;
 using ocr::core::api::OcrRuntimeReplayArchiveRetentionPolicy;
 using ocr::core::api::OcrRuntimeReplayArchiveStageAttributionMatrix;
 using ocr::core::api::OcrRuntimeReplayArchiveStageTransitionDiff;
@@ -7365,6 +7477,4588 @@ bool TestRuntimeReplayArchiveGovernanceFederationSenateSimulationPersistenceAndC
 }
 
 
+bool TestRuntimeReplayArchiveGovernanceFederationAssemblyBoardApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationSenatePacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.timeline.points_exported = 2;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSenatePacket> current_packets;
+  current_packets.push_back(make_packet("assembly_a", false, 480, 4, 2, 520, 4, 6100));
+  current_packets.push_back(make_packet("assembly_b", true, 940, 5, 0, 230, 0, 9200));
+  current_packets.push_back(make_packet("assembly_c", false, 620, 3, 1, 390, 2, 7300));
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyBoard(
+          current_packets, &board, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(board.packets_considered, 3);
+  EXPECT_EQ(board.seats_selected, 3);
+  EXPECT_EQ(board.blocked_packets, 2);
+  EXPECT_TRUE(board.average_confidence_bps >= 0);
+
+  std::string board_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationAssemblyBoardJson(
+          board, &board_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(board_json.find("\"seats_selected\":3") != std::string::npos);
+
+  std::string board_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationAssemblyBoard(
+          board, &board_payload)),
+      static_cast<int>(StatusCode::kOk));
+  auto replace_all = [](std::string* text, const std::string& from, const std::string& to) {
+    if (text == nullptr || from.empty()) {
+      return;
+    }
+    size_t pos = 0;
+    while ((pos = text->find(from, pos)) != std::string::npos) {
+      text->replace(pos, from.size(), to);
+      pos += to.size();
+    }
+  };
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard board_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoardValidationReport board_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationAssemblyBoard(
+          board_payload, &board_restored, &board_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(board_report.ok);
+  EXPECT_EQ(board_restored.seats_selected, 3);
+
+  std::string legacy_board_payload = board_payload;
+  replace_all(&legacy_board_payload, ".seats_selected", ".members_selected");
+  replace_all(&legacy_board_payload, ".blocked_packets", ".blocked_bundles");
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard board_from_legacy_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationAssemblyBoard(
+          legacy_board_payload, &board_from_legacy_payload, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(board_from_legacy_payload.seats_selected, 3);
+
+  const std::string board_path = "/tmp/ocr_runtime_federation_assembly_board_test.dat";
+  std::remove(board_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationAssemblyBoardToFile(
+          board, board_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard board_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationAssemblyBoardFromFile(
+          board_path, &board_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(board_path.c_str());
+  EXPECT_EQ(board_loaded.seats_selected, 3);
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSenatePacket> baseline_packets;
+  baseline_packets.push_back(make_packet("assembly_a", true, 760, 4, 1, 340, 1, 8100));
+  baseline_packets.push_back(make_packet("assembly_b", true, 900, 5, 0, 240, 0, 9000));
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard baseline_board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyBoard(
+          baseline_packets, &baseline_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyCompareReport(
+          "baseline", baseline_board, "current", board, &compare, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(compare.packets_added, 1);
+  EXPECT_TRUE(compare.risk_delta_total > 0);
+  EXPECT_TRUE(!compare.top_deltas.empty());
+
+  std::string compare_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationAssemblyCompareReportJson(
+          compare, &compare_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(compare_json.find("\"packets_added\":1") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyPolicy policy;
+  policy.max_blocked_packets = 1;
+  policy.max_average_risk_score = 340;
+  policy.min_approval_rate_bps = 7000;
+  policy.max_total_blocking_actions = 3;
+  policy.min_average_confidence_bps = 7200;
+  policy.block_on_regressive_trend = true;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision decision;
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationAssemblyPolicy(
+          board, &compare, policy, &decision)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!decision.approved);
+  EXPECT_TRUE(!decision.blockers.empty());
+
+  std::string decision_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationAssemblyDecisionJson(
+          decision, &decision_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(decision_json.find("\"decision\":\"block\"") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan action_plan;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyActionPlan(
+          board, decision, &action_plan, 16)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_plan.actions_selected > 0);
+  EXPECT_TRUE(action_plan.blocking_actions > 0);
+
+  std::string action_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationAssemblyActionPlanJson(
+          action_plan, &action_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_json.find("\"actions_selected\":") != std::string::npos);
+
+  std::string action_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationAssemblyActionPlan(
+          action_plan, &action_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan action_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlanValidationReport action_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationAssemblyActionPlan(
+          action_payload, &action_restored, &action_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_report.ok);
+  EXPECT_EQ(action_restored.actions_selected, action_plan.actions_selected);
+
+  const std::string action_path = "/tmp/ocr_runtime_federation_assembly_action_plan_test.dat";
+  std::remove(action_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationAssemblyActionPlanToFile(
+          action_plan, action_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan action_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationAssemblyActionPlanFromFile(
+          action_path, &action_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(action_path.c_str());
+  EXPECT_EQ(action_loaded.actions_selected, action_plan.actions_selected);
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationScenario> scenarios;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationScenario strict_scenario;
+  strict_scenario.scenario_name = "strict";
+  strict_scenario.policy.max_blocked_packets = 1;
+  strict_scenario.policy.max_average_risk_score = 330;
+  strict_scenario.policy.min_approval_rate_bps = 7600;
+  strict_scenario.policy.max_total_blocking_actions = 3;
+  strict_scenario.policy.min_average_confidence_bps = 7600;
+  strict_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(strict_scenario);
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationScenario relaxed_scenario;
+  relaxed_scenario.scenario_name = "relaxed";
+  relaxed_scenario.policy.max_blocked_packets = 3;
+  relaxed_scenario.policy.max_average_risk_score = 520;
+  relaxed_scenario.policy.min_approval_rate_bps = 5500;
+  relaxed_scenario.policy.max_total_blocking_actions = 8;
+  relaxed_scenario.policy.min_average_confidence_bps = 6200;
+  relaxed_scenario.policy.block_on_regressive_trend = false;
+  scenarios.push_back(relaxed_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport simulation_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblySimulationReport(
+          "assembly_main", board, &compare, scenarios, &simulation_report, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(simulation_report.scenarios_evaluated, 2);
+  EXPECT_TRUE(simulation_report.points.size() == 2);
+  EXPECT_TRUE(simulation_report.best_score >= simulation_report.worst_score);
+
+  std::string simulation_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationAssemblySimulationReportJson(
+          simulation_report, &simulation_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_json.find("\"board_name\":\"assembly_main\"") != std::string::npos);
+  EXPECT_TRUE(simulation_json.find("\"scenarios_evaluated\":2") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyBoard(
+          current_packets, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyCompareReport(
+          "b", baseline_board, "c", board, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationAssemblyPolicy(
+          board, &compare, policy, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyActionPlan(
+          board, decision, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblySimulationReport(
+          "x", board, &compare, scenarios, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationAssemblySimulationReportJson(
+          simulation_report, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationAssemblyTimelineAndPacketApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationSenatePacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+  auto replace_all = [](std::string* text, const std::string& from, const std::string& to) {
+    if (text == nullptr || from.empty()) {
+      return;
+    }
+    size_t pos = 0;
+    while ((pos = text->find(from, pos)) != std::string::npos) {
+      text->replace(pos, from.size(), to);
+      pos += to.size();
+    }
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSenatePacket> week0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSenatePacket> week1;
+  week0.push_back(make_packet("k0_a", false, 500, 4, 2, 500, 3, 6200));
+  week0.push_back(make_packet("k0_b", true, 910, 5, 0, 250, 0, 9000));
+  week1.push_back(make_packet("k1_a", true, 850, 4, 0, 300, 1, 8400));
+  week1.push_back(make_packet("k1_b", true, 950, 6, 0, 220, 0, 9300));
+  week1.push_back(make_packet("k1_c", false, 620, 3, 1, 390, 2, 7400));
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard b0;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard b1;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyBoard(
+          week0, &b0, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyBoard(
+          week1, &b1, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger timeline;
+  std::vector<std::string> labels = {"week_0", "week_1"};
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyTimelineLedger(
+          {b0, b1}, &labels, &timeline, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(timeline.snapshots, 2);
+  EXPECT_EQ(timeline.points_exported, 2);
+  EXPECT_TRUE(timeline.risk_ceiling >= timeline.risk_floor);
+  EXPECT_TRUE(timeline.confidence_ceiling_bps >= timeline.confidence_floor_bps);
+
+  std::string timeline_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationAssemblyTimelineLedgerJson(
+          timeline, &timeline_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(timeline_json.find("\"points_exported\":2") != std::string::npos);
+
+  std::string timeline_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationAssemblyTimelineLedger(
+          timeline, &timeline_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger timeline_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineValidationReport timeline_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationAssemblyTimelineLedger(
+          timeline_payload, &timeline_restored, &timeline_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(timeline_report.ok);
+  EXPECT_EQ(timeline_restored.points_exported, 2);
+
+  const std::string timeline_path = "/tmp/ocr_runtime_federation_assembly_timeline_test.dat";
+  std::remove(timeline_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationAssemblyTimelineLedgerToFile(
+          timeline, timeline_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyTimelineLedger timeline_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationAssemblyTimelineLedgerFromFile(
+          timeline_path, &timeline_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(timeline_path.c_str());
+  EXPECT_EQ(timeline_loaded.points_exported, 2);
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyCompareReport(
+          "w0", b0, "w1", b1, &compare, 8)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyPolicy policy;
+  policy.max_blocked_packets = 2;
+  policy.max_average_risk_score = 420;
+  policy.min_approval_rate_bps = 5500;
+  policy.max_total_blocking_actions = 6;
+  policy.min_average_confidence_bps = 6200;
+  policy.block_on_regressive_trend = false;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyDecision decision;
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationAssemblyPolicy(
+          b1, &compare, policy, &decision)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyActionPlan action_plan;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyActionPlan(
+          b1, decision, &action_plan, 16)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket packet;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyPacket(
+          "federation_assembly_weekly",
+          b1,
+          decision,
+          action_plan,
+          timeline,
+          &packet)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet.checksum.value != 0);
+  EXPECT_EQ(packet.packet_name, std::string("federation_assembly_weekly"));
+
+  std::string packet_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationAssemblyPacketJson(
+          packet, &packet_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet_json.find("\"packet_name\":\"federation_assembly_weekly\"") != std::string::npos);
+  EXPECT_TRUE(packet_json.find("\"board\":{") != std::string::npos);
+
+  std::string packet_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationAssemblyPacket(
+          packet, &packet_payload)),
+      static_cast<int>(StatusCode::kOk));
+  std::string legacy_packet_payload = packet_payload;
+  replace_all(
+      &legacy_packet_payload,
+      "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CONCLAVE_PACKET_V1",
+      "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_COUNCIL_PACKET_V1");
+  replace_all(&legacy_packet_payload, "packet.board.", "packet.board.");
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket packet_from_legacy_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationAssemblyPacket(
+          legacy_packet_payload, &packet_from_legacy_payload, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(packet_from_legacy_payload.packet_name, std::string("federation_assembly_weekly"));
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket packet_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacketValidationReport packet_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationAssemblyPacket(
+          packet_payload, &packet_restored, &packet_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet_report.ok);
+  EXPECT_EQ(packet_restored.packet_name, std::string("federation_assembly_weekly"));
+
+  const std::string packet_path = "/tmp/ocr_runtime_federation_assembly_packet_test.dat";
+  std::remove(packet_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationAssemblyPacketToFile(
+          packet, packet_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket packet_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationAssemblyPacketFromFile(
+          packet_path, &packet_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(packet_path.c_str());
+  EXPECT_EQ(packet_loaded.packet_name, std::string("federation_assembly_weekly"));
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyTimelineLedger(
+          {b0}, nullptr, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyPacket(
+          "x", b1, decision, action_plan, timeline, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationAssemblyPacket(
+          packet, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationAssemblyPacket(
+          packet_payload, nullptr, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationAssemblySimulationPersistenceAndCompareApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationSenatePacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSenatePacket> baseline_packets;
+  baseline_packets.push_back(make_packet("sim_a", true, 840, 5, 0, 260, 0, 9000));
+  baseline_packets.push_back(make_packet("sim_b", true, 790, 4, 0, 300, 1, 8600));
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSenatePacket> current_packets;
+  current_packets.push_back(make_packet("sim_a", true, 810, 5, 0, 290, 1, 8800));
+  current_packets.push_back(make_packet("sim_b", false, 560, 4, 1, 420, 3, 6900));
+  current_packets.push_back(make_packet("sim_c", true, 900, 6, 0, 230, 0, 9300));
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard baseline_board;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyBoard current_board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyBoard(
+          baseline_packets, &baseline_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyBoard(
+          current_packets, &current_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblyCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblyCompareReport(
+          "baseline", baseline_board, "current", current_board, &compare, 12)),
+      static_cast<int>(StatusCode::kOk));
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationScenario> scenarios;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationScenario strict_scenario;
+  strict_scenario.scenario_name = "strict";
+  strict_scenario.policy.max_blocked_packets = 0;
+  strict_scenario.policy.max_average_risk_score = 300;
+  strict_scenario.policy.min_approval_rate_bps = 8500;
+  strict_scenario.policy.max_total_blocking_actions = 2;
+  strict_scenario.policy.min_average_confidence_bps = 8300;
+  strict_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(strict_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationScenario balanced_scenario;
+  balanced_scenario.scenario_name = "balanced";
+  balanced_scenario.policy.max_blocked_packets = 1;
+  balanced_scenario.policy.max_average_risk_score = 380;
+  balanced_scenario.policy.min_approval_rate_bps = 7000;
+  balanced_scenario.policy.max_total_blocking_actions = 4;
+  balanced_scenario.policy.min_average_confidence_bps = 7400;
+  balanced_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(balanced_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationScenario relaxed_scenario;
+  relaxed_scenario.scenario_name = "relaxed";
+  relaxed_scenario.policy.max_blocked_packets = 3;
+  relaxed_scenario.policy.max_average_risk_score = 520;
+  relaxed_scenario.policy.min_approval_rate_bps = 5500;
+  relaxed_scenario.policy.max_total_blocking_actions = 8;
+  relaxed_scenario.policy.min_average_confidence_bps = 6200;
+  relaxed_scenario.policy.block_on_regressive_trend = false;
+  scenarios.push_back(relaxed_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport baseline_simulation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblySimulationReport(
+          "baseline_board", baseline_board, nullptr, scenarios, &baseline_simulation, 8)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport current_simulation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblySimulationReport(
+          "current_board", current_board, &compare, scenarios, &current_simulation, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(current_simulation.scenarios_evaluated, 3);
+  EXPECT_TRUE(current_simulation.points.size() == 3);
+
+  std::string simulation_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationAssemblySimulationReport(
+          current_simulation, &simulation_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport simulation_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationValidationReport simulation_validation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationAssemblySimulationReport(
+          simulation_payload, &simulation_restored, &simulation_validation)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_validation.ok);
+  EXPECT_EQ(simulation_restored.scenarios_evaluated, 3);
+  EXPECT_EQ(simulation_restored.points.size(), current_simulation.points.size());
+
+  const std::string simulation_path = "/tmp/ocr_runtime_federation_assembly_simulation_test.dat";
+  std::remove(simulation_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationAssemblySimulationReportToFile(
+          current_simulation, simulation_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationReport simulation_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationAssemblySimulationReportFromFile(
+          simulation_path, &simulation_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(simulation_path.c_str());
+  EXPECT_EQ(simulation_loaded.scenarios_evaluated, 3);
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationCompareReport simulation_compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblySimulationCompareReport(
+          "baseline", baseline_simulation, "current", current_simulation, &simulation_compare, 12)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_compare.approval_flips >= 0);
+  EXPECT_TRUE(!simulation_compare.top_deltas.empty());
+
+  std::string simulation_compare_json;
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationAssemblySimulationCompareReportJson(
+              simulation_compare, &simulation_compare_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_compare_json.find("\"baseline_name\":\"baseline\"") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationAssemblySimulationConsensusReport consensus;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblySimulationConsensusReport(
+          current_simulation, &consensus)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(consensus.scenarios_evaluated, 3);
+  EXPECT_TRUE(consensus.best_score >= consensus.worst_score);
+  EXPECT_TRUE(consensus.approval_rate_bps >= 0);
+  EXPECT_TRUE(consensus.approval_rate_bps <= 10000);
+
+  std::string consensus_json;
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationAssemblySimulationConsensusReportJson(
+              consensus, &consensus_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(consensus_json.find("\"scenarios_evaluated\":3") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationAssemblySimulationReport(
+          current_simulation, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationAssemblySimulationReport(
+          simulation_payload, nullptr, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblySimulationCompareReport(
+          "b", baseline_simulation, "c", current_simulation, nullptr, 8)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationAssemblySimulationConsensusReport(
+          current_simulation, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationAssemblySimulationCompareReportJson(
+              simulation_compare, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationAssemblySimulationConsensusReportJson(
+              consensus, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+
+bool TestRuntimeReplayArchiveGovernanceFederationDirectorateBoardApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.timeline.points_exported = 2;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket> current_packets;
+  current_packets.push_back(make_packet("directorate_a", false, 480, 4, 2, 520, 4, 6100));
+  current_packets.push_back(make_packet("directorate_b", true, 940, 5, 0, 230, 0, 9200));
+  current_packets.push_back(make_packet("directorate_c", false, 620, 3, 1, 390, 2, 7300));
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateBoard(
+          current_packets, &board, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(board.packets_considered, 3);
+  EXPECT_EQ(board.seats_selected, 3);
+  EXPECT_EQ(board.blocked_packets, 2);
+  EXPECT_TRUE(board.average_confidence_bps >= 0);
+
+  std::string board_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationDirectorateBoardJson(
+          board, &board_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(board_json.find("\"seats_selected\":3") != std::string::npos);
+
+  std::string board_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationDirectorateBoard(
+          board, &board_payload)),
+      static_cast<int>(StatusCode::kOk));
+  auto replace_all = [](std::string* text, const std::string& from, const std::string& to) {
+    if (text == nullptr || from.empty()) {
+      return;
+    }
+    size_t pos = 0;
+    while ((pos = text->find(from, pos)) != std::string::npos) {
+      text->replace(pos, from.size(), to);
+      pos += to.size();
+    }
+  };
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard board_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoardValidationReport board_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationDirectorateBoard(
+          board_payload, &board_restored, &board_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(board_report.ok);
+  EXPECT_EQ(board_restored.seats_selected, 3);
+
+  std::string legacy_board_payload = board_payload;
+  replace_all(&legacy_board_payload, ".seats_selected", ".members_selected");
+  replace_all(&legacy_board_payload, ".blocked_packets", ".blocked_bundles");
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard board_from_legacy_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationDirectorateBoard(
+          legacy_board_payload, &board_from_legacy_payload, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(board_from_legacy_payload.seats_selected, 3);
+
+  const std::string board_path = "/tmp/ocr_runtime_federation_directorate_board_test.dat";
+  std::remove(board_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationDirectorateBoardToFile(
+          board, board_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard board_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationDirectorateBoardFromFile(
+          board_path, &board_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(board_path.c_str());
+  EXPECT_EQ(board_loaded.seats_selected, 3);
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket> baseline_packets;
+  baseline_packets.push_back(make_packet("directorate_a", true, 760, 4, 1, 340, 1, 8100));
+  baseline_packets.push_back(make_packet("directorate_b", true, 900, 5, 0, 240, 0, 9000));
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard baseline_board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateBoard(
+          baseline_packets, &baseline_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateCompareReport(
+          "baseline", baseline_board, "current", board, &compare, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(compare.packets_added, 1);
+  EXPECT_TRUE(compare.risk_delta_total > 0);
+  EXPECT_TRUE(!compare.top_deltas.empty());
+
+  std::string compare_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationDirectorateCompareReportJson(
+          compare, &compare_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(compare_json.find("\"packets_added\":1") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectoratePolicy policy;
+  policy.max_blocked_packets = 1;
+  policy.max_average_risk_score = 340;
+  policy.min_approval_rate_bps = 7000;
+  policy.max_total_blocking_actions = 3;
+  policy.min_average_confidence_bps = 7200;
+  policy.block_on_regressive_trend = true;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision decision;
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationDirectoratePolicy(
+          board, &compare, policy, &decision)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!decision.approved);
+  EXPECT_TRUE(!decision.blockers.empty());
+
+  std::string decision_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationDirectorateDecisionJson(
+          decision, &decision_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(decision_json.find("\"decision\":\"block\"") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan action_plan;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateActionPlan(
+          board, decision, &action_plan, 16)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_plan.actions_selected > 0);
+  EXPECT_TRUE(action_plan.blocking_actions > 0);
+
+  std::string action_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationDirectorateActionPlanJson(
+          action_plan, &action_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_json.find("\"actions_selected\":") != std::string::npos);
+
+  std::string action_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationDirectorateActionPlan(
+          action_plan, &action_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan action_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlanValidationReport action_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationDirectorateActionPlan(
+          action_payload, &action_restored, &action_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_report.ok);
+  EXPECT_EQ(action_restored.actions_selected, action_plan.actions_selected);
+
+  const std::string action_path = "/tmp/ocr_runtime_federation_directorate_action_plan_test.dat";
+  std::remove(action_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationDirectorateActionPlanToFile(
+          action_plan, action_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan action_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationDirectorateActionPlanFromFile(
+          action_path, &action_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(action_path.c_str());
+  EXPECT_EQ(action_loaded.actions_selected, action_plan.actions_selected);
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationScenario> scenarios;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationScenario strict_scenario;
+  strict_scenario.scenario_name = "strict";
+  strict_scenario.policy.max_blocked_packets = 1;
+  strict_scenario.policy.max_average_risk_score = 330;
+  strict_scenario.policy.min_approval_rate_bps = 7600;
+  strict_scenario.policy.max_total_blocking_actions = 3;
+  strict_scenario.policy.min_average_confidence_bps = 7600;
+  strict_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(strict_scenario);
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationScenario relaxed_scenario;
+  relaxed_scenario.scenario_name = "relaxed";
+  relaxed_scenario.policy.max_blocked_packets = 3;
+  relaxed_scenario.policy.max_average_risk_score = 520;
+  relaxed_scenario.policy.min_approval_rate_bps = 5500;
+  relaxed_scenario.policy.max_total_blocking_actions = 8;
+  relaxed_scenario.policy.min_average_confidence_bps = 6200;
+  relaxed_scenario.policy.block_on_regressive_trend = false;
+  scenarios.push_back(relaxed_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport simulation_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateSimulationReport(
+          "directorate_main", board, &compare, scenarios, &simulation_report, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(simulation_report.scenarios_evaluated, 2);
+  EXPECT_TRUE(simulation_report.points.size() == 2);
+  EXPECT_TRUE(simulation_report.best_score >= simulation_report.worst_score);
+
+  std::string simulation_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationDirectorateSimulationReportJson(
+          simulation_report, &simulation_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_json.find("\"board_name\":\"directorate_main\"") != std::string::npos);
+  EXPECT_TRUE(simulation_json.find("\"scenarios_evaluated\":2") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateBoard(
+          current_packets, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateCompareReport(
+          "b", baseline_board, "c", board, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationDirectoratePolicy(
+          board, &compare, policy, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateActionPlan(
+          board, decision, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateSimulationReport(
+          "x", board, &compare, scenarios, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationDirectorateSimulationReportJson(
+          simulation_report, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationDirectorateTimelineAndPacketApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+  auto replace_all = [](std::string* text, const std::string& from, const std::string& to) {
+    if (text == nullptr || from.empty()) {
+      return;
+    }
+    size_t pos = 0;
+    while ((pos = text->find(from, pos)) != std::string::npos) {
+      text->replace(pos, from.size(), to);
+      pos += to.size();
+    }
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket> week0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket> week1;
+  week0.push_back(make_packet("k0_a", false, 500, 4, 2, 500, 3, 6200));
+  week0.push_back(make_packet("k0_b", true, 910, 5, 0, 250, 0, 9000));
+  week1.push_back(make_packet("k1_a", true, 850, 4, 0, 300, 1, 8400));
+  week1.push_back(make_packet("k1_b", true, 950, 6, 0, 220, 0, 9300));
+  week1.push_back(make_packet("k1_c", false, 620, 3, 1, 390, 2, 7400));
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard b0;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard b1;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateBoard(
+          week0, &b0, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateBoard(
+          week1, &b1, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger timeline;
+  std::vector<std::string> labels = {"week_0", "week_1"};
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateTimelineLedger(
+          {b0, b1}, &labels, &timeline, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(timeline.snapshots, 2);
+  EXPECT_EQ(timeline.points_exported, 2);
+  EXPECT_TRUE(timeline.risk_ceiling >= timeline.risk_floor);
+  EXPECT_TRUE(timeline.confidence_ceiling_bps >= timeline.confidence_floor_bps);
+
+  std::string timeline_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationDirectorateTimelineLedgerJson(
+          timeline, &timeline_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(timeline_json.find("\"points_exported\":2") != std::string::npos);
+
+  std::string timeline_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationDirectorateTimelineLedger(
+          timeline, &timeline_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger timeline_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineValidationReport timeline_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationDirectorateTimelineLedger(
+          timeline_payload, &timeline_restored, &timeline_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(timeline_report.ok);
+  EXPECT_EQ(timeline_restored.points_exported, 2);
+
+  const std::string timeline_path = "/tmp/ocr_runtime_federation_directorate_timeline_test.dat";
+  std::remove(timeline_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationDirectorateTimelineLedgerToFile(
+          timeline, timeline_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateTimelineLedger timeline_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationDirectorateTimelineLedgerFromFile(
+          timeline_path, &timeline_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(timeline_path.c_str());
+  EXPECT_EQ(timeline_loaded.points_exported, 2);
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateCompareReport(
+          "w0", b0, "w1", b1, &compare, 8)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationDirectoratePolicy policy;
+  policy.max_blocked_packets = 2;
+  policy.max_average_risk_score = 420;
+  policy.min_approval_rate_bps = 5500;
+  policy.max_total_blocking_actions = 6;
+  policy.min_average_confidence_bps = 6200;
+  policy.block_on_regressive_trend = false;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateDecision decision;
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationDirectoratePolicy(
+          b1, &compare, policy, &decision)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateActionPlan action_plan;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateActionPlan(
+          b1, decision, &action_plan, 16)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket packet;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectoratePacket(
+          "federation_directorate_weekly",
+          b1,
+          decision,
+          action_plan,
+          timeline,
+          &packet)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet.checksum.value != 0);
+  EXPECT_EQ(packet.packet_name, std::string("federation_directorate_weekly"));
+
+  std::string packet_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationDirectoratePacketJson(
+          packet, &packet_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet_json.find("\"packet_name\":\"federation_directorate_weekly\"") != std::string::npos);
+  EXPECT_TRUE(packet_json.find("\"board\":{") != std::string::npos);
+
+  std::string packet_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationDirectoratePacket(
+          packet, &packet_payload)),
+      static_cast<int>(StatusCode::kOk));
+  std::string legacy_packet_payload = packet_payload;
+  replace_all(
+      &legacy_packet_payload,
+      "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CONCLAVE_PACKET_V1",
+      "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_COUNCIL_PACKET_V1");
+  replace_all(&legacy_packet_payload, "packet.board.", "packet.board.");
+  OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket packet_from_legacy_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationDirectoratePacket(
+          legacy_packet_payload, &packet_from_legacy_payload, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(packet_from_legacy_payload.packet_name, std::string("federation_directorate_weekly"));
+  OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket packet_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacketValidationReport packet_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationDirectoratePacket(
+          packet_payload, &packet_restored, &packet_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet_report.ok);
+  EXPECT_EQ(packet_restored.packet_name, std::string("federation_directorate_weekly"));
+
+  const std::string packet_path = "/tmp/ocr_runtime_federation_directorate_packet_test.dat";
+  std::remove(packet_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationDirectoratePacketToFile(
+          packet, packet_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket packet_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationDirectoratePacketFromFile(
+          packet_path, &packet_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(packet_path.c_str());
+  EXPECT_EQ(packet_loaded.packet_name, std::string("federation_directorate_weekly"));
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateTimelineLedger(
+          {b0}, nullptr, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectoratePacket(
+          "x", b1, decision, action_plan, timeline, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationDirectoratePacket(
+          packet, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationDirectoratePacket(
+          packet_payload, nullptr, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationDirectorateSimulationPersistenceAndCompareApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket> baseline_packets;
+  baseline_packets.push_back(make_packet("sim_a", true, 840, 5, 0, 260, 0, 9000));
+  baseline_packets.push_back(make_packet("sim_b", true, 790, 4, 0, 300, 1, 8600));
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationAssemblyPacket> current_packets;
+  current_packets.push_back(make_packet("sim_a", true, 810, 5, 0, 290, 1, 8800));
+  current_packets.push_back(make_packet("sim_b", false, 560, 4, 1, 420, 3, 6900));
+  current_packets.push_back(make_packet("sim_c", true, 900, 6, 0, 230, 0, 9300));
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard baseline_board;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateBoard current_board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateBoard(
+          baseline_packets, &baseline_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateBoard(
+          current_packets, &current_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateCompareReport(
+          "baseline", baseline_board, "current", current_board, &compare, 12)),
+      static_cast<int>(StatusCode::kOk));
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationScenario> scenarios;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationScenario strict_scenario;
+  strict_scenario.scenario_name = "strict";
+  strict_scenario.policy.max_blocked_packets = 0;
+  strict_scenario.policy.max_average_risk_score = 300;
+  strict_scenario.policy.min_approval_rate_bps = 8500;
+  strict_scenario.policy.max_total_blocking_actions = 2;
+  strict_scenario.policy.min_average_confidence_bps = 8300;
+  strict_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(strict_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationScenario balanced_scenario;
+  balanced_scenario.scenario_name = "balanced";
+  balanced_scenario.policy.max_blocked_packets = 1;
+  balanced_scenario.policy.max_average_risk_score = 380;
+  balanced_scenario.policy.min_approval_rate_bps = 7000;
+  balanced_scenario.policy.max_total_blocking_actions = 4;
+  balanced_scenario.policy.min_average_confidence_bps = 7400;
+  balanced_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(balanced_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationScenario relaxed_scenario;
+  relaxed_scenario.scenario_name = "relaxed";
+  relaxed_scenario.policy.max_blocked_packets = 3;
+  relaxed_scenario.policy.max_average_risk_score = 520;
+  relaxed_scenario.policy.min_approval_rate_bps = 5500;
+  relaxed_scenario.policy.max_total_blocking_actions = 8;
+  relaxed_scenario.policy.min_average_confidence_bps = 6200;
+  relaxed_scenario.policy.block_on_regressive_trend = false;
+  scenarios.push_back(relaxed_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport baseline_simulation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateSimulationReport(
+          "baseline_board", baseline_board, nullptr, scenarios, &baseline_simulation, 8)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport current_simulation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateSimulationReport(
+          "current_board", current_board, &compare, scenarios, &current_simulation, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(current_simulation.scenarios_evaluated, 3);
+  EXPECT_TRUE(current_simulation.points.size() == 3);
+
+  std::string simulation_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationDirectorateSimulationReport(
+          current_simulation, &simulation_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport simulation_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationValidationReport simulation_validation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationDirectorateSimulationReport(
+          simulation_payload, &simulation_restored, &simulation_validation)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_validation.ok);
+  EXPECT_EQ(simulation_restored.scenarios_evaluated, 3);
+  EXPECT_EQ(simulation_restored.points.size(), current_simulation.points.size());
+
+  const std::string simulation_path = "/tmp/ocr_runtime_federation_directorate_simulation_test.dat";
+  std::remove(simulation_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationDirectorateSimulationReportToFile(
+          current_simulation, simulation_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationReport simulation_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationDirectorateSimulationReportFromFile(
+          simulation_path, &simulation_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(simulation_path.c_str());
+  EXPECT_EQ(simulation_loaded.scenarios_evaluated, 3);
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationCompareReport simulation_compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateSimulationCompareReport(
+          "baseline", baseline_simulation, "current", current_simulation, &simulation_compare, 12)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_compare.approval_flips >= 0);
+  EXPECT_TRUE(!simulation_compare.top_deltas.empty());
+
+  std::string simulation_compare_json;
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationDirectorateSimulationCompareReportJson(
+              simulation_compare, &simulation_compare_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_compare_json.find("\"baseline_name\":\"baseline\"") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationDirectorateSimulationConsensusReport consensus;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateSimulationConsensusReport(
+          current_simulation, &consensus)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(consensus.scenarios_evaluated, 3);
+  EXPECT_TRUE(consensus.best_score >= consensus.worst_score);
+  EXPECT_TRUE(consensus.approval_rate_bps >= 0);
+  EXPECT_TRUE(consensus.approval_rate_bps <= 10000);
+
+  std::string consensus_json;
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationDirectorateSimulationConsensusReportJson(
+              consensus, &consensus_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(consensus_json.find("\"scenarios_evaluated\":3") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationDirectorateSimulationReport(
+          current_simulation, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationDirectorateSimulationReport(
+          simulation_payload, nullptr, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateSimulationCompareReport(
+          "b", baseline_simulation, "c", current_simulation, nullptr, 8)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationDirectorateSimulationConsensusReport(
+          current_simulation, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationDirectorateSimulationCompareReportJson(
+              simulation_compare, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationDirectorateSimulationConsensusReportJson(
+              consensus, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+
+bool TestRuntimeReplayArchiveGovernanceFederationCabinetBoardApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.timeline.points_exported = 2;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket> current_packets;
+  current_packets.push_back(make_packet("cabinet_a", false, 480, 4, 2, 520, 4, 6100));
+  current_packets.push_back(make_packet("cabinet_b", true, 940, 5, 0, 230, 0, 9200));
+  current_packets.push_back(make_packet("cabinet_c", false, 620, 3, 1, 390, 2, 7300));
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetBoard(
+          current_packets, &board, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(board.packets_considered, 3);
+  EXPECT_EQ(board.seats_selected, 3);
+  EXPECT_EQ(board.blocked_packets, 2);
+  EXPECT_TRUE(board.average_confidence_bps >= 0);
+
+  std::string board_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationCabinetBoardJson(
+          board, &board_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(board_json.find("\"seats_selected\":3") != std::string::npos);
+
+  std::string board_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationCabinetBoard(
+          board, &board_payload)),
+      static_cast<int>(StatusCode::kOk));
+  auto replace_all = [](std::string* text, const std::string& from, const std::string& to) {
+    if (text == nullptr || from.empty()) {
+      return;
+    }
+    size_t pos = 0;
+    while ((pos = text->find(from, pos)) != std::string::npos) {
+      text->replace(pos, from.size(), to);
+      pos += to.size();
+    }
+  };
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard board_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetBoardValidationReport board_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationCabinetBoard(
+          board_payload, &board_restored, &board_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(board_report.ok);
+  EXPECT_EQ(board_restored.seats_selected, 3);
+
+  std::string legacy_board_payload = board_payload;
+  replace_all(&legacy_board_payload, ".seats_selected", ".members_selected");
+  replace_all(&legacy_board_payload, ".blocked_packets", ".blocked_bundles");
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard board_from_legacy_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationCabinetBoard(
+          legacy_board_payload, &board_from_legacy_payload, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(board_from_legacy_payload.seats_selected, 3);
+
+  const std::string board_path = "/tmp/ocr_runtime_federation_cabinet_board_test.dat";
+  std::remove(board_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationCabinetBoardToFile(
+          board, board_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard board_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationCabinetBoardFromFile(
+          board_path, &board_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(board_path.c_str());
+  EXPECT_EQ(board_loaded.seats_selected, 3);
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket> baseline_packets;
+  baseline_packets.push_back(make_packet("cabinet_a", true, 760, 4, 1, 340, 1, 8100));
+  baseline_packets.push_back(make_packet("cabinet_b", true, 900, 5, 0, 240, 0, 9000));
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard baseline_board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetBoard(
+          baseline_packets, &baseline_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetCompareReport(
+          "baseline", baseline_board, "current", board, &compare, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(compare.packets_added, 1);
+  EXPECT_TRUE(compare.risk_delta_total > 0);
+  EXPECT_TRUE(!compare.top_deltas.empty());
+
+  std::string compare_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationCabinetCompareReportJson(
+          compare, &compare_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(compare_json.find("\"packets_added\":1") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetPolicy policy;
+  policy.max_blocked_packets = 1;
+  policy.max_average_risk_score = 340;
+  policy.min_approval_rate_bps = 7000;
+  policy.max_total_blocking_actions = 3;
+  policy.min_average_confidence_bps = 7200;
+  policy.block_on_regressive_trend = true;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision decision;
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationCabinetPolicy(
+          board, &compare, policy, &decision)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!decision.approved);
+  EXPECT_TRUE(!decision.blockers.empty());
+
+  std::string decision_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationCabinetDecisionJson(
+          decision, &decision_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(decision_json.find("\"decision\":\"block\"") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan action_plan;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetActionPlan(
+          board, decision, &action_plan, 16)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_plan.actions_selected > 0);
+  EXPECT_TRUE(action_plan.blocking_actions > 0);
+
+  std::string action_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationCabinetActionPlanJson(
+          action_plan, &action_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_json.find("\"actions_selected\":") != std::string::npos);
+
+  std::string action_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationCabinetActionPlan(
+          action_plan, &action_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan action_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlanValidationReport action_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationCabinetActionPlan(
+          action_payload, &action_restored, &action_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_report.ok);
+  EXPECT_EQ(action_restored.actions_selected, action_plan.actions_selected);
+
+  const std::string action_path = "/tmp/ocr_runtime_federation_cabinet_action_plan_test.dat";
+  std::remove(action_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationCabinetActionPlanToFile(
+          action_plan, action_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan action_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationCabinetActionPlanFromFile(
+          action_path, &action_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(action_path.c_str());
+  EXPECT_EQ(action_loaded.actions_selected, action_plan.actions_selected);
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationScenario> scenarios;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationScenario strict_scenario;
+  strict_scenario.scenario_name = "strict";
+  strict_scenario.policy.max_blocked_packets = 1;
+  strict_scenario.policy.max_average_risk_score = 330;
+  strict_scenario.policy.min_approval_rate_bps = 7600;
+  strict_scenario.policy.max_total_blocking_actions = 3;
+  strict_scenario.policy.min_average_confidence_bps = 7600;
+  strict_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(strict_scenario);
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationScenario relaxed_scenario;
+  relaxed_scenario.scenario_name = "relaxed";
+  relaxed_scenario.policy.max_blocked_packets = 3;
+  relaxed_scenario.policy.max_average_risk_score = 520;
+  relaxed_scenario.policy.min_approval_rate_bps = 5500;
+  relaxed_scenario.policy.max_total_blocking_actions = 8;
+  relaxed_scenario.policy.min_average_confidence_bps = 6200;
+  relaxed_scenario.policy.block_on_regressive_trend = false;
+  scenarios.push_back(relaxed_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport simulation_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetSimulationReport(
+          "cabinet_main", board, &compare, scenarios, &simulation_report, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(simulation_report.scenarios_evaluated, 2);
+  EXPECT_TRUE(simulation_report.points.size() == 2);
+  EXPECT_TRUE(simulation_report.best_score >= simulation_report.worst_score);
+
+  std::string simulation_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationCabinetSimulationReportJson(
+          simulation_report, &simulation_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_json.find("\"board_name\":\"cabinet_main\"") != std::string::npos);
+  EXPECT_TRUE(simulation_json.find("\"scenarios_evaluated\":2") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetBoard(
+          current_packets, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetCompareReport(
+          "b", baseline_board, "c", board, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationCabinetPolicy(
+          board, &compare, policy, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetActionPlan(
+          board, decision, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetSimulationReport(
+          "x", board, &compare, scenarios, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationCabinetSimulationReportJson(
+          simulation_report, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationCabinetTimelineAndPacketApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+  auto replace_all = [](std::string* text, const std::string& from, const std::string& to) {
+    if (text == nullptr || from.empty()) {
+      return;
+    }
+    size_t pos = 0;
+    while ((pos = text->find(from, pos)) != std::string::npos) {
+      text->replace(pos, from.size(), to);
+      pos += to.size();
+    }
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket> week0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket> week1;
+  week0.push_back(make_packet("k0_a", false, 500, 4, 2, 500, 3, 6200));
+  week0.push_back(make_packet("k0_b", true, 910, 5, 0, 250, 0, 9000));
+  week1.push_back(make_packet("k1_a", true, 850, 4, 0, 300, 1, 8400));
+  week1.push_back(make_packet("k1_b", true, 950, 6, 0, 220, 0, 9300));
+  week1.push_back(make_packet("k1_c", false, 620, 3, 1, 390, 2, 7400));
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard b0;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard b1;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetBoard(
+          week0, &b0, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetBoard(
+          week1, &b1, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger timeline;
+  std::vector<std::string> labels = {"week_0", "week_1"};
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetTimelineLedger(
+          {b0, b1}, &labels, &timeline, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(timeline.snapshots, 2);
+  EXPECT_EQ(timeline.points_exported, 2);
+  EXPECT_TRUE(timeline.risk_ceiling >= timeline.risk_floor);
+  EXPECT_TRUE(timeline.confidence_ceiling_bps >= timeline.confidence_floor_bps);
+
+  std::string timeline_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationCabinetTimelineLedgerJson(
+          timeline, &timeline_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(timeline_json.find("\"points_exported\":2") != std::string::npos);
+
+  std::string timeline_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationCabinetTimelineLedger(
+          timeline, &timeline_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger timeline_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineValidationReport timeline_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationCabinetTimelineLedger(
+          timeline_payload, &timeline_restored, &timeline_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(timeline_report.ok);
+  EXPECT_EQ(timeline_restored.points_exported, 2);
+
+  const std::string timeline_path = "/tmp/ocr_runtime_federation_cabinet_timeline_test.dat";
+  std::remove(timeline_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationCabinetTimelineLedgerToFile(
+          timeline, timeline_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetTimelineLedger timeline_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationCabinetTimelineLedgerFromFile(
+          timeline_path, &timeline_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(timeline_path.c_str());
+  EXPECT_EQ(timeline_loaded.points_exported, 2);
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetCompareReport(
+          "w0", b0, "w1", b1, &compare, 8)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetPolicy policy;
+  policy.max_blocked_packets = 2;
+  policy.max_average_risk_score = 420;
+  policy.min_approval_rate_bps = 5500;
+  policy.max_total_blocking_actions = 6;
+  policy.min_average_confidence_bps = 6200;
+  policy.block_on_regressive_trend = false;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetDecision decision;
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationCabinetPolicy(
+          b1, &compare, policy, &decision)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetActionPlan action_plan;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetActionPlan(
+          b1, decision, &action_plan, 16)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket packet;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetPacket(
+          "federation_cabinet_weekly",
+          b1,
+          decision,
+          action_plan,
+          timeline,
+          &packet)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet.checksum.value != 0);
+  EXPECT_EQ(packet.packet_name, std::string("federation_cabinet_weekly"));
+
+  std::string packet_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationCabinetPacketJson(
+          packet, &packet_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet_json.find("\"packet_name\":\"federation_cabinet_weekly\"") != std::string::npos);
+  EXPECT_TRUE(packet_json.find("\"board\":{") != std::string::npos);
+
+  std::string packet_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationCabinetPacket(
+          packet, &packet_payload)),
+      static_cast<int>(StatusCode::kOk));
+  std::string legacy_packet_payload = packet_payload;
+  replace_all(
+      &legacy_packet_payload,
+      "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CONCLAVE_PACKET_V1",
+      "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_COUNCIL_PACKET_V1");
+  replace_all(&legacy_packet_payload, "packet.board.", "packet.board.");
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket packet_from_legacy_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationCabinetPacket(
+          legacy_packet_payload, &packet_from_legacy_payload, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(packet_from_legacy_payload.packet_name, std::string("federation_cabinet_weekly"));
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket packet_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetPacketValidationReport packet_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationCabinetPacket(
+          packet_payload, &packet_restored, &packet_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet_report.ok);
+  EXPECT_EQ(packet_restored.packet_name, std::string("federation_cabinet_weekly"));
+
+  const std::string packet_path = "/tmp/ocr_runtime_federation_cabinet_packet_test.dat";
+  std::remove(packet_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationCabinetPacketToFile(
+          packet, packet_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket packet_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationCabinetPacketFromFile(
+          packet_path, &packet_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(packet_path.c_str());
+  EXPECT_EQ(packet_loaded.packet_name, std::string("federation_cabinet_weekly"));
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetTimelineLedger(
+          {b0}, nullptr, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetPacket(
+          "x", b1, decision, action_plan, timeline, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationCabinetPacket(
+          packet, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationCabinetPacket(
+          packet_payload, nullptr, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationCabinetSimulationPersistenceAndCompareApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket> baseline_packets;
+  baseline_packets.push_back(make_packet("sim_a", true, 840, 5, 0, 260, 0, 9000));
+  baseline_packets.push_back(make_packet("sim_b", true, 790, 4, 0, 300, 1, 8600));
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationDirectoratePacket> current_packets;
+  current_packets.push_back(make_packet("sim_a", true, 810, 5, 0, 290, 1, 8800));
+  current_packets.push_back(make_packet("sim_b", false, 560, 4, 1, 420, 3, 6900));
+  current_packets.push_back(make_packet("sim_c", true, 900, 6, 0, 230, 0, 9300));
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard baseline_board;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetBoard current_board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetBoard(
+          baseline_packets, &baseline_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetBoard(
+          current_packets, &current_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetCompareReport(
+          "baseline", baseline_board, "current", current_board, &compare, 12)),
+      static_cast<int>(StatusCode::kOk));
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationScenario> scenarios;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationScenario strict_scenario;
+  strict_scenario.scenario_name = "strict";
+  strict_scenario.policy.max_blocked_packets = 0;
+  strict_scenario.policy.max_average_risk_score = 300;
+  strict_scenario.policy.min_approval_rate_bps = 8500;
+  strict_scenario.policy.max_total_blocking_actions = 2;
+  strict_scenario.policy.min_average_confidence_bps = 8300;
+  strict_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(strict_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationScenario balanced_scenario;
+  balanced_scenario.scenario_name = "balanced";
+  balanced_scenario.policy.max_blocked_packets = 1;
+  balanced_scenario.policy.max_average_risk_score = 380;
+  balanced_scenario.policy.min_approval_rate_bps = 7000;
+  balanced_scenario.policy.max_total_blocking_actions = 4;
+  balanced_scenario.policy.min_average_confidence_bps = 7400;
+  balanced_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(balanced_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationScenario relaxed_scenario;
+  relaxed_scenario.scenario_name = "relaxed";
+  relaxed_scenario.policy.max_blocked_packets = 3;
+  relaxed_scenario.policy.max_average_risk_score = 520;
+  relaxed_scenario.policy.min_approval_rate_bps = 5500;
+  relaxed_scenario.policy.max_total_blocking_actions = 8;
+  relaxed_scenario.policy.min_average_confidence_bps = 6200;
+  relaxed_scenario.policy.block_on_regressive_trend = false;
+  scenarios.push_back(relaxed_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport baseline_simulation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetSimulationReport(
+          "baseline_board", baseline_board, nullptr, scenarios, &baseline_simulation, 8)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport current_simulation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetSimulationReport(
+          "current_board", current_board, &compare, scenarios, &current_simulation, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(current_simulation.scenarios_evaluated, 3);
+  EXPECT_TRUE(current_simulation.points.size() == 3);
+
+  std::string simulation_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationCabinetSimulationReport(
+          current_simulation, &simulation_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport simulation_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationValidationReport simulation_validation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationCabinetSimulationReport(
+          simulation_payload, &simulation_restored, &simulation_validation)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_validation.ok);
+  EXPECT_EQ(simulation_restored.scenarios_evaluated, 3);
+  EXPECT_EQ(simulation_restored.points.size(), current_simulation.points.size());
+
+  const std::string simulation_path = "/tmp/ocr_runtime_federation_cabinet_simulation_test.dat";
+  std::remove(simulation_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationCabinetSimulationReportToFile(
+          current_simulation, simulation_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationReport simulation_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationCabinetSimulationReportFromFile(
+          simulation_path, &simulation_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(simulation_path.c_str());
+  EXPECT_EQ(simulation_loaded.scenarios_evaluated, 3);
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationCompareReport simulation_compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetSimulationCompareReport(
+          "baseline", baseline_simulation, "current", current_simulation, &simulation_compare, 12)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_compare.approval_flips >= 0);
+  EXPECT_TRUE(!simulation_compare.top_deltas.empty());
+
+  std::string simulation_compare_json;
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationCabinetSimulationCompareReportJson(
+              simulation_compare, &simulation_compare_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_compare_json.find("\"baseline_name\":\"baseline\"") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationCabinetSimulationConsensusReport consensus;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetSimulationConsensusReport(
+          current_simulation, &consensus)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(consensus.scenarios_evaluated, 3);
+  EXPECT_TRUE(consensus.best_score >= consensus.worst_score);
+  EXPECT_TRUE(consensus.approval_rate_bps >= 0);
+  EXPECT_TRUE(consensus.approval_rate_bps <= 10000);
+
+  std::string consensus_json;
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationCabinetSimulationConsensusReportJson(
+              consensus, &consensus_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(consensus_json.find("\"scenarios_evaluated\":3") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationCabinetSimulationReport(
+          current_simulation, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationCabinetSimulationReport(
+          simulation_payload, nullptr, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetSimulationCompareReport(
+          "b", baseline_simulation, "c", current_simulation, nullptr, 8)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationCabinetSimulationConsensusReport(
+          current_simulation, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationCabinetSimulationCompareReportJson(
+              simulation_compare, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationCabinetSimulationConsensusReportJson(
+              consensus, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+
+bool TestRuntimeReplayArchiveGovernanceFederationSecretariatBoardApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.timeline.points_exported = 2;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket> current_packets;
+  current_packets.push_back(make_packet("secretariat_a", false, 480, 4, 2, 520, 4, 6100));
+  current_packets.push_back(make_packet("secretariat_b", true, 940, 5, 0, 230, 0, 9200));
+  current_packets.push_back(make_packet("secretariat_c", false, 620, 3, 1, 390, 2, 7300));
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatBoard(
+          current_packets, &board, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(board.packets_considered, 3);
+  EXPECT_EQ(board.seats_selected, 3);
+  EXPECT_EQ(board.blocked_packets, 2);
+  EXPECT_TRUE(board.average_confidence_bps >= 0);
+
+  std::string board_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationSecretariatBoardJson(
+          board, &board_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(board_json.find("\"seats_selected\":3") != std::string::npos);
+
+  std::string board_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationSecretariatBoard(
+          board, &board_payload)),
+      static_cast<int>(StatusCode::kOk));
+  auto replace_all = [](std::string* text, const std::string& from, const std::string& to) {
+    if (text == nullptr || from.empty()) {
+      return;
+    }
+    size_t pos = 0;
+    while ((pos = text->find(from, pos)) != std::string::npos) {
+      text->replace(pos, from.size(), to);
+      pos += to.size();
+    }
+  };
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard board_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoardValidationReport board_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationSecretariatBoard(
+          board_payload, &board_restored, &board_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(board_report.ok);
+  EXPECT_EQ(board_restored.seats_selected, 3);
+
+  std::string legacy_board_payload = board_payload;
+  replace_all(&legacy_board_payload, ".seats_selected", ".members_selected");
+  replace_all(&legacy_board_payload, ".blocked_packets", ".blocked_bundles");
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard board_from_legacy_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationSecretariatBoard(
+          legacy_board_payload, &board_from_legacy_payload, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(board_from_legacy_payload.seats_selected, 3);
+
+  const std::string board_path = "/tmp/ocr_runtime_federation_secretariat_board_test.dat";
+  std::remove(board_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationSecretariatBoardToFile(
+          board, board_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard board_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationSecretariatBoardFromFile(
+          board_path, &board_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(board_path.c_str());
+  EXPECT_EQ(board_loaded.seats_selected, 3);
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket> baseline_packets;
+  baseline_packets.push_back(make_packet("secretariat_a", true, 760, 4, 1, 340, 1, 8100));
+  baseline_packets.push_back(make_packet("secretariat_b", true, 900, 5, 0, 240, 0, 9000));
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard baseline_board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatBoard(
+          baseline_packets, &baseline_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatCompareReport(
+          "baseline", baseline_board, "current", board, &compare, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(compare.packets_added, 1);
+  EXPECT_TRUE(compare.risk_delta_total > 0);
+  EXPECT_TRUE(!compare.top_deltas.empty());
+
+  std::string compare_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationSecretariatCompareReportJson(
+          compare, &compare_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(compare_json.find("\"packets_added\":1") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatPolicy policy;
+  policy.max_blocked_packets = 1;
+  policy.max_average_risk_score = 340;
+  policy.min_approval_rate_bps = 7000;
+  policy.max_total_blocking_actions = 3;
+  policy.min_average_confidence_bps = 7200;
+  policy.block_on_regressive_trend = true;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision decision;
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationSecretariatPolicy(
+          board, &compare, policy, &decision)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!decision.approved);
+  EXPECT_TRUE(!decision.blockers.empty());
+
+  std::string decision_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationSecretariatDecisionJson(
+          decision, &decision_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(decision_json.find("\"decision\":\"block\"") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan action_plan;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatActionPlan(
+          board, decision, &action_plan, 16)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_plan.actions_selected > 0);
+  EXPECT_TRUE(action_plan.blocking_actions > 0);
+
+  std::string action_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationSecretariatActionPlanJson(
+          action_plan, &action_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_json.find("\"actions_selected\":") != std::string::npos);
+
+  std::string action_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationSecretariatActionPlan(
+          action_plan, &action_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan action_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlanValidationReport action_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationSecretariatActionPlan(
+          action_payload, &action_restored, &action_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_report.ok);
+  EXPECT_EQ(action_restored.actions_selected, action_plan.actions_selected);
+
+  const std::string action_path = "/tmp/ocr_runtime_federation_secretariat_action_plan_test.dat";
+  std::remove(action_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationSecretariatActionPlanToFile(
+          action_plan, action_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan action_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationSecretariatActionPlanFromFile(
+          action_path, &action_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(action_path.c_str());
+  EXPECT_EQ(action_loaded.actions_selected, action_plan.actions_selected);
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationScenario> scenarios;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationScenario strict_scenario;
+  strict_scenario.scenario_name = "strict";
+  strict_scenario.policy.max_blocked_packets = 1;
+  strict_scenario.policy.max_average_risk_score = 330;
+  strict_scenario.policy.min_approval_rate_bps = 7600;
+  strict_scenario.policy.max_total_blocking_actions = 3;
+  strict_scenario.policy.min_average_confidence_bps = 7600;
+  strict_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(strict_scenario);
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationScenario relaxed_scenario;
+  relaxed_scenario.scenario_name = "relaxed";
+  relaxed_scenario.policy.max_blocked_packets = 3;
+  relaxed_scenario.policy.max_average_risk_score = 520;
+  relaxed_scenario.policy.min_approval_rate_bps = 5500;
+  relaxed_scenario.policy.max_total_blocking_actions = 8;
+  relaxed_scenario.policy.min_average_confidence_bps = 6200;
+  relaxed_scenario.policy.block_on_regressive_trend = false;
+  scenarios.push_back(relaxed_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport simulation_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatSimulationReport(
+          "secretariat_main", board, &compare, scenarios, &simulation_report, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(simulation_report.scenarios_evaluated, 2);
+  EXPECT_TRUE(simulation_report.points.size() == 2);
+  EXPECT_TRUE(simulation_report.best_score >= simulation_report.worst_score);
+
+  std::string simulation_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationSecretariatSimulationReportJson(
+          simulation_report, &simulation_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_json.find("\"board_name\":\"secretariat_main\"") != std::string::npos);
+  EXPECT_TRUE(simulation_json.find("\"scenarios_evaluated\":2") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatBoard(
+          current_packets, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatCompareReport(
+          "b", baseline_board, "c", board, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationSecretariatPolicy(
+          board, &compare, policy, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatActionPlan(
+          board, decision, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatSimulationReport(
+          "x", board, &compare, scenarios, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationSecretariatSimulationReportJson(
+          simulation_report, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationSecretariatTimelineAndPacketApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+  auto replace_all = [](std::string* text, const std::string& from, const std::string& to) {
+    if (text == nullptr || from.empty()) {
+      return;
+    }
+    size_t pos = 0;
+    while ((pos = text->find(from, pos)) != std::string::npos) {
+      text->replace(pos, from.size(), to);
+      pos += to.size();
+    }
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket> week0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket> week1;
+  week0.push_back(make_packet("k0_a", false, 500, 4, 2, 500, 3, 6200));
+  week0.push_back(make_packet("k0_b", true, 910, 5, 0, 250, 0, 9000));
+  week1.push_back(make_packet("k1_a", true, 850, 4, 0, 300, 1, 8400));
+  week1.push_back(make_packet("k1_b", true, 950, 6, 0, 220, 0, 9300));
+  week1.push_back(make_packet("k1_c", false, 620, 3, 1, 390, 2, 7400));
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard b0;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard b1;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatBoard(
+          week0, &b0, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatBoard(
+          week1, &b1, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger timeline;
+  std::vector<std::string> labels = {"week_0", "week_1"};
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatTimelineLedger(
+          {b0, b1}, &labels, &timeline, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(timeline.snapshots, 2);
+  EXPECT_EQ(timeline.points_exported, 2);
+  EXPECT_TRUE(timeline.risk_ceiling >= timeline.risk_floor);
+  EXPECT_TRUE(timeline.confidence_ceiling_bps >= timeline.confidence_floor_bps);
+
+  std::string timeline_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationSecretariatTimelineLedgerJson(
+          timeline, &timeline_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(timeline_json.find("\"points_exported\":2") != std::string::npos);
+
+  std::string timeline_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationSecretariatTimelineLedger(
+          timeline, &timeline_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger timeline_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineValidationReport timeline_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationSecretariatTimelineLedger(
+          timeline_payload, &timeline_restored, &timeline_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(timeline_report.ok);
+  EXPECT_EQ(timeline_restored.points_exported, 2);
+
+  const std::string timeline_path = "/tmp/ocr_runtime_federation_secretariat_timeline_test.dat";
+  std::remove(timeline_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationSecretariatTimelineLedgerToFile(
+          timeline, timeline_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatTimelineLedger timeline_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationSecretariatTimelineLedgerFromFile(
+          timeline_path, &timeline_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(timeline_path.c_str());
+  EXPECT_EQ(timeline_loaded.points_exported, 2);
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatCompareReport(
+          "w0", b0, "w1", b1, &compare, 8)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatPolicy policy;
+  policy.max_blocked_packets = 2;
+  policy.max_average_risk_score = 420;
+  policy.min_approval_rate_bps = 5500;
+  policy.max_total_blocking_actions = 6;
+  policy.min_average_confidence_bps = 6200;
+  policy.block_on_regressive_trend = false;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatDecision decision;
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationSecretariatPolicy(
+          b1, &compare, policy, &decision)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatActionPlan action_plan;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatActionPlan(
+          b1, decision, &action_plan, 16)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket packet;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatPacket(
+          "federation_secretariat_weekly",
+          b1,
+          decision,
+          action_plan,
+          timeline,
+          &packet)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet.checksum.value != 0);
+  EXPECT_EQ(packet.packet_name, std::string("federation_secretariat_weekly"));
+
+  std::string packet_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationSecretariatPacketJson(
+          packet, &packet_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet_json.find("\"packet_name\":\"federation_secretariat_weekly\"") != std::string::npos);
+  EXPECT_TRUE(packet_json.find("\"board\":{") != std::string::npos);
+
+  std::string packet_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationSecretariatPacket(
+          packet, &packet_payload)),
+      static_cast<int>(StatusCode::kOk));
+  std::string legacy_packet_payload = packet_payload;
+  replace_all(
+      &legacy_packet_payload,
+      "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CONCLAVE_PACKET_V1",
+      "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_COUNCIL_PACKET_V1");
+  replace_all(&legacy_packet_payload, "packet.board.", "packet.board.");
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket packet_from_legacy_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationSecretariatPacket(
+          legacy_packet_payload, &packet_from_legacy_payload, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(packet_from_legacy_payload.packet_name, std::string("federation_secretariat_weekly"));
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket packet_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacketValidationReport packet_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationSecretariatPacket(
+          packet_payload, &packet_restored, &packet_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet_report.ok);
+  EXPECT_EQ(packet_restored.packet_name, std::string("federation_secretariat_weekly"));
+
+  const std::string packet_path = "/tmp/ocr_runtime_federation_secretariat_packet_test.dat";
+  std::remove(packet_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationSecretariatPacketToFile(
+          packet, packet_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket packet_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationSecretariatPacketFromFile(
+          packet_path, &packet_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(packet_path.c_str());
+  EXPECT_EQ(packet_loaded.packet_name, std::string("federation_secretariat_weekly"));
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatTimelineLedger(
+          {b0}, nullptr, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatPacket(
+          "x", b1, decision, action_plan, timeline, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationSecretariatPacket(
+          packet, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationSecretariatPacket(
+          packet_payload, nullptr, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationSecretariatSimulationPersistenceAndCompareApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket> baseline_packets;
+  baseline_packets.push_back(make_packet("sim_a", true, 840, 5, 0, 260, 0, 9000));
+  baseline_packets.push_back(make_packet("sim_b", true, 790, 4, 0, 300, 1, 8600));
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationCabinetPacket> current_packets;
+  current_packets.push_back(make_packet("sim_a", true, 810, 5, 0, 290, 1, 8800));
+  current_packets.push_back(make_packet("sim_b", false, 560, 4, 1, 420, 3, 6900));
+  current_packets.push_back(make_packet("sim_c", true, 900, 6, 0, 230, 0, 9300));
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard baseline_board;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatBoard current_board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatBoard(
+          baseline_packets, &baseline_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatBoard(
+          current_packets, &current_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatCompareReport(
+          "baseline", baseline_board, "current", current_board, &compare, 12)),
+      static_cast<int>(StatusCode::kOk));
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationScenario> scenarios;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationScenario strict_scenario;
+  strict_scenario.scenario_name = "strict";
+  strict_scenario.policy.max_blocked_packets = 0;
+  strict_scenario.policy.max_average_risk_score = 300;
+  strict_scenario.policy.min_approval_rate_bps = 8500;
+  strict_scenario.policy.max_total_blocking_actions = 2;
+  strict_scenario.policy.min_average_confidence_bps = 8300;
+  strict_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(strict_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationScenario balanced_scenario;
+  balanced_scenario.scenario_name = "balanced";
+  balanced_scenario.policy.max_blocked_packets = 1;
+  balanced_scenario.policy.max_average_risk_score = 380;
+  balanced_scenario.policy.min_approval_rate_bps = 7000;
+  balanced_scenario.policy.max_total_blocking_actions = 4;
+  balanced_scenario.policy.min_average_confidence_bps = 7400;
+  balanced_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(balanced_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationScenario relaxed_scenario;
+  relaxed_scenario.scenario_name = "relaxed";
+  relaxed_scenario.policy.max_blocked_packets = 3;
+  relaxed_scenario.policy.max_average_risk_score = 520;
+  relaxed_scenario.policy.min_approval_rate_bps = 5500;
+  relaxed_scenario.policy.max_total_blocking_actions = 8;
+  relaxed_scenario.policy.min_average_confidence_bps = 6200;
+  relaxed_scenario.policy.block_on_regressive_trend = false;
+  scenarios.push_back(relaxed_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport baseline_simulation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatSimulationReport(
+          "baseline_board", baseline_board, nullptr, scenarios, &baseline_simulation, 8)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport current_simulation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatSimulationReport(
+          "current_board", current_board, &compare, scenarios, &current_simulation, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(current_simulation.scenarios_evaluated, 3);
+  EXPECT_TRUE(current_simulation.points.size() == 3);
+
+  std::string simulation_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationSecretariatSimulationReport(
+          current_simulation, &simulation_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport simulation_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationValidationReport simulation_validation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationSecretariatSimulationReport(
+          simulation_payload, &simulation_restored, &simulation_validation)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_validation.ok);
+  EXPECT_EQ(simulation_restored.scenarios_evaluated, 3);
+  EXPECT_EQ(simulation_restored.points.size(), current_simulation.points.size());
+
+  const std::string simulation_path = "/tmp/ocr_runtime_federation_secretariat_simulation_test.dat";
+  std::remove(simulation_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationSecretariatSimulationReportToFile(
+          current_simulation, simulation_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationReport simulation_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationSecretariatSimulationReportFromFile(
+          simulation_path, &simulation_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(simulation_path.c_str());
+  EXPECT_EQ(simulation_loaded.scenarios_evaluated, 3);
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationCompareReport simulation_compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatSimulationCompareReport(
+          "baseline", baseline_simulation, "current", current_simulation, &simulation_compare, 12)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_compare.approval_flips >= 0);
+  EXPECT_TRUE(!simulation_compare.top_deltas.empty());
+
+  std::string simulation_compare_json;
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationSecretariatSimulationCompareReportJson(
+              simulation_compare, &simulation_compare_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_compare_json.find("\"baseline_name\":\"baseline\"") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationSecretariatSimulationConsensusReport consensus;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatSimulationConsensusReport(
+          current_simulation, &consensus)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(consensus.scenarios_evaluated, 3);
+  EXPECT_TRUE(consensus.best_score >= consensus.worst_score);
+  EXPECT_TRUE(consensus.approval_rate_bps >= 0);
+  EXPECT_TRUE(consensus.approval_rate_bps <= 10000);
+
+  std::string consensus_json;
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationSecretariatSimulationConsensusReportJson(
+              consensus, &consensus_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(consensus_json.find("\"scenarios_evaluated\":3") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationSecretariatSimulationReport(
+          current_simulation, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationSecretariatSimulationReport(
+          simulation_payload, nullptr, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatSimulationCompareReport(
+          "b", baseline_simulation, "c", current_simulation, nullptr, 8)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationSecretariatSimulationConsensusReport(
+          current_simulation, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationSecretariatSimulationCompareReportJson(
+              simulation_compare, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationSecretariatSimulationConsensusReportJson(
+              consensus, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+
+bool TestRuntimeReplayArchiveGovernanceFederationPresidiumBoardApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.timeline.points_exported = 2;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket> current_packets;
+  current_packets.push_back(make_packet("presidium_a", false, 480, 4, 2, 520, 4, 6100));
+  current_packets.push_back(make_packet("presidium_b", true, 940, 5, 0, 230, 0, 9200));
+  current_packets.push_back(make_packet("presidium_c", false, 620, 3, 1, 390, 2, 7300));
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumBoard(
+          current_packets, &board, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(board.packets_considered, 3);
+  EXPECT_EQ(board.seats_selected, 3);
+  EXPECT_EQ(board.blocked_packets, 2);
+  EXPECT_TRUE(board.average_confidence_bps >= 0);
+
+  std::string board_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationPresidiumBoardJson(
+          board, &board_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(board_json.find("\"seats_selected\":3") != std::string::npos);
+
+  std::string board_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationPresidiumBoard(
+          board, &board_payload)),
+      static_cast<int>(StatusCode::kOk));
+  auto replace_all = [](std::string* text, const std::string& from, const std::string& to) {
+    if (text == nullptr || from.empty()) {
+      return;
+    }
+    size_t pos = 0;
+    while ((pos = text->find(from, pos)) != std::string::npos) {
+      text->replace(pos, from.size(), to);
+      pos += to.size();
+    }
+  };
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard board_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoardValidationReport board_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationPresidiumBoard(
+          board_payload, &board_restored, &board_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(board_report.ok);
+  EXPECT_EQ(board_restored.seats_selected, 3);
+
+  std::string legacy_board_payload = board_payload;
+  replace_all(&legacy_board_payload, ".seats_selected", ".members_selected");
+  replace_all(&legacy_board_payload, ".blocked_packets", ".blocked_bundles");
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard board_from_legacy_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationPresidiumBoard(
+          legacy_board_payload, &board_from_legacy_payload, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(board_from_legacy_payload.seats_selected, 3);
+
+  const std::string board_path = "/tmp/ocr_runtime_federation_presidium_board_test.dat";
+  std::remove(board_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationPresidiumBoardToFile(
+          board, board_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard board_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationPresidiumBoardFromFile(
+          board_path, &board_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(board_path.c_str());
+  EXPECT_EQ(board_loaded.seats_selected, 3);
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket> baseline_packets;
+  baseline_packets.push_back(make_packet("presidium_a", true, 760, 4, 1, 340, 1, 8100));
+  baseline_packets.push_back(make_packet("presidium_b", true, 900, 5, 0, 240, 0, 9000));
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard baseline_board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumBoard(
+          baseline_packets, &baseline_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumCompareReport(
+          "baseline", baseline_board, "current", board, &compare, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(compare.packets_added, 1);
+  EXPECT_TRUE(compare.risk_delta_total > 0);
+  EXPECT_TRUE(!compare.top_deltas.empty());
+
+  std::string compare_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationPresidiumCompareReportJson(
+          compare, &compare_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(compare_json.find("\"packets_added\":1") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumPolicy policy;
+  policy.max_blocked_packets = 1;
+  policy.max_average_risk_score = 340;
+  policy.min_approval_rate_bps = 7000;
+  policy.max_total_blocking_actions = 3;
+  policy.min_average_confidence_bps = 7200;
+  policy.block_on_regressive_trend = true;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision decision;
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationPresidiumPolicy(
+          board, &compare, policy, &decision)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!decision.approved);
+  EXPECT_TRUE(!decision.blockers.empty());
+
+  std::string decision_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationPresidiumDecisionJson(
+          decision, &decision_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(decision_json.find("\"decision\":\"block\"") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan action_plan;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumActionPlan(
+          board, decision, &action_plan, 16)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_plan.actions_selected > 0);
+  EXPECT_TRUE(action_plan.blocking_actions > 0);
+
+  std::string action_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationPresidiumActionPlanJson(
+          action_plan, &action_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_json.find("\"actions_selected\":") != std::string::npos);
+
+  std::string action_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationPresidiumActionPlan(
+          action_plan, &action_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan action_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlanValidationReport action_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationPresidiumActionPlan(
+          action_payload, &action_restored, &action_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_report.ok);
+  EXPECT_EQ(action_restored.actions_selected, action_plan.actions_selected);
+
+  const std::string action_path = "/tmp/ocr_runtime_federation_presidium_action_plan_test.dat";
+  std::remove(action_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationPresidiumActionPlanToFile(
+          action_plan, action_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan action_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationPresidiumActionPlanFromFile(
+          action_path, &action_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(action_path.c_str());
+  EXPECT_EQ(action_loaded.actions_selected, action_plan.actions_selected);
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationScenario> scenarios;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationScenario strict_scenario;
+  strict_scenario.scenario_name = "strict";
+  strict_scenario.policy.max_blocked_packets = 1;
+  strict_scenario.policy.max_average_risk_score = 330;
+  strict_scenario.policy.min_approval_rate_bps = 7600;
+  strict_scenario.policy.max_total_blocking_actions = 3;
+  strict_scenario.policy.min_average_confidence_bps = 7600;
+  strict_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(strict_scenario);
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationScenario relaxed_scenario;
+  relaxed_scenario.scenario_name = "relaxed";
+  relaxed_scenario.policy.max_blocked_packets = 3;
+  relaxed_scenario.policy.max_average_risk_score = 520;
+  relaxed_scenario.policy.min_approval_rate_bps = 5500;
+  relaxed_scenario.policy.max_total_blocking_actions = 8;
+  relaxed_scenario.policy.min_average_confidence_bps = 6200;
+  relaxed_scenario.policy.block_on_regressive_trend = false;
+  scenarios.push_back(relaxed_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport simulation_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumSimulationReport(
+          "presidium_main", board, &compare, scenarios, &simulation_report, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(simulation_report.scenarios_evaluated, 2);
+  EXPECT_TRUE(simulation_report.points.size() == 2);
+  EXPECT_TRUE(simulation_report.best_score >= simulation_report.worst_score);
+
+  std::string simulation_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationPresidiumSimulationReportJson(
+          simulation_report, &simulation_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_json.find("\"board_name\":\"presidium_main\"") != std::string::npos);
+  EXPECT_TRUE(simulation_json.find("\"scenarios_evaluated\":2") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumBoard(
+          current_packets, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumCompareReport(
+          "b", baseline_board, "c", board, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationPresidiumPolicy(
+          board, &compare, policy, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumActionPlan(
+          board, decision, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumSimulationReport(
+          "x", board, &compare, scenarios, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationPresidiumSimulationReportJson(
+          simulation_report, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationPresidiumTimelineAndPacketApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+  auto replace_all = [](std::string* text, const std::string& from, const std::string& to) {
+    if (text == nullptr || from.empty()) {
+      return;
+    }
+    size_t pos = 0;
+    while ((pos = text->find(from, pos)) != std::string::npos) {
+      text->replace(pos, from.size(), to);
+      pos += to.size();
+    }
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket> week0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket> week1;
+  week0.push_back(make_packet("k0_a", false, 500, 4, 2, 500, 3, 6200));
+  week0.push_back(make_packet("k0_b", true, 910, 5, 0, 250, 0, 9000));
+  week1.push_back(make_packet("k1_a", true, 850, 4, 0, 300, 1, 8400));
+  week1.push_back(make_packet("k1_b", true, 950, 6, 0, 220, 0, 9300));
+  week1.push_back(make_packet("k1_c", false, 620, 3, 1, 390, 2, 7400));
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard b0;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard b1;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumBoard(
+          week0, &b0, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumBoard(
+          week1, &b1, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger timeline;
+  std::vector<std::string> labels = {"week_0", "week_1"};
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumTimelineLedger(
+          {b0, b1}, &labels, &timeline, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(timeline.snapshots, 2);
+  EXPECT_EQ(timeline.points_exported, 2);
+  EXPECT_TRUE(timeline.risk_ceiling >= timeline.risk_floor);
+  EXPECT_TRUE(timeline.confidence_ceiling_bps >= timeline.confidence_floor_bps);
+
+  std::string timeline_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationPresidiumTimelineLedgerJson(
+          timeline, &timeline_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(timeline_json.find("\"points_exported\":2") != std::string::npos);
+
+  std::string timeline_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationPresidiumTimelineLedger(
+          timeline, &timeline_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger timeline_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineValidationReport timeline_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationPresidiumTimelineLedger(
+          timeline_payload, &timeline_restored, &timeline_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(timeline_report.ok);
+  EXPECT_EQ(timeline_restored.points_exported, 2);
+
+  const std::string timeline_path = "/tmp/ocr_runtime_federation_presidium_timeline_test.dat";
+  std::remove(timeline_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationPresidiumTimelineLedgerToFile(
+          timeline, timeline_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumTimelineLedger timeline_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationPresidiumTimelineLedgerFromFile(
+          timeline_path, &timeline_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(timeline_path.c_str());
+  EXPECT_EQ(timeline_loaded.points_exported, 2);
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumCompareReport(
+          "w0", b0, "w1", b1, &compare, 8)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumPolicy policy;
+  policy.max_blocked_packets = 2;
+  policy.max_average_risk_score = 420;
+  policy.min_approval_rate_bps = 5500;
+  policy.max_total_blocking_actions = 6;
+  policy.min_average_confidence_bps = 6200;
+  policy.block_on_regressive_trend = false;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumDecision decision;
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationPresidiumPolicy(
+          b1, &compare, policy, &decision)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumActionPlan action_plan;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumActionPlan(
+          b1, decision, &action_plan, 16)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket packet;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumPacket(
+          "federation_presidium_weekly",
+          b1,
+          decision,
+          action_plan,
+          timeline,
+          &packet)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet.checksum.value != 0);
+  EXPECT_EQ(packet.packet_name, std::string("federation_presidium_weekly"));
+
+  std::string packet_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationPresidiumPacketJson(
+          packet, &packet_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet_json.find("\"packet_name\":\"federation_presidium_weekly\"") != std::string::npos);
+  EXPECT_TRUE(packet_json.find("\"board\":{") != std::string::npos);
+
+  std::string packet_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationPresidiumPacket(
+          packet, &packet_payload)),
+      static_cast<int>(StatusCode::kOk));
+  std::string legacy_packet_payload = packet_payload;
+  replace_all(
+      &legacy_packet_payload,
+      "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_PRESIDIUM_PACKET_V1",
+      "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_SECRETARIAT_PACKET_V1");
+  replace_all(&legacy_packet_payload, "packet.board.", "packet.board.");
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket packet_from_legacy_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationPresidiumPacket(
+          legacy_packet_payload, &packet_from_legacy_payload, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(packet_from_legacy_payload.packet_name, std::string("federation_presidium_weekly"));
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket packet_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacketValidationReport packet_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationPresidiumPacket(
+          packet_payload, &packet_restored, &packet_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet_report.ok);
+  EXPECT_EQ(packet_restored.packet_name, std::string("federation_presidium_weekly"));
+
+  const std::string packet_path = "/tmp/ocr_runtime_federation_presidium_packet_test.dat";
+  std::remove(packet_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationPresidiumPacketToFile(
+          packet, packet_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket packet_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationPresidiumPacketFromFile(
+          packet_path, &packet_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(packet_path.c_str());
+  EXPECT_EQ(packet_loaded.packet_name, std::string("federation_presidium_weekly"));
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumTimelineLedger(
+          {b0}, nullptr, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumPacket(
+          "x", b1, decision, action_plan, timeline, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationPresidiumPacket(
+          packet, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationPresidiumPacket(
+          packet_payload, nullptr, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationPresidiumSimulationPersistenceAndCompareApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket> baseline_packets;
+  baseline_packets.push_back(make_packet("sim_a", true, 840, 5, 0, 260, 0, 9000));
+  baseline_packets.push_back(make_packet("sim_b", true, 790, 4, 0, 300, 1, 8600));
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationSecretariatPacket> current_packets;
+  current_packets.push_back(make_packet("sim_a", true, 810, 5, 0, 290, 1, 8800));
+  current_packets.push_back(make_packet("sim_b", false, 560, 4, 1, 420, 3, 6900));
+  current_packets.push_back(make_packet("sim_c", true, 900, 6, 0, 230, 0, 9300));
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard baseline_board;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumBoard current_board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumBoard(
+          baseline_packets, &baseline_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumBoard(
+          current_packets, &current_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumCompareReport(
+          "baseline", baseline_board, "current", current_board, &compare, 12)),
+      static_cast<int>(StatusCode::kOk));
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationScenario> scenarios;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationScenario strict_scenario;
+  strict_scenario.scenario_name = "strict";
+  strict_scenario.policy.max_blocked_packets = 0;
+  strict_scenario.policy.max_average_risk_score = 300;
+  strict_scenario.policy.min_approval_rate_bps = 8500;
+  strict_scenario.policy.max_total_blocking_actions = 2;
+  strict_scenario.policy.min_average_confidence_bps = 8300;
+  strict_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(strict_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationScenario balanced_scenario;
+  balanced_scenario.scenario_name = "balanced";
+  balanced_scenario.policy.max_blocked_packets = 1;
+  balanced_scenario.policy.max_average_risk_score = 380;
+  balanced_scenario.policy.min_approval_rate_bps = 7000;
+  balanced_scenario.policy.max_total_blocking_actions = 4;
+  balanced_scenario.policy.min_average_confidence_bps = 7400;
+  balanced_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(balanced_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationScenario relaxed_scenario;
+  relaxed_scenario.scenario_name = "relaxed";
+  relaxed_scenario.policy.max_blocked_packets = 3;
+  relaxed_scenario.policy.max_average_risk_score = 520;
+  relaxed_scenario.policy.min_approval_rate_bps = 5500;
+  relaxed_scenario.policy.max_total_blocking_actions = 8;
+  relaxed_scenario.policy.min_average_confidence_bps = 6200;
+  relaxed_scenario.policy.block_on_regressive_trend = false;
+  scenarios.push_back(relaxed_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport baseline_simulation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumSimulationReport(
+          "baseline_board", baseline_board, nullptr, scenarios, &baseline_simulation, 8)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport current_simulation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumSimulationReport(
+          "current_board", current_board, &compare, scenarios, &current_simulation, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(current_simulation.scenarios_evaluated, 3);
+  EXPECT_TRUE(current_simulation.points.size() == 3);
+
+  std::string simulation_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationPresidiumSimulationReport(
+          current_simulation, &simulation_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport simulation_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationValidationReport simulation_validation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationPresidiumSimulationReport(
+          simulation_payload, &simulation_restored, &simulation_validation)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_validation.ok);
+  EXPECT_EQ(simulation_restored.scenarios_evaluated, 3);
+  EXPECT_EQ(simulation_restored.points.size(), current_simulation.points.size());
+
+  const std::string simulation_path = "/tmp/ocr_runtime_federation_presidium_simulation_test.dat";
+  std::remove(simulation_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationPresidiumSimulationReportToFile(
+          current_simulation, simulation_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationReport simulation_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationPresidiumSimulationReportFromFile(
+          simulation_path, &simulation_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(simulation_path.c_str());
+  EXPECT_EQ(simulation_loaded.scenarios_evaluated, 3);
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationCompareReport simulation_compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumSimulationCompareReport(
+          "baseline", baseline_simulation, "current", current_simulation, &simulation_compare, 12)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_compare.approval_flips >= 0);
+  EXPECT_TRUE(!simulation_compare.top_deltas.empty());
+
+  std::string simulation_compare_json;
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationPresidiumSimulationCompareReportJson(
+              simulation_compare, &simulation_compare_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_compare_json.find("\"baseline_name\":\"baseline\"") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationPresidiumSimulationConsensusReport consensus;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumSimulationConsensusReport(
+          current_simulation, &consensus)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(consensus.scenarios_evaluated, 3);
+  EXPECT_TRUE(consensus.best_score >= consensus.worst_score);
+  EXPECT_TRUE(consensus.approval_rate_bps >= 0);
+  EXPECT_TRUE(consensus.approval_rate_bps <= 10000);
+
+  std::string consensus_json;
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationPresidiumSimulationConsensusReportJson(
+              consensus, &consensus_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(consensus_json.find("\"scenarios_evaluated\":3") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationPresidiumSimulationReport(
+          current_simulation, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationPresidiumSimulationReport(
+          simulation_payload, nullptr, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumSimulationCompareReport(
+          "b", baseline_simulation, "c", current_simulation, nullptr, 8)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationPresidiumSimulationConsensusReport(
+          current_simulation, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationPresidiumSimulationCompareReportJson(
+              simulation_compare, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationPresidiumSimulationConsensusReportJson(
+              consensus, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationChancelleryBoardApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.timeline.points_exported = 2;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket> current_packets;
+  current_packets.push_back(make_packet("chancellery_a", false, 480, 4, 2, 520, 4, 6100));
+  current_packets.push_back(make_packet("chancellery_b", true, 940, 5, 0, 230, 0, 9200));
+  current_packets.push_back(make_packet("chancellery_c", false, 620, 3, 1, 390, 2, 7300));
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryBoard(
+          current_packets, &board, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(board.packets_considered, 3);
+  EXPECT_EQ(board.seats_selected, 3);
+  EXPECT_EQ(board.blocked_packets, 2);
+  EXPECT_TRUE(board.average_confidence_bps >= 0);
+
+  std::string board_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationChancelleryBoardJson(
+          board, &board_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(board_json.find("\"seats_selected\":3") != std::string::npos);
+
+  std::string board_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationChancelleryBoard(
+          board, &board_payload)),
+      static_cast<int>(StatusCode::kOk));
+  auto replace_all = [](std::string* text, const std::string& from, const std::string& to) {
+    if (text == nullptr || from.empty()) {
+      return;
+    }
+    size_t pos = 0;
+    while ((pos = text->find(from, pos)) != std::string::npos) {
+      text->replace(pos, from.size(), to);
+      pos += to.size();
+    }
+  };
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard board_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoardValidationReport board_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationChancelleryBoard(
+          board_payload, &board_restored, &board_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(board_report.ok);
+  EXPECT_EQ(board_restored.seats_selected, 3);
+
+  std::string legacy_board_payload = board_payload;
+  replace_all(&legacy_board_payload, ".seats_selected", ".members_selected");
+  replace_all(&legacy_board_payload, ".blocked_packets", ".blocked_bundles");
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard board_from_legacy_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationChancelleryBoard(
+          legacy_board_payload, &board_from_legacy_payload, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(board_from_legacy_payload.seats_selected, 3);
+
+  const std::string board_path = "/tmp/ocr_runtime_federation_chancellery_board_test.dat";
+  std::remove(board_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationChancelleryBoardToFile(
+          board, board_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard board_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationChancelleryBoardFromFile(
+          board_path, &board_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(board_path.c_str());
+  EXPECT_EQ(board_loaded.seats_selected, 3);
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket> baseline_packets;
+  baseline_packets.push_back(make_packet("chancellery_a", true, 760, 4, 1, 340, 1, 8100));
+  baseline_packets.push_back(make_packet("chancellery_b", true, 900, 5, 0, 240, 0, 9000));
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard baseline_board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryBoard(
+          baseline_packets, &baseline_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryCompareReport(
+          "baseline", baseline_board, "current", board, &compare, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(compare.packets_added, 1);
+  EXPECT_TRUE(compare.risk_delta_total > 0);
+  EXPECT_TRUE(!compare.top_deltas.empty());
+
+  std::string compare_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationChancelleryCompareReportJson(
+          compare, &compare_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(compare_json.find("\"packets_added\":1") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryPolicy policy;
+  policy.max_blocked_packets = 1;
+  policy.max_average_risk_score = 340;
+  policy.min_approval_rate_bps = 7000;
+  policy.max_total_blocking_actions = 3;
+  policy.min_average_confidence_bps = 7200;
+  policy.block_on_regressive_trend = true;
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision decision;
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationChancelleryPolicy(
+          board, &compare, policy, &decision)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!decision.approved);
+  EXPECT_TRUE(!decision.blockers.empty());
+
+  std::string decision_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationChancelleryDecisionJson(
+          decision, &decision_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(decision_json.find("\"decision\":\"block\"") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan action_plan;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryActionPlan(
+          board, decision, &action_plan, 16)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_plan.actions_selected > 0);
+  EXPECT_TRUE(action_plan.blocking_actions > 0);
+
+  std::string action_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationChancelleryActionPlanJson(
+          action_plan, &action_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_json.find("\"actions_selected\":") != std::string::npos);
+
+  std::string action_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationChancelleryActionPlan(
+          action_plan, &action_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan action_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlanValidationReport action_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationChancelleryActionPlan(
+          action_payload, &action_restored, &action_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_report.ok);
+  EXPECT_EQ(action_restored.actions_selected, action_plan.actions_selected);
+
+  const std::string action_path = "/tmp/ocr_runtime_federation_chancellery_action_plan_test.dat";
+  std::remove(action_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationChancelleryActionPlanToFile(
+          action_plan, action_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan action_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationChancelleryActionPlanFromFile(
+          action_path, &action_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(action_path.c_str());
+  EXPECT_EQ(action_loaded.actions_selected, action_plan.actions_selected);
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationScenario> scenarios;
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationScenario strict_scenario;
+  strict_scenario.scenario_name = "strict";
+  strict_scenario.policy.max_blocked_packets = 1;
+  strict_scenario.policy.max_average_risk_score = 330;
+  strict_scenario.policy.min_approval_rate_bps = 7600;
+  strict_scenario.policy.max_total_blocking_actions = 3;
+  strict_scenario.policy.min_average_confidence_bps = 7600;
+  strict_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(strict_scenario);
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationScenario relaxed_scenario;
+  relaxed_scenario.scenario_name = "relaxed";
+  relaxed_scenario.policy.max_blocked_packets = 3;
+  relaxed_scenario.policy.max_average_risk_score = 520;
+  relaxed_scenario.policy.min_approval_rate_bps = 5500;
+  relaxed_scenario.policy.max_total_blocking_actions = 8;
+  relaxed_scenario.policy.min_average_confidence_bps = 6200;
+  relaxed_scenario.policy.block_on_regressive_trend = false;
+  scenarios.push_back(relaxed_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport simulation_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancellerySimulationReport(
+          "chancellery_main", board, &compare, scenarios, &simulation_report, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(simulation_report.scenarios_evaluated, 2);
+  EXPECT_TRUE(simulation_report.points.size() == 2);
+  EXPECT_TRUE(simulation_report.best_score >= simulation_report.worst_score);
+
+  std::string simulation_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationChancellerySimulationReportJson(
+          simulation_report, &simulation_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_json.find("\"board_name\":\"chancellery_main\"") != std::string::npos);
+  EXPECT_TRUE(simulation_json.find("\"scenarios_evaluated\":2") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryBoard(
+          current_packets, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryCompareReport(
+          "b", baseline_board, "c", board, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationChancelleryPolicy(
+          board, &compare, policy, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryActionPlan(
+          board, decision, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancellerySimulationReport(
+          "x", board, &compare, scenarios, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationChancellerySimulationReportJson(
+          simulation_report, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationChancelleryTimelineAndPacketApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+  auto replace_all = [](std::string* text, const std::string& from, const std::string& to) {
+    if (text == nullptr || from.empty()) {
+      return;
+    }
+    size_t pos = 0;
+    while ((pos = text->find(from, pos)) != std::string::npos) {
+      text->replace(pos, from.size(), to);
+      pos += to.size();
+    }
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket> week0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket> week1;
+  week0.push_back(make_packet("k0_a", false, 500, 4, 2, 500, 3, 6200));
+  week0.push_back(make_packet("k0_b", true, 910, 5, 0, 250, 0, 9000));
+  week1.push_back(make_packet("k1_a", true, 850, 4, 0, 300, 1, 8400));
+  week1.push_back(make_packet("k1_b", true, 950, 6, 0, 220, 0, 9300));
+  week1.push_back(make_packet("k1_c", false, 620, 3, 1, 390, 2, 7400));
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard b0;
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard b1;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryBoard(
+          week0, &b0, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryBoard(
+          week1, &b1, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger timeline;
+  std::vector<std::string> labels = {"week_0", "week_1"};
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryTimelineLedger(
+          {b0, b1}, &labels, &timeline, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(timeline.snapshots, 2);
+  EXPECT_EQ(timeline.points_exported, 2);
+  EXPECT_TRUE(timeline.risk_ceiling >= timeline.risk_floor);
+  EXPECT_TRUE(timeline.confidence_ceiling_bps >= timeline.confidence_floor_bps);
+
+  std::string timeline_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationChancelleryTimelineLedgerJson(
+          timeline, &timeline_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(timeline_json.find("\"points_exported\":2") != std::string::npos);
+
+  std::string timeline_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationChancelleryTimelineLedger(
+          timeline, &timeline_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger timeline_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineValidationReport timeline_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationChancelleryTimelineLedger(
+          timeline_payload, &timeline_restored, &timeline_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(timeline_report.ok);
+  EXPECT_EQ(timeline_restored.points_exported, 2);
+
+  const std::string timeline_path = "/tmp/ocr_runtime_federation_chancellery_timeline_test.dat";
+  std::remove(timeline_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationChancelleryTimelineLedgerToFile(
+          timeline, timeline_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryTimelineLedger timeline_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationChancelleryTimelineLedgerFromFile(
+          timeline_path, &timeline_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(timeline_path.c_str());
+  EXPECT_EQ(timeline_loaded.points_exported, 2);
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryCompareReport(
+          "w0", b0, "w1", b1, &compare, 8)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryPolicy policy;
+  policy.max_blocked_packets = 2;
+  policy.max_average_risk_score = 420;
+  policy.min_approval_rate_bps = 5500;
+  policy.max_total_blocking_actions = 6;
+  policy.min_average_confidence_bps = 6200;
+  policy.block_on_regressive_trend = false;
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryDecision decision;
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationChancelleryPolicy(
+          b1, &compare, policy, &decision)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryActionPlan action_plan;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryActionPlan(
+          b1, decision, &action_plan, 16)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket packet;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryPacket(
+          "federation_chancellery_weekly",
+          b1,
+          decision,
+          action_plan,
+          timeline,
+          &packet)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet.checksum.value != 0);
+  EXPECT_EQ(packet.packet_name, std::string("federation_chancellery_weekly"));
+
+  std::string packet_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationChancelleryPacketJson(
+          packet, &packet_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet_json.find("\"packet_name\":\"federation_chancellery_weekly\"") != std::string::npos);
+  EXPECT_TRUE(packet_json.find("\"board\":{") != std::string::npos);
+
+  std::string packet_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationChancelleryPacket(
+          packet, &packet_payload)),
+      static_cast<int>(StatusCode::kOk));
+  std::string legacy_packet_payload = packet_payload;
+  replace_all(
+      &legacy_packet_payload,
+      "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CHANCELLERY_PACKET_V1",
+      "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_PRESIDIUM_PACKET_V1");
+  replace_all(&legacy_packet_payload, "packet.board.", "packet.board.");
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket packet_from_legacy_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationChancelleryPacket(
+          legacy_packet_payload, &packet_from_legacy_payload, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(packet_from_legacy_payload.packet_name, std::string("federation_chancellery_weekly"));
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket packet_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacketValidationReport packet_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationChancelleryPacket(
+          packet_payload, &packet_restored, &packet_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet_report.ok);
+  EXPECT_EQ(packet_restored.packet_name, std::string("federation_chancellery_weekly"));
+
+  const std::string packet_path = "/tmp/ocr_runtime_federation_chancellery_packet_test.dat";
+  std::remove(packet_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationChancelleryPacketToFile(
+          packet, packet_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket packet_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationChancelleryPacketFromFile(
+          packet_path, &packet_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(packet_path.c_str());
+  EXPECT_EQ(packet_loaded.packet_name, std::string("federation_chancellery_weekly"));
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryTimelineLedger(
+          {b0}, nullptr, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryPacket(
+          "x", b1, decision, action_plan, timeline, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationChancelleryPacket(
+          packet, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationChancelleryPacket(
+          packet_payload, nullptr, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationChancellerySimulationPersistenceAndCompareApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket> baseline_packets;
+  baseline_packets.push_back(make_packet("sim_a", true, 840, 5, 0, 260, 0, 9000));
+  baseline_packets.push_back(make_packet("sim_b", true, 790, 4, 0, 300, 1, 8600));
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationPresidiumPacket> current_packets;
+  current_packets.push_back(make_packet("sim_a", true, 810, 5, 0, 290, 1, 8800));
+  current_packets.push_back(make_packet("sim_b", false, 560, 4, 1, 420, 3, 6900));
+  current_packets.push_back(make_packet("sim_c", true, 900, 6, 0, 230, 0, 9300));
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard baseline_board;
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryBoard current_board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryBoard(
+          baseline_packets, &baseline_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryBoard(
+          current_packets, &current_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancelleryCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancelleryCompareReport(
+          "baseline", baseline_board, "current", current_board, &compare, 12)),
+      static_cast<int>(StatusCode::kOk));
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationScenario> scenarios;
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationScenario strict_scenario;
+  strict_scenario.scenario_name = "strict";
+  strict_scenario.policy.max_blocked_packets = 0;
+  strict_scenario.policy.max_average_risk_score = 300;
+  strict_scenario.policy.min_approval_rate_bps = 8500;
+  strict_scenario.policy.max_total_blocking_actions = 2;
+  strict_scenario.policy.min_average_confidence_bps = 8300;
+  strict_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(strict_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationScenario balanced_scenario;
+  balanced_scenario.scenario_name = "balanced";
+  balanced_scenario.policy.max_blocked_packets = 1;
+  balanced_scenario.policy.max_average_risk_score = 380;
+  balanced_scenario.policy.min_approval_rate_bps = 7000;
+  balanced_scenario.policy.max_total_blocking_actions = 4;
+  balanced_scenario.policy.min_average_confidence_bps = 7400;
+  balanced_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(balanced_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationScenario relaxed_scenario;
+  relaxed_scenario.scenario_name = "relaxed";
+  relaxed_scenario.policy.max_blocked_packets = 3;
+  relaxed_scenario.policy.max_average_risk_score = 520;
+  relaxed_scenario.policy.min_approval_rate_bps = 5500;
+  relaxed_scenario.policy.max_total_blocking_actions = 8;
+  relaxed_scenario.policy.min_average_confidence_bps = 6200;
+  relaxed_scenario.policy.block_on_regressive_trend = false;
+  scenarios.push_back(relaxed_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport baseline_simulation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancellerySimulationReport(
+          "baseline_board", baseline_board, nullptr, scenarios, &baseline_simulation, 8)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport current_simulation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancellerySimulationReport(
+          "current_board", current_board, &compare, scenarios, &current_simulation, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(current_simulation.scenarios_evaluated, 3);
+  EXPECT_TRUE(current_simulation.points.size() == 3);
+
+  std::string simulation_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationChancellerySimulationReport(
+          current_simulation, &simulation_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport simulation_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationValidationReport simulation_validation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationChancellerySimulationReport(
+          simulation_payload, &simulation_restored, &simulation_validation)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_validation.ok);
+  EXPECT_EQ(simulation_restored.scenarios_evaluated, 3);
+  EXPECT_EQ(simulation_restored.points.size(), current_simulation.points.size());
+
+  const std::string simulation_path = "/tmp/ocr_runtime_federation_chancellery_simulation_test.dat";
+  std::remove(simulation_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationChancellerySimulationReportToFile(
+          current_simulation, simulation_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationReport simulation_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationChancellerySimulationReportFromFile(
+          simulation_path, &simulation_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(simulation_path.c_str());
+  EXPECT_EQ(simulation_loaded.scenarios_evaluated, 3);
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationCompareReport simulation_compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancellerySimulationCompareReport(
+          "baseline", baseline_simulation, "current", current_simulation, &simulation_compare, 12)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_compare.approval_flips >= 0);
+  EXPECT_TRUE(!simulation_compare.top_deltas.empty());
+
+  std::string simulation_compare_json;
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationChancellerySimulationCompareReportJson(
+              simulation_compare, &simulation_compare_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_compare_json.find("\"baseline_name\":\"baseline\"") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationChancellerySimulationConsensusReport consensus;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancellerySimulationConsensusReport(
+          current_simulation, &consensus)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(consensus.scenarios_evaluated, 3);
+  EXPECT_TRUE(consensus.best_score >= consensus.worst_score);
+  EXPECT_TRUE(consensus.approval_rate_bps >= 0);
+  EXPECT_TRUE(consensus.approval_rate_bps <= 10000);
+
+  std::string consensus_json;
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationChancellerySimulationConsensusReportJson(
+              consensus, &consensus_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(consensus_json.find("\"scenarios_evaluated\":3") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationChancellerySimulationReport(
+          current_simulation, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationChancellerySimulationReport(
+          simulation_payload, nullptr, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancellerySimulationCompareReport(
+          "b", baseline_simulation, "c", current_simulation, nullptr, 8)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationChancellerySimulationConsensusReport(
+          current_simulation, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationChancellerySimulationCompareReportJson(
+              simulation_compare, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationChancellerySimulationConsensusReportJson(
+              consensus, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationBureauBoardApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.timeline.points_exported = 2;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket> current_packets;
+  current_packets.push_back(make_packet("bureau_a", false, 480, 4, 2, 520, 4, 6100));
+  current_packets.push_back(make_packet("bureau_b", true, 940, 5, 0, 230, 0, 9200));
+  current_packets.push_back(make_packet("bureau_c", false, 620, 3, 1, 390, 2, 7300));
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauBoard board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauBoard(
+          current_packets, &board, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(board.packets_considered, 3);
+  EXPECT_EQ(board.seats_selected, 3);
+  EXPECT_EQ(board.blocked_packets, 2);
+  EXPECT_TRUE(board.average_confidence_bps >= 0);
+
+  std::string board_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationBureauBoardJson(
+          board, &board_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(board_json.find("\"seats_selected\":3") != std::string::npos);
+
+  std::string board_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationBureauBoard(
+          board, &board_payload)),
+      static_cast<int>(StatusCode::kOk));
+  auto replace_all = [](std::string* text, const std::string& from, const std::string& to) {
+    if (text == nullptr || from.empty()) {
+      return;
+    }
+    size_t pos = 0;
+    while ((pos = text->find(from, pos)) != std::string::npos) {
+      text->replace(pos, from.size(), to);
+      pos += to.size();
+    }
+  };
+  OcrRuntimeReplayArchiveGovernanceFederationBureauBoard board_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauBoardValidationReport board_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationBureauBoard(
+          board_payload, &board_restored, &board_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(board_report.ok);
+  EXPECT_EQ(board_restored.seats_selected, 3);
+
+  std::string legacy_board_payload = board_payload;
+  replace_all(&legacy_board_payload, ".seats_selected", ".members_selected");
+  replace_all(&legacy_board_payload, ".blocked_packets", ".blocked_bundles");
+  OcrRuntimeReplayArchiveGovernanceFederationBureauBoard board_from_legacy_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationBureauBoard(
+          legacy_board_payload, &board_from_legacy_payload, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(board_from_legacy_payload.seats_selected, 3);
+
+  const std::string board_path = "/tmp/ocr_runtime_federation_bureau_board_test.dat";
+  std::remove(board_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationBureauBoardToFile(
+          board, board_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationBureauBoard board_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationBureauBoardFromFile(
+          board_path, &board_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(board_path.c_str());
+  EXPECT_EQ(board_loaded.seats_selected, 3);
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket> baseline_packets;
+  baseline_packets.push_back(make_packet("bureau_a", true, 760, 4, 1, 340, 1, 8100));
+  baseline_packets.push_back(make_packet("bureau_b", true, 900, 5, 0, 240, 0, 9000));
+  OcrRuntimeReplayArchiveGovernanceFederationBureauBoard baseline_board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauBoard(
+          baseline_packets, &baseline_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauCompareReport(
+          "baseline", baseline_board, "current", board, &compare, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(compare.packets_added, 1);
+  EXPECT_TRUE(compare.risk_delta_total > 0);
+  EXPECT_TRUE(!compare.top_deltas.empty());
+
+  std::string compare_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationBureauCompareReportJson(
+          compare, &compare_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(compare_json.find("\"packets_added\":1") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauPolicy policy;
+  policy.max_blocked_packets = 1;
+  policy.max_average_risk_score = 340;
+  policy.min_approval_rate_bps = 7000;
+  policy.max_total_blocking_actions = 3;
+  policy.min_average_confidence_bps = 7200;
+  policy.block_on_regressive_trend = true;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauDecision decision;
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationBureauPolicy(
+          board, &compare, policy, &decision)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!decision.approved);
+  EXPECT_TRUE(!decision.blockers.empty());
+
+  std::string decision_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationBureauDecisionJson(
+          decision, &decision_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(decision_json.find("\"decision\":\"block\"") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan action_plan;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauActionPlan(
+          board, decision, &action_plan, 16)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_plan.actions_selected > 0);
+  EXPECT_TRUE(action_plan.blocking_actions > 0);
+
+  std::string action_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationBureauActionPlanJson(
+          action_plan, &action_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_json.find("\"actions_selected\":") != std::string::npos);
+
+  std::string action_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationBureauActionPlan(
+          action_plan, &action_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan action_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlanValidationReport action_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationBureauActionPlan(
+          action_payload, &action_restored, &action_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(action_report.ok);
+  EXPECT_EQ(action_restored.actions_selected, action_plan.actions_selected);
+
+  const std::string action_path = "/tmp/ocr_runtime_federation_bureau_action_plan_test.dat";
+  std::remove(action_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationBureauActionPlanToFile(
+          action_plan, action_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan action_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationBureauActionPlanFromFile(
+          action_path, &action_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(action_path.c_str());
+  EXPECT_EQ(action_loaded.actions_selected, action_plan.actions_selected);
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationScenario> scenarios;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationScenario strict_scenario;
+  strict_scenario.scenario_name = "strict";
+  strict_scenario.policy.max_blocked_packets = 1;
+  strict_scenario.policy.max_average_risk_score = 330;
+  strict_scenario.policy.min_approval_rate_bps = 7600;
+  strict_scenario.policy.max_total_blocking_actions = 3;
+  strict_scenario.policy.min_average_confidence_bps = 7600;
+  strict_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(strict_scenario);
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationScenario relaxed_scenario;
+  relaxed_scenario.scenario_name = "relaxed";
+  relaxed_scenario.policy.max_blocked_packets = 3;
+  relaxed_scenario.policy.max_average_risk_score = 520;
+  relaxed_scenario.policy.min_approval_rate_bps = 5500;
+  relaxed_scenario.policy.max_total_blocking_actions = 8;
+  relaxed_scenario.policy.min_average_confidence_bps = 6200;
+  relaxed_scenario.policy.block_on_regressive_trend = false;
+  scenarios.push_back(relaxed_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport simulation_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauSimulationReport(
+          "bureau_main", board, &compare, scenarios, &simulation_report, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(simulation_report.scenarios_evaluated, 2);
+  EXPECT_TRUE(simulation_report.points.size() == 2);
+  EXPECT_TRUE(simulation_report.best_score >= simulation_report.worst_score);
+
+  std::string simulation_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationBureauSimulationReportJson(
+          simulation_report, &simulation_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_json.find("\"board_name\":\"bureau_main\"") != std::string::npos);
+  EXPECT_TRUE(simulation_json.find("\"scenarios_evaluated\":2") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauBoard(
+          current_packets, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauCompareReport(
+          "b", baseline_board, "c", board, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationBureauPolicy(
+          board, &compare, policy, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauActionPlan(
+          board, decision, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauSimulationReport(
+          "x", board, &compare, scenarios, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationBureauSimulationReportJson(
+          simulation_report, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationBureauTimelineAndPacketApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+  auto replace_all = [](std::string* text, const std::string& from, const std::string& to) {
+    if (text == nullptr || from.empty()) {
+      return;
+    }
+    size_t pos = 0;
+    while ((pos = text->find(from, pos)) != std::string::npos) {
+      text->replace(pos, from.size(), to);
+      pos += to.size();
+    }
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket> week0;
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket> week1;
+  week0.push_back(make_packet("k0_a", false, 500, 4, 2, 500, 3, 6200));
+  week0.push_back(make_packet("k0_b", true, 910, 5, 0, 250, 0, 9000));
+  week1.push_back(make_packet("k1_a", true, 850, 4, 0, 300, 1, 8400));
+  week1.push_back(make_packet("k1_b", true, 950, 6, 0, 220, 0, 9300));
+  week1.push_back(make_packet("k1_c", false, 620, 3, 1, 390, 2, 7400));
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauBoard b0;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauBoard b1;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauBoard(
+          week0, &b0, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauBoard(
+          week1, &b1, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger timeline;
+  std::vector<std::string> labels = {"week_0", "week_1"};
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauTimelineLedger(
+          {b0, b1}, &labels, &timeline, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(timeline.snapshots, 2);
+  EXPECT_EQ(timeline.points_exported, 2);
+  EXPECT_TRUE(timeline.risk_ceiling >= timeline.risk_floor);
+  EXPECT_TRUE(timeline.confidence_ceiling_bps >= timeline.confidence_floor_bps);
+
+  std::string timeline_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationBureauTimelineLedgerJson(
+          timeline, &timeline_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(timeline_json.find("\"points_exported\":2") != std::string::npos);
+
+  std::string timeline_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationBureauTimelineLedger(
+          timeline, &timeline_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger timeline_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineValidationReport timeline_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationBureauTimelineLedger(
+          timeline_payload, &timeline_restored, &timeline_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(timeline_report.ok);
+  EXPECT_EQ(timeline_restored.points_exported, 2);
+
+  const std::string timeline_path = "/tmp/ocr_runtime_federation_bureau_timeline_test.dat";
+  std::remove(timeline_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationBureauTimelineLedgerToFile(
+          timeline, timeline_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationBureauTimelineLedger timeline_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationBureauTimelineLedgerFromFile(
+          timeline_path, &timeline_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(timeline_path.c_str());
+  EXPECT_EQ(timeline_loaded.points_exported, 2);
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauCompareReport(
+          "w0", b0, "w1", b1, &compare, 8)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationBureauPolicy policy;
+  policy.max_blocked_packets = 2;
+  policy.max_average_risk_score = 420;
+  policy.min_approval_rate_bps = 5500;
+  policy.max_total_blocking_actions = 6;
+  policy.min_average_confidence_bps = 6200;
+  policy.block_on_regressive_trend = false;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauDecision decision;
+  EXPECT_EQ(
+      static_cast<int>(runtime.EvaluateReplayArchiveGovernanceFederationBureauPolicy(
+          b1, &compare, policy, &decision)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationBureauActionPlan action_plan;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauActionPlan(
+          b1, decision, &action_plan, 16)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauPacket packet;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauPacket(
+          "federation_bureau_weekly",
+          b1,
+          decision,
+          action_plan,
+          timeline,
+          &packet)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet.checksum.value != 0);
+  EXPECT_EQ(packet.packet_name, std::string("federation_bureau_weekly"));
+
+  std::string packet_json;
+  EXPECT_EQ(
+      static_cast<int>(runtime.ExportReplayArchiveGovernanceFederationBureauPacketJson(
+          packet, &packet_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet_json.find("\"packet_name\":\"federation_bureau_weekly\"") != std::string::npos);
+  EXPECT_TRUE(packet_json.find("\"board\":{") != std::string::npos);
+
+  std::string packet_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationBureauPacket(
+          packet, &packet_payload)),
+      static_cast<int>(StatusCode::kOk));
+  std::string legacy_packet_payload = packet_payload;
+  replace_all(
+      &legacy_packet_payload,
+      "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_BUREAU_PACKET_V1",
+      "OCR_RUNTIME_REPLAY_GOVERNANCE_FEDERATION_CHANCELLERY_PACKET_V1");
+  replace_all(&legacy_packet_payload, "packet.board.", "packet.board.");
+  OcrRuntimeReplayArchiveGovernanceFederationBureauPacket packet_from_legacy_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationBureauPacket(
+          legacy_packet_payload, &packet_from_legacy_payload, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(packet_from_legacy_payload.packet_name, std::string("federation_bureau_weekly"));
+  OcrRuntimeReplayArchiveGovernanceFederationBureauPacket packet_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauPacketValidationReport packet_report;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationBureauPacket(
+          packet_payload, &packet_restored, &packet_report)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(packet_report.ok);
+  EXPECT_EQ(packet_restored.packet_name, std::string("federation_bureau_weekly"));
+
+  const std::string packet_path = "/tmp/ocr_runtime_federation_bureau_packet_test.dat";
+  std::remove(packet_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationBureauPacketToFile(
+          packet, packet_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationBureauPacket packet_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationBureauPacketFromFile(
+          packet_path, &packet_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(packet_path.c_str());
+  EXPECT_EQ(packet_loaded.packet_name, std::string("federation_bureau_weekly"));
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauTimelineLedger(
+          {b0}, nullptr, nullptr, 4)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauPacket(
+          "x", b1, decision, action_plan, timeline, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationBureauPacket(
+          packet, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationBureauPacket(
+          packet_payload, nullptr, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
+bool TestRuntimeReplayArchiveGovernanceFederationBureauSimulationPersistenceAndCompareApis() {
+  OcrRuntime runtime;
+
+  auto make_packet = [](const std::string& name,
+                        bool approved,
+                        int decision_score,
+                        int seats_selected,
+                        int blocked_packets,
+                        int avg_risk,
+                        int blocking_actions,
+                        int avg_confidence_bps) {
+    OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket packet;
+    packet.packet_name = name;
+    packet.board.seats_selected = seats_selected;
+    packet.board.approved_packets = std::max(0, seats_selected - blocked_packets);
+    packet.board.blocked_packets = blocked_packets;
+    packet.board.average_risk_score = avg_risk;
+    packet.board.average_decision_score = decision_score;
+    packet.board.total_blocking_actions = blocking_actions;
+    packet.board.average_confidence_bps = avg_confidence_bps;
+    packet.decision.approved = approved;
+    packet.decision.score = decision_score;
+    packet.decision.decision = approved ? "approve" : "block";
+    packet.action_plan.seats_considered = seats_selected;
+    packet.action_plan.actions_selected = std::max(1, blocking_actions + 1);
+    packet.action_plan.blocking_actions = blocking_actions;
+    packet.summary = "packet_" + name;
+    return packet;
+  };
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket> baseline_packets;
+  baseline_packets.push_back(make_packet("sim_a", true, 840, 5, 0, 260, 0, 9000));
+  baseline_packets.push_back(make_packet("sim_b", true, 790, 4, 0, 300, 1, 8600));
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationChancelleryPacket> current_packets;
+  current_packets.push_back(make_packet("sim_a", true, 810, 5, 0, 290, 1, 8800));
+  current_packets.push_back(make_packet("sim_b", false, 560, 4, 1, 420, 3, 6900));
+  current_packets.push_back(make_packet("sim_c", true, 900, 6, 0, 230, 0, 9300));
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauBoard baseline_board;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauBoard current_board;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauBoard(
+          baseline_packets, &baseline_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauBoard(
+          current_packets, &current_board, 8)),
+      static_cast<int>(StatusCode::kOk));
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauCompareReport compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauCompareReport(
+          "baseline", baseline_board, "current", current_board, &compare, 12)),
+      static_cast<int>(StatusCode::kOk));
+
+  std::vector<OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationScenario> scenarios;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationScenario strict_scenario;
+  strict_scenario.scenario_name = "strict";
+  strict_scenario.policy.max_blocked_packets = 0;
+  strict_scenario.policy.max_average_risk_score = 300;
+  strict_scenario.policy.min_approval_rate_bps = 8500;
+  strict_scenario.policy.max_total_blocking_actions = 2;
+  strict_scenario.policy.min_average_confidence_bps = 8300;
+  strict_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(strict_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationScenario balanced_scenario;
+  balanced_scenario.scenario_name = "balanced";
+  balanced_scenario.policy.max_blocked_packets = 1;
+  balanced_scenario.policy.max_average_risk_score = 380;
+  balanced_scenario.policy.min_approval_rate_bps = 7000;
+  balanced_scenario.policy.max_total_blocking_actions = 4;
+  balanced_scenario.policy.min_average_confidence_bps = 7400;
+  balanced_scenario.policy.block_on_regressive_trend = true;
+  scenarios.push_back(balanced_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationScenario relaxed_scenario;
+  relaxed_scenario.scenario_name = "relaxed";
+  relaxed_scenario.policy.max_blocked_packets = 3;
+  relaxed_scenario.policy.max_average_risk_score = 520;
+  relaxed_scenario.policy.min_approval_rate_bps = 5500;
+  relaxed_scenario.policy.max_total_blocking_actions = 8;
+  relaxed_scenario.policy.min_average_confidence_bps = 6200;
+  relaxed_scenario.policy.block_on_regressive_trend = false;
+  scenarios.push_back(relaxed_scenario);
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport baseline_simulation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauSimulationReport(
+          "baseline_board", baseline_board, nullptr, scenarios, &baseline_simulation, 8)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport current_simulation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauSimulationReport(
+          "current_board", current_board, &compare, scenarios, &current_simulation, 8)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(current_simulation.scenarios_evaluated, 3);
+  EXPECT_TRUE(current_simulation.points.size() == 3);
+
+  std::string simulation_payload;
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationBureauSimulationReport(
+          current_simulation, &simulation_payload)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport simulation_restored;
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationValidationReport simulation_validation;
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationBureauSimulationReport(
+          simulation_payload, &simulation_restored, &simulation_validation)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_validation.ok);
+  EXPECT_EQ(simulation_restored.scenarios_evaluated, 3);
+  EXPECT_EQ(simulation_restored.points.size(), current_simulation.points.size());
+
+  const std::string simulation_path = "/tmp/ocr_runtime_federation_bureau_simulation_test.dat";
+  std::remove(simulation_path.c_str());
+  EXPECT_EQ(
+      static_cast<int>(runtime.SaveReplayArchiveGovernanceFederationBureauSimulationReportToFile(
+          current_simulation, simulation_path)),
+      static_cast<int>(StatusCode::kOk));
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationReport simulation_loaded;
+  EXPECT_EQ(
+      static_cast<int>(runtime.LoadReplayArchiveGovernanceFederationBureauSimulationReportFromFile(
+          simulation_path, &simulation_loaded, nullptr)),
+      static_cast<int>(StatusCode::kOk));
+  std::remove(simulation_path.c_str());
+  EXPECT_EQ(simulation_loaded.scenarios_evaluated, 3);
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationCompareReport simulation_compare;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauSimulationCompareReport(
+          "baseline", baseline_simulation, "current", current_simulation, &simulation_compare, 12)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_compare.approval_flips >= 0);
+  EXPECT_TRUE(!simulation_compare.top_deltas.empty());
+
+  std::string simulation_compare_json;
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationBureauSimulationCompareReportJson(
+              simulation_compare, &simulation_compare_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(simulation_compare_json.find("\"baseline_name\":\"baseline\"") != std::string::npos);
+
+  OcrRuntimeReplayArchiveGovernanceFederationBureauSimulationConsensusReport consensus;
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauSimulationConsensusReport(
+          current_simulation, &consensus)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(consensus.scenarios_evaluated, 3);
+  EXPECT_TRUE(consensus.best_score >= consensus.worst_score);
+  EXPECT_TRUE(consensus.approval_rate_bps >= 0);
+  EXPECT_TRUE(consensus.approval_rate_bps <= 10000);
+
+  std::string consensus_json;
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationBureauSimulationConsensusReportJson(
+              consensus, &consensus_json, false)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(consensus_json.find("\"scenarios_evaluated\":3") != std::string::npos);
+
+  EXPECT_EQ(
+      static_cast<int>(runtime.SerializeReplayArchiveGovernanceFederationBureauSimulationReport(
+          current_simulation, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.DeserializeReplayArchiveGovernanceFederationBureauSimulationReport(
+          simulation_payload, nullptr, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauSimulationCompareReport(
+          "b", baseline_simulation, "c", current_simulation, nullptr, 8)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(runtime.BuildReplayArchiveGovernanceFederationBureauSimulationConsensusReport(
+          current_simulation, nullptr)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationBureauSimulationCompareReportJson(
+              simulation_compare, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  EXPECT_EQ(
+      static_cast<int>(
+          runtime.ExportReplayArchiveGovernanceFederationBureauSimulationConsensusReportJson(
+              consensus, nullptr, false)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+  return true;
+}
+
 bool TestRuntimeStrictReplayEnforcement() {
   OcrRuntime runtime;
   OcrRuntimeConfig cfg;
@@ -7617,6 +12311,69 @@ int main() {
     return 1;
   }
   if (!TestRuntimeReplayArchiveGovernanceFederationSenateSimulationPersistenceAndCompareApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationAssemblyBoardApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationAssemblyTimelineAndPacketApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationAssemblySimulationPersistenceAndCompareApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationDirectorateBoardApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationDirectorateTimelineAndPacketApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationDirectorateSimulationPersistenceAndCompareApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationCabinetBoardApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationCabinetTimelineAndPacketApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationCabinetSimulationPersistenceAndCompareApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationSecretariatBoardApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationSecretariatTimelineAndPacketApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationSecretariatSimulationPersistenceAndCompareApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationPresidiumBoardApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationPresidiumTimelineAndPacketApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationPresidiumSimulationPersistenceAndCompareApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationChancelleryBoardApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationChancelleryTimelineAndPacketApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationChancellerySimulationPersistenceAndCompareApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationBureauBoardApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationBureauTimelineAndPacketApis()) {
+    return 1;
+  }
+  if (!TestRuntimeReplayArchiveGovernanceFederationBureauSimulationPersistenceAndCompareApis()) {
     return 1;
   }
   if (!TestRuntimeStrictReplayEnforcement()) {

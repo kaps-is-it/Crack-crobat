@@ -1,0 +1,4 @@
+batch_id,source_file,decompiled_function,rewritten_function,function_address,anchor,reason,suggested_action
+188C,PaperCapture(4).acroplugin/DRS15.c,do_use_service,do_use_service,00013638,PaperCapture(4).acroplugin/DRS15.c:11045-11173,high_complexity,review_name_and_port_logic_in_subchunks
+188C,PaperCapture(4).acroplugin/DRS15.c,do_run_one,do_run_one,00014104,PaperCapture(4).acroplugin/DRS15.c:11645-11825,high_complexity,review_name_and_port_logic_in_subchunks
+188C,PaperCapture(4).acroplugin/DRS15.c,run,run_3,000145bc,PaperCapture(4).acroplugin/DRS15.c:11835-12169,high_complexity|large_function,review_name_and_port_logic_in_subchunks

@@ -108,6 +108,91 @@ bool ValidateGrayImage(const GrayImage& gray) {
   return gray.pixels.size() == static_cast<size_t>(gray.width) * static_cast<size_t>(gray.height);
 }
 
+bool ValidateBitImage(const BitImage& image) {
+  if (image.width <= 0 || image.height <= 0 || image.stride_bytes <= 0) {
+    return false;
+  }
+  if (image.stride_bytes < ((image.width + 7) >> 3)) {
+    return false;
+  }
+  return image.bits.size() == static_cast<size_t>(image.stride_bytes) * static_cast<size_t>(image.height);
+}
+
+bool ValidateBitImagePair(const BitImage& lhs, const BitImage& rhs) {
+  return ValidateBitImage(lhs) && ValidateBitImage(rhs) &&
+      lhs.width == rhs.width && lhs.height == rhs.height;
+}
+
+bool IsValidRectInBitImage(
+    const BitImage& image,
+    int x,
+    int y,
+    int width,
+    int height) {
+  return ValidateBitImage(image) && width > 0 && height > 0 &&
+      x >= 0 && y >= 0 &&
+      x + width <= image.width &&
+      y + height <= image.height;
+}
+
+BitImage MorphDilateKernel(const BitImage& input, int radius_x, int radius_y) {
+  BitImage out = BitImage::Create(input.width, input.height);
+  if (!ValidateBitImage(input) || !ValidateBitImage(out)) {
+    return out;
+  }
+  const int rx = std::max(0, radius_x);
+  const int ry = std::max(0, radius_y);
+  for (int y = 0; y < input.height; ++y) {
+    for (int x = 0; x < input.width; ++x) {
+      bool fg = false;
+      for (int dy = -ry; dy <= ry && !fg; ++dy) {
+        for (int dx = -rx; dx <= rx; ++dx) {
+          if (input.Get(x + dx, y + dy)) {
+            fg = true;
+            break;
+          }
+        }
+      }
+      out.Set(x, y, fg);
+    }
+  }
+  return out;
+}
+
+BitImage MorphErodeKernel(const BitImage& input, int radius_x, int radius_y) {
+  BitImage out = BitImage::Create(input.width, input.height);
+  if (!ValidateBitImage(input) || !ValidateBitImage(out)) {
+    return out;
+  }
+  const int rx = std::max(0, radius_x);
+  const int ry = std::max(0, radius_y);
+  for (int y = 0; y < input.height; ++y) {
+    for (int x = 0; x < input.width; ++x) {
+      bool fg = true;
+      for (int dy = -ry; dy <= ry && fg; ++dy) {
+        for (int dx = -rx; dx <= rx; ++dx) {
+          if (!input.Get(x + dx, y + dy)) {
+            fg = false;
+            break;
+          }
+        }
+      }
+      out.Set(x, y, fg);
+    }
+  }
+  return out;
+}
+
+BitImage MorphOpeningKernel(const BitImage& input, int radius_x, int radius_y) {
+  BitImage eroded = MorphErodeKernel(input, radius_x, radius_y);
+  return MorphDilateKernel(eroded, radius_x, radius_y);
+}
+
+BitImage MorphClosingKernel(const BitImage& input, int radius_x, int radius_y) {
+  BitImage dilated = MorphDilateKernel(input, radius_x, radius_y);
+  return MorphErodeKernel(dilated, radius_x, radius_y);
+}
+
 GrayImage BoxBlur(const GrayImage& input, int radius) {
   GrayImage out;
   out.width = input.width;
@@ -804,6 +889,720 @@ StatusCode Drs15Preprocessor::ProcessBinaryImage(
 
 StatusCode Drs15Preprocessor::Despeckle(BitImage* io_binary, int min_component_area) {
   return ProcessBinaryImage(io_binary, false, min_component_area);
+}
+
+StatusCode Drs15Preprocessor::GrInvert(const BitImage& input, BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = BitImage::Create(input.width, input.height);
+    if (!ValidateBitImage(*out_binary)) {
+      return StatusCode::kOutOfMemory;
+    }
+    for (int y = 0; y < input.height; ++y) {
+      for (int x = 0; x < input.width; ++x) {
+        out_binary->Set(x, y, !input.Get(x, y));
+      }
+    }
+    return StatusCode::kOk;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrAnd(
+    const BitImage& lhs,
+    const BitImage& rhs,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImagePair(lhs, rhs)) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = BitImage::Create(lhs.width, lhs.height);
+    if (!ValidateBitImage(*out_binary)) {
+      return StatusCode::kOutOfMemory;
+    }
+    for (int y = 0; y < lhs.height; ++y) {
+      for (int x = 0; x < lhs.width; ++x) {
+        out_binary->Set(x, y, lhs.Get(x, y) && rhs.Get(x, y));
+      }
+    }
+    return StatusCode::kOk;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrAndNot(
+    const BitImage& lhs,
+    const BitImage& rhs,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImagePair(lhs, rhs)) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = BitImage::Create(lhs.width, lhs.height);
+    if (!ValidateBitImage(*out_binary)) {
+      return StatusCode::kOutOfMemory;
+    }
+    for (int y = 0; y < lhs.height; ++y) {
+      for (int x = 0; x < lhs.width; ++x) {
+        out_binary->Set(x, y, lhs.Get(x, y) && !rhs.Get(x, y));
+      }
+    }
+    return StatusCode::kOk;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrOr(
+    const BitImage& lhs,
+    const BitImage& rhs,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImagePair(lhs, rhs)) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = BitImage::Create(lhs.width, lhs.height);
+    if (!ValidateBitImage(*out_binary)) {
+      return StatusCode::kOutOfMemory;
+    }
+    for (int y = 0; y < lhs.height; ++y) {
+      for (int x = 0; x < lhs.width; ++x) {
+        out_binary->Set(x, y, lhs.Get(x, y) || rhs.Get(x, y));
+      }
+    }
+    return StatusCode::kOk;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrXor(
+    const BitImage& lhs,
+    const BitImage& rhs,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImagePair(lhs, rhs)) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = BitImage::Create(lhs.width, lhs.height);
+    if (!ValidateBitImage(*out_binary)) {
+      return StatusCode::kOutOfMemory;
+    }
+    for (int y = 0; y < lhs.height; ++y) {
+      for (int x = 0; x < lhs.width; ++x) {
+        out_binary->Set(x, y, lhs.Get(x, y) != rhs.Get(x, y));
+      }
+    }
+    return StatusCode::kOk;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrEdge(
+    const BitImage& lhs,
+    const BitImage& rhs,
+    BitImage* out_binary) {
+  // drs_gr_edge parity bridge: expose symmetric edge-delta map between two bitmaps.
+  return GrXor(lhs, rhs, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrNbBlack(
+    const BitImage& input,
+    int* out_count) {
+  if (out_count == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  int count = 0;
+  for (int y = 0; y < input.height; ++y) {
+    for (int x = 0; x < input.width; ++x) {
+      if (input.Get(x, y)) {
+        ++count;
+      }
+    }
+  }
+  *out_count = count;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrNbBlackRect(
+    const BitImage& input,
+    int x,
+    int y,
+    int width,
+    int height,
+    int* out_count) {
+  if (out_count == nullptr || !IsValidRectInBitImage(input, x, y, width, height)) {
+    return StatusCode::kInvalidArgument;
+  }
+  int count = 0;
+  for (int yy = y; yy < y + height; ++yy) {
+    for (int xx = x; xx < x + width; ++xx) {
+      if (input.Get(xx, yy)) {
+        ++count;
+      }
+    }
+  }
+  *out_count = count;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrOrRect(
+    const BitImage& src,
+    BitImage* io_dst,
+    int dst_x,
+    int dst_y) {
+  if (io_dst == nullptr || !ValidateBitImage(src) || !ValidateBitImage(*io_dst) ||
+      dst_x < 0 || dst_y < 0 ||
+      dst_x + src.width > io_dst->width || dst_y + src.height > io_dst->height) {
+    return StatusCode::kInvalidArgument;
+  }
+  for (int y = 0; y < src.height; ++y) {
+    for (int x = 0; x < src.width; ++x) {
+      if (src.Get(x, y)) {
+        io_dst->Set(dst_x + x, dst_y + y, true);
+      }
+    }
+  }
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrOrRect2(
+    const BitImage& src,
+    int src_x,
+    int src_y,
+    int width,
+    int height,
+    BitImage* io_dst,
+    int dst_x,
+    int dst_y) {
+  if (io_dst == nullptr || !ValidateBitImage(src) || !ValidateBitImage(*io_dst) ||
+      width <= 0 || height <= 0 ||
+      src_x < 0 || src_y < 0 || src_x + width > src.width || src_y + height > src.height ||
+      dst_x < 0 || dst_y < 0 || dst_x + width > io_dst->width || dst_y + height > io_dst->height) {
+    return StatusCode::kInvalidArgument;
+  }
+  for (int y = 0; y < height; ++y) {
+    for (int x = 0; x < width; ++x) {
+      if (src.Get(src_x + x, src_y + y)) {
+        io_dst->Set(dst_x + x, dst_y + y, true);
+      }
+    }
+  }
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrResize(
+    const BitImage& input,
+    int out_width,
+    int out_height,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || out_width <= 0 || out_height <= 0) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = BitImage::Create(out_width, out_height);
+    if (!ValidateBitImage(*out_binary)) {
+      return StatusCode::kOutOfMemory;
+    }
+    for (int y = 0; y < out_height; ++y) {
+      const int src_y = std::clamp((y * input.height + out_height / 2) / out_height, 0, input.height - 1);
+      for (int x = 0; x < out_width; ++x) {
+        const int src_x = std::clamp((x * input.width + out_width / 2) / out_width, 0, input.width - 1);
+        out_binary->Set(x, y, input.Get(src_x, src_y));
+      }
+    }
+    return StatusCode::kOk;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrSwapBitmap(
+    const BitImage& input,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = BitImage::Create(input.height, input.width);
+    if (!ValidateBitImage(*out_binary)) {
+      return StatusCode::kOutOfMemory;
+    }
+    for (int y = 0; y < input.height; ++y) {
+      for (int x = 0; x < input.width; ++x) {
+        out_binary->Set(y, x, input.Get(x, y));
+      }
+    }
+    return StatusCode::kOk;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrDespeckle(
+    const BitImage& input,
+    int min_component_area,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || min_component_area < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = input;
+    return Despeckle(out_binary, min_component_area);
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrDilate(
+    const BitImage& input,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = MorphDilateKernel(input, 1, 1);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrDilateX(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || radius < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = MorphDilateKernel(input, radius, 0);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrDilateY(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || radius < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = MorphDilateKernel(input, 0, radius);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrErode(
+    const BitImage& input,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = MorphErodeKernel(input, 1, 1);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrErodeX(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || radius < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = MorphErodeKernel(input, radius, 0);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrErodeY(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || radius < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = MorphErodeKernel(input, 0, radius);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrOpeningX(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || radius < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = MorphOpeningKernel(input, radius, 0);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrOpeningY(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || radius < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = MorphOpeningKernel(input, 0, radius);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrClosingX(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || radius < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = MorphClosingKernel(input, radius, 0);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrClosingY(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || radius < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = MorphClosingKernel(input, 0, radius);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrOpeningXY(
+    const BitImage& input,
+    int radius_x,
+    int radius_y,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || radius_x < 1 || radius_y < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    BitImage stage = MorphOpeningKernel(input, radius_x, 0);
+    *out_binary = MorphOpeningKernel(stage, 0, radius_y);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrOpeningYX(
+    const BitImage& input,
+    int radius_x,
+    int radius_y,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || radius_x < 1 || radius_y < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    BitImage stage = MorphOpeningKernel(input, 0, radius_y);
+    *out_binary = MorphOpeningKernel(stage, radius_x, 0);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrClosingXY(
+    const BitImage& input,
+    int radius_x,
+    int radius_y,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || radius_x < 1 || radius_y < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    BitImage stage = MorphClosingKernel(input, radius_x, 0);
+    *out_binary = MorphClosingKernel(stage, 0, radius_y);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrClosingYX(
+    const BitImage& input,
+    int radius_x,
+    int radius_y,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || radius_x < 1 || radius_y < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    BitImage stage = MorphClosingKernel(input, 0, radius_y);
+    *out_binary = MorphClosingKernel(stage, radius_x, 0);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrOpen8Y(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  const int r = std::max(1, radius);
+  return GrOpeningY(input, r, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrClose8Y(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  const int r = std::max(1, radius);
+  return GrClosingY(input, r, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrRemove8Y(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || radius < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    BitImage opened = MorphOpeningKernel(input, 0, radius);
+    *out_binary = BitImage::Create(input.width, input.height);
+    if (!ValidateBitImage(*out_binary)) {
+      return StatusCode::kOutOfMemory;
+    }
+    for (int y = 0; y < input.height; ++y) {
+      for (int x = 0; x < input.width; ++x) {
+        out_binary->Set(x, y, input.Get(x, y) && !opened.Get(x, y));
+      }
+    }
+    return StatusCode::kOk;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrOr2(
+    const BitImage& lhs,
+    const BitImage& rhs,
+    BitImage* out_binary) {
+  return GrOr(lhs, rhs, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrClosex(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrClosingX(input, 1, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrClosex4(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrClosingX(input, 4, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrClosey(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrClosingY(input, 1, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrClosey0(
+    const BitImage& input,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = input;
+    return StatusCode::kOk;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrClose_bar(
+    const BitImage& input,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  BitImage stage;
+  StatusCode st = GrClosingX(input, 1, &stage);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  return GrClosingY(stage, 1, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrDilatingX(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  return GrDilateX(input, radius, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrDilatingY(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  return GrDilateY(input, radius, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrDilating1X(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrDilateX(input, 1, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrDilating1Y(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrDilateY(input, 1, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrErodingX(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  return GrErodeX(input, radius, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrErodingY(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  return GrErodeY(input, radius, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrRemovingX(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || radius < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  BitImage opened;
+  StatusCode st = GrOpeningX(input, radius, &opened);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  return GrAndNot(input, opened, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrRemovingY(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || radius < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  BitImage opened;
+  StatusCode st = GrOpeningY(input, radius, &opened);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  return GrAndNot(input, opened, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrDilate_8y(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  const int r = std::max(1, radius);
+  return GrDilateY(input, r, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrErode_8y(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  const int r = std::max(1, radius);
+  return GrErodeY(input, r, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrOpen_8y(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  return GrOpen8Y(input, radius, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrClose_8y(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  return GrClose8Y(input, radius, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrRemove_8y(
+    const BitImage& input,
+    int radius,
+    BitImage* out_binary) {
+  return GrRemove8Y(input, radius, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrClosing_xy_s(
+    const BitImage& input,
+    int radius_x,
+    int radius_y,
+    BitImage* out_binary) {
+  return GrClosingXY(input, radius_x, radius_y, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrClosing_yx_s(
+    const BitImage& input,
+    int radius_x,
+    int radius_y,
+    BitImage* out_binary) {
+  return GrClosingYX(input, radius_x, radius_y, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrDespeckle_8(
+    const BitImage& input,
+    int min_component_area,
+    BitImage* out_binary) {
+  return GrDespeckle(input, min_component_area, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrDespeckle_32(
+    const BitImage& input,
+    int min_component_area,
+    BitImage* out_binary) {
+  return GrDespeckle(input, min_component_area, out_binary);
 }
 
 const uint8_t* GrayImage::Row(int y) const {

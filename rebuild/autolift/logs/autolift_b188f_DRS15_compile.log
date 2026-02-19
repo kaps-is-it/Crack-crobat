@@ -1,0 +1,9 @@
+timestamp_utc=2026-02-19T01:40:21.066175+00:00
+command=clang++ -std=c++20 -Wall -Wextra -pedantic -fsyntax-only /Users/kapilpatel/Desktop/OCR/rebuild/autolift/staging/autolift_b188f_DRS15_scaffold.cpp
+return_code=0
+
+[stdout]
+
+
+[stderr]
+

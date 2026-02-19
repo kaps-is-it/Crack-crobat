@@ -479,6 +479,330 @@ bool TestBinarizeAdvancedPreprocessFlags() {
   return true;
 }
 
+bool TestGrBitmapLogicApis() {
+  BitImage a = BitImage::Create(12, 8);
+  BitImage b = BitImage::Create(12, 8);
+  for (int y = 1; y < 7; ++y) {
+    a.Set(3, y, true);
+    a.Set(4, y, true);
+  }
+  for (int x = 2; x < 9; ++x) {
+    b.Set(x, 4, true);
+    b.Set(x, 5, true);
+  }
+
+  BitImage out;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrAnd(a, b, &out)),
+      static_cast<int>(StatusCode::kOk));
+  int and_count = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(out, &and_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(and_count > 0);
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrOr(a, b, &out)),
+      static_cast<int>(StatusCode::kOk));
+  int or_count = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(out, &or_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(or_count >= and_count);
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrXor(a, b, &out)),
+      static_cast<int>(StatusCode::kOk));
+  int xor_count = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(out, &xor_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(xor_count + and_count == or_count);
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrAndNot(a, b, &out)),
+      static_cast<int>(StatusCode::kOk));
+  int and_not_count = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(out, &and_not_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(and_not_count + and_count <= or_count);
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrInvert(a, &out)),
+      static_cast<int>(StatusCode::kOk));
+  int inv_count = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(out, &inv_count)),
+      static_cast<int>(StatusCode::kOk));
+  int a_count = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(a, &a_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(inv_count + a_count, a.width * a.height);
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrEdge(a, b, &out)),
+      static_cast<int>(StatusCode::kOk));
+  int edge_count = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(out, &edge_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(edge_count, xor_count);
+
+  int rect_count = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlackRect(out, 2, 3, 6, 3, &rect_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(rect_count >= 0);
+
+  BitImage canvas = BitImage::Create(16, 12);
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrOrRect(a, &canvas, 1, 2)),
+      static_cast<int>(StatusCode::kOk));
+  int canvas_count_after_or_rect = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(canvas, &canvas_count_after_or_rect)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(canvas_count_after_or_rect >= a_count);
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrOrRect2(b, 2, 3, 5, 3, &canvas, 6, 1)),
+      static_cast<int>(StatusCode::kOk));
+  int canvas_count_after_or_rect2 = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(canvas, &canvas_count_after_or_rect2)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(canvas_count_after_or_rect2 >= canvas_count_after_or_rect);
+
+  BitImage resized;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrResize(canvas, 8, 6, &resized)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(resized.width, 8);
+  EXPECT_EQ(resized.height, 6);
+
+  BitImage swapped;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrSwapBitmap(canvas, &swapped)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(swapped.width, canvas.height);
+  EXPECT_EQ(swapped.height, canvas.width);
+
+  BitImage noisy = BitImage::Create(10, 6);
+  noisy.Set(1, 1, true);
+  noisy.Set(2, 1, true);
+  noisy.Set(1, 2, true);
+  noisy.Set(2, 2, true);  // area 4
+  noisy.Set(8, 4, true);  // noise 1
+  noisy.Set(5, 0, true);  // noise 1
+  BitImage despeckled;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDespeckle(noisy, 3, &despeckled)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(despeckled.Get(1, 1));
+  EXPECT_TRUE(!despeckled.Get(8, 4));
+  EXPECT_TRUE(!despeckled.Get(5, 0));
+  return true;
+}
+
+bool TestGrMorphologyApis() {
+  BitImage src = BitImage::Create(18, 12);
+  for (int y = 2; y < 10; ++y) {
+    src.Set(8, y, true);
+  }
+  for (int x = 3; x < 15; ++x) {
+    src.Set(x, 6, true);
+  }
+  src.Set(2, 2, true);   // tiny noise
+  src.Set(15, 9, true);  // tiny noise
+
+  int src_count = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(src, &src_count)),
+      static_cast<int>(StatusCode::kOk));
+
+  BitImage dilated;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDilate(src, &dilated)),
+      static_cast<int>(StatusCode::kOk));
+  int dilated_count = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(dilated, &dilated_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(dilated_count >= src_count);
+
+  BitImage eroded;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrErode(src, &eroded)),
+      static_cast<int>(StatusCode::kOk));
+  int eroded_count = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(eroded, &eroded_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(eroded_count <= src_count);
+
+  BitImage dx;
+  BitImage dy;
+  BitImage ex;
+  BitImage ey;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDilateX(src, 2, &dx)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDilateY(src, 2, &dy)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrErodeX(src, 2, &ex)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrErodeY(src, 2, &ey)),
+      static_cast<int>(StatusCode::kOk));
+
+  BitImage open_x;
+  BitImage open_y;
+  BitImage close_x;
+  BitImage close_y;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrOpeningX(src, 1, &open_x)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrOpeningY(src, 1, &open_y)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrClosingX(src, 1, &close_x)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrClosingY(src, 1, &close_y)),
+      static_cast<int>(StatusCode::kOk));
+
+  int open_x_count = 0;
+  int close_x_count = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(open_x, &open_x_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(close_x, &close_x_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(open_x_count <= src_count);
+  EXPECT_TRUE(close_x_count >= src_count);
+
+  BitImage open_xy;
+  BitImage open_yx;
+  BitImage close_xy;
+  BitImage close_yx;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrOpeningXY(src, 1, 2, &open_xy)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrOpeningYX(src, 1, 2, &open_yx)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrClosingXY(src, 1, 2, &close_xy)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrClosingYX(src, 1, 2, &close_yx)),
+      static_cast<int>(StatusCode::kOk));
+
+  BitImage open8y;
+  BitImage close8y;
+  BitImage remove8y;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrOpen8Y(src, 2, &open8y)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrClose8Y(src, 2, &close8y)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrRemove8Y(src, 2, &remove8y)),
+      static_cast<int>(StatusCode::kOk));
+  int remove_count = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(remove8y, &remove_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(remove_count <= src_count);
+
+  BitImage alias;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDilatingX(src, 2, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDilatingY(src, 2, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDilating1X(src, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDilating1Y(src, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrErodingX(src, 2, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrErodingY(src, 2, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrRemovingX(src, 2, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrRemovingY(src, 2, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDilate_8y(src, 2, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrErode_8y(src, 2, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrOpen_8y(src, 2, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrClose_8y(src, 2, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrRemove_8y(src, 2, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrClosex(src, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrClosex4(src, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrClosey(src, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrClosey0(src, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrClose_bar(src, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrClosing_xy_s(src, 1, 2, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrClosing_yx_s(src, 1, 2, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDespeckle_8(src, 2, &alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDespeckle_32(src, 2, &alias)),
+      static_cast<int>(StatusCode::kOk));
+
+  BitImage alias_or2;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrOr2(src, dilated, &alias_or2)),
+      static_cast<int>(StatusCode::kOk));
+  int alias_or2_count = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNbBlack(alias_or2, &alias_or2_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(alias_or2_count >= src_count);
+
+  return true;
+}
+
 }  // namespace
 
 int main() {
@@ -522,6 +846,12 @@ int main() {
     return 1;
   }
   if (!TestBinarizeAdvancedPreprocessFlags()) {
+    return 1;
+  }
+  if (!TestGrBitmapLogicApis()) {
+    return 1;
+  }
+  if (!TestGrMorphologyApis()) {
     return 1;
   }
 

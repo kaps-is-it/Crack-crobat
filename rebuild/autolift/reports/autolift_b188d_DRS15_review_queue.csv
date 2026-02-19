@@ -1,0 +1,7 @@
+batch_id,source_file,decompiled_function,rewritten_function,function_address,anchor,reason,suggested_action
+188D,PaperCapture(4).acroplugin/DRS15.c,__add_back_capacity,add_back_capacity,0002072c,PaperCapture(4).acroplugin/DRS15.c:23688-23947,high_complexity|large_function,review_name_and_port_logic_in_subchunks
+188D,PaperCapture(4).acroplugin/DRS15.c,__add_front_capacity,add_front_capacity,0002161c,PaperCapture(4).acroplugin/DRS15.c:24497-24816,high_complexity|large_function,review_name_and_port_logic_in_subchunks
+188D,PaperCapture(4).acroplugin/DRS15.c,__add_back_capacity,add_back_capacity_2,00021d9c,PaperCapture(4).acroplugin/DRS15.c:24920-25370,high_complexity|large_function,review_name_and_port_logic_in_subchunks
+188D,PaperCapture(4).acroplugin/DRS15.c,do_asianocr,do_asianocr,00024f90,PaperCapture(4).acroplugin/DRS15.c:28263-28941,high_complexity|large_function,review_name_and_port_logic_in_subchunks
+188D,PaperCapture(4).acroplugin/DRS15.c,do_autolang,do_autolang,00028b7c,PaperCapture(4).acroplugin/DRS15.c:31322-32044,high_complexity|large_function,review_name_and_port_logic_in_subchunks
+188D,PaperCapture(4).acroplugin/DRS15.c,drs_get_charset_alphabet,drs_get_charset_alphabet,00029fc8,PaperCapture(4).acroplugin/DRS15.c:32053-32291,high_complexity|large_function,review_name_and_port_logic_in_subchunks

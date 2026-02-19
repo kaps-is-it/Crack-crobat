@@ -358,6 +358,7 @@ bool TestPipelineAutolangPartialOcrPath() {
   options.auto_dispatch_recognition_mode = false;
   options.run_autolang_partial_ocr = true;
   options.recognition_options.enable_autolang_partial_ocr = true;
+  options.recognition_options.enable_sg_blob_quality_analysis = false;
   options.recognition_options.autolang_partial_min_line_confidence = 0.99f;
   options.recognition_options.blob_recognizer = [](const auto&, const auto&) { return std::string("a"); };
   options.recognition_options.best_accuracy_hook = [&best_hook_called](auto* io_result) {
