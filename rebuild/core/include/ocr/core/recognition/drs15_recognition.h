@@ -476,6 +476,11 @@ class Drs15Recognizer {
       Word* io_word,
       std::string* out_left,
       std::string* out_right);
+  // Exact-name legacy bridge for decompiled drs_fo_ambiguity_groupToTwo symbol.
+  static preprocess::StatusCode drs_fo_ambiguity_groupToTwo(
+      Word* io_word,
+      std::string* out_left,
+      std::string* out_right);
   static preprocess::StatusCode FoBidi(
       RecognitionResult* io_result,
       const RecognitionOptions& options,
@@ -2148,10 +2153,416 @@ class Drs15Recognizer {
       const preprocess::BinarizeResult& preprocessed,
       const RecognitionOptions& options,
       RecognitionResult* out_result);
+  static preprocess::StatusCode SgAutolangPageDecomposition(
+      const preprocess::BinarizeResult& preprocessed,
+      const RecognitionOptions& options,
+      RecognitionResult* out_result,
+      int* out_block_count,
+      int* out_inverted_zone_count);
   static preprocess::StatusCode SgAutolangRun(
       const preprocess::BinarizeResult& preprocessed,
       const RecognitionOptions& options,
       RecognitionResult* out_result);
+  static preprocess::StatusCode DoAutolang(
+      const preprocess::BinarizeResult& preprocessed,
+      const RecognitionOptions& options,
+      RecognitionResult* out_result,
+      int* out_used_page_decomposition,
+      int* out_candidate_zone_count);
+  static preprocess::StatusCode ZnBlocksOne(
+      const Zone& zone,
+      int* out_block_count);
+  static preprocess::StatusCode ZnIsZoneInverted(
+      const preprocess::BinarizeResult& preprocessed,
+      const Zone& zone,
+      int* out_is_inverted);
+  // Exact-name legacy bridges for decompiled autolang/page-decomposition symbols.
+  static preprocess::StatusCode drs_sg_autolang(
+      const preprocess::BinarizeResult& preprocessed,
+      const RecognitionOptions& options,
+      RecognitionResult* out_result);
+  static preprocess::StatusCode drs_sg_autolang_pageDecomposition(
+      const preprocess::BinarizeResult& preprocessed,
+      const RecognitionOptions& options,
+      RecognitionResult* out_result,
+      int* out_block_count,
+      int* out_inverted_zone_count);
+  static preprocess::StatusCode do_autolang(
+      const preprocess::BinarizeResult& preprocessed,
+      const RecognitionOptions& options,
+      RecognitionResult* out_result,
+      int* out_used_page_decomposition,
+      int* out_candidate_zone_count);
+  // Exact-name legacy bridges for decompiled drs_zn_* dependencies used by autolang.
+  static preprocess::StatusCode drs_zn_blocks_one(
+      const Zone& zone,
+      int* out_block_count);
+  static preprocess::StatusCode drs_zn_is_zone_inverted(
+      const preprocess::BinarizeResult& preprocessed,
+      const Zone& zone,
+      int* out_is_inverted);
+  // Large drs_zn_* parity bridge APIs (zone/text/table/cell/order/transform families).
+  static preprocess::StatusCode ZnOrderZones(
+      RecognitionResult* io_result,
+      const RecognitionOptions& options);
+  static preprocess::StatusCode ZnZonesSort(
+      RecognitionResult* io_result,
+      const RecognitionOptions& options);
+  static preprocess::StatusCode ZnZonesSortOrder(
+      RecognitionResult* io_result);
+  static preprocess::StatusCode ZnZonesSortYx(
+      RecognitionResult* io_result);
+  static preprocess::StatusCode ZnZoneSetOrder(
+      RecognitionResult* io_result,
+      int zone_index,
+      int zone_order);
+  static preprocess::StatusCode ZnZoneSetTypeocr(
+      RecognitionResult* io_result,
+      int zone_index,
+      ZoneType zone_type);
+  static preprocess::StatusCode ZnZonesMirrorX(
+      RecognitionResult* io_result,
+      int page_width,
+      int page_height);
+  static preprocess::StatusCode ZnZonesRotate(
+      RecognitionResult* io_result,
+      int quarter_turns,
+      int page_width,
+      int page_height);
+  static preprocess::StatusCode ZnZonesRotate090(
+      RecognitionResult* io_result,
+      int page_width,
+      int page_height);
+  static preprocess::StatusCode ZnZonesRotate180(
+      RecognitionResult* io_result,
+      int page_width,
+      int page_height);
+  static preprocess::StatusCode ZnZonesRotate270(
+      RecognitionResult* io_result,
+      int page_width,
+      int page_height);
+  static preprocess::StatusCode ZnLines(
+      const Zone& zone,
+      int* out_line_count);
+  static preprocess::StatusCode ZnTexts(
+      const Zone& zone,
+      int* out_text_char_count,
+      int* out_nonempty_lines);
+  static preprocess::StatusCode ZnTextsZone(
+      const RecognitionResult& result,
+      int zone_index,
+      std::string* out_text);
+  static preprocess::StatusCode ZnTextsOrder(
+      RecognitionResult* io_result,
+      const RecognitionOptions& options);
+  static preprocess::StatusCode ZnTables(
+      const RecognitionResult& result,
+      int* out_table_zone_count,
+      int* out_estimated_cells);
+  static preprocess::StatusCode ZnTablesSort(
+      RecognitionResult* io_result);
+  static preprocess::StatusCode ZnCells(
+      const Zone& zone,
+      int* out_cell_count);
+  static preprocess::StatusCode ZnCellsGrid(
+      const Zone& zone,
+      int* out_cols,
+      int* out_rows);
+  static preprocess::StatusCode ZnPitch(
+      const RecognitionResult& result,
+      int line_index,
+      int* out_pitch);
+  static preprocess::StatusCode ZnLineInterval(
+      const RecognitionResult& result,
+      int line_index,
+      int* out_interval);
+  static preprocess::StatusCode ZnHmean(
+      const Zone& zone,
+      int* out_hmean);
+  static preprocess::StatusCode ZnLineHmean(
+      const RecognitionResult& result,
+      int line_index,
+      int* out_hmean);
+  static preprocess::StatusCode ZnUnderline(
+      const Zone& zone,
+      int* out_underlined_words);
+  static preprocess::StatusCode ZnReversed(
+      const preprocess::BinarizeResult& preprocessed,
+      const Zone& zone,
+      int* out_reversed);
+  static preprocess::StatusCode ZnCheckOcr(
+      const Zone& zone,
+      int* out_valid_words,
+      int* out_suspect_words);
+  static preprocess::StatusCode ZnCheckOcrLines(
+      const Zone& zone,
+      int* out_valid_lines,
+      int* out_suspect_lines);
+  static preprocess::StatusCode ZnExtractZone(
+      const RecognitionResult& result,
+      int zone_index,
+      RecognitionResult* out_result);
+  static preprocess::StatusCode ZnExtractOne(
+      const RecognitionResult& result,
+      int zone_index,
+      RecognitionResult* out_result);
+  static preprocess::StatusCode ZnMergeTextZones(
+      RecognitionResult* io_result,
+      int lhs_zone_index,
+      int rhs_zone_index,
+      int* out_zone_index);
+  static preprocess::StatusCode ZnZonesNoChildren(
+      const RecognitionResult& result,
+      int* out_zone_count);
+  static preprocess::StatusCode ZnCopyZones(
+      const RecognitionResult& result,
+      RecognitionResult* out_result);
+  static preprocess::StatusCode ZnDeleteBlob(
+      RecognitionResult* io_result,
+      int blob_index);
+  static preprocess::StatusCode ZnDeleteWord(
+      RecognitionResult* io_result,
+      int word_index);
+  static preprocess::StatusCode ZnCopyBoxesInLine(
+      const RecognitionResult& result,
+      int line_index,
+      std::vector<Blob>* out_blobs);
+  static preprocess::StatusCode ZnBlocks(
+      const Zone& zone,
+      int* out_block_count);
+  static preprocess::StatusCode ZnBlocksLines(
+      const Zone& zone,
+      int* out_line_groups);
+  static preprocess::StatusCode ZnBlocksOneline(
+      const Zone& zone,
+      int* out_is_one_line);
+  static preprocess::StatusCode ZnBlocksSort(
+      RecognitionResult* io_result);
+  static preprocess::StatusCode ZnBlocksVerify(
+      const Zone& zone,
+      int* out_verified);
+  static preprocess::StatusCode ZnBlocksCluster(
+      const Zone& zone,
+      int* out_cluster_count);
+  static preprocess::StatusCode ZnBlocksDeleteOne(
+      RecognitionResult* io_result,
+      int zone_index);
+  static preprocess::StatusCode ZnBlocksInone(
+      RecognitionResult* io_result,
+      int dst_zone_index,
+      int src_zone_index,
+      int* out_zone_index);
+  static preprocess::StatusCode ZnBlocksBlocks(
+      const RecognitionResult& result,
+      int* out_block_zones);
+  static preprocess::StatusCode ZnBlocksBoxes(
+      const Zone& zone,
+      int* out_box_count);
+  static preprocess::StatusCode ZnBoxes(
+      const Zone& zone,
+      int* out_box_count);
+  static preprocess::StatusCode ZnBoxesRect(
+      const Zone& zone,
+      Rect* out_bbox);
+  static preprocess::StatusCode ZnBoxesMerge(
+      RecognitionResult* io_result,
+      int zone_index,
+      int line_index,
+      int lhs_word_index,
+      int rhs_word_index);
+  static preprocess::StatusCode ZnBoxesSortY1(
+      Zone* io_zone);
+  static preprocess::StatusCode ZnBoxesFilter(
+      Zone* io_zone,
+      int min_blob_area,
+      float min_confidence);
+  static preprocess::StatusCode ZnBoxesBorder(
+      const Zone& zone,
+      int* out_border_touches);
+  // Exact-name drs_zn_* aliases for decompiled compatibility.
+  static preprocess::StatusCode drs_zn_order_zones(
+      RecognitionResult* io_result,
+      const RecognitionOptions& options);
+  static preprocess::StatusCode drs_zn_zones_sort(
+      RecognitionResult* io_result,
+      const RecognitionOptions& options);
+  static preprocess::StatusCode drs_zn_zones_sort_order(
+      RecognitionResult* io_result);
+  static preprocess::StatusCode drs_zn_zones_sort_yx(
+      RecognitionResult* io_result);
+  static preprocess::StatusCode drs_zn_zone_set_order(
+      RecognitionResult* io_result,
+      int zone_index,
+      int zone_order);
+  static preprocess::StatusCode drs_zn_zone_set_typeocr(
+      RecognitionResult* io_result,
+      int zone_index,
+      ZoneType zone_type);
+  static preprocess::StatusCode drs_zn_zones_mirror_x(
+      RecognitionResult* io_result,
+      int page_width,
+      int page_height);
+  static preprocess::StatusCode drs_zn_zones_rotate(
+      RecognitionResult* io_result,
+      int quarter_turns,
+      int page_width,
+      int page_height);
+  static preprocess::StatusCode drs_zn_zones_rotate_090(
+      RecognitionResult* io_result,
+      int page_width,
+      int page_height);
+  static preprocess::StatusCode drs_zn_zones_rotate_180(
+      RecognitionResult* io_result,
+      int page_width,
+      int page_height);
+  static preprocess::StatusCode drs_zn_zones_rotate_270(
+      RecognitionResult* io_result,
+      int page_width,
+      int page_height);
+  static preprocess::StatusCode drs_zn_lines(
+      const Zone& zone,
+      int* out_line_count);
+  static preprocess::StatusCode drs_zn_texts(
+      const Zone& zone,
+      int* out_text_char_count,
+      int* out_nonempty_lines);
+  static preprocess::StatusCode drs_zn_texts_zone(
+      const RecognitionResult& result,
+      int zone_index,
+      std::string* out_text);
+  static preprocess::StatusCode drs_zn_texts_order(
+      RecognitionResult* io_result,
+      const RecognitionOptions& options);
+  static preprocess::StatusCode drs_zn_tables(
+      const RecognitionResult& result,
+      int* out_table_zone_count,
+      int* out_estimated_cells);
+  static preprocess::StatusCode drs_zn_tables_sort(
+      RecognitionResult* io_result);
+  static preprocess::StatusCode drs_zn_cells(
+      const Zone& zone,
+      int* out_cell_count);
+  static preprocess::StatusCode drs_zn_cells_grid(
+      const Zone& zone,
+      int* out_cols,
+      int* out_rows);
+  static preprocess::StatusCode drs_zn_pitch(
+      const RecognitionResult& result,
+      int line_index,
+      int* out_pitch);
+  static preprocess::StatusCode drs_zn_line_interval(
+      const RecognitionResult& result,
+      int line_index,
+      int* out_interval);
+  static preprocess::StatusCode drs_zn_hmean(
+      const Zone& zone,
+      int* out_hmean);
+  static preprocess::StatusCode drs_zn_line_hmean(
+      const RecognitionResult& result,
+      int line_index,
+      int* out_hmean);
+  static preprocess::StatusCode drs_zn_underline(
+      const Zone& zone,
+      int* out_underlined_words);
+  static preprocess::StatusCode drs_zn_reversed(
+      const preprocess::BinarizeResult& preprocessed,
+      const Zone& zone,
+      int* out_reversed);
+  static preprocess::StatusCode drs_zn_check_ocr(
+      const Zone& zone,
+      int* out_valid_words,
+      int* out_suspect_words);
+  static preprocess::StatusCode drs_zn_check_ocr_lines(
+      const Zone& zone,
+      int* out_valid_lines,
+      int* out_suspect_lines);
+  static preprocess::StatusCode drs_zn_extract_zone(
+      const RecognitionResult& result,
+      int zone_index,
+      RecognitionResult* out_result);
+  static preprocess::StatusCode drs_zn_extract_one(
+      const RecognitionResult& result,
+      int zone_index,
+      RecognitionResult* out_result);
+  static preprocess::StatusCode drs_zn_merge_text_zones(
+      RecognitionResult* io_result,
+      int lhs_zone_index,
+      int rhs_zone_index,
+      int* out_zone_index);
+  static preprocess::StatusCode drs_zn_zones_no_children(
+      const RecognitionResult& result,
+      int* out_zone_count);
+  static preprocess::StatusCode drs_zn_copy_zones(
+      const RecognitionResult& result,
+      RecognitionResult* out_result);
+  static preprocess::StatusCode drs_zn_delete_blob(
+      RecognitionResult* io_result,
+      int blob_index);
+  static preprocess::StatusCode drs_zn_delete_word(
+      RecognitionResult* io_result,
+      int word_index);
+  static preprocess::StatusCode drs_zn_copy_boxes_in_line(
+      const RecognitionResult& result,
+      int line_index,
+      std::vector<Blob>* out_blobs);
+  static preprocess::StatusCode drs_zn_blocks(
+      const Zone& zone,
+      int* out_block_count);
+  static preprocess::StatusCode drs_zn_blocks_lines(
+      const Zone& zone,
+      int* out_line_groups);
+  static preprocess::StatusCode drs_zn_blocks_oneline(
+      const Zone& zone,
+      int* out_is_one_line);
+  static preprocess::StatusCode drs_zn_blocks_sort(
+      RecognitionResult* io_result);
+  static preprocess::StatusCode drs_zn_blocks_verify(
+      const Zone& zone,
+      int* out_verified);
+  static preprocess::StatusCode drs_zn_blocks_cluster(
+      const Zone& zone,
+      int* out_cluster_count);
+  static preprocess::StatusCode drs_zn_blocks_delete_one(
+      RecognitionResult* io_result,
+      int zone_index);
+  static preprocess::StatusCode drs_zn_blocks_inone(
+      RecognitionResult* io_result,
+      int dst_zone_index,
+      int src_zone_index,
+      int* out_zone_index);
+  static preprocess::StatusCode drs_zn_blocks_blocks(
+      const RecognitionResult& result,
+      int* out_block_zones);
+  static preprocess::StatusCode drs_zn_blocks_boxes(
+      const Zone& zone,
+      int* out_box_count);
+  static preprocess::StatusCode drs_zn_boxes(
+      const Zone& zone,
+      int* out_box_count);
+  static preprocess::StatusCode drs_zn_boxes_rect(
+      const Zone& zone,
+      Rect* out_bbox);
+  static preprocess::StatusCode drs_zn_boxes_merge(
+      RecognitionResult* io_result,
+      int zone_index,
+      int line_index,
+      int lhs_word_index,
+      int rhs_word_index);
+  static preprocess::StatusCode drs_zn_boxes_sort_y1(
+      Zone* io_zone);
+  static preprocess::StatusCode drs_zn_boxes_filter(
+      Zone* io_zone,
+      int min_blob_area,
+      float min_confidence);
+  static preprocess::StatusCode drs_zn_boxes_border(
+      const Zone& zone,
+      int* out_border_touches);
+  static preprocess::StatusCode drs_zn_boxes_border_w(
+      const Zone& zone,
+      int* out_border_touches);
+  static preprocess::StatusCode drs_zn_boxes_c(
+      const Zone& zone,
+      int* out_box_count);
   static preprocess::StatusCode SgAutolangStoreLines(
       const RecognitionResult& result,
       std::vector<std::string>* out_lines);

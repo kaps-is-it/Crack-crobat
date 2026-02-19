@@ -135,6 +135,85 @@ bool IsValidRectInBitImage(
       y + height <= image.height;
 }
 
+int CountRowForeground(const BitImage& image, int y) {
+  if (!ValidateBitImage(image) || y < 0 || y >= image.height) {
+    return 0;
+  }
+  int count = 0;
+  for (int x = 0; x < image.width; ++x) {
+    if (image.Get(x, y)) {
+      ++count;
+    }
+  }
+  return count;
+}
+
+int CountColForeground(const BitImage& image, int x) {
+  if (!ValidateBitImage(image) || x < 0 || x >= image.width) {
+    return 0;
+  }
+  int count = 0;
+  for (int y = 0; y < image.height; ++y) {
+    if (image.Get(x, y)) {
+      ++count;
+    }
+  }
+  return count;
+}
+
+BitImage RotateBitQuarter(const BitImage& input, int quarter_turns) {
+  if (!ValidateBitImage(input)) {
+    return BitImage{};
+  }
+  int turns = quarter_turns % 4;
+  if (turns < 0) {
+    turns += 4;
+  }
+  if (turns == 0) {
+    return input;
+  }
+  BitImage out = (turns % 2 == 0) ? BitImage::Create(input.width, input.height)
+                                  : BitImage::Create(input.height, input.width);
+  if (!ValidateBitImage(out)) {
+    return BitImage{};
+  }
+  for (int y = 0; y < input.height; ++y) {
+    for (int x = 0; x < input.width; ++x) {
+      if (!input.Get(x, y)) {
+        continue;
+      }
+      if (turns == 1) {
+        out.Set(input.height - 1 - y, x, true);
+      } else if (turns == 2) {
+        out.Set(input.width - 1 - x, input.height - 1 - y, true);
+      } else {
+        out.Set(y, input.width - 1 - x, true);
+      }
+    }
+  }
+  return out;
+}
+
+BitImage SkewBitHorizontal(const BitImage& input, int skew_num, int skew_den) {
+  if (!ValidateBitImage(input) || skew_den == 0) {
+    return BitImage{};
+  }
+  BitImage out = BitImage::Create(input.width, input.height);
+  if (!ValidateBitImage(out)) {
+    return BitImage{};
+  }
+  const int cy = input.height / 2;
+  for (int y = 0; y < input.height; ++y) {
+    const int shift = ((y - cy) * skew_num) / skew_den;
+    for (int x = 0; x < input.width; ++x) {
+      if (input.Get(x, y)) {
+        out.Set(x + shift, y, true);
+      }
+    }
+  }
+  return out;
+}
+
 BitImage MorphDilateKernel(const BitImage& input, int radius_x, int radius_y) {
   BitImage out = BitImage::Create(input.width, input.height);
   if (!ValidateBitImage(input) || !ValidateBitImage(out)) {
@@ -1494,6 +1573,18 @@ StatusCode Drs15Preprocessor::GrDilating1Y(
   return GrDilateY(input, 1, out_binary);
 }
 
+StatusCode Drs15Preprocessor::GrDilating1_X(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrDilating1X(input, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrDilating1_Y(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrDilating1Y(input, out_binary);
+}
+
 StatusCode Drs15Preprocessor::GrErodingX(
     const BitImage& input,
     int radius,
@@ -1603,6 +1694,941 @@ StatusCode Drs15Preprocessor::GrDespeckle_32(
     int min_component_area,
     BitImage* out_binary) {
   return GrDespeckle(input, min_component_area, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrCreate(
+    int width,
+    int height,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || width <= 0 || height <= 0) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = BitImage::Create(width, height);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrCopy(
+    const BitImage& input,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = input;
+    return StatusCode::kOk;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrFill(
+    BitImage* io_binary,
+    int value) {
+  if (io_binary == nullptr || !ValidateBitImage(*io_binary)) {
+    return StatusCode::kInvalidArgument;
+  }
+  const bool fill = value != 0;
+  for (int y = 0; y < io_binary->height; ++y) {
+    for (int x = 0; x < io_binary->width; ++x) {
+      io_binary->Set(x, y, fill);
+    }
+  }
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrFillRect(
+    BitImage* io_binary,
+    int x,
+    int y,
+    int width,
+    int height,
+    int value) {
+  if (io_binary == nullptr || !IsValidRectInBitImage(*io_binary, x, y, width, height)) {
+    return StatusCode::kInvalidArgument;
+  }
+  const bool fill = value != 0;
+  for (int yy = y; yy < y + height; ++yy) {
+    for (int xx = x; xx < x + width; ++xx) {
+      io_binary->Set(xx, yy, fill);
+    }
+  }
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrSmooth(
+    const BitImage& input,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  BitImage stage;
+  StatusCode st = GrOpeningXY(input, 1, 1, &stage);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  return GrClosingXY(stage, 1, 1, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrFillOne(
+    BitImage* io_binary,
+    int x,
+    int y,
+    int value) {
+  if (io_binary == nullptr || !ValidateBitImage(*io_binary) ||
+      x < 0 || y < 0 || x >= io_binary->width || y >= io_binary->height) {
+    return StatusCode::kInvalidArgument;
+  }
+  io_binary->Set(x, y, value != 0);
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrFillOneRect(
+    BitImage* io_binary,
+    int x,
+    int y,
+    int width,
+    int height,
+    int value) {
+  return GrFillRect(io_binary, x, y, width, height, value);
+}
+
+StatusCode Drs15Preprocessor::GrClearRect(
+    BitImage* io_binary,
+    int x,
+    int y,
+    int width,
+    int height) {
+  return GrFillRect(io_binary, x, y, width, height, 0);
+}
+
+StatusCode Drs15Preprocessor::GrArea(
+    const BitImage& input,
+    int* out_area) {
+  if (out_area == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  *out_area = input.width * input.height;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrAreaBlack(
+    const BitImage& input,
+    int* out_area_black) {
+  return GrNbBlack(input, out_area_black);
+}
+
+StatusCode Drs15Preprocessor::GrAreaSpeckle(
+    const BitImage& input,
+    int* out_speckle) {
+  if (out_speckle == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  int speckle = 0;
+  for (int y = 0; y < input.height; ++y) {
+    for (int x = 0; x < input.width; ++x) {
+      if (!input.Get(x, y)) {
+        continue;
+      }
+      int neighbors = 0;
+      for (int dy = -1; dy <= 1; ++dy) {
+        for (int dx = -1; dx <= 1; ++dx) {
+          if (dx == 0 && dy == 0) {
+            continue;
+          }
+          if (input.Get(x + dx, y + dy)) {
+            ++neighbors;
+          }
+        }
+      }
+      if (neighbors <= 1) {
+        ++speckle;
+      }
+    }
+  }
+  *out_speckle = speckle;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrNpixels(
+    const BitImage& input,
+    int* out_pixels) {
+  return GrNbBlack(input, out_pixels);
+}
+
+StatusCode Drs15Preprocessor::GrNpixelsScale(
+    const BitImage& input,
+    int numer,
+    int denom,
+    int* out_pixels_scaled) {
+  if (out_pixels_scaled == nullptr || !ValidateBitImage(input) || denom == 0) {
+    return StatusCode::kInvalidArgument;
+  }
+  int count = 0;
+  StatusCode st = GrNbBlack(input, &count);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  *out_pixels_scaled = (count * numer) / denom;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrZoneNbPixels(
+    const BitImage& input,
+    int x,
+    int y,
+    int width,
+    int height,
+    int* out_pixels) {
+  return GrNbBlackRect(input, x, y, width, height, out_pixels);
+}
+
+StatusCode Drs15Preprocessor::GrRotate(
+    const BitImage& input,
+    int quarter_turns,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = RotateBitQuarter(input, quarter_turns);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrRotate_090(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrRotate(input, 1, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrRotate_180(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrRotate(input, 2, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrRotate_270(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrRotate(input, 3, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrDoScale(
+    const BitImage& input,
+    int out_width,
+    int out_height,
+    BitImage* out_binary) {
+  return GrResize(input, out_width, out_height, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrDoScale2(
+    const BitImage& input,
+    int out_width,
+    int out_height,
+    BitImage* out_binary) {
+  return GrResize(input, out_width, out_height, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrDoUnscale(
+    const BitImage& input,
+    int target_width,
+    int target_height,
+    BitImage* out_binary) {
+  return GrResize(input, target_width, target_height, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrScale0(
+    const BitImage& input,
+    int numer,
+    int denom,
+    BitImage* out_binary) {
+  if (!ValidateBitImage(input) || out_binary == nullptr || numer <= 0 || denom <= 0) {
+    return StatusCode::kInvalidArgument;
+  }
+  const int out_w = std::max(1, (input.width * numer + denom / 2) / denom);
+  const int out_h = std::max(1, (input.height * numer + denom / 2) / denom);
+  return GrResize(input, out_w, out_h, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrSkew(
+    const BitImage& input,
+    int skew_num,
+    int skew_den,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || skew_den == 0) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = SkewBitHorizontal(input, skew_num, skew_den);
+    return ValidateBitImage(*out_binary) ? StatusCode::kOk : StatusCode::kOutOfMemory;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrSkew0(
+    const BitImage& input,
+    int skew_num,
+    int skew_den,
+    BitImage* out_binary) {
+  return GrSkew(input, skew_num, skew_den, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrReskew(
+    const BitImage& input,
+    int skew_num,
+    int skew_den,
+    BitImage* out_binary) {
+  return GrSkew(input, -skew_num, skew_den, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrBarH(
+    const BitImage& input,
+    int min_run,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || min_run < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = BitImage::Create(input.width, input.height);
+    if (!ValidateBitImage(*out_binary)) {
+      return StatusCode::kOutOfMemory;
+    }
+    for (int y = 0; y < input.height; ++y) {
+      int run_start = -1;
+      for (int x = 0; x <= input.width; ++x) {
+        const bool fg = (x < input.width) && input.Get(x, y);
+        if (fg && run_start < 0) {
+          run_start = x;
+        }
+        if (!fg && run_start >= 0) {
+          const int run_len = x - run_start;
+          if (run_len >= min_run) {
+            for (int xx = run_start; xx < x; ++xx) {
+              out_binary->Set(xx, y, true);
+            }
+          }
+          run_start = -1;
+        }
+      }
+    }
+    return StatusCode::kOk;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrBarV(
+    const BitImage& input,
+    int min_run,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input) || min_run < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  try {
+    *out_binary = BitImage::Create(input.width, input.height);
+    if (!ValidateBitImage(*out_binary)) {
+      return StatusCode::kOutOfMemory;
+    }
+    for (int x = 0; x < input.width; ++x) {
+      int run_start = -1;
+      for (int y = 0; y <= input.height; ++y) {
+        const bool fg = (y < input.height) && input.Get(x, y);
+        if (fg && run_start < 0) {
+          run_start = y;
+        }
+        if (!fg && run_start >= 0) {
+          const int run_len = y - run_start;
+          if (run_len >= min_run) {
+            for (int yy = run_start; yy < y; ++yy) {
+              out_binary->Set(x, yy, true);
+            }
+          }
+          run_start = -1;
+        }
+      }
+    }
+    return StatusCode::kOk;
+  } catch (const std::bad_alloc&) {
+    return StatusCode::kOutOfMemory;
+  }
+}
+
+StatusCode Drs15Preprocessor::GrUnderline(
+    const BitImage& input,
+    int min_run,
+    BitImage* out_binary) {
+  return GrBarH(input, min_run, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrUnderlineDetect(
+    const BitImage& input,
+    int min_run,
+    int* out_lines) {
+  if (out_lines == nullptr || !ValidateBitImage(input) || min_run < 1) {
+    return StatusCode::kInvalidArgument;
+  }
+  BitImage bars;
+  StatusCode st = GrBarH(input, min_run, &bars);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  int lines = 0;
+  for (int y = 0; y < bars.height; ++y) {
+    if (CountRowForeground(bars, y) >= min_run) {
+      ++lines;
+    }
+  }
+  *out_lines = lines;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrExtractUnderline(
+    const BitImage& input,
+    int min_run,
+    BitImage* out_binary) {
+  return GrUnderline(input, min_run, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrFilter(
+    const BitImage& input,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  BitImage stage;
+  StatusCode st = GrOpen8Y(input, 1, &stage);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  return GrClose_bar(stage, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrFilterClose(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrClose_bar(input, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrFilterDropcap(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrDilateX(input, 1, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrFilterOcr(
+    const BitImage& input,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  BitImage stage;
+  StatusCode st = GrDespeckle(input, 2, &stage);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  return GrOpeningY(stage, 1, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrFilterZones(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrFilter(input, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrDither(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrCopy(input, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrDitherBoxes(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrDither(input, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrSegment(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrCopy(input, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrSegment3(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrOpeningXY(input, 1, 1, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrSegmentDither(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrDither(input, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrSegmentRemoveBars(
+    const BitImage& input,
+    BitImage* out_binary) {
+  if (out_binary == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  BitImage bh;
+  BitImage bv;
+  BitImage bars;
+  StatusCode st = GrBarH(input, std::max(3, input.width / 4), &bh);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  st = GrBarV(input, std::max(3, input.height / 4), &bv);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  st = GrOr(bh, bv, &bars);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  return GrAndNot(input, bars, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrGraphicSides(
+    const BitImage& input,
+    int* out_vertical,
+    int* out_horizontal) {
+  if (out_vertical == nullptr || out_horizontal == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  int vertical = 0;
+  int horizontal = 0;
+  if (CountColForeground(input, 0) > 0) {
+    ++vertical;
+  }
+  if (CountColForeground(input, input.width - 1) > 0) {
+    ++vertical;
+  }
+  if (CountRowForeground(input, 0) > 0) {
+    ++horizontal;
+  }
+  if (CountRowForeground(input, input.height - 1) > 0) {
+    ++horizontal;
+  }
+  *out_vertical = vertical;
+  *out_horizontal = horizontal;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrGshapesSides(
+    const BitImage& input,
+    int* out_vertical,
+    int* out_horizontal) {
+  return GrGraphicSides(input, out_vertical, out_horizontal);
+}
+
+StatusCode Drs15Preprocessor::GrHside(
+    const BitImage& input,
+    int y,
+    int* out_count) {
+  if (out_count == nullptr || !ValidateBitImage(input) || y < 0 || y >= input.height) {
+    return StatusCode::kInvalidArgument;
+  }
+  *out_count = CountRowForeground(input, y);
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrSides2runs(
+    const BitImage& input,
+    int* out_runs) {
+  if (out_runs == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  int runs = 0;
+  for (int y = 0; y < input.height; ++y) {
+    bool in_run = false;
+    for (int x = 0; x < input.width; ++x) {
+      const bool fg = input.Get(x, y);
+      if (fg && !in_run) {
+        ++runs;
+        in_run = true;
+      } else if (!fg) {
+        in_run = false;
+      }
+    }
+  }
+  *out_runs = runs;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrSidesT(
+    const BitImage& input,
+    int* out_tscore) {
+  if (out_tscore == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  int vertical = 0;
+  int horizontal = 0;
+  StatusCode st = GrGraphicSides(input, &vertical, &horizontal);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  *out_tscore = vertical * 10 + horizontal;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrTableCols(
+    const BitImage& input,
+    int* out_cols) {
+  if (out_cols == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  int cols = 0;
+  bool in_cluster = false;
+  const int threshold = std::max(1, input.height / 8);
+  for (int x = 0; x < input.width; ++x) {
+    const bool active = CountColForeground(input, x) >= threshold;
+    if (active && !in_cluster) {
+      ++cols;
+      in_cluster = true;
+    } else if (!active) {
+      in_cluster = false;
+    }
+  }
+  *out_cols = cols;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrTableRows(
+    const BitImage& input,
+    int* out_rows) {
+  if (out_rows == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  int rows = 0;
+  bool in_cluster = false;
+  const int threshold = std::max(1, input.width / 8);
+  for (int y = 0; y < input.height; ++y) {
+    const bool active = CountRowForeground(input, y) >= threshold;
+    if (active && !in_cluster) {
+      ++rows;
+      in_cluster = true;
+    } else if (!active) {
+      in_cluster = false;
+    }
+  }
+  *out_rows = rows;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrTables(
+    const BitImage& input,
+    int* out_is_table) {
+  if (out_is_table == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  int cols = 0;
+  int rows = 0;
+  StatusCode st = GrTableCols(input, &cols);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  st = GrTableRows(input, &rows);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  *out_is_table = (cols >= 2 && rows >= 2) ? 1 : 0;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrTablesSides(
+    const BitImage& input,
+    int* out_vertical,
+    int* out_horizontal) {
+  return GrGraphicSides(input, out_vertical, out_horizontal);
+}
+
+StatusCode Drs15Preprocessor::GrTablesClearTbars(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrSegmentRemoveBars(input, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrTablesUndo(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrCopy(input, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrTbarsMerge(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrClosingX(input, 2, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrTbarsSort(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrCopy(input, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrImageFence(
+    const BitImage& input,
+    int x0,
+    int y0,
+    int x1,
+    int y1,
+    int* out_score) {
+  if (out_score == nullptr || !ValidateBitImage(input) || x0 < 0 || y0 < 0 ||
+      x1 <= x0 || y1 <= y0 || x1 > input.width || y1 > input.height) {
+    return StatusCode::kInvalidArgument;
+  }
+  int border = 0;
+  int hits = 0;
+  for (int x = x0; x < x1; ++x) {
+    ++border;
+    hits += input.Get(x, y0) ? 1 : 0;
+    ++border;
+    hits += input.Get(x, y1 - 1) ? 1 : 0;
+  }
+  for (int y = y0 + 1; y + 1 < y1; ++y) {
+    ++border;
+    hits += input.Get(x0, y) ? 1 : 0;
+    ++border;
+    hits += input.Get(x1 - 1, y) ? 1 : 0;
+  }
+  *out_score = border > 0 ? (hits * 100) / border : 0;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrImageText(
+    const BitImage& input,
+    float* out_density) {
+  if (out_density == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  int black = 0;
+  StatusCode st = GrNbBlack(input, &black);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  const int total = input.width * input.height;
+  *out_density = total > 0 ? static_cast<float>(black) / static_cast<float>(total) : 0.0f;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrInclude(
+    const BitImage& input,
+    int x,
+    int y,
+    int* out_inside) {
+  if (out_inside == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  *out_inside = input.Get(x, y) ? 1 : 0;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrInsertBoxes(
+    const BitImage& boxes,
+    BitImage* io_dst,
+    int dst_x,
+    int dst_y) {
+  return GrOrRect(boxes, io_dst, dst_x, dst_y);
+}
+
+StatusCode Drs15Preprocessor::GrMaskBoxes(
+    const BitImage& input,
+    const BitImage& mask,
+    BitImage* out_binary) {
+  return GrAnd(input, mask, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrBoxesFilter(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrFilter(input, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrHalftoneBoxes(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrDither(input, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrHalftoneClose(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrFilterClose(input, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrNontext(
+    const BitImage& input,
+    float* out_ratio) {
+  if (out_ratio == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  float text_density = 0.0f;
+  StatusCode st = GrImageText(input, &text_density);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  *out_ratio = 1.0f - text_density;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrTestColor(
+    const BitImage& input,
+    int* out_is_binary) {
+  if (out_is_binary == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  *out_is_binary = 1;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrCheckCrossing(
+    const BitImage& input,
+    int x,
+    int y,
+    int* out_crossing) {
+  if (out_crossing == nullptr || !ValidateBitImage(input) ||
+      x < 0 || y < 0 || x >= input.width || y >= input.height) {
+    return StatusCode::kInvalidArgument;
+  }
+  int neighbors = 0;
+  neighbors += input.Get(x - 1, y) ? 1 : 0;
+  neighbors += input.Get(x + 1, y) ? 1 : 0;
+  neighbors += input.Get(x, y - 1) ? 1 : 0;
+  neighbors += input.Get(x, y + 1) ? 1 : 0;
+  *out_crossing = neighbors >= 3 ? 1 : 0;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrFramhHmean(
+    const BitImage& input,
+    int* out_mean) {
+  if (out_mean == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  int sum = 0;
+  for (int y = 0; y < input.height; ++y) {
+    sum += CountRowForeground(input, y);
+  }
+  *out_mean = input.height > 0 ? (sum / input.height) : 0;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrFramvHmean(
+    const BitImage& input,
+    int* out_mean) {
+  if (out_mean == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  int sum = 0;
+  for (int x = 0; x < input.width; ++x) {
+    sum += CountColForeground(input, x);
+  }
+  *out_mean = input.width > 0 ? (sum / input.width) : 0;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrReversDetect(
+    const BitImage& input,
+    int* out_is_reversed) {
+  if (out_is_reversed == nullptr || !ValidateBitImage(input)) {
+    return StatusCode::kInvalidArgument;
+  }
+  float density = 0.0f;
+  StatusCode st = GrImageText(input, &density);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  *out_is_reversed = density > 0.5f ? 1 : 0;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrReversDetectBox(
+    const BitImage& input,
+    int x,
+    int y,
+    int width,
+    int height,
+    int* out_is_reversed) {
+  if (out_is_reversed == nullptr || !IsValidRectInBitImage(input, x, y, width, height)) {
+    return StatusCode::kInvalidArgument;
+  }
+  int black = 0;
+  StatusCode st = GrNbBlackRect(input, x, y, width, height, &black);
+  if (st != StatusCode::kOk) {
+    return st;
+  }
+  const int total = width * height;
+  *out_is_reversed = (total > 0 && black * 2 > total) ? 1 : 0;
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrReversAdd(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrInvert(input, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrReversBlock(
+    const BitImage& input,
+    BitImage* out_binary) {
+  return GrInvert(input, out_binary);
+}
+
+StatusCode Drs15Preprocessor::GrBlocksNewOne(
+    const BitImage& input,
+    BitImage* out_block) {
+  return GrCopy(input, out_block);
+}
+
+StatusCode Drs15Preprocessor::GrFreeBlock(
+    BitImage* io_block) {
+  if (io_block == nullptr) {
+    return StatusCode::kInvalidArgument;
+  }
+  *io_block = BitImage{};
+  return StatusCode::kOk;
+}
+
+StatusCode Drs15Preprocessor::GrAddUlink(
+    BitImage* io_binary,
+    int x0,
+    int y0,
+    int x1,
+    int y1) {
+  if (io_binary == nullptr || !ValidateBitImage(*io_binary)) {
+    return StatusCode::kInvalidArgument;
+  }
+  int dx = std::abs(x1 - x0);
+  int sx = x0 < x1 ? 1 : -1;
+  int dy = -std::abs(y1 - y0);
+  int sy = y0 < y1 ? 1 : -1;
+  int err = dx + dy;
+  int x = x0;
+  int y = y0;
+  while (true) {
+    io_binary->Set(x, y, true);
+    if (x == x1 && y == y1) {
+      break;
+    }
+    const int e2 = err * 2;
+    if (e2 >= dy) {
+      err += dy;
+      x += sx;
+    }
+    if (e2 <= dx) {
+      err += dx;
+      y += sy;
+    }
+  }
+  return StatusCode::kOk;
 }
 
 const uint8_t* GrayImage::Row(int y) const {

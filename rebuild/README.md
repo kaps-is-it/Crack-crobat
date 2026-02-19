@@ -6282,3 +6282,130 @@ Validation:
 - `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_recognition_gpp` passed.
 - `./rebuild/scripts/build_and_test.sh` passed.
 - `CXX=g++ ./rebuild/scripts/build_and_test.sh` passed.
+
+## Batch 212 (preprocess `drs_gr_*` extended wrapper closure)
+
+Implemented modules:
+- `core/include/ocr/core/preprocess/drs15_preprocess.h`
+- `core/src/preprocess/drs15_preprocess.cpp`
+- `tests/test_drs15_preprocess.cpp`
+
+This batch closes the remaining preprocess GR wrapper surface from decompiled `drs_gr_*` families:
+- Geometry + construction/fill/area wrappers:
+  - Added `GrCreate`, `GrCopy`, `GrFill`, `GrFillRect`, `GrFillOne`, `GrFillOneRect`, `GrClearRect`,
+    `GrArea`, `GrAreaBlack`, `GrAreaSpeckle`, `GrNpixels`, `GrNpixelsScale`, `GrZoneNbPixels`.
+- Rotation/scale/skew wrappers:
+  - Added `GrRotate`, `GrRotate_090`, `GrRotate_180`, `GrRotate_270`,
+    `GrDoScale`, `GrDoScale2`, `GrDoUnscale`, `GrScale0`, `GrSkew`, `GrSkew0`, `GrReskew`.
+- Bars/underline/filter/segment wrappers:
+  - Added `GrBarH`, `GrBarV`, `GrUnderline`, `GrUnderlineDetect`, `GrExtractUnderline`.
+  - Added `GrFilter`, `GrFilterClose`, `GrFilterDropcap`, `GrFilterOcr`, `GrFilterZones`,
+    `GrDither`, `GrDitherBoxes`, `GrSegment`, `GrSegment3`, `GrSegmentDither`, `GrSegmentRemoveBars`.
+- Side/table/image/reverse/link wrappers:
+  - Added `GrGraphicSides`, `GrGshapesSides`, `GrHside`, `GrSides2runs`, `GrSidesT`,
+    `GrTableCols`, `GrTableRows`, `GrTables`, `GrTablesSides`, `GrTablesClearTbars`, `GrTablesUndo`,
+    `GrTbarsMerge`, `GrTbarsSort`, `GrImageFence`, `GrImageText`, `GrInclude`, `GrInsertBoxes`,
+    `GrMaskBoxes`, `GrBoxesFilter`, `GrHalftoneBoxes`, `GrHalftoneClose`, `GrNontext`, `GrTestColor`,
+    `GrCheckCrossing`, `GrFramhHmean`, `GrFramvHmean`, `GrReversDetect`, `GrReversDetectBox`,
+    `GrReversAdd`, `GrReversBlock`, `GrBlocksNewOne`, `GrFreeBlock`, `GrAddUlink`.
+- Exact-name closure aliases:
+  - Added `GrDilating1_X`, `GrDilating1_Y`, and `GrSmooth`.
+
+Added integration coverage:
+- `TestGrLegacyExtendedApis`
+  - Exercises the extended preprocess GR wrapper families end-to-end.
+
+Validation:
+- `clang++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_preprocess.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_preprocess` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_preprocess` passed.
+- `g++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic -I/Users/kapilpatel/Desktop/OCR/rebuild/core/include /Users/kapilpatel/Desktop/OCR/rebuild/core/src/preprocess/drs15_preprocess.cpp /Users/kapilpatel/Desktop/OCR/rebuild/tests/test_drs15_preprocess.cpp -o /Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_preprocess_gpp` passed.
+- `/Users/kapilpatel/Desktop/OCR/rebuild/out/test_drs15_preprocess_gpp` passed.
+- `./rebuild/scripts/build_and_test.sh` passed.
+- `CXX=g++ ./rebuild/scripts/build_and_test.sh` passed.
+
+## Batch 213 (recognition `do_autolang` + page-decomposition + exact-name alias closure)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch extends autolang parity around decompiled `do_autolang` control flow and linked dependencies:
+- Added autolang decomposition/orchestration APIs:
+  - `SgAutolangPageDecomposition`, `DoAutolang`, `ZnBlocksOne`, `ZnIsZoneInverted`.
+- Updated autolang run path:
+  - `SgAutolangRun` now routes through `DoAutolang` parity orchestration.
+- Added exact-name legacy bridges for decompiled symbol compatibility:
+  - `drs_sg_autolang`, `drs_sg_autolang_pageDecomposition`, `do_autolang`,
+    `drs_zn_blocks_one`, `drs_zn_is_zone_inverted`, `drs_fo_ambiguity_groupToTwo`.
+
+Implementation notes:
+- `DoAutolang` applies decompiled-style candidate-zone gating and selects page decomposition when zones are sparse/single-block or table-segmentation-like.
+- `SgAutolangPageDecomposition` performs per-zone decomposition passes over `RecognizeInRect` with best-zone selection and deterministic state refresh.
+- `ZnBlocksOne` and `ZnIsZoneInverted` provide parity-safe probes for autolang branching.
+
+Added integration coverage:
+- `TestAutolangPageDecompositionAndLegacyAliases`
+  - Exercises decomposition/orchestration APIs and exact-name alias wrappers end-to-end.
+
+Validation:
+- `clang++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic -I./core/include ./core/src/preprocess/drs15_preprocess.cpp ./core/src/recognition/drs15_recognition.cpp ./tests/test_drs15_recognition.cpp -o ./out/test_drs15_recognition && ./out/test_drs15_recognition` passed.
+- `g++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic -I./core/include ./core/src/preprocess/drs15_preprocess.cpp ./core/src/recognition/drs15_recognition.cpp ./tests/test_drs15_recognition.cpp -o ./out/test_drs15_recognition_gpp && ./out/test_drs15_recognition_gpp` passed.
+- `./rebuild/scripts/build_and_test.sh` passed.
+- `CXX=g++ ./rebuild/scripts/build_and_test.sh` passed.
+
+## Batch 214 (recognition `drs_zn_*` zone bridge suite expansion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch adds a large `drs_zn_*` parity bridge surface over rebuilt recognition geometry/state primitives:
+- Zone ordering/sort/set APIs:
+  - `ZnOrderZones`, `ZnZonesSort`, `ZnZonesSortOrder`, `ZnZonesSortYx`,
+    `ZnZoneSetOrder`, `ZnZoneSetTypeocr`.
+- Zone transform APIs:
+  - `ZnZonesMirrorX`, `ZnZonesRotate`, `ZnZonesRotate090/180/270`.
+- Zone text/table/cell/pitch/stat APIs:
+  - `ZnLines`, `ZnTexts`, `ZnTextsZone`, `ZnTextsOrder`, `ZnTables`, `ZnTablesSort`,
+    `ZnCells`, `ZnCellsGrid`, `ZnPitch`, `ZnLineInterval`, `ZnHmean`, `ZnLineHmean`, `ZnUnderline`, `ZnReversed`.
+- OCR validation/extract/merge/copy/delete APIs:
+  - `ZnCheckOcr`, `ZnCheckOcrLines`, `ZnExtractZone`, `ZnExtractOne`, `ZnMergeTextZones`,
+    `ZnZonesNoChildren`, `ZnCopyZones`, `ZnDeleteBlob`, `ZnDeleteWord`, `ZnCopyBoxesInLine`.
+- Exact-name alias closure for decompiled compatibility:
+  - Added `drs_zn_*` wrappers for all above families.
+
+Implementation notes:
+- Wrappers are parity-safe and deterministic, reusing existing SG geometry transforms, line/zone ordering logic, and result refresh paths.
+- State refresh is consistently normalized via existing counters/text rebuild flows after mutating operations.
+
+Added integration coverage:
+- `TestZnParityApis`
+  - Exercises canonical `Zn*` APIs and exact-name `drs_zn_*` aliases end-to-end.
+
+## Batch 215 (recognition `drs_zn_blocks*` + `drs_zn_boxes*` bridge expansion)
+
+Implemented modules:
+- `core/include/ocr/core/recognition/drs15_recognition.h`
+- `core/src/recognition/drs15_recognition.cpp`
+- `tests/test_drs15_recognition.cpp`
+
+This batch extends Zn parity into block/box manipulation families from decompiled ZN surfaces:
+- Block families:
+  - `ZnBlocks`, `ZnBlocksLines`, `ZnBlocksOneline`, `ZnBlocksSort`, `ZnBlocksVerify`,
+    `ZnBlocksCluster`, `ZnBlocksDeleteOne`, `ZnBlocksInone`, `ZnBlocksBlocks`, `ZnBlocksBoxes`.
+- Box families:
+  - `ZnBoxes`, `ZnBoxesRect`, `ZnBoxesMerge`, `ZnBoxesSortY1`, `ZnBoxesFilter`, `ZnBoxesBorder`.
+- Exact-name alias closure:
+  - Added `drs_zn_blocks*` and `drs_zn_boxes*` aliases (including `drs_zn_boxes_border_w` and `drs_zn_boxes_c`).
+
+Added integration coverage:
+- Extended `TestZnParityApis` with block/box canonical APIs and exact-name aliases,
+  including mutating paths (merge/filter/delete/reorder).
+
+Validation:
+- `clang++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic -I./core/include ./core/src/preprocess/drs15_preprocess.cpp ./core/src/recognition/drs15_recognition.cpp ./tests/test_drs15_recognition.cpp -o ./out/test_drs15_recognition && ./out/test_drs15_recognition` passed.
+- `g++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic -I./core/include ./core/src/preprocess/drs15_preprocess.cpp ./core/src/recognition/drs15_recognition.cpp ./tests/test_drs15_recognition.cpp -o ./out/test_drs15_recognition_gpp && ./out/test_drs15_recognition_gpp` passed.
+- `./rebuild/scripts/build_and_test.sh` passed.
+- `CXX=g++ ./rebuild/scripts/build_and_test.sh` passed.

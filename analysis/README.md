@@ -621,9 +621,9 @@ python3 analysis/add_traceability_anchors.py
   - preprocess `drs_gr_*` bitmap+morphology wrappers now exposed under `Drs15Preprocessor`.
   - recognition `drs_fo_*` table/style wrappers now exposed under `Drs15Recognizer`.
 
-- Wrapper exposure progress from decompiled symbol sets:
-  - `drs_fo_*`: `22 / 62` currently mapped to explicit public FO bridge APIs.
-  - `drs_gr_*`: `56 / 131` currently mapped to explicit public GR bridge APIs.
+- Wrapper exposure progress from decompiled symbol sets (Batch 210 checkpoint):
+  - `drs_fo_*`: `22 / 62` mapped at this checkpoint.
+  - `drs_gr_*`: `56 / 131` mapped at this checkpoint.
 
 ### Traceability update (Batch 211)
 
@@ -640,3 +640,62 @@ python3 analysis/add_traceability_anchors.py
   - decompiled symbols: `63`
   - mapped symbols: `62`
   - unresolved symbols: `1` (`drs_fo_ambiguity_groupToTwo`, casing-variant legacy name; behavior covered by `FoAmbiguityGroupToTwo`).
+
+### Traceability update (Batch 212)
+
+- `rebuild_traceability_batch212_preprocess_gr_extended_wrapper_closure.csv`
+  - Batch 212 mapping for preprocess `drs_gr_*` extended wrapper closure:
+    remaining rotation/scale/skew/fill/area/filter/segment/table/reverse/link families,
+    plus exact-name closure for `drs_gr_dilating1_x`, `drs_gr_dilating1_y`, and `drs_gr_smooth`.
+
+### Parity checkpoint extension (Batch 212)
+
+- Recomputed symbol-level FO/GR bridge exposure against decompiled `PaperCapture(4).acroplugin/DRS15.c`:
+  - `drs_fo_*`: `62 / 63` mapped (remaining: `drs_fo_ambiguity_groupToTwo`, casing variant).
+  - `drs_gr_*`: `130 / 130` mapped.
+
+### Traceability update (Batch 213)
+
+- `rebuild_traceability_batch213_recognition_autolang_pagedecomposition_alias_bridges.csv`
+  - Batch 213 mapping for recognition autolang decomposition/orchestration parity:
+    `do_autolang`, `drs_sg_autolang`, `drs_sg_autolang_pageDecomposition`,
+    `drs_zn_blocks_one`, `drs_zn_is_zone_inverted`, and exact-name FO alias
+    `drs_fo_ambiguity_groupToTwo`.
+
+### Parity checkpoint extension (Batch 213)
+
+- Closed legacy symbol-surface gaps by adding exact-name bridges for previously unresolved or entry-point symbols:
+  - `drs_fo_ambiguity_groupToTwo` (casing variant)
+  - `drs_sg_autolang_pageDecomposition` (autolang page decomposition entry point)
+- Added explicit `do_autolang` orchestration bridge and linked `drs_zn_*` helper bridges used by the decompiled autolang path.
+
+### Traceability update (Batch 214)
+
+- `rebuild_traceability_batch214_recognition_zn_zone_bridge_suite.csv`
+  - Batch 214 mapping for recognition `drs_zn_*` zone bridge expansion:
+    ordering/sort/set-order/set-type/mirror/rotate,
+    text/table/cell/pitch/hmean/underline/reversed,
+    OCR quality checks, zone extract/merge/copy/no-children, and blob/word delete/copy-box helpers,
+    including exact-name `drs_zn_*` aliases.
+
+### Parity checkpoint extension (Batch 214)
+
+- Recomputed symbol-level `drs_zn_*` bridge exposure against decompiled `PaperCapture(4).acroplugin/DRS15.c`:
+  - decompiled symbols: `173`
+  - mapped symbols: `37`
+  - newly closed in this batch: `35` (plus previously added `drs_zn_blocks_one` and `drs_zn_is_zone_inverted`).
+
+### Traceability update (Batch 215)
+
+- `rebuild_traceability_batch215_recognition_zn_blocks_boxes_bridge_suite.csv`
+  - Batch 215 mapping for recognition `drs_zn_blocks*` + `drs_zn_boxes*` bridge expansion:
+    blocks cluster/sort/verify/delete/in-one/block-box counters and
+    boxes count/rect/merge/sort/filter/border families,
+    including exact `drs_zn_blocks*` and `drs_zn_boxes*` aliases.
+
+### Parity checkpoint extension (Batch 215)
+
+- Recomputed symbol-level `drs_zn_*` bridge exposure against decompiled OCR-core maps:
+  - decompiled symbols: `173`
+  - mapped symbols: `55`
+  - unresolved symbols: `118`.

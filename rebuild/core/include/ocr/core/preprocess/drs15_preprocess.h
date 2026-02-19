@@ -312,6 +312,8 @@ class Drs15Preprocessor {
       BitImage* out_binary);
   static StatusCode GrDilating1X(const BitImage& input, BitImage* out_binary);
   static StatusCode GrDilating1Y(const BitImage& input, BitImage* out_binary);
+  static StatusCode GrDilating1_X(const BitImage& input, BitImage* out_binary);
+  static StatusCode GrDilating1_Y(const BitImage& input, BitImage* out_binary);
   static StatusCode GrErodingX(
       const BitImage& input,
       int radius,
@@ -366,6 +368,291 @@ class Drs15Preprocessor {
       const BitImage& input,
       int min_component_area,
       BitImage* out_binary);
+
+  // Extended legacy drs_gr_* bridge APIs.
+  static StatusCode GrCreate(
+      int width,
+      int height,
+      BitImage* out_binary);
+  static StatusCode GrCopy(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrFill(
+      BitImage* io_binary,
+      int value);
+  static StatusCode GrFillRect(
+      BitImage* io_binary,
+      int x,
+      int y,
+      int width,
+      int height,
+      int value);
+  static StatusCode GrSmooth(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrFillOne(
+      BitImage* io_binary,
+      int x,
+      int y,
+      int value);
+  static StatusCode GrFillOneRect(
+      BitImage* io_binary,
+      int x,
+      int y,
+      int width,
+      int height,
+      int value);
+  static StatusCode GrClearRect(
+      BitImage* io_binary,
+      int x,
+      int y,
+      int width,
+      int height);
+  static StatusCode GrArea(
+      const BitImage& input,
+      int* out_area);
+  static StatusCode GrAreaBlack(
+      const BitImage& input,
+      int* out_area_black);
+  static StatusCode GrAreaSpeckle(
+      const BitImage& input,
+      int* out_speckle);
+  static StatusCode GrNpixels(
+      const BitImage& input,
+      int* out_pixels);
+  static StatusCode GrNpixelsScale(
+      const BitImage& input,
+      int numer,
+      int denom,
+      int* out_pixels_scaled);
+  static StatusCode GrZoneNbPixels(
+      const BitImage& input,
+      int x,
+      int y,
+      int width,
+      int height,
+      int* out_pixels);
+  static StatusCode GrRotate(
+      const BitImage& input,
+      int quarter_turns,
+      BitImage* out_binary);
+  static StatusCode GrRotate_090(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrRotate_180(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrRotate_270(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrDoScale(
+      const BitImage& input,
+      int out_width,
+      int out_height,
+      BitImage* out_binary);
+  static StatusCode GrDoScale2(
+      const BitImage& input,
+      int out_width,
+      int out_height,
+      BitImage* out_binary);
+  static StatusCode GrDoUnscale(
+      const BitImage& input,
+      int target_width,
+      int target_height,
+      BitImage* out_binary);
+  static StatusCode GrScale0(
+      const BitImage& input,
+      int numer,
+      int denom,
+      BitImage* out_binary);
+  static StatusCode GrSkew(
+      const BitImage& input,
+      int skew_num,
+      int skew_den,
+      BitImage* out_binary);
+  static StatusCode GrSkew0(
+      const BitImage& input,
+      int skew_num,
+      int skew_den,
+      BitImage* out_binary);
+  static StatusCode GrReskew(
+      const BitImage& input,
+      int skew_num,
+      int skew_den,
+      BitImage* out_binary);
+  static StatusCode GrBarH(
+      const BitImage& input,
+      int min_run,
+      BitImage* out_binary);
+  static StatusCode GrBarV(
+      const BitImage& input,
+      int min_run,
+      BitImage* out_binary);
+  static StatusCode GrUnderline(
+      const BitImage& input,
+      int min_run,
+      BitImage* out_binary);
+  static StatusCode GrUnderlineDetect(
+      const BitImage& input,
+      int min_run,
+      int* out_lines);
+  static StatusCode GrExtractUnderline(
+      const BitImage& input,
+      int min_run,
+      BitImage* out_binary);
+  static StatusCode GrFilter(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrFilterClose(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrFilterDropcap(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrFilterOcr(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrFilterZones(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrDither(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrDitherBoxes(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrSegment(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrSegment3(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrSegmentDither(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrSegmentRemoveBars(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrGraphicSides(
+      const BitImage& input,
+      int* out_vertical,
+      int* out_horizontal);
+  static StatusCode GrGshapesSides(
+      const BitImage& input,
+      int* out_vertical,
+      int* out_horizontal);
+  static StatusCode GrHside(
+      const BitImage& input,
+      int y,
+      int* out_count);
+  static StatusCode GrSides2runs(
+      const BitImage& input,
+      int* out_runs);
+  static StatusCode GrSidesT(
+      const BitImage& input,
+      int* out_tscore);
+  static StatusCode GrTableCols(
+      const BitImage& input,
+      int* out_cols);
+  static StatusCode GrTableRows(
+      const BitImage& input,
+      int* out_rows);
+  static StatusCode GrTables(
+      const BitImage& input,
+      int* out_is_table);
+  static StatusCode GrTablesSides(
+      const BitImage& input,
+      int* out_vertical,
+      int* out_horizontal);
+  static StatusCode GrTablesClearTbars(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrTablesUndo(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrTbarsMerge(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrTbarsSort(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrImageFence(
+      const BitImage& input,
+      int x0,
+      int y0,
+      int x1,
+      int y1,
+      int* out_score);
+  static StatusCode GrImageText(
+      const BitImage& input,
+      float* out_density);
+  static StatusCode GrInclude(
+      const BitImage& input,
+      int x,
+      int y,
+      int* out_inside);
+  static StatusCode GrInsertBoxes(
+      const BitImage& boxes,
+      BitImage* io_dst,
+      int dst_x,
+      int dst_y);
+  static StatusCode GrMaskBoxes(
+      const BitImage& input,
+      const BitImage& mask,
+      BitImage* out_binary);
+  static StatusCode GrBoxesFilter(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrHalftoneBoxes(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrHalftoneClose(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrNontext(
+      const BitImage& input,
+      float* out_ratio);
+  static StatusCode GrTestColor(
+      const BitImage& input,
+      int* out_is_binary);
+  static StatusCode GrCheckCrossing(
+      const BitImage& input,
+      int x,
+      int y,
+      int* out_crossing);
+  static StatusCode GrFramhHmean(
+      const BitImage& input,
+      int* out_mean);
+  static StatusCode GrFramvHmean(
+      const BitImage& input,
+      int* out_mean);
+  static StatusCode GrReversDetect(
+      const BitImage& input,
+      int* out_is_reversed);
+  static StatusCode GrReversDetectBox(
+      const BitImage& input,
+      int x,
+      int y,
+      int width,
+      int height,
+      int* out_is_reversed);
+  static StatusCode GrReversAdd(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrReversBlock(
+      const BitImage& input,
+      BitImage* out_binary);
+  static StatusCode GrBlocksNewOne(
+      const BitImage& input,
+      BitImage* out_block);
+  static StatusCode GrFreeBlock(
+      BitImage* io_block);
+  static StatusCode GrAddUlink(
+      BitImage* io_binary,
+      int x0,
+      int y0,
+      int x1,
+      int y1);
 
   static int ComputeOtsuThreshold(const GrayImage& gray);
   static bool InferDarkForeground(const GrayImage& gray, int threshold);

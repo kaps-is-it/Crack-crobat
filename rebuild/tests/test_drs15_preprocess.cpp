@@ -803,6 +803,302 @@ bool TestGrMorphologyApis() {
   return true;
 }
 
+bool TestGrLegacyExtendedApis() {
+  BitImage a;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrCreate(20, 14, &a)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrFill(&a, 0)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrFillRect(&a, 3, 3, 10, 6, 1)),
+      static_cast<int>(StatusCode::kOk));
+  BitImage smoothed;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrSmooth(a, &smoothed)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrFillOne(&a, 1, 1, 1)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrFillOneRect(&a, 16, 10, 2, 2, 1)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrClearRect(&a, 17, 11, 1, 1)),
+      static_cast<int>(StatusCode::kOk));
+
+  BitImage a_copy;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrCopy(a, &a_copy)),
+      static_cast<int>(StatusCode::kOk));
+
+  int area = 0;
+  int area_black = 0;
+  int area_speckle = 0;
+  int npixels = 0;
+  int npixels_scaled = 0;
+  int zone_pixels = 0;
+  EXPECT_EQ(static_cast<int>(Drs15Preprocessor::GrArea(a_copy, &area)), static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(static_cast<int>(Drs15Preprocessor::GrAreaBlack(a_copy, &area_black)), static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(static_cast<int>(Drs15Preprocessor::GrAreaSpeckle(a_copy, &area_speckle)), static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(static_cast<int>(Drs15Preprocessor::GrNpixels(a_copy, &npixels)), static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNpixelsScale(a_copy, 3, 2, &npixels_scaled)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrZoneNbPixels(a_copy, 3, 3, 10, 6, &zone_pixels)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(area, a_copy.width * a_copy.height);
+  EXPECT_TRUE(area_black >= 1);
+  EXPECT_TRUE(npixels == area_black);
+  EXPECT_TRUE(npixels_scaled >= npixels);
+  EXPECT_TRUE(zone_pixels >= 1);
+
+  BitImage r90;
+  BitImage r180;
+  BitImage r270;
+  BitImage r_any;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrRotate_090(a_copy, &r90)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrRotate_180(a_copy, &r180)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrRotate_270(a_copy, &r270)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrRotate(a_copy, -1, &r_any)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(r90.width, a_copy.height);
+  EXPECT_EQ(r90.height, a_copy.width);
+  EXPECT_EQ(r180.width, a_copy.width);
+  EXPECT_EQ(r180.height, a_copy.height);
+  EXPECT_EQ(r270.width, a_copy.height);
+  EXPECT_EQ(r270.height, a_copy.width);
+  EXPECT_EQ(r_any.width, r270.width);
+  EXPECT_EQ(r_any.height, r270.height);
+
+  BitImage scaled;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDoScale(a_copy, 10, 7, &scaled)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDoScale2(a_copy, 8, 6, &scaled)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDoUnscale(a_copy, 16, 11, &scaled)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrScale0(a_copy, 3, 2, &scaled)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(scaled.width >= 1);
+  EXPECT_TRUE(scaled.height >= 1);
+
+  BitImage skewed;
+  BitImage reskewed;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrSkew(a_copy, 1, 6, &skewed)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrSkew0(a_copy, 1, 6, &skewed)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrReskew(skewed, 1, 6, &reskewed)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDilating1_X(a_copy, &reskewed)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrDilating1_Y(a_copy, &reskewed)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(skewed.width, a_copy.width);
+  EXPECT_EQ(reskewed.height, a_copy.height);
+
+  BitImage bar_h;
+  BitImage bar_v;
+  BitImage underline;
+  BitImage extract_underline;
+  int underline_lines = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrBarH(a_copy, 5, &bar_h)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrBarV(a_copy, 4, &bar_v)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrUnderline(a_copy, 5, &underline)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrUnderlineDetect(a_copy, 5, &underline_lines)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrExtractUnderline(a_copy, 5, &extract_underline)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(underline_lines >= 0);
+
+  BitImage filtered;
+  EXPECT_EQ(static_cast<int>(Drs15Preprocessor::GrFilter(a_copy, &filtered)), static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(static_cast<int>(Drs15Preprocessor::GrFilterClose(a_copy, &filtered)), static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(static_cast<int>(Drs15Preprocessor::GrFilterDropcap(a_copy, &filtered)), static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(static_cast<int>(Drs15Preprocessor::GrFilterOcr(a_copy, &filtered)), static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(static_cast<int>(Drs15Preprocessor::GrFilterZones(a_copy, &filtered)), static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(static_cast<int>(Drs15Preprocessor::GrDither(a_copy, &filtered)), static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(static_cast<int>(Drs15Preprocessor::GrDitherBoxes(a_copy, &filtered)), static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(static_cast<int>(Drs15Preprocessor::GrSegment(a_copy, &filtered)), static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(static_cast<int>(Drs15Preprocessor::GrSegment3(a_copy, &filtered)), static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(static_cast<int>(Drs15Preprocessor::GrSegmentDither(a_copy, &filtered)), static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrSegmentRemoveBars(a_copy, &filtered)),
+      static_cast<int>(StatusCode::kOk));
+
+  int vertical = 0;
+  int horizontal = 0;
+  int hside = 0;
+  int runs = 0;
+  int tscore = 0;
+  int cols = 0;
+  int rows = 0;
+  int is_table = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrGraphicSides(a_copy, &vertical, &horizontal)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrGshapesSides(a_copy, &vertical, &horizontal)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrHside(a_copy, 3, &hside)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrSides2runs(a_copy, &runs)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrSidesT(a_copy, &tscore)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrTableCols(a_copy, &cols)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrTableRows(a_copy, &rows)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrTables(a_copy, &is_table)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrTablesSides(a_copy, &vertical, &horizontal)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrTablesClearTbars(a_copy, &filtered)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrTablesUndo(a_copy, &filtered)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrTbarsMerge(a_copy, &filtered)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrTbarsSort(a_copy, &filtered)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(cols >= 1);
+  EXPECT_TRUE(rows >= 1);
+  EXPECT_TRUE(is_table == 0 || is_table == 1);
+
+  int fence = 0;
+  float density = 0.0f;
+  int include = 0;
+  int cross = 0;
+  int framh = 0;
+  int framv = 0;
+  float nontext = 0.0f;
+  int is_binary = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrImageFence(a_copy, 2, 2, 14, 10, &fence)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrImageText(a_copy, &density)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrInclude(a_copy, 4, 4, &include)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrCheckCrossing(a_copy, 4, 4, &cross)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrFramhHmean(a_copy, &framh)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrFramvHmean(a_copy, &framv)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrNontext(a_copy, &nontext)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrTestColor(a_copy, &is_binary)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(fence >= 0 && fence <= 100);
+  EXPECT_TRUE(density >= 0.0f && density <= 1.0f);
+  EXPECT_TRUE(include == 0 || include == 1);
+  EXPECT_TRUE(cross == 0 || cross == 1);
+  EXPECT_TRUE(framh >= 0);
+  EXPECT_TRUE(framv >= 0);
+  EXPECT_TRUE(nontext >= 0.0f && nontext <= 1.0f);
+  EXPECT_EQ(is_binary, 1);
+
+  BitImage boxes = BitImage::Create(4, 3);
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrFill(&boxes, 1)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrInsertBoxes(boxes, &a_copy, 6, 6)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrMaskBoxes(a_copy, bar_h, &filtered)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrBoxesFilter(a_copy, &filtered)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrHalftoneBoxes(a_copy, &filtered)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrHalftoneClose(a_copy, &filtered)),
+      static_cast<int>(StatusCode::kOk));
+
+  int reversed = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrReversDetect(a_copy, &reversed)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrReversDetectBox(a_copy, 2, 2, 6, 5, &reversed)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(reversed == 0 || reversed == 1);
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrReversAdd(a_copy, &filtered)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrReversBlock(a_copy, &filtered)),
+      static_cast<int>(StatusCode::kOk));
+
+  BitImage block;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrBlocksNewOne(a_copy, &block)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(block.width == a_copy.width && block.height == a_copy.height);
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrAddUlink(&block, 0, 0, block.width - 1, block.height - 1)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(block.Get(0, 0));
+  EXPECT_TRUE(block.Get(block.width - 1, block.height - 1));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::GrFreeBlock(&block)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(block.width, 0);
+  EXPECT_EQ(block.height, 0);
+
+  return true;
+}
+
 }  // namespace
 
 int main() {
@@ -852,6 +1148,9 @@ int main() {
     return 1;
   }
   if (!TestGrMorphologyApis()) {
+    return 1;
+  }
+  if (!TestGrLegacyExtendedApis()) {
     return 1;
   }
 

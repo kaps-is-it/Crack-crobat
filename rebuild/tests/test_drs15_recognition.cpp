@@ -4058,6 +4058,651 @@ bool TestFoParityApis() {
   return true;
 }
 
+bool TestAutolangPageDecompositionAndLegacyAliases() {
+  const int width = 104;
+  const int height = 64;
+  std::vector<uint8_t> pixels(width * height, 245);
+
+  // Left text-like stripe (single block) to force page-decomposition branch in do_autolang.
+  for (int y = 10; y < 22; ++y) {
+    for (int x = 8; x < 16; ++x) {
+      pixels[static_cast<size_t>(y) * width + x] = 8;
+    }
+    for (int x = 20; x < 28; ++x) {
+      pixels[static_cast<size_t>(y) * width + x] = 8;
+    }
+  }
+
+  // Right dark panel with bright islands to simulate an inverted-looking candidate zone.
+  for (int y = 8; y < 56; ++y) {
+    for (int x = 56; x < 96; ++x) {
+      pixels[static_cast<size_t>(y) * width + x] = 28;
+    }
+  }
+  for (int y = 18; y < 24; ++y) {
+    for (int x = 68; x < 74; ++x) {
+      pixels[static_cast<size_t>(y) * width + x] = 236;
+    }
+  }
+  for (int y = 32; y < 38; ++y) {
+    for (int x = 78; x < 84; ++x) {
+      pixels[static_cast<size_t>(y) * width + x] = 236;
+    }
+  }
+
+  BinarizeOptions bopts;
+  bopts.use_adaptive_threshold = false;
+  bopts.global_threshold = 128;
+  bopts.foreground = ForegroundPolarity::kDarkText;
+
+  BinarizeResult preprocessed;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::Binarize(
+          MakeGrayView(pixels, width, height), bopts, &preprocessed)),
+      static_cast<int>(StatusCode::kOk));
+
+  RecognitionOptions ropts;
+  ropts.mode = RecognitionMode::kStandard;
+  ropts.enable_zone_layout_analysis = true;
+  ropts.max_line_gap_px = 8;
+  ropts.max_word_gap_px = 10;
+  ropts.blob_recognizer = [](const auto&, const Rect& bbox) {
+    return (bbox.x < 56) ? std::string("A7") : std::string("\xE4\xB8\xAD", 3);
+  };
+
+  RecognitionResult base;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::SgAutolang(preprocessed, ropts, &base)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!base.zones.empty());
+
+  int page_blocks = 0;
+  int inverted_zones = 0;
+  RecognitionResult page_decomposed;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::SgAutolangPageDecomposition(
+          preprocessed, ropts, &page_decomposed, &page_blocks, &inverted_zones)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!page_decomposed.zones.empty());
+  EXPECT_TRUE(page_blocks >= 1);
+  EXPECT_TRUE(inverted_zones >= 0);
+
+  int used_page_decomposition = 0;
+  int candidate_zones = 0;
+  RecognitionResult orchestrated;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::DoAutolang(
+          preprocessed,
+          ropts,
+          &orchestrated,
+          &used_page_decomposition,
+          &candidate_zones)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(candidate_zones >= 1);
+  EXPECT_TRUE(!orchestrated.zones.empty());
+  EXPECT_TRUE(used_page_decomposition == 0 || used_page_decomposition == 1);
+
+  RecognitionResult alias_autolang;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_sg_autolang(preprocessed, ropts, &alias_autolang)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!alias_autolang.zones.empty());
+
+  int alias_blocks = 0;
+  int alias_inverted = 0;
+  RecognitionResult alias_page_decomposition;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_sg_autolang_pageDecomposition(
+          preprocessed,
+          ropts,
+          &alias_page_decomposition,
+          &alias_blocks,
+          &alias_inverted)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(alias_blocks >= 1);
+  EXPECT_TRUE(alias_inverted >= 0);
+
+  RecognitionResult alias_do;
+  int alias_used = 0;
+  int alias_candidates = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::do_autolang(
+          preprocessed, ropts, &alias_do, &alias_used, &alias_candidates)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(alias_candidates >= 1);
+  EXPECT_TRUE(alias_used == 0 || alias_used == 1);
+
+  const Zone& probe_zone = page_decomposed.zones.front();
+  int blocks = 0;
+  int blocks_alias = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnBlocksOne(probe_zone, &blocks)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_blocks_one(probe_zone, &blocks_alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(blocks, blocks_alias);
+
+  int inverted = 0;
+  int inverted_alias = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnIsZoneInverted(preprocessed, probe_zone, &inverted)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_is_zone_inverted(
+          preprocessed, probe_zone, &inverted_alias)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(inverted, inverted_alias);
+
+  ocr::core::recognition::Word ambiguous;
+  ambiguous.text = "AB-12";
+  ambiguous.confidence = 0.82f;
+  std::string left;
+  std::string right;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_fo_ambiguity_groupToTwo(
+          &ambiguous, &left, &right)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!left.empty());
+  EXPECT_TRUE(!right.empty());
+  EXPECT_TRUE(ambiguous.alternatives.size() >= 2);
+
+  return true;
+}
+
+bool TestZnParityApis() {
+  using ocr::core::recognition::Blob;
+  using ocr::core::recognition::Line;
+  using ocr::core::recognition::TextAlternative;
+  using ocr::core::recognition::UpdateSource;
+  using ocr::core::recognition::Word;
+
+  RecognitionResult result;
+
+  Zone z0;
+  z0.zone_type = ZoneType::kText;
+  z0.zone_order = 2;
+  z0.bbox = Rect{12, 10, 74, 26};
+  Line z0l0;
+  z0l0.bbox = Rect{12, 10, 74, 10};
+  Word z0w0;
+  z0w0.bbox = Rect{12, 10, 20, 10};
+  z0w0.text = "A1";
+  z0w0.confidence = 0.80f;
+  Blob z0b0{Rect{12, 10, 20, 10}, 160, z0w0.text, 0.80f, {}};
+  TextAlternative ul;
+  ul.text = "__sg_ul__";
+  ul.confidence = 0.80f;
+  ul.source = UpdateSource::kExternal;
+  z0b0.alternatives.push_back(ul);
+  z0w0.blobs.push_back(z0b0);
+  Word z0w1;
+  z0w1.bbox = Rect{38, 10, 18, 10};
+  z0w1.text = "B2";
+  z0w1.confidence = 0.82f;
+  z0w1.blobs.push_back(Blob{Rect{38, 10, 18, 10}, 144, z0w1.text, 0.82f, {}});
+  z0l0.words = {z0w0, z0w1};
+  z0.lines = {z0l0};
+
+  Zone z1;
+  z1.zone_type = ZoneType::kTable;
+  z1.zone_order = 0;
+  z1.bbox = Rect{14, 42, 96, 24};
+  z1.table_cols = 3;
+  z1.table_rows = 2;
+  z1.is_table_candidate = true;
+  Line z1l0;
+  z1l0.bbox = Rect{14, 42, 96, 10};
+  Word z1w0;
+  z1w0.bbox = Rect{14, 42, 18, 10};
+  z1w0.text = "1";
+  z1w0.confidence = 0.76f;
+  z1w0.blobs.push_back(Blob{Rect{14, 42, 18, 10}, 130, z1w0.text, 0.76f, {}});
+  Word z1w1;
+  z1w1.bbox = Rect{46, 42, 18, 10};
+  z1w1.text = "2";
+  z1w1.confidence = 0.77f;
+  z1w1.blobs.push_back(Blob{Rect{46, 42, 18, 10}, 132, z1w1.text, 0.77f, {}});
+  Word z1w2;
+  z1w2.bbox = Rect{78, 42, 18, 10};
+  z1w2.text = "3";
+  z1w2.confidence = 0.78f;
+  z1w2.blobs.push_back(Blob{Rect{78, 42, 18, 10}, 132, z1w2.text, 0.78f, {}});
+  z1l0.words = {z1w0, z1w1, z1w2};
+  Line z1l1 = z1l0;
+  z1l1.bbox.y += 12;
+  for (Word& w : z1l1.words) {
+    w.bbox.y += 12;
+  }
+  z1.lines = {z1l0, z1l1};
+
+  Zone z2;
+  z2.zone_type = ZoneType::kText;
+  z2.zone_order = 1;
+  z2.bbox = Rect{92, 8, 20, 18};
+  Line z2l0;
+  z2l0.bbox = Rect{92, 8, 20, 10};
+  Word z2w0;
+  z2w0.bbox = Rect{92, 8, 20, 10};
+  z2w0.text = "Z";
+  z2w0.confidence = 0.81f;
+  z2w0.blobs.push_back(Blob{Rect{92, 8, 20, 10}, 140, z2w0.text, 0.81f, {}});
+  z2l0.words = {z2w0};
+  z2.lines = {z2l0};
+
+  result.zones = {z0, z1, z2};
+
+  RecognitionOptions opts;
+  opts.order_zones_reading_order = true;
+  opts.enable_zone_signification = true;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnOrderZones(&result, opts)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!result.zones.empty());
+
+  int line_count = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnLines(result.zones[0], &line_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(line_count >= 1);
+
+  int text_chars = 0;
+  int nonempty_lines = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnTexts(
+          result.zones[0], &text_chars, &nonempty_lines)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(text_chars >= 1);
+  EXPECT_TRUE(nonempty_lines >= 1);
+
+  std::string zone_text;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnTextsZone(result, 0, &zone_text)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!zone_text.empty());
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnTextsOrder(&result, opts)),
+      static_cast<int>(StatusCode::kOk));
+
+  int table_zones = 0;
+  int table_cells = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnTables(
+          result, &table_zones, &table_cells)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(table_zones >= 1);
+  EXPECT_TRUE(table_cells >= 1);
+
+  int cols = 0;
+  int rows = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnCellsGrid(
+          result.zones[1], &cols, &rows)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(cols >= 1);
+  EXPECT_TRUE(rows >= 1);
+  int cells = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnCells(result.zones[1], &cells)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(cells >= 1);
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnZonesSort(&result, opts)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnZonesSortOrder(&result)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnZonesSortYx(&result)),
+      static_cast<int>(StatusCode::kOk));
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnZoneSetOrder(&result, 0, 5)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnZoneSetTypeocr(
+          &result, 0, ZoneType::kTable)),
+      static_cast<int>(StatusCode::kOk));
+  bool has_table_zone = false;
+  for (const Zone& zone : result.zones) {
+    if (zone.zone_type == ZoneType::kTable) {
+      has_table_zone = true;
+      break;
+    }
+  }
+  EXPECT_TRUE(has_table_zone);
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnZonesMirrorX(&result, 128, 96)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnZonesRotate090(&result, 128, 96)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnZonesRotate180(&result, 128, 96)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnZonesRotate270(&result, 128, 96)),
+      static_cast<int>(StatusCode::kOk));
+
+  int pitch = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnPitch(result, 0, &pitch)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(pitch >= 0);
+
+  int interval = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnLineInterval(result, 0, &interval)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(interval >= 0);
+
+  int hmean_zone = 0;
+  int hmean_line = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnHmean(result.zones[0], &hmean_zone)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnLineHmean(result, 0, &hmean_line)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(hmean_zone >= 0);
+  EXPECT_TRUE(hmean_line >= 0);
+
+  int underlined = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnUnderline(result.zones[0], &underlined)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(underlined >= 0);
+
+  const int w = 128;
+  const int h = 96;
+  std::vector<uint8_t> pixels(static_cast<size_t>(w * h), 230);
+  for (int y = 12; y < 52; ++y) {
+    for (int x = 12; x < 72; ++x) {
+      pixels[static_cast<size_t>(y) * w + x] = 12;
+    }
+  }
+  BinarizeOptions bopts;
+  bopts.use_adaptive_threshold = false;
+  bopts.global_threshold = 128;
+  bopts.foreground = ForegroundPolarity::kDarkText;
+  BinarizeResult preprocessed;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Preprocessor::Binarize(
+          MakeGrayView(pixels, w, h), bopts, &preprocessed)),
+      static_cast<int>(StatusCode::kOk));
+  int reversed = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnReversed(
+          preprocessed, result.zones[0], &reversed)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(reversed == 0 || reversed == 1);
+
+  int valid_words = 0;
+  int suspect_words = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnCheckOcr(
+          result.zones[0], &valid_words, &suspect_words)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(valid_words + suspect_words >= 1);
+
+  int valid_lines = 0;
+  int suspect_lines = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnCheckOcrLines(
+          result.zones[0], &valid_lines, &suspect_lines)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(valid_lines + suspect_lines >= 1);
+
+  RecognitionResult extracted;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnExtractZone(result, 0, &extracted)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(extracted.zones.size(), 1u);
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnExtractOne(result, 0, &extracted)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(extracted.zones.size(), 1u);
+
+  RecognitionResult merged = result;
+  int merged_zone_index = -1;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnMergeTextZones(
+          &merged, 0, 1, &merged_zone_index)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(merged_zone_index >= 0);
+
+  int zones_no_children = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnZonesNoChildren(
+          merged, &zones_no_children)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(zones_no_children >= 1);
+
+  RecognitionResult copied;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnCopyZones(merged, &copied)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(copied.zones.size() == merged.zones.size());
+
+  std::vector<Blob> line_boxes;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnCopyBoxesInLine(
+          copied, 0, &line_boxes)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!line_boxes.empty());
+
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnDeleteWord(&copied, 0)),
+      static_cast<int>(StatusCode::kOk));
+  if (copied.total_blobs > 0) {
+    EXPECT_EQ(
+        static_cast<int>(Drs15Recognizer::ZnDeleteBlob(&copied, 0)),
+        static_cast<int>(StatusCode::kOk));
+  }
+
+  // Exact-name alias bridge checks.
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_order_zones(&result, opts)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_tables(
+          result, &table_zones, &table_cells)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_cells_grid(
+          result.zones[0], &cols, &rows)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_pitch(result, 0, &pitch)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_hmean(result.zones[0], &hmean_zone)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_reversed(
+          preprocessed, result.zones[0], &reversed)),
+      static_cast<int>(StatusCode::kOk));
+
+  RecognitionResult alias_extract;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_extract_zone(
+          result, 0, &alias_extract)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(alias_extract.zones.size(), 1u);
+
+  RecognitionResult alias_copy;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_copy_zones(result, &alias_copy)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!alias_copy.zones.empty());
+  if (alias_copy.total_words > 0) {
+    EXPECT_EQ(
+        static_cast<int>(Drs15Recognizer::drs_zn_delete_word(&alias_copy, 0)),
+        static_cast<int>(StatusCode::kOk));
+  }
+
+  std::vector<Blob> alias_boxes;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_copy_boxes_in_line(
+          result, 0, &alias_boxes)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(!alias_boxes.empty());
+
+  int blocks = 0;
+  int block_lines = 0;
+  int one_line = 0;
+  int verify_blocks = 0;
+  int cluster_count = 0;
+  int block_boxes = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnBlocks(result.zones[0], &blocks)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnBlocksLines(result.zones[0], &block_lines)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnBlocksOneline(result.zones[0], &one_line)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnBlocksVerify(result.zones[0], &verify_blocks)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnBlocksCluster(result.zones[0], &cluster_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnBlocksBoxes(result.zones[0], &block_boxes)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(blocks >= 0);
+  EXPECT_TRUE(block_lines >= 0);
+  EXPECT_TRUE(one_line == 0 || one_line == 1);
+  EXPECT_TRUE(verify_blocks == 0 || verify_blocks == 1);
+  EXPECT_TRUE(cluster_count >= 0);
+  EXPECT_TRUE(block_boxes >= 0);
+
+  int boxes_count = 0;
+  int border_touches = 0;
+  Rect boxes_rect;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnBoxes(result.zones[0], &boxes_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnBoxesRect(result.zones[0], &boxes_rect)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnBoxesBorder(result.zones[0], &border_touches)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(boxes_count >= 0);
+  EXPECT_TRUE(border_touches >= 0);
+  EXPECT_TRUE(boxes_rect.width >= 0);
+  EXPECT_TRUE(boxes_rect.height >= 0);
+
+  Zone sorted_zone = result.zones[0];
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnBoxesSortY1(&sorted_zone)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnBoxesFilter(&sorted_zone, 1, 0.05f)),
+      static_cast<int>(StatusCode::kOk));
+
+  RecognitionResult blocks_result = result;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnBlocksSort(&blocks_result)),
+      static_cast<int>(StatusCode::kOk));
+  int block_zones = 0;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnBlocksBlocks(blocks_result, &block_zones)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_TRUE(block_zones >= 0);
+  if (blocks_result.zones.size() >= 2u) {
+    int merged_blocks_index = -1;
+    EXPECT_EQ(
+        static_cast<int>(Drs15Recognizer::ZnBlocksInone(
+            &blocks_result, 0, 1, &merged_blocks_index)),
+        static_cast<int>(StatusCode::kOk));
+    EXPECT_TRUE(merged_blocks_index >= 0);
+  }
+  if (!blocks_result.zones.empty()) {
+    EXPECT_EQ(
+        static_cast<int>(Drs15Recognizer::ZnBlocksDeleteOne(&blocks_result, 0)),
+        static_cast<int>(StatusCode::kOk));
+  }
+  RecognitionResult alias_blocks_result = result;
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_blocks_sort(&alias_blocks_result)),
+      static_cast<int>(StatusCode::kOk));
+  if (alias_blocks_result.zones.size() >= 2u) {
+    int alias_merged_blocks = -1;
+    EXPECT_EQ(
+        static_cast<int>(Drs15Recognizer::drs_zn_blocks_inone(
+            &alias_blocks_result, 0, 1, &alias_merged_blocks)),
+        static_cast<int>(StatusCode::kOk));
+    EXPECT_TRUE(alias_merged_blocks >= 0);
+  }
+  if (!alias_blocks_result.zones.empty()) {
+    EXPECT_EQ(
+        static_cast<int>(Drs15Recognizer::drs_zn_blocks_delete_one(
+            &alias_blocks_result, 0)),
+        static_cast<int>(StatusCode::kOk));
+  }
+
+  RecognitionResult boxes_merge_result;
+  boxes_merge_result.zones = {z0};
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::ZnBoxesMerge(
+          &boxes_merge_result, 0, 0, 0, 1)),
+      static_cast<int>(StatusCode::kOk));
+
+  // Exact-name alias checks for blocks/boxes families.
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_blocks(result.zones[0], &blocks)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_blocks_lines(result.zones[0], &block_lines)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_blocks_oneline(result.zones[0], &one_line)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_blocks_verify(result.zones[0], &verify_blocks)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_blocks_cluster(result.zones[0], &cluster_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_blocks_boxes(result.zones[0], &block_boxes)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_boxes(result.zones[0], &boxes_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_boxes_rect(result.zones[0], &boxes_rect)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_boxes_border(result.zones[0], &border_touches)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_boxes_border_w(result.zones[0], &border_touches)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_boxes_c(result.zones[0], &boxes_count)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_boxes_sort_y1(&sorted_zone)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_boxes_filter(&sorted_zone, 1, 0.05f)),
+      static_cast<int>(StatusCode::kOk));
+  EXPECT_EQ(
+      static_cast<int>(Drs15Recognizer::drs_zn_boxes_merge(
+          &boxes_merge_result, 0, 0, 0, 0)),
+      static_cast<int>(StatusCode::kInvalidArgument));
+
+  return true;
+}
+
 bool TestFoLegacyAliasApis() {
   using ocr::core::recognition::Blob;
   using ocr::core::recognition::Line;
@@ -4481,6 +5126,12 @@ int main() {
     return 1;
   }
   if (!TestSgMutationParityApis()) {
+    return 1;
+  }
+  if (!TestAutolangPageDecompositionAndLegacyAliases()) {
+    return 1;
+  }
+  if (!TestZnParityApis()) {
     return 1;
   }
   if (!TestFoParityApis()) {
