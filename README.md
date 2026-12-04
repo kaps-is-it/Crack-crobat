@@ -1,13 +1,13 @@
 # Crack-crobat
 
-**A curiosity-driven reverse-engineering and clean-room reconstruction project.**
+**Just a curiosity-driven reverse-engineering and clean-room reconstruction project.**
 I took Adobe Acrobat's own OCR machinery, decompiled it down to the metal, mapped every function and call, and then wrote a clean, tested, original C++ rebuild of the OCR core from scratch — purely to understand how something this polished actually works under the hood.
 
 ---
 
 ## The story
 
-I have always been drawn to PDF editors, trying one after another. Adobe's technology just stands apart — *"something else, something out of this world."* The more I used it, the more I wanted to know what was really inside.
+I have always wondered how good the Adobe Acrobat is compared to other PDF editors, trying one after another. Adobe's technology just stands apart — *"something else, something out of this world."* The more I used it, the more I wanted to know what was really inside.
 
 Then I learned something that stuck with me: **the PDF format is Adobe's own.** Adobe invented it, owns it, and ships the reference implementation. So I decided to go looking.
 
